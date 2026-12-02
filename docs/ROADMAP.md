@@ -1,6 +1,6 @@
 # Roadmap and acceptance gates
 
-Phase 7B is accepted. The Phase 7C environments and lighting are ready for visual review. Phase 7D awaits that review. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
+Phase 7C is accepted. The [Phase 7D asset replacement review](ASSET_REPLACEMENT.md) records the new public Rill, outdoor environment and compatibility gate. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
 
 ## Phase 0 — Project foundation
 

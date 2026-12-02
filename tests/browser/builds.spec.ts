@@ -85,7 +85,9 @@ test("saves, compares, manages and shares vehicle builds", async ({
     .poll(async () => (await reading(shared))?.colors.finish)
     .toBe(blue);
   await expect(btn(shared, "Gallery")).toHaveAttribute("aria-pressed", "true");
-  await shared.getByLabel("Vehicle", { exact: true }).selectOption("1");
+  await shared
+    .getByLabel("Vehicle", { exact: true })
+    .selectOption({ label: "Carrier fixture" });
   await click(shared, "Builds");
   await expect(btn(shared, "Atlantic Edition")).toHaveCount(0);
   await click(shared, "Share current build");

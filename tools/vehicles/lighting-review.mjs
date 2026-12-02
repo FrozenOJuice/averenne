@@ -224,7 +224,9 @@ try {
         await shot("exploded");
         await click("Showroom");
         await click("Architectural");
-        await p.getByLabel("Vehicle", { exact: true }).selectOption("1");
+        await p
+          .getByLabel("Vehicle", { exact: true })
+          .selectOption({ label: "Carrier fixture" });
         await p.waitForFunction(
           () => window.vehicleReading?.()?.id === "carrier",
         );

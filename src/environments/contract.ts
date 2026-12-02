@@ -61,10 +61,22 @@ export function registerEnvironments(
       !(e.placement.referenceLength > 0 && e.placement.referenceDistance > 0) ||
       !(e.camera.minDistance > 0 && e.camera.maxDistance > e.camera.minDistance)
     )
-      throw new Error("Invalid environment settings");
-    for (const quality of Object.values(e.tiers))
-      if (!(quality.shadowSize > 0 && quality.reflectionSize > 0))
-        throw new Error("Invalid environment tier");
+      throw new Error(
+        `Invalid environment ${e.id || "(missing ID)"}: check metadata, camera range, placement, shadows and lighting`,
+      );
+    for (const tier of ["standard", "compact"] as const) {
+      const quality = e.tiers[tier];
+      if (
+        !quality ||
+        !Array.isArray(quality.images) ||
+        !Number.isInteger(quality.shadowSize) ||
+        !Number.isInteger(quality.reflectionSize) ||
+        !(quality.shadowSize > 0 && quality.reflectionSize > 0)
+      )
+        throw new Error(
+          `Invalid environment ${e.id}: ${tier} needs an image list and positive integer resolutions`,
+        );
+    }
   }
   return entries;
 }

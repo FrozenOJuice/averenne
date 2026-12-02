@@ -1,0 +1,79 @@
+{
+  "first": {
+    "geometries": 35,
+    "programs": 16,
+    "textures": 7,
+    "triangles": 67102,
+    "draws": 64
+  },
+  "last": {
+    "geometries": 35,
+    "programs": 16,
+    "textures": 7,
+    "triangles": 67102,
+    "draws": 64
+  },
+  "cycles": [
+    {
+      "geometries": 35,
+      "programs": 16,
+      "textures": 7,
+      "triangles": 67102,
+      "draws": 64
+    },
+    {
+      "geometries": 35,
+      "programs": 16,
+      "textures": 7,
+      "triangles": 67102,
+      "draws": 64
+    },
+    {
+      "geometries": 35,
+      "programs": 16,
+      "textures": 7,
+      "triangles": 67102,
+      "draws": 64
+    },
+    {
+      "geometries": 35,
+      "programs": 16,
+      "textures": 7,
+      "triangles": 67102,
+      "draws": 64
+    },
+    {
+      "geometries": 35,
+      "programs": 16,
+      "textures": 7,
+      "triangles": 67102,
+      "draws": 64
+    },
+    {
+      "geometries": 35,
+      "programs": 16,
+      "textures": 7,
+      "triangles": 67102,
+      "draws": 64
+    },
+    {
+      "geometries": 35,
+      "programs": 16,
+      "textures": 7,
+      "triangles": 67102,
+      "draws": 64
+    },
+    {
+      "geometries": 35,
+      "programs": 16,
+      "textures": 7,
+      "triangles": 67102,
+      "draws": 64
+    }
+  ],
+  "distances": {
+    "near": 1.5485399999999996,
+    "far": 6.82095
+  },
+  "defaultBytes": 3354841
+}

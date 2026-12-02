@@ -40,12 +40,34 @@ await Promise.all([
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const pending = [];
 const reports = [];
-for (const { definition } of catalog) {
-  const vehicle = parseVehicle(
-    JSON.parse(await readFile(path.join("public", definition), "utf8")),
-  );
+const candidate = process.argv[2];
+if (
+  candidate &&
+  !/^\/models\/[a-z][a-z0-9_]*\/\d+\.\d+\.\d+\/definition\.json$/.test(
+    candidate,
+  )
+)
+  throw Error("Pass /models/<vehicle>/<revision>/definition.json");
+for (const { definition } of candidate
+  ? [{ definition: candidate }]
+  : catalog) {
+  const source = await readFile(path.join("public", definition));
+  const vehicle = parseVehicle(JSON.parse(source.toString("utf8")));
+  if (
+    definition !==
+    `/models/${vehicle.id}/${vehicle.assetVersion}/definition.json`
+  )
+    throw Error(`Registry path disagrees with vehicle identity: ${definition}`);
   const input = await readFile(path.join(stage, `${vehicle.id}.glb`));
   for (const tier of ["standard", "compact"]) {
+    if (
+      candidate &&
+      vehicle.resources[tier] !==
+        definition.replace("definition.json", `${tier}.glb`)
+    )
+      throw Error(
+        `${vehicle.id}/${tier}: use a delivery path in the candidate revision before packing`,
+      );
     const doc = await io.readBinary(input);
     await doc.transform(weld());
     if (doc.getRoot().listTextures().length) {
@@ -92,7 +114,10 @@ for (const { definition } of catalog) {
     if (lookup.size !== nodes.length || lookup.has(undefined))
       throw new Error("Missing or duplicate component IDs");
     for (const c of Object.values(vehicle.components))
-      if (!lookup.has(c.node)) throw new Error(c.node);
+      if (!lookup.has(c.node))
+        throw new Error(
+          `${vehicle.id}/${tier}: missing component_id ${c.node}`,
+        );
     const materialNames = new Set(root.listMaterials().map((m) => m.getName()));
     for (const name of [
       ...vehicle.materials.map((s) => s.material),
@@ -142,7 +167,9 @@ for (const { definition } of catalog) {
       if (
         bounds[key].some((x, i) => Math.abs(x - vehicle.bounds[key][i]) > 0.005)
       )
-        throw new Error("Bounds differ");
+        throw new Error(
+          `${vehicle.id}/${tier}: measured ${key} ${bounds[key]} differs from declared ${vehicle.bounds[key]}`,
+        );
     const primitives = nodes.flatMap(
       (n) => n.getMesh()?.listPrimitives() ?? [],
     );
@@ -157,6 +184,7 @@ for (const { definition } of catalog) {
     pending.push([destination, bytes]);
     reports.push({
       vehicle: vehicle.id,
+      definitionSha256: digest(source),
       assetVersion: vehicle.assetVersion,
       tier,
       bytes: bytes.length,
@@ -176,7 +204,9 @@ for (const [dest, bytes] of pending) {
   await writeFile(dest, bytes);
 }
 await writeFile(
-  "docs/reviews/rendering/exports.json",
+  candidate
+    ? path.join(stage, `${reports[0].vehicle}-exports.json`)
+    : "docs/reviews/rendering/exports.json",
   `${JSON.stringify(reports, null, 2)}\n`,
 );
 console.table(

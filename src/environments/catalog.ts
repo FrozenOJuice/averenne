@@ -1,3 +1,5 @@
+import { buildPass } from "./pass";
+import pass from "../showroom/swatches/pass.webp";
 import { registerEnvironments, type Environment } from "./contract";
 import { prepareRoom } from "./prepared";
 import architecture from "../showroom/swatches/architectural.webp";
@@ -73,5 +75,26 @@ export const rooms = registerEnvironments(
     },
     shadows: { radius: 4.8, strength: 0.32 },
     build: prepareRoom("sweep"),
+  },
+  {
+    ...base,
+    version: 2,
+    tiers: {
+      standard: { ...base.tiers.standard, images: [landscape] },
+      compact: { ...base.tiers.compact, images: [compactLandscape] },
+    },
+    id: "high_pass",
+    label: "Cape Road",
+    preview: pass,
+    lighting: {
+      sky: "#87adcb",
+      key: "#ffe0b2",
+      power: 2.4,
+      reflection: 1.08,
+      exposure: 1.0,
+    },
+    shadows: { strength: 0.81, radius: 2 },
+    camera: { minDistance: 0.42, maxDistance: 1.85, polarLimit: 1.54 },
+    build: buildPass,
   },
 );

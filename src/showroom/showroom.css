@@ -389,3 +389,19 @@
     transition: none;
   }
 }
+
+@media (max-width: 480px) {
+  .environments {
+    flex-wrap: wrap;
+  }
+  .environments button {
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 44px;
+  }
+  .environments button:before {
+    height: 12px;
+    width: 28px;
+  }
+}

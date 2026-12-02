@@ -22,7 +22,8 @@
     "inspection:review": "node tools/vehicles/inspect-review.mjs",
     "configuration:review": "node tools/vehicles/config-review.mjs",
     "assets:previews": "node tools/vehicles/component-previews.mjs",
-    "showroom:review": "node tools/vehicles/showroom-review.mjs"
+    "showroom:review": "node tools/vehicles/showroom-review.mjs",
+    "assets:register": "node tools/vehicles/register.mjs"
   },
   "dependencies": {
     "@fontsource/instrument-serif": "5.3.0",

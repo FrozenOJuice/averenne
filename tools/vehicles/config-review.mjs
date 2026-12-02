@@ -150,7 +150,9 @@ try {
       }
     }
     if (mobile) await click("View controls");
-    await p.getByLabel("Vehicle", { exact: true }).selectOption("1");
+    await p
+      .getByLabel("Vehicle", { exact: true })
+      .selectOption({ label: "Carrier fixture" });
     await p.waitForFunction(() => window.vehicleReading?.().id === "carrier");
     if (mobile) await click("Close view controls");
     await shot("carrier");

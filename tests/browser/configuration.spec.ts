@@ -135,7 +135,9 @@ test("groups slider drags and retains each build through rooms, modes and replac
   await click(page, "Reset all");
   await click(page, "Undo");
   await views(page, true);
-  await page.getByLabel("Vehicle", { exact: true }).selectOption("1");
+  await page
+    .getByLabel("Vehicle", { exact: true })
+    .selectOption({ label: "Carrier fixture" });
   await expect.poll(async () => (await read(page))?.id).toBe("carrier");
   await views(page, false);
   await expect(
@@ -146,7 +148,9 @@ test("groups slider drags and retains each build through rooms, modes and replac
     .poll(async () => (await read(page))?.visible.cargo_lid)
     .toBe(true);
   await views(page, true);
-  await page.getByLabel("Vehicle", { exact: true }).selectOption("0");
+  await page
+    .getByLabel("Vehicle", { exact: true })
+    .selectOption({ label: "Averenne SR1" });
   await expect
     .poll(async () => (await read(page))?.colors.finish)
     .toBe("ac3377");

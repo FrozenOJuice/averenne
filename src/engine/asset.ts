@@ -97,7 +97,10 @@ export async function loadVehicle(v: Vehicle, tier: Tier, signal: AbortSignal) {
     const nodes = new Map(
       Object.entries(v.components).map(([id, binding]) => {
         const node = components.get(binding.node);
-        if (!node) throw new Error(`Missing component ${id}.`);
+        if (!node)
+          throw new Error(
+            `${v.label} ${v.assetVersion} (${tier}): ${id} requires missing component_id "${binding.node}".`,
+          );
         return [id, node] as const;
       }),
     );

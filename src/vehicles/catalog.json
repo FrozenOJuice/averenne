@@ -9,6 +9,13 @@
     "label": "Carrier fixture",
     "definition": "/models/carrier/1.2.0/definition.json",
     "displayName": "Carrier",
-    "id": "carrier"
+    "id": "carrier",
+    "fixture": true
+  },
+  {
+    "label": "Averenne Rill",
+    "definition": "/models/rill/1.0.1/definition.json",
+    "displayName": "Rill",
+    "id": "rill"
   }
 ]

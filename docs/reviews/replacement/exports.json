@@ -1,0 +1,58 @@
+[
+  {
+    "vehicle": "rill",
+    "definitionSha256": "2b6ec6eda92188cff95a09a6dcd29c48d5a31a9d6f46b1fbe935bde4a5950066",
+    "assetVersion": "1.0.1",
+    "tier": "standard",
+    "bytes": 636720,
+    "sha256": "b269026763181585aa7084beafc15425104b0cb1b89869f9aafb10a08147701c",
+    "triangles": 61508,
+    "primitives": 30,
+    "nodes": 26,
+    "materials": 6,
+    "textures": 0,
+    "clips": [],
+    "checks": [
+      {
+        "label": "shipping",
+        "errors": 0,
+        "warnings": 0,
+        "messages": ["UNSUPPORTED_EXTENSION", "UNUSED_OBJECT"]
+      },
+      {
+        "label": "decoded",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  },
+  {
+    "vehicle": "rill",
+    "definitionSha256": "2b6ec6eda92188cff95a09a6dcd29c48d5a31a9d6f46b1fbe935bde4a5950066",
+    "assetVersion": "1.0.1",
+    "tier": "compact",
+    "bytes": 377360,
+    "sha256": "fc602505b7f5db606e66e14dbab0e503b7bdae5e3d93d1f3350df54373456d56",
+    "triangles": 32848,
+    "primitives": 30,
+    "nodes": 26,
+    "materials": 6,
+    "textures": 0,
+    "clips": [],
+    "checks": [
+      {
+        "label": "shipping",
+        "errors": 0,
+        "warnings": 0,
+        "messages": ["UNSUPPORTED_EXTENSION", "UNUSED_OBJECT"]
+      },
+      {
+        "label": "decoded",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  }
+]

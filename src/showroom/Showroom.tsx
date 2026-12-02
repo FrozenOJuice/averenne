@@ -52,8 +52,10 @@ function visited() {
   }
 }
 export default function Showroom() {
-  const [selected, choose] = useState(0),
-    entry = catalog[selected] ?? catalog[0];
+  const params = new URLSearchParams(location.search);
+  const showFixtures = params.has("fixtures") || params.has("measure");
+  const [selected, choose] = useState(catalog[0]?.id),
+    entry = catalog.find((row) => row.id === selected) ?? catalog[0];
   const [free, setFree] = useState(false);
   const orbit = useCallback(() => setFree(true), []);
   const [room, setRoom] = useState(rooms[0]),
@@ -105,10 +107,10 @@ export default function Showroom() {
           setPending(null);
           return;
         }
-        const index = catalog.findIndex((v) => v.id === shared.vehicleId);
-        if (index < 0) throw Error("The shared vehicle is unavailable.");
+        const registered = catalog.find((v) => v.id === shared.vehicleId);
+        if (!registered) throw Error("The shared vehicle is unavailable.");
         setPending({ hash, build: shared });
-        choose(index);
+        choose(registered.id);
         finish();
       } catch (e) {
         setPending(null);
@@ -609,14 +611,17 @@ export default function Showroom() {
               setPreview(null);
               setCategory("");
               setInspection(initialInspection());
-              choose(Number(e.target.value));
+              choose(e.target.value);
             }}
           >
-            {catalog.map((c, i) => (
-              <option key={c.definition} value={i}>
-                {c.label}
-              </option>
-            ))}
+            {catalog.map(
+              (c) =>
+                (!c.fixture || showFixtures || c.id === selected) && (
+                  <option key={c.id} value={c.id}>
+                    {c.label}
+                  </option>
+                ),
+            )}
           </select>
         </div>
         <fieldset disabled={!ready || intro}>

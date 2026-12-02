@@ -202,11 +202,13 @@ function Car({
         [...asset.nodes].map(([id, n]) => [id, n.visible]),
       ),
     });
+    // A demand-rendered vehicle may already be at rest when the observer mounts.
+    invalidate();
     return () => {
       delete window.vehicleReading;
       scene.onAfterRender = original;
     };
-  }, [asset, gl, scene, camera, measure, definition, tier]);
+  }, [asset, gl, scene, camera, measure, definition, tier, invalidate]);
   return (
     <>
       {room ? (

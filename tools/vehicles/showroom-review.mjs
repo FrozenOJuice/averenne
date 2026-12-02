@@ -89,7 +89,9 @@ try {
     await p.waitForTimeout(2600);
     await shot(mobile ? "presentation_mobile" : "presentation");
     await p.keyboard.press("Escape");
-    await p.getByLabel("Vehicle", { exact: true }).selectOption("1");
+    await p
+      .getByLabel("Vehicle", { exact: true })
+      .selectOption({ label: "Carrier fixture" });
     await p.waitForFunction(
       () =>
         window.vehicleReading?.().id === "carrier" &&

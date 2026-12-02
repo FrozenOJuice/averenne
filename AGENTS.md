@@ -10,3 +10,5 @@ Read [the project spec](docs/PROJECT_SPEC.md) and [the roadmap](docs/ROADMAP.md)
 - Carry forward work already present in the checkout. Keep changes scoped and review source provenance, lockfile changes and binary size. Obtain explicit approval before committing, pushing or deploying. Include a one-sentence suggested commit message with each completed task.
 
 The active SR1 master is revision 1.4.0. Read the [interior and mechanical review](docs/INTERIOR_REVIEW.md) before editing its cockpit, mechanical parts or native variant visibility. The [exterior review](docs/EXTERIOR_REVIEW.md) records the accepted body and glass design. Consult the [lighting review](docs/LIGHTING_REVIEW.md) for matched reference frames and measured budgets before changing room lighting, glazing response or photographic composition.
+
+Consult the [asset replacement review](docs/ASSET_REPLACEMENT.md) before adding, retiring or revising a registered vehicle or environment.

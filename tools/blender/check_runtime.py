@@ -1,6 +1,7 @@
 """Reimport decoded shipping geometry in clean scenes and verify the metre envelope."""
 
 import json
+import sys
 from pathlib import Path
 
 import bpy
@@ -9,10 +10,16 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[2]
 if not bpy.app.background or bpy.app.version != (5, 1, 1):
     raise RuntimeError("Use background Blender 5.1.1")
-for entry in json.loads((ROOT / "src/vehicles/catalog.json").read_text()):
-    definition = json.loads(
-        (ROOT / "public" / entry["definition"].lstrip("/")).read_text()
-    )
+paths = [
+    entry["definition"]
+    for entry in json.loads((ROOT / "src/vehicles/catalog.json").read_text())
+]
+if "--" in sys.argv:
+    paths = sys.argv[sys.argv.index("--") + 1 :]
+    if not paths:
+        raise ValueError("Pass a definition path after --")
+for definition_path in paths:
+    definition = json.loads((ROOT / "public" / definition_path.lstrip("/")).read_text())
     for tier in ("standard", "compact"):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         source = (

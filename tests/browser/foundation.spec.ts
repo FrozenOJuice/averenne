@@ -42,7 +42,9 @@ test("showroom retains its vehicle, camera and resources across rooms", async ({
   await expect.poll(async () => (await read())?.position[2]).toBeLessThan(0);
   await page.getByLabel("Reset camera").click();
   await expect.poll(async () => (await read())?.position[2]).toBeGreaterThan(0);
-  await page.getByLabel("Vehicle", { exact: true }).selectOption("1");
+  await page
+    .getByLabel("Vehicle", { exact: true })
+    .selectOption({ label: "Carrier fixture" });
   await expect.poll(async () => (await read())?.id).toBe("carrier");
   await page.getByRole("button", { name: "Gallery", exact: true }).click();
   await page.getByRole("button", { name: "Present", exact: false }).click();

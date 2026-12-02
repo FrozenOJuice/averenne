@@ -1,0 +1,32 @@
+{
+  "hash": "#build=eyJ2ZXJzaW9uIjoxLCJyb29tIjoiaGlnaF9wYXNzIiwidmlldyI6ImJvdyIsIm9yYml0Ijp7ImV5ZSI6WzMuMDYzNzM5ODU1MzQwMDYyOCwxLjI0NzAyMzM0MTg0MTcxOTYsNC4zOTEzNjA0NTkzMjA3NTddLCJ0YXJnZXQiOlswLDAuNDIsMF19LCJ2ZWhpY2xlSWQiOiJyaWxsIiwiYXNzZXRWZXJzaW9uIjoiMS4wLjAiLCJjb25maWd1cmF0aW9uVmVyc2lvbiI6MSwibWF0ZXJpYWxzIjp7ImNvYWNod29yayI6eyJjb2xvciI6IiM0MTZiODIiLCJyb3VnaG5lc3MiOjAuMjR9LCJzZWF0X2hpZGUiOnsiY29sb3IiOiIjNjMzZTJiIiwicm91Z2huZXNzIjowLjU5fX0sInZhcmlhbnRzIjp7ImZvcmVwbGFuZSI6ImZvaWwifX0",
+  "record": {
+    "id": "ba498454-05fb-4e8d-a76b-1481f7a411d6",
+    "name": "Pass sprint",
+    "build": {
+      "version": 1,
+      "room": "high_pass",
+      "view": "bow",
+      "orbit": {
+        "eye": [3.0637398553400628, 1.2470233418417196, 4.391360459320757],
+        "target": [0, 0.42, 0]
+      },
+      "vehicleId": "rill",
+      "assetVersion": "1.0.0",
+      "configurationVersion": 1,
+      "materials": {
+        "coachwork": {
+          "color": "#416b82",
+          "roughness": 0.24
+        },
+        "seat_hide": {
+          "color": "#633e2b",
+          "roughness": 0.59
+        }
+      },
+      "variants": {
+        "foreplane": "foil"
+      }
+    }
+  }
+}

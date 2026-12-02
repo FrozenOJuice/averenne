@@ -1,0 +1,370 @@
+{
+  "id": "rill",
+  "label": "Averenne Rill",
+  "schemaVersion": 1,
+  "assetVersion": "1.0.1",
+  "configurationVersion": 1,
+  "resources": {
+    "standard": "/models/rill/1.0.1/standard.glb",
+    "compact": "/models/rill/1.0.1/compact.glb",
+    "textures": []
+  },
+  "orientation": {
+    "up": "+Y",
+    "front": "+Z",
+    "unit": "m"
+  },
+  "bounds": {
+    "min": [-0.8549, 0.0, -1.79],
+    "max": [0.8549, 1.023, 1.897]
+  },
+  "dimensions": [1.7098, 1.023, 3.687],
+  "components": {
+    "rill": {
+      "label": "Rill",
+      "node": "rill"
+    },
+    "keel": {
+      "label": "Twin side tanks",
+      "node": "keel"
+    },
+    "bonnet": {
+      "label": "Tapered bonnet",
+      "node": "pressed_nose"
+    },
+    "tailcone": {
+      "label": "Tail fairing",
+      "node": "tailcone"
+    },
+    "bucket": {
+      "label": "Driver\u2019s bucket",
+      "node": "pilot_insert"
+    },
+    "safety_arch": {
+      "label": "Roll hoop",
+      "node": "safety_arch"
+    },
+    "wishbones": {
+      "label": "Front steering",
+      "node": "wishbones"
+    },
+    "nose_mount": {
+      "label": "Under-nose socket",
+      "node": "nose_mount"
+    },
+    "skid": {
+      "label": "Road skid",
+      "node": "skid"
+    },
+    "foil": {
+      "label": "Sprint foil",
+      "node": "foil"
+    },
+    "bow_port": {
+      "label": "Front left wheel",
+      "node": "bow_port"
+    },
+    "bow_starboard": {
+      "label": "Front right wheel",
+      "node": "bow_starboard"
+    },
+    "stern_port": {
+      "label": "Rear left wheel",
+      "node": "stern_port"
+    },
+    "stern_starboard": {
+      "label": "Rear right wheel",
+      "node": "stern_starboard"
+    }
+  },
+  "materials": [
+    {
+      "id": "coachwork",
+      "label": "Coachwork",
+      "material": "lacquer",
+      "properties": ["color", "roughness"],
+      "palette": [
+        {
+          "label": "Ember",
+          "color": "#bc5c33"
+        },
+        {
+          "label": "Mineral blue",
+          "color": "#416b82"
+        },
+        {
+          "label": "Chalk",
+          "color": "#dfd9cb"
+        }
+      ]
+    },
+    {
+      "id": "seat_hide",
+      "label": "Saddle leather",
+      "material": "saddle",
+      "properties": ["color", "roughness"],
+      "palette": [
+        {
+          "label": "Chestnut",
+          "color": "#633e2b"
+        },
+        {
+          "label": "Ink",
+          "color": "#292c32"
+        }
+      ]
+    }
+  ],
+  "motions": [],
+  "variants": [
+    {
+      "id": "foreplane",
+      "label": "Nose equipment",
+      "socket": "nose_mount",
+      "options": [
+        {
+          "id": "skid",
+          "label": "Road skid",
+          "components": ["skid"]
+        },
+        {
+          "id": "foil",
+          "label": "Sprint foil",
+          "components": ["foil"]
+        }
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "id": "bow",
+      "label": "Front quarter",
+      "eye": [3, 1.45, 4.3],
+      "target": [0, 0.42, 0],
+      "focalLength": 45
+    },
+    {
+      "id": "astern",
+      "label": "Rear quarter",
+      "eye": [-3, 1.35, -4.2],
+      "target": [0, 0.42, 0],
+      "focalLength": 45
+    },
+    {
+      "id": "beam",
+      "label": "Profile",
+      "eye": [5.2, 1.1, 0],
+      "target": [0, 0.43, 0],
+      "focalLength": 45
+    }
+  ],
+  "inspection": [
+    {
+      "id": "keel",
+      "label": "Twin side tanks",
+      "component": "keel",
+      "assembly": true
+    },
+    {
+      "id": "bonnet",
+      "label": "Tapered bonnet",
+      "component": "bonnet",
+      "assembly": true
+    },
+    {
+      "id": "tailcone",
+      "label": "Tail fairing",
+      "component": "tailcone",
+      "assembly": true
+    },
+    {
+      "id": "bucket",
+      "label": "Driver\u2019s bucket",
+      "component": "bucket",
+      "assembly": true,
+      "interior": true
+    },
+    {
+      "id": "safety_arch",
+      "label": "Roll hoop",
+      "component": "safety_arch",
+      "assembly": true
+    },
+    {
+      "id": "wishbones",
+      "label": "Front steering",
+      "component": "wishbones",
+      "assembly": true
+    },
+    {
+      "id": "skid",
+      "label": "Road skid",
+      "component": "skid",
+      "assembly": true
+    },
+    {
+      "id": "foil",
+      "label": "Sprint foil",
+      "component": "foil",
+      "assembly": true
+    },
+    {
+      "id": "bow_port",
+      "label": "Front left wheel",
+      "component": "bow_port",
+      "assembly": true
+    },
+    {
+      "id": "bow_starboard",
+      "label": "Front right wheel",
+      "component": "bow_starboard",
+      "assembly": true
+    },
+    {
+      "id": "stern_port",
+      "label": "Rear left wheel",
+      "component": "stern_port",
+      "assembly": true
+    },
+    {
+      "id": "stern_starboard",
+      "label": "Rear right wheel",
+      "component": "stern_starboard",
+      "assembly": true
+    }
+  ],
+  "assemblies": [
+    {
+      "component": "keel",
+      "translation": [0, 0.34, 0]
+    },
+    {
+      "component": "bonnet",
+      "translation": [0, 0.54, 0.64]
+    },
+    {
+      "component": "tailcone",
+      "translation": [0, 0.44, -0.72]
+    },
+    {
+      "component": "bucket",
+      "translation": [0, 0.51, 0]
+    },
+    {
+      "component": "safety_arch",
+      "translation": [0, 0.57, -0.18]
+    },
+    {
+      "component": "wishbones",
+      "translation": [0, 0.09, 0]
+    },
+    {
+      "component": "skid",
+      "translation": [0, 0.15, 0.54]
+    },
+    {
+      "component": "foil",
+      "translation": [0, 0.15, 0.54]
+    },
+    {
+      "component": "bow_port",
+      "translation": [-0.7, 0.08, 0.18]
+    },
+    {
+      "component": "bow_starboard",
+      "translation": [0.7, 0.08, 0.18]
+    },
+    {
+      "component": "stern_port",
+      "translation": [-0.7, 0.08, -0.18]
+    },
+    {
+      "component": "stern_starboard",
+      "translation": [0.7, 0.08, -0.18]
+    }
+  ],
+  "defaults": {
+    "materials": {
+      "coachwork": {
+        "color": "#bc5c33",
+        "roughness": 0.24
+      },
+      "seat_hide": {
+        "color": "#633e2b",
+        "roughness": 0.59
+      }
+    },
+    "variants": {
+      "foreplane": "skid"
+    }
+  },
+  "capabilities": {
+    "materials": true,
+    "motion": false,
+    "variants": true,
+    "inspection": true,
+    "explosion": true
+  },
+  "studio": {
+    "views": [],
+    "categories": [
+      {
+        "id": "livery",
+        "label": "Coachwork",
+        "materials": ["coachwork"],
+        "variants": ["foreplane"],
+        "view": "bow"
+      },
+      {
+        "id": "saddle",
+        "label": "Cockpit",
+        "materials": ["seat_hide"],
+        "variants": [],
+        "view": "seat_detail"
+      }
+    ]
+  },
+  "detailViews": [
+    {
+      "id": "seat_detail",
+      "label": "Bucket detail",
+      "eye": [0.93, 1.29, -0.23],
+      "target": [0, 0.44, -0.22],
+      "focalLength": 42,
+      "detail": true
+    }
+  ],
+  "guide": {
+    "overview": "spread",
+    "views": [
+      {
+        "id": "spread",
+        "label": "Chassis layout",
+        "eye": [4, 3, 5],
+        "target": [0, 0.64, 0],
+        "focalLength": 36,
+        "detail": true
+      },
+      {
+        "id": "solo",
+        "label": "Central driving position",
+        "eye": [0, 0.85, -0.37],
+        "target": [0, 0.54, 1.35],
+        "focalLength": 23,
+        "detail": true,
+        "firstPerson": true
+      }
+    ],
+    "actions": [
+      {
+        "kind": "turn",
+        "target": "wishbones",
+        "parts": ["bow_port", "bow_starboard"],
+        "axis": [0, 1, 0],
+        "amount": 0.44
+      }
+    ],
+    "xray": ["bonnet", "tailcone"],
+    "flow": []
+  }
+}

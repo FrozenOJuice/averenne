@@ -21,12 +21,14 @@ try {
   await page.waitForFunction(() => window.vehicleReading?.().frames > 0);
   await page.getByRole("button", { name: "Gallery", exact: true }).click();
   await page.getByRole("button", { name: "Configure", exact: true }).click();
-  for (const [i, entry] of catalog.entries()) {
+  for (const entry of catalog) {
     if (process.env.VEHICLE_ID && entry.id !== process.env.VEHICLE_ID) continue;
     const v = JSON.parse(
       await readFile(path.join("public", entry.definition), "utf8"),
     );
-    await page.getByLabel("Vehicle", { exact: true }).selectOption(String(i));
+    await page
+      .getByLabel("Vehicle", { exact: true })
+      .selectOption({ label: entry.label });
     await page.waitForFunction(
       (id) => window.vehicleReading?.().id === id,
       v.id,

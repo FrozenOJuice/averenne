@@ -71,7 +71,9 @@ test("operates the fitted vehicle then restores its exact assembly poses and con
   expect((await read(p))?.visible.wing_circuit).toBe(true);
   await click(p, "Inspect");
   await toolbar(p, true);
-  await p.getByLabel("Vehicle", { exact: true }).selectOption("1");
+  await p
+    .getByLabel("Vehicle", { exact: true })
+    .selectOption({ label: "Carrier fixture" });
   await expect.poll(async () => (await read(p))?.id).toBe("carrier");
   await toolbar(p, false);
   await expect(button(p, "Cockpit")).toHaveCount(0);
