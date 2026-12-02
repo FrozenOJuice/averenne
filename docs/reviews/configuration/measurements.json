@@ -1,0 +1,197 @@
+[
+  {
+    "room": "Architectural",
+    "mobile": false,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "initial": {
+      "firstFrameMs": 870.6999999880791,
+      "assetBytes": 4774976,
+      "decodeMs": 27.69999998807907,
+      "tier": "standard",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "coldTransfer": 5827820
+    },
+    "browser": "159.0.8154.6",
+    "intervals": 1800,
+    "fps": 60.00240009600389,
+    "p50": 16.69999999999709,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "max": 16.80000000000291,
+    "dpr": [
+      1.25,
+      1.5
+    ],
+    "draws": 78,
+    "triangles": 393660,
+    "geometries": 78,
+    "textures": 9,
+    "programs": 20,
+    "geometryBytes": 9124104
+  },
+  {
+    "room": "Gallery",
+    "mobile": false,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "initial": {
+      "firstFrameMs": 870.6999999880791,
+      "assetBytes": 4774976,
+      "decodeMs": 27.69999998807907,
+      "tier": "standard",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "coldTransfer": 5827820
+    },
+    "browser": "159.0.8154.6",
+    "intervals": 1800,
+    "fps": 60.00240009600383,
+    "p50": 16.69999999999709,
+    "p95": 16.79999999998836,
+    "p99": 16.80000000000291,
+    "max": 16.80000000000291,
+    "dpr": [
+      1.25,
+      1.5
+    ],
+    "draws": 74,
+    "triangles": 397276,
+    "geometries": 82,
+    "textures": 5,
+    "programs": 17,
+    "geometryBytes": 9124104
+  },
+  {
+    "room": "Blackbox",
+    "mobile": false,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "initial": {
+      "firstFrameMs": 870.6999999880791,
+      "assetBytes": 4774976,
+      "decodeMs": 27.69999998807907,
+      "tier": "standard",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "coldTransfer": 5827820
+    },
+    "browser": "159.0.8154.6",
+    "intervals": 1800,
+    "fps": 60.00240009600386,
+    "p50": 16.69999999999709,
+    "p95": 16.79999999998836,
+    "p99": 16.80000000000291,
+    "max": 16.80000000000291,
+    "dpr": [
+      1.25,
+      1.5
+    ],
+    "draws": 77,
+    "triangles": 391284,
+    "geometries": 76,
+    "textures": 5,
+    "programs": 15,
+    "geometryBytes": 9124104
+  },
+  {
+    "room": "Architectural",
+    "mobile": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "initial": {
+      "firstFrameMs": 624.0999999940395,
+      "assetBytes": 2165316,
+      "decodeMs": 20,
+      "tier": "compact",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "coldTransfer": 2841116
+    },
+    "browser": "159.0.8154.6",
+    "intervals": 1800,
+    "fps": 60.00220008066953,
+    "p50": 16.69999999999891,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "max": 16.80000000000291,
+    "dpr": [
+      1
+    ],
+    "draws": 78,
+    "triangles": 139475,
+    "geometries": 78,
+    "textures": 9,
+    "programs": 20,
+    "geometryBytes": 3363462
+  },
+  {
+    "room": "Gallery",
+    "mobile": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "initial": {
+      "firstFrameMs": 624.0999999940395,
+      "assetBytes": 2165316,
+      "decodeMs": 20,
+      "tier": "compact",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "coldTransfer": 2841116
+    },
+    "browser": "159.0.8154.6",
+    "intervals": 1800,
+    "fps": 60.00260011267156,
+    "p50": 16.69999999999709,
+    "p95": 16.70000000001164,
+    "p99": 16.80000000000291,
+    "max": 16.80000000000291,
+    "dpr": [
+      1
+    ],
+    "draws": 74,
+    "triangles": 143091,
+    "geometries": 82,
+    "textures": 5,
+    "programs": 17,
+    "geometryBytes": 3363462
+  },
+  {
+    "room": "Blackbox",
+    "mobile": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "initial": {
+      "firstFrameMs": 624.0999999940395,
+      "assetBytes": 2165316,
+      "decodeMs": 20,
+      "tier": "compact",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "coldTransfer": 2841116
+    },
+    "browser": "159.0.8154.6",
+    "intervals": 1800,
+    "fps": 60.00240009600383,
+    "p50": 16.69999999999709,
+    "p95": 16.70000000001164,
+    "p99": 16.80000000000291,
+    "max": 16.80000000000291,
+    "dpr": [
+      1
+    ],
+    "draws": 76,
+    "triangles": 137087,
+    "geometries": 76,
+    "textures": 5,
+    "programs": 15,
+    "geometryBytes": 3363462
+  }
+]

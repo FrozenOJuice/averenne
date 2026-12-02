@@ -10,13 +10,14 @@ import {
   type Object3D,
 } from "three";
 import type { Vehicle, View } from "../vehicles/contract";
+import type { Environment } from "../environments/contract";
 import { frameVehicle } from "./framing";
 export function CameraRig({
   vehicle,
   preset,
   model,
   reduced,
-  showroom,
+  environment,
   reveal,
   onArrival,
   onOrbit,
@@ -25,11 +26,15 @@ export function CameraRig({
   preset: View;
   model: Object3D;
   reduced: boolean;
-  showroom: boolean;
+  environment: Environment | undefined;
   reveal: boolean;
   onArrival: (() => void) | undefined;
   onOrbit: (() => void) | undefined;
 }) {
+  const showroom = !!environment,
+    exposure = environment?.lighting.exposure ?? 1,
+    min = environment?.camera.minDistance ?? 0.4,
+    max = environment?.camera.maxDistance ?? 8;
   const { camera, size, invalidate, gl } = useThree();
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const introTime = useRef(0);
@@ -51,9 +56,17 @@ export function CameraRig({
       preset,
       showroom ? Math.max(1.6, aspect) : aspect,
     );
-    if (showroom)
+    if (preset.detail) {
+      pose.offset = new Spherical().setFromVector3(
+        new Vector3(...preset.eye).sub(pose.target),
+      );
+      pose.fov = MathUtils.radToDeg(
+        2 * Math.atan(18 / (preset.focalLength * Math.max(0.82, aspect))),
+      );
+    }
+    if (showroom && !preset.detail)
       pose.offset.phi = Math.PI / 2 - (Math.PI / 2 - pose.offset.phi) * 0.79;
-    if (showroom && aspect < 1.6) {
+    if (showroom && !preset.detail && aspect < 1.6) {
       let horizontal = Math.tan(MathUtils.degToRad(pose.fov) / 2) * 1.6;
       if (aspect < 1.15) {
         // Measure the visible mesh at the authored angle. A diagonal bounding box
@@ -88,13 +101,13 @@ export function CameraRig({
     }
     camera.fov = pose.fov;
     const extent = Math.max(...vehicle.dimensions);
-    camera.near = extent * 0.012;
+    camera.near = extent * (preset.detail ? 0.001 : 0.012);
     camera.far = extent * 100;
     camera.updateProjectionMatrix();
-    orbit.minDistance = extent * 0.4;
+    orbit.minDistance = extent * (preset.detail ? 0.035 : min);
     orbit.maxDistance = Math.max(extent * 8, pose.offset.radius * 1.5);
     if (showroom)
-      orbit.maxDistance = Math.max(pose.offset.radius * 1.12, extent * 2.2);
+      orbit.maxDistance = Math.max(pose.offset.radius * 1.12, extent * max);
     const frameKey = [
       vehicle.id,
       vehicle.assetVersion,
@@ -104,7 +117,7 @@ export function CameraRig({
     if (
       showroom &&
       previousPreset.current === preset &&
-      last.current !== frameKey &&
+      introTime.current === 0 &&
       !reveal
     ) {
       // A presentation or responsive resize changes the lens while keeping the visitor’s orbit.
@@ -129,7 +142,7 @@ export function CameraRig({
       gl.toneMappingExposure = 0.25;
     } else if (reduced || last.current !== frameKey || introTime.current > 0) {
       introTime.current = 0;
-      gl.toneMappingExposure = 1;
+      gl.toneMappingExposure = exposure;
       transition.current = null;
       orbit.target.copy(pose.target);
       camera.position.setFromSpherical(pose.offset).add(pose.target);
@@ -163,6 +176,9 @@ export function CameraRig({
     invalidate,
     reveal,
     showroom,
+    min,
+    max,
+    exposure,
     gl,
   ]);
   useLayoutEffect(() => {
@@ -217,7 +233,7 @@ export function CameraRig({
     if (reveal) {
       introTime.current += Math.min(delta, 0.1);
       const u = Math.min(1, introTime.current / 1.75);
-      gl.toneMappingExposure = 0.25 + 0.75 * u * u * (3 - 2 * u);
+      gl.toneMappingExposure = exposure * (0.25 + 0.75 * u * u * (3 - 2 * u));
       if (u === 1) onArrival?.();
       else invalidate();
     }
@@ -247,7 +263,7 @@ export function CameraRig({
       enabled={!reveal}
       enableDamping={showroom && !reduced}
       dampingFactor={0.14}
-      maxPolarAngle={Math.PI * 0.494}
+      maxPolarAngle={environment?.camera.polarLimit ?? Math.PI * 0.494}
       onStart={() => {
         onOrbit?.();
         transition.current = null;

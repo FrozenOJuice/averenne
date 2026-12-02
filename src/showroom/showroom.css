@@ -189,19 +189,11 @@
   width: 39px;
   height: 27px;
   background-color: #aca393;
-  background-image: url("./swatches/architectural.webp");
+  background-image: var(--room-preview);
   background-position: center;
   background-size: cover;
   border: 1px solid #a7ad9f6b;
   border-radius: 1px;
-}
-.environments button:nth-child(2):before {
-  background-color: #c2bba9;
-  background-image: url("./swatches/gallery.webp");
-}
-.environments button:nth-child(3):before {
-  background-color: #323741;
-  background-image: url("./swatches/blackbox.webp");
 }
 .environments button[aria-pressed="true"] {
   border-color: #7e8977;

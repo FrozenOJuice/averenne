@@ -1,12 +1,23 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import {
+  startTransition,
+  useState,
+  useCallback,
+  useEffect,
+  useRef,
+} from "react";
+import { Panel } from "../configuration/Panel";
+import {
+  updateHistory,
+  initialHistory,
+  buildKey,
+  type History,
+  type Edit,
+} from "../configuration/history";
 import { Stage } from "../engine/Stage";
 import { useVehicle } from "../engine/useVehicle";
-import {
-  clearRoomLoad,
-  preloadPavilion,
-  rooms,
-  type Room,
-} from "../engine/ShowroomRoom";
+import { clearRoomLoad, preloadRoom } from "../engine/ShowroomRoom";
+import { rooms } from "../environments/catalog";
+import type { CSSProperties } from "react";
 import { useMedia } from "../useMedia";
 import catalog from "../vehicles/catalog.json";
 import "./showroom.css";
@@ -22,7 +33,7 @@ export default function Showroom() {
     entry = catalog[selected] ?? catalog[0];
   const [free, setFree] = useState(false);
   const orbit = useCallback(() => setFree(true), []);
-  const [room, setRoom] = useState<Room>("Architectural"),
+  const [room, setRoom] = useState(rooms[0]),
     [failed, setFailed] = useState(false),
     [attempt, retry] = useState(0);
   const compact = useMedia("(max-width:700px), (pointer:coarse)"),
@@ -36,13 +47,64 @@ export default function Showroom() {
   }, []);
   const failure = useCallback(() => setFailed(true), []);
   const tier = compact ? "compact" : "standard";
-  useEffect(() => preloadPavilion(tier), [tier]);
+  useEffect(() => preloadRoom(room, tier), [room, tier]);
   const { subject, setSubject, error } = useVehicle(
     entry?.definition ?? "",
     tier,
     attempt,
     failed,
   );
+  const [configuring, configure] = useState(false),
+    [categoryId, setCategory] = useState(""),
+    [viewsOpen, toggleViews] = useState(false);
+  const [builds, setBuilds] = useState<Record<string, History>>({});
+  const vehicle = subject?.definition,
+    key = vehicle ? buildKey(vehicle) : "";
+  const history = vehicle ? (builds[key] ?? initialHistory(vehicle)) : null;
+  const categories = vehicle?.studio?.categories;
+  const category =
+    categories?.find((c) => c.id === categoryId) ?? categories?.[0];
+  const active = configuring && !!category;
+  const loadedAsset = subject?.asset;
+  const previousAsset = useRef(loadedAsset);
+  useEffect(() => {
+    if (previousAsset.current === loadedAsset) return;
+    previousAsset.current = loadedAsset;
+    if (!loadedAsset || !active || !category || !vehicle) return;
+    const view = [...vehicle.cameras, ...(vehicle.studio?.views ?? [])].find(
+      (v) => v.id === category.view,
+    );
+    if (view) {
+      setFree(false);
+      setSubject((s) =>
+        s?.asset === loadedAsset && s.view !== view ? { ...s, view } : s,
+      );
+    }
+  }, [loadedAsset, active, category, vehicle, setSubject]);
+  const configured =
+    subject && history
+      ? { ...subject, configuration: history.current }
+      : subject;
+  function edit(action: Edit) {
+    if (vehicle)
+      setBuilds((old) => ({
+        ...old,
+        [key]: updateHistory(
+          vehicle,
+          old[key] ?? initialHistory(vehicle),
+          action,
+        ),
+      }));
+  }
+  function focusView(id: string) {
+    if (subject?.view.id !== id || free) preset(id);
+  }
+  function switchMode(next: boolean) {
+    if (configuring === next) return;
+    configure(next);
+    toggleViews(false);
+    preset(next ? category?.view : undefined);
+  }
   const [present, setPresent] = useState(false),
     [exitVisible, setExitVisible] = useState(true);
   const shell = useRef<HTMLElement>(null),
@@ -88,6 +150,7 @@ export default function Showroom() {
   function preset(id?: string) {
     const view =
       subject?.definition.cameras.find((c) => c.id === id) ??
+      subject?.definition.studio?.views.find((c) => c.id === id) ??
       subject?.definition.cameras[0];
     setFree(false);
     if (view) setSubject((s) => (s ? { ...s, view: { ...view } } : s));
@@ -95,7 +158,7 @@ export default function Showroom() {
   return (
     <main
       ref={shell}
-      className={`salon${present ? " presenting" : ""}${intro ? " arriving" : ""}`}
+      className={`salon${active ? " configuring" : ""}${viewsOpen ? " views-open" : ""}${present ? " presenting" : ""}${intro ? " arriving" : ""}`}
       onPointerMove={present ? wake : undefined}
       onPointerDown={present ? wake : undefined}
     >
@@ -105,10 +168,21 @@ export default function Showroom() {
           AVERENNE
         </div>
         <nav aria-label="Application modes">
-          <span aria-current="page">Showroom</span>
-          <span aria-disabled="true" title="Available in a future phase">
+          <button
+            type="button"
+            aria-current={!active ? "page" : undefined}
+            onClick={() => switchMode(false)}
+          >
+            Showroom
+          </button>
+          <button
+            type="button"
+            aria-current={active ? "page" : undefined}
+            disabled={!ready || intro || !categories?.length}
+            onClick={() => switchMode(true)}
+          >
             Configure
-          </span>
+          </button>
           <span aria-disabled="true" title="Available in a future phase">
             Inspect
           </span>
@@ -126,56 +200,89 @@ export default function Showroom() {
           <i className="screen-mark" aria-hidden="true" /> Present
         </button>
       </header>
-      <section className="salon-scene" aria-label={`${room} environment`}>
-        {!failed && (
-          <div className="canvas-layer">
-            <Stage
-              key={attempt}
-              tier={tier}
-              room={room}
-              subject={subject}
-              reduced={reduced}
-              reveal={intro}
-              onArrival={finish}
-              onOrbit={orbit}
-              measure={new URLSearchParams(location.search).has("measure")}
-              failure={failure}
-            />
-          </div>
-        )}
-        {(!ready || intro) && (
-          <div className={ready ? "reveal-state" : "load-state"}>
-            {!ready && (
-              <>
-                <p className="marque">Averenne</p>
-                <p role="status">
-                  {failed
-                    ? "3D view unavailable"
-                    : error || "Preparing showroom"}
-                </p>
-              </>
-            )}
-            {failed || error ? (
-              <button
-                type="button"
-                onClick={() => {
-                  clearRoomLoad(tier);
-                  setFailed(false);
-                  retry((v) => v + 1);
-                }}
-              >
-                Retry showroom
-              </button>
-            ) : (
-              intro && (
-                <button type="button" onClick={finish}>
-                  Skip introduction
+      <div className="salon-workspace">
+        <section
+          className="salon-scene"
+          aria-label={`${room.label} environment`}
+        >
+          {!failed && (
+            <div className="canvas-layer">
+              <Stage
+                key={attempt}
+                tier={tier}
+                room={room}
+                subject={configured}
+                reduced={reduced}
+                reveal={intro}
+                onArrival={finish}
+                onOrbit={orbit}
+                measure={new URLSearchParams(location.search).has("measure")}
+                failure={failure}
+              />
+            </div>
+          )}
+          {(!ready || intro) && (
+            <div className={ready ? "reveal-state" : "load-state"}>
+              {!ready && (
+                <>
+                  <p className="marque">Averenne</p>
+                  <p role="status">
+                    {failed
+                      ? "3D view unavailable"
+                      : error || "Preparing showroom"}
+                  </p>
+                </>
+              )}
+              {failed || error ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearRoomLoad(room, tier);
+                    setFailed(false);
+                    retry((v) => v + 1);
+                  }}
+                >
+                  Retry showroom
                 </button>
-              )
-            )}
-          </div>
+              ) : (
+                intro && (
+                  <button type="button" onClick={finish}>
+                    Skip introduction
+                  </button>
+                )
+              )}
+            </div>
+          )}
+        </section>
+        {active && vehicle && category && history && (
+          <Panel
+            key={key}
+            vehicle={vehicle}
+            category={category}
+            history={history}
+            showViews={viewsOpen}
+            closeViews={() => toggleViews(false)}
+            edit={edit}
+            focus={focusView}
+            select={(id) => {
+              setCategory(id);
+              const c = categories?.find((c) => c.id === id);
+              if (c) preset(c.view);
+              toggleViews(false);
+            }}
+          />
         )}
-      </section>
+      </div>
+      {active && (
+        <button
+          className="view-toggle"
+          type="button"
+          aria-expanded={viewsOpen}
+          onClick={() => toggleViews(!viewsOpen)}
+        >
+          {viewsOpen ? "Close view controls" : "View controls"}
+        </button>
+      )}
       <section className="salon-console" aria-label="Showroom controls">
         <div className="identity">
           <span className="vehicle-label">Vehicle</span>
@@ -188,6 +295,7 @@ export default function Showroom() {
             value={selected}
             onChange={(e) => {
               setFree(false);
+              setCategory("");
               choose(Number(e.target.value));
             }}
           >
@@ -204,11 +312,17 @@ export default function Showroom() {
             {rooms.map((r) => (
               <button
                 type="button"
-                key={r}
+                key={r.id}
+                style={
+                  { "--room-preview": `url("${r.preview}")` } as CSSProperties
+                }
                 aria-pressed={r === room}
-                onClick={() => setRoom(r)}
+                onClick={() => {
+                  preloadRoom(r, tier);
+                  startTransition(() => setRoom(r));
+                }}
               >
-                {r}
+                {r.label}
               </button>
             ))}
           </div>
@@ -231,6 +345,9 @@ export default function Showroom() {
                     {c.label}
                   </option>
                 ))}
+                {subject?.view.detail && !free && (
+                  <option value={subject.view.id}>{subject.view.label}</option>
+                )}
                 {free && (
                   <option value="" disabled>
                     Free orbit

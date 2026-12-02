@@ -104,13 +104,56 @@ export async function loadVehicle(v: Vehicle, tier: Tier, signal: AbortSignal) {
         );
         if (
           !matches.length ||
-          (s.properties.includes("clearcoat") &&
+          (s.properties.some(
+            (p) =>
+              p === "clearcoat" ||
+              p === "clearcoatRoughness" ||
+              p === "iridescence",
+          ) &&
             matches.some((m) => !(m instanceof MeshPhysicalMaterial)))
         )
           throw new Error(`Unsupported material binding ${s.id}.`);
         return [s.id, matches] as const;
       }),
     );
+    const patterns = new Map<MeshStandardMaterial, { value: number }>();
+    for (const slot of v.materials.filter((s) =>
+      s.properties.includes("surface"),
+    )) {
+      for (const material of slots.get(slot.id) ?? []) {
+        // Object-space grain also works on prepared meshes without a UV set.
+        const pattern = { value: 0 };
+        patterns.set(material, pattern);
+        material.onBeforeCompile = (shader) => {
+          shader.uniforms.uSurface = pattern;
+          shader.vertexShader = shader.vertexShader
+            .replace(
+              "#include <common>",
+              "#include <common>\nvarying vec3 vGrain;",
+            )
+            .replace(
+              "#include <begin_vertex>",
+              "#include <begin_vertex>\nvGrain=position;",
+            );
+          shader.fragmentShader = shader.fragmentShader
+            .replace(
+              "#include <common>",
+              "#include <common>\nvarying vec3 vGrain; uniform float uSurface;",
+            )
+            .replace(
+              "#include <color_fragment>",
+              `#include <color_fragment>
+          if(uSurface>0.5){
+            vec2 uv=vec2(vGrain.x+vGrain.z*.57,vGrain.y-vGrain.z*.73)*1600.;
+            float fade=1.-smoothstep(1.1,4.8,max(fwidth(uv.x),fwidth(uv.y)));
+            float weave=sin(uv.x+uv.y*.42)*cos(uv.y-uv.x*.42);
+            float grain=sin(uv.x*.57+cos(uv.y))*sin(uv.y*1.3);
+            diffuseColor.rgb*=1.+fade*(uSurface<1.5?.29*weave:(uSurface<2.5?.14:.07)*grain);
+          }`,
+            );
+        };
+      }
+    }
     const bounds = new Box3().setFromObject(model.scene, true);
     for (const k of ["min", "max"] as const)
       if (bounds[k].distanceTo(new Vector3(...v.bounds[k])) > 0.01)
@@ -147,13 +190,28 @@ export async function loadVehicle(v: Vehicle, tier: Tier, signal: AbortSignal) {
             mat instanceof MeshPhysicalMaterial
           )
             mat.clearcoat = value.clearcoat;
+          if (mat instanceof MeshPhysicalMaterial) {
+            if (value.clearcoatRoughness !== undefined)
+              mat.clearcoatRoughness = value.clearcoatRoughness;
+            if (value.iridescence !== undefined)
+              mat.iridescence = value.iridescence;
+          }
+          mat.userData.surface = value.surface;
+          const pattern = patterns.get(mat);
+          if (pattern && value.surface)
+            pattern.value = ["plain", "twill", "grain", "suede"].indexOf(
+              value.surface,
+            );
         }
       }
+      applyVariants(config.variants);
+    }
+    function applyVariants(variants: Configuration["variants"]) {
       for (const variant of v.variants)
         for (const option of variant.options)
           for (const id of option.components) {
             const node = nodes.get(id);
-            if (node) node.visible = config.variants[variant.id] === option.id;
+            if (node) node.visible = variants[variant.id] === option.id;
           }
     }
     apply(v.defaults);
@@ -184,6 +242,7 @@ export async function loadVehicle(v: Vehicle, tier: Tier, signal: AbortSignal) {
       slots,
       bounds,
       apply,
+      applyVariants,
       dispose,
       geometryBytes,
       bytes: bytes.byteLength,

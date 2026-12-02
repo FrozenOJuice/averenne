@@ -1,0 +1,313 @@
+.salon-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.salon nav button {
+  font-size: 13px;
+  align-self: stretch;
+  color: #c4cabb;
+}
+.salon.configuring {
+  height: 100svh;
+  min-height: 560px;
+}
+.salon .view-toggle {
+  display: none;
+}
+.config-panel {
+  --paper: #e7e5db;
+  --line: #c5c5b8;
+  --dark: #243a30;
+  background: var(--paper);
+  color: #242a24;
+  width: clamp(320px, 26vw, 410px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #696f60;
+  flex-shrink: 0;
+  color-scheme: light;
+}
+.panel-head,
+.panel-content,
+.history-actions {
+  padding-inline: clamp(18px, 2vw, 32px);
+}
+.panel-head {
+  padding-block: 23px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.studio-caption,
+.salon .config-panel legend {
+  font:
+    10px / 1.4 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #4a574a;
+}
+.category-choice {
+  font: 400 clamp(32px, 2.8vw, 45px) / 1.12 var(--font-display);
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  min-height: 44px;
+}
+.category-choice select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.category-choice .chevron {
+  color: var(--dark);
+}
+.panel-content {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  padding-top: 21px;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+}
+.config-panel .panel-toggle {
+  display: none;
+}
+.config-panel fieldset {
+  margin: 0 0 18px;
+}
+.salon .config-panel legend {
+  margin-bottom: 7px;
+}
+.finish-name {
+  font: 400 29px / 1.2 var(--font-display);
+  margin: 0 0 6px;
+}
+.paint-row,
+.options-row,
+.component-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.paint-row {
+  gap: 1px;
+}
+.salon .paint-chip,
+.custom-colour {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: pointer;
+}
+.paint-chip i {
+  display: block;
+  width: 29px;
+  height: 29px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 2px #ffffff42,
+    inset 0 -2px 4px #0003;
+}
+.paint-chip[aria-pressed="true"] i {
+  outline: 1px solid #263d2e;
+  outline-offset: 3px;
+}
+.custom-colour input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.custom-colour span {
+  width: 29px;
+  height: 29px;
+  border: 1px dashed #627565;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.salon .options-row button,
+.salon .component-options button {
+  border: 1px solid #969f92;
+  border-radius: 2px;
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.salon .options-row button[aria-pressed="true"] {
+  background: var(--dark);
+  color: #f6f7ea;
+  border-color: var(--dark);
+}
+.component-options {
+  flex-wrap: nowrap;
+}
+.salon .component-options button {
+  padding: 0;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  background: #eeeee6;
+}
+.component-options img {
+  display: block;
+  width: 100%;
+  height: 56px;
+  object-fit: cover;
+}
+.component-options span {
+  display: block;
+  padding: 7px 2px;
+  line-height: 1.2;
+}
+.salon .component-options button[aria-pressed="true"] {
+  border-color: var(--dark);
+  box-shadow: inset 0 -3px var(--dark);
+}
+.advanced {
+  margin: 0 0 20px;
+  border-block: 1px solid var(--line);
+}
+.advanced summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  font-size: 13px;
+  font-weight: 550;
+}
+.parameter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  font-size: 13px;
+}
+.parameter output {
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.parameter input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  accent-color: var(--dark);
+}
+.material-control + .material-control {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.reset-options,
+.history-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.reset-options {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+}
+.salon .reset-options button {
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.history-actions {
+  border-top: 1px solid var(--line);
+  background: #dedfd3;
+  justify-content: space-between;
+}
+.salon .history-actions button {
+  font-size: 17px;
+}
+.history-actions span {
+  font-size: 13px;
+}
+.config-panel button:disabled {
+  color: #646d62;
+}
+.config-panel :focus-visible,
+.config-panel label:focus-within {
+  outline: 2px solid #426449;
+  outline-offset: 2px;
+}
+.configuring.presenting .config-panel,
+.presenting .view-toggle {
+  display: none;
+}
+@media (max-width: 760px) {
+  .salon.configuring {
+    min-height: 510px;
+  }
+  .configuring .salon-workspace {
+    flex-direction: column;
+  }
+  .configuring .salon-scene {
+    min-height: 145px;
+  }
+  .config-panel {
+    width: auto;
+    border-left: 0;
+    border-top: 1px solid #7a8175;
+  }
+  .config-panel.expanded {
+    height: 43svh;
+    max-height: 420px;
+    min-height: 173px;
+  }
+  .panel-head {
+    padding-block: 7px;
+  }
+  .category-choice {
+    font-size: 30px;
+  }
+  .config-panel .panel-toggle,
+  .configuring .view-toggle {
+    display: block;
+    font-size: 12px;
+    min-height: 44px;
+  }
+  .panel-content {
+    padding-block: 12px;
+  }
+  .history-actions {
+    padding-inline: 20px;
+  }
+  .config-panel:not(.expanded) .panel-content,
+  .config-panel:not(.expanded) .history-actions {
+    display: none;
+  }
+  .configuring .salon-console {
+    display: none;
+  }
+  .configuring .view-toggle {
+    background: #191d19;
+    text-align: center;
+  }
+  .configuring.views-open .salon-console {
+    display: grid;
+  }
+  .configuring.views-open .config-panel {
+    height: auto;
+    min-height: 0;
+  }
+  .views-open .config-panel .panel-content,
+  .views-open .config-panel .history-actions {
+    display: none;
+  }
+  .configuring.presenting .view-toggle,
+  .configuring.presenting .salon-console {
+    display: none;
+  }
+}

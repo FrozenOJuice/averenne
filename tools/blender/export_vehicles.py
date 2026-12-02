@@ -1,5 +1,6 @@
 """Stage two runtime candidates in a disposable Blender process. Never save source."""
 
+import sys
 import math
 from collections import defaultdict
 from pathlib import Path
@@ -43,6 +44,9 @@ def sr1():
     )
     bpy.context.scene.frame_set(1)
     root = bpy.data.objects["sr1"]
+    sys.path.insert(0,str(ROOT / "tools/blender/sr1"))
+    from configuration import prepare
+    prepare()
     glass = bpy.data.materials["mat_glass"]
     tree = glass.node_tree
     shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")

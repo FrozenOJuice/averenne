@@ -60,3 +60,9 @@ Track Python, small input manifests and reviewed reference screenshots as ordina
 Keep scratch files under ignored `assets/work/` and generated intermediates under `assets/generated/`. Keep only approved, compact delivery GLBs in ordinary Git so a static host serves real bytes. Split deferred assemblies or rebuild a lower-detail asset if the transfer budget is exceeded. Review binary diffs through size, inventory and before/after views. At deployment verify the served model starts with the GLB magic bytes and validate the served file.
 
 Record every distributed external font, texture, HDR environment and reference-derived input in the [asset register](../assets/REGISTER.md) with author, source, license, modification and shipped location. Include required attribution and license files in the built distribution. Original geometry should have an author and revision trail. Assets with unclear rights stay outside distributed builds.
+
+## Configuration components and previews
+
+The SR1 export opens the Phase 1 source in a disposable Blender session. Before batching, `tools/blender/sr1/configuration.py` separates the fork spokes, seats, wheel detailing and dashboard trim, then constructs the alternative blades, seat structures and aero components in vehicle coordinates. The normal export, pack and Blender round-trip commands build both tiers. Slots, sockets and stable IDs are declared in the 1.1.0 manifest.
+
+Serve the packed build on port 4183 and run `npm run assets:previews`. The tool selects every registered option in Gallery, frames it with its vehicle-authored camera and writes a 280 × 168 JPEG to the manifest path. Rebuild for the updated images. To inspect the studio and measure six configured orbits, use `npm run configuration:review`. Both review scripts accept `STUDY_URL`. The studio review also accepts `REVIEW_DIR` and `QUICK=1`.

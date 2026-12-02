@@ -36,7 +36,12 @@ it("rejects unsupported schema, dangling hinges, inconsistent bounds, duplicate 
     { motions: primary.motions.map((m) => ({ ...m, pivot: "absent" })) },
     { dimensions: [2, 1, 3] },
     { cameras: [...primary.cameras, ...primary.cameras] },
-    { capabilities: { ...primary.capabilities, variants: true } },
+    {
+      capabilities: {
+        ...primary.capabilities,
+        variants: !primary.capabilities.variants,
+      },
+    },
   ])
     expect(() => parseVehicle({ ...primary, ...change })).toThrow();
 });

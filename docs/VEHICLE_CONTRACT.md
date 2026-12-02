@@ -16,7 +16,7 @@ The application chooses an entry from the catalog. The engine fetches its defini
 | `assemblies`                            | Parent-space translation in metres from the captured rest pose to full separation. These bindings prepare Phase 5.                                                                                          |
 | `capabilities`                          | Materials, variants, mechanical motion, inspection and separation. The parser checks declarations against actual bindings. Only supported study controls appear.                                            |
 
-The schema and cross-reference rules are executable in [contract.ts](../src/vehicles/contract.ts). The [SR1](../public/models/sr1/1.0.0/definition.json) and [carrier](../public/models/carrier/1.0.0/definition.json) are complete examples. The carrier has an interchangeable upper module, one finish and zero clips. The SR1 has two hinges, two configurable finishes and one fitted wheel option.
+The schema and cross-reference rules are executable in [contract.ts](../src/vehicles/contract.ts). The [SR1](../public/models/sr1/1.1.0/definition.json) and [carrier](../public/models/carrier/1.1.0/definition.json) are complete examples. The carrier has an interchangeable upper module, one finish and zero clips. The SR1 has two hinges, eight configurable material slots and five independently selectable component groups.
 
 ## Replace a model
 
@@ -30,3 +30,9 @@ The schema and cross-reference rules are executable in [contract.ts](../src/vehi
 ## Configuration compatibility
 
 A saved envelope carries `vehicleId`, `assetVersion`, `configurationVersion`, `materials` and `variants`. The resolver starts from current defaults and restores compatible property values and option IDs. It drops retired slots, unknown options and out-of-range values independently. A different vehicle or incompatible configuration generation receives fresh defaults. Bump the configuration version or provide an explicit migration when an ID changes meaning. Unit tests cover compatibility across asset revisions. Storage and sharing arrive in Phase 6.
+
+## Author studio controls
+
+An optional `studio` names categories and detail camera poses. Each category declares its material and component group IDs, default camera and optional packages. A package maps supported group IDs to option IDs in that category. A slot supplies its palette, named finish presets and optional advanced controls. Set `controlLabel` to give a swatch group a display name separate from its semantic label. Each component option can supply a thumbnail URL. A material or group can override the category camera. A definition without a studio remains usable in Showroom.
+
+SR1 paint exposes sRGB colour and five normalized physical values. The advanced editor limits roughness to 0.04–1 and coat roughness to 0.03–1. Clearcoat, coat roughness and iridescence require a physical material. Authored trim and upholstery presets can select plain, twill, grain or suede. Slots constrain their supported properties and patterns. The parser rejects missing references, duplicate group membership and packages that address another category. The smaller carrier definition exercises the same code with one category and the original shared GLBs.

@@ -1,6 +1,6 @@
 # Roadmap and acceptance gates
 
-Phase 3B showroom refinement is the current review. Phase 2 is accepted. The prototype is provisionally accepted for application work. Final vehicle surfacing is scheduled for Phase 7. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
+Phase 3B is accepted. Phase 4 Configuration Studio is ready for manual review. The prototype is provisionally accepted for application work. Final vehicle surfacing is scheduled for Phase 7. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
 
 ## Phase 0 — Project foundation
 
@@ -43,6 +43,8 @@ Phase 3B showroom refinement is the current review. Phase 2 is accepted. The pro
 **Deliver.** Typed build state, option controls for paint, finishes, trim, wheels, brakes, upholstery, stitching and aero. Add advanced colour/metallic/roughness/clearcoat/pearlescence editing and context camera poses.  
 **Technical gate.** Unit-test option compatibility, default values and range bounds. Rapid swaps resolve to the last requested configuration, preserve shared resources and keep unaffected materials stable. Exercise controls with keyboard and touch.  
 **Visual gate.** Inspect extreme parameter values and representative material pairs in all environments. Check wheel fit and stitching closeups. Verify contextual views frame the changed surface.
+
+**Handoff.** The [configuration review](CONFIGURATION_REVIEW.md) contains fitted-part evidence, editor screenshots and measurements for the configured vehicle.
 
 ## Phase 5 — Inspection and exploded views
 

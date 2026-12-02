@@ -67,3 +67,9 @@ Use grazing highlights and neutral studio lighting to judge the paint before add
 ## Browser revision 1.0.0
 
 The standard GLB retains the prototype silhouette and triangle count. Rigid surfaces share batches inside their nearest pivot. Four wheel sockets and both independently animated closures remain addressable. Glass uses a portable alpha of 0.84 and roughness 0.13. Exterior finish and wheel finish have semantic material slots. The rear aero is fixed. The [definition](../public/models/sr1/1.0.0/definition.json) provides bounds, clip origins, camera views and wheel separation offsets.
+
+## SR1 configuration revision 1.1.0
+
+The exterior keeps the prototype body, track, wheelbase, tyre sizes and two hinge assemblies. Turbine five swaps the spoke geometry on all four wheels while retaining the barrel, brake and hub positions. Separate slots control the rim, accent and caliper colours. Touring and Club front seats share the cockpit attachment positions. Club adds a deeper pan, shoulder bolsters and quilted backrest seams. The upholstery, stitching and dashboard have independent finishes.
+
+Rear options include a clean deck, a low spoiler and a twin-pylon wing. Front blades and extended rear strakes can be fitted independently or together with Touring, Sport and Circuit packages. All choices fit within the registered vehicle bounds. The eight material slots and their defaults are in the [current definition](../public/models/sr1/1.1.0/definition.json).

@@ -2,11 +2,11 @@
 
 An original mid-engine supercar and real-time 3D frontend portfolio project by Averenne Automotive. **Averenne SR1 · Performance, refined.**
 
-The [Phase 1 Blender prototype](assets/source/sr1/averenne_sr1.blend) is ready for inspection. Orbit the vehicle at frame 1 or scrub to frame 48 to open the doors. Open **/** for the showroom. Choose an environment, select a perspective, or use **Present** for an unobstructed view. The vehicle selector also opens the carrier fixture. **/study** retains the neutral material and motion harness.
+The [Phase 1 Blender prototype](assets/source/sr1/averenne_sr1.blend) is ready for inspection. Orbit the vehicle at frame 1 or scrub to frame 48 to open the doors. Open **/** for the showroom and select **Configure** to edit the active vehicle. The SR1 offers exterior, wheel and brake, interior and aero controls. Undo, redo and resets apply to the current vehicle. On mobile, **View controls** opens the room and vehicle selectors. Choose an environment, select a perspective, or use **Present** for an unobstructed view. The vehicle selector also opens the carrier fixture. **/study** retains the neutral material and motion harness.
 
 [![Racing-green Averenne SR1 from the front three-quarter camera](docs/reviews/showroom/architectural_desktop.jpg)](docs/SHOWROOM_REVIEW.md)
 
-See the [Showroom review](docs/SHOWROOM_REVIEW.md) for the Phase 3B environment refinements, revised desktop and mobile screenshots, and measured performance. See the [Phase 2 browser screenshots and measurements](docs/RENDERING_VALIDATION.md) and the [asset replacement guide](docs/VEHICLE_CONTRACT.md). See the [prototype validation report](docs/PROTOTYPE_VALIDATION.md) for the render set, measurements, reproducibility checks and visual assessment.
+See the [Configuration Studio review](docs/CONFIGURATION_REVIEW.md) for Phase 4 evidence. The [environment contract](docs/ENVIRONMENT_CONTRACT.md) explains how to register or replace a room. See the [Showroom review](docs/SHOWROOM_REVIEW.md) for the Phase 3B environment refinements, revised desktop and mobile screenshots, and measured performance. See the [Phase 2 browser screenshots and measurements](docs/RENDERING_VALIDATION.md) and the [asset replacement guide](docs/VEHICLE_CONTRACT.md). See the [prototype validation report](docs/PROTOTYPE_VALIDATION.md) for the render set, measurements, reproducibility checks and visual assessment.
 
 ## Run locally
 
@@ -51,3 +51,5 @@ For showroom captures and per-environment performance, serve the same build on p
 | [Asset pipeline](docs/ASSET_PIPELINE.md)      | Blender authoring, export, validation and binary policy  |
 | [Roadmap](docs/ROADMAP.md)                    | Phase dependencies, deliverables and acceptance gates    |
 | [Agent guide](AGENTS.md)                      | Contributor workflow and documentation responsibilities  |
+
+For studio screenshots and the configured-vehicle benchmark, serve the production build on port 4183 and run `npm run configuration:review`. Set `QUICK=1` for screenshots alone. Run `npm run assets:previews` against the same preview after adding a fitted component, then rebuild to include its thumbnail.

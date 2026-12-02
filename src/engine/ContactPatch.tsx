@@ -18,7 +18,9 @@ export function ContactPatch({
   asset,
   vehicle,
   tier,
+  variants,
 }: {
+  variants: Vehicle["defaults"]["variants"];
   asset: LoadedVehicle;
   vehicle: Vehicle;
   tier: Tier;
@@ -55,6 +57,7 @@ export function ContactPatch({
            gl_FragColor = vec4(vec3(contact), 1.0);
          }`,
     });
+    asset.applyVariants(variants);
     const capture = new Scene();
     capture.overrideMaterial = depth;
     capture.background = new Color(0);
@@ -88,7 +91,7 @@ export function ContactPatch({
     display.uniformsNeedUpdate = true;
     invalidate();
     return () => target.dispose();
-  }, [asset, gl, span, x, z, height, floor, tier, invalidate]);
+  }, [asset, gl, span, x, z, height, floor, tier, variants, invalidate]);
   return (
     <mesh
       position={[x, floor - 0.001, z]}

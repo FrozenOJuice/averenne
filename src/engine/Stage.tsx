@@ -15,8 +15,9 @@ import {
 import type { Configuration, Tier, Vehicle, View } from "../vehicles/contract";
 import type { LoadedVehicle } from "./asset";
 import { ContactPatch } from "./ContactPatch";
+import type { Environment } from "../environments/contract";
 import { CameraRig } from "./CameraRig";
-import { ShowroomRoom, type Room } from "./ShowroomRoom";
+import { ShowroomRoom } from "./ShowroomRoom";
 import { Studio } from "./Studio";
 
 export interface Subject {
@@ -42,6 +43,7 @@ export interface Reading {
   decodeMs: number;
   firstFrameMs: number;
   assetBytes: number;
+  finishes: Record<string, Record<string, string | number>>;
   colors: Record<string, string>;
   angles: Record<string, number>;
   visible: Record<string, boolean>;
@@ -52,7 +54,7 @@ declare global {
   }
 }
 type ShowroomOptions = {
-  room?: Room;
+  room?: Environment;
   reveal?: boolean;
   onArrival?: () => void;
   onOrbit?: () => void;
@@ -79,9 +81,14 @@ function Car({
   const ceiling = Math.min(devicePixelRatio, tier === "compact" ? 1 : 1.5);
   useLayoutEffect(() => {
     asset.apply(configuration);
+    invalidate();
+  }, [asset, configuration, invalidate]);
+  const variants = configuration.variants;
+  useLayoutEffect(() => {
+    asset.applyVariants(variants);
     gl.shadowMap.needsUpdate = true;
     invalidate();
-  }, [asset, configuration, gl, invalidate]);
+  }, [asset, variants, gl, invalidate]);
   useEffect(() => {
     if (
       asset.motions.some((m) => m.action.time !== (open[m.id] ? m.duration : 0))
@@ -150,6 +157,24 @@ function Car({
       downloadMs: asset.download,
       decodeMs: asset.decode,
       firstFrameMs: first,
+      finishes: Object.fromEntries(
+        definition.materials.map((slot) => {
+          const mat = asset.slots.get(slot.id)?.[0];
+          return [
+            slot.id,
+            Object.fromEntries(
+              slot.properties.map((p) => [
+                p,
+                p === "color"
+                  ? mat?.color.getHexString()
+                  : p === "surface"
+                    ? mat?.userData.surface
+                    : mat && Reflect.get(mat, p),
+              ]),
+            ),
+          ];
+        }),
+      ),
       colors: Object.fromEntries(
         [...asset.slots].map(([id, m]) => [
           id,
@@ -167,7 +192,7 @@ function Car({
       delete window.vehicleReading;
       scene.onAfterRender = original;
     };
-  }, [asset, gl, scene, camera, measure, definition.id, tier]);
+  }, [asset, gl, scene, camera, measure, definition, tier]);
   return (
     <>
       {room ? (
@@ -180,14 +205,19 @@ function Car({
       ) : (
         <Studio vehicle={definition} tier={tier} />
       )}
-      <ContactPatch vehicle={definition} asset={asset} tier={tier} />
+      <ContactPatch
+        variants={variants}
+        vehicle={definition}
+        asset={asset}
+        tier={tier}
+      />
       <primitive object={asset.scene} dispose={null} />
       <CameraRig
         model={asset.scene}
         vehicle={definition}
         preset={view}
         reduced={reduced}
-        showroom={Boolean(room)}
+        environment={room}
         reveal={Boolean(reveal)}
         onArrival={onArrival}
         onOrbit={onOrbit}

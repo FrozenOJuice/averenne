@@ -1,0 +1,13 @@
+# Prepared environments
+
+The first entry in the environment catalog opens on arrival. Each entry supplies its own identity, display name, revision, selector image and preparation function. The same entry reaches the showroom selector, camera controller and scene host. A vehicle keeps its own coordinate system, configured geometry and camera presets. [Typed interface](../src/environments/contract.ts) · [Registered rooms](../src/environments/catalog.ts)
+
+## Add or replace a room
+
+1. Prepare the room around the vehicle origin in metres, with +Y up and +Z forward. Include a selector image and a list of local image URLs for each tier. Record the provenance of new assets in the asset register. The built-in pavilion uses separate panorama resolutions and shared concrete textures.
+2. Supply a builder that receives the active vehicle bounds, renderer, scene, quality tier and decoded images in declaration order. Build the room, assign its background, and install the lights and prefiltered reflection map. The existing arcade, rotunda and sweep builders demonstrate floor placement at the tyre plane, overhead cutaway and scaling from vehicle size and camera distance. A new design can supply its own builder.
+3. Set reference vehicle length and camera distance, orbit distance multipliers and maximum polar angle. Declare key and sky colour, key power, reflection intensity, exposure, shadow radius and strength. Each tier sets shadow and reflection resolution. Optional exponential fog belongs to the environment lifecycle. A new builder consumes its own rig settings in the same units as its asset preparation.
+4. Return an instance with an optional per-frame callback and a required disposal function. Remove owned scene objects, release GPU render targets, lights, textures, geometry and materials. The host restores the previous exposure, fog, background, reflection assignment and shadow update mode. Decoded source images can stay in the loader cache for revisits.
+5. Add the entry to the catalog. To replace an existing room, retain its ID and update its revision and asset references. The selector and runtime pick up the registered entry. Run the replacement test, switch rooms repeatedly on both vehicles and tiers, then capture the new room under the existing frame, draw and transfer budgets.
+
+The lifecycle test registers an unrelated courtyard, mounts it through the same function as the production host, and verifies that removal releases the courtyard while preserving the vehicle, fog and renderer exposure. The browser suite checks real room switches with an edited car, manual camera ownership and stable GPU resource counts. [Replacement test](../src/environments/lifecycle.test.ts) · [Production host](../src/engine/ShowroomRoom.tsx)
