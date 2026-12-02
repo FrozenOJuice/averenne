@@ -1,5 +1,6 @@
 """Stage two runtime candidates in a disposable Blender process. Never save source."""
 
+import argparse
 import sys
 import math
 from collections import defaultdict
@@ -33,22 +34,23 @@ def export(root, name):
         export_normals=True,
         export_texcoords=False,
         export_tangents=False,
+        export_all_vertex_colors=False,
         export_cameras=False,
         export_lights=False,
     )
 
 
-def sr1():
-    bpy.ops.wm.open_mainfile(
-        filepath=str(ROOT / "assets/source/sr1/1.3.0/averenne_sr1.blend")
-    )
+def sr1(source):
+    bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
     bpy.context.scene.frame_set(1)
     root = bpy.data.objects["sr1"]
-    sys.path.insert(0,str(ROOT / "tools/blender/sr1"))
-    from configuration import prepare
-    prepare()
-    from mechanics import prepare as prepare_mechanics, batch_link_finishes
-    prepare_mechanics(root)
+    sys.path.insert(0, str(ROOT / "tools/blender/sr1"))
+    from mechanics import batch_link_finishes
+
+    # The editable master shows the default fitment. Export every socket option.
+    for ob in root.children_recursive:
+        ob.hide_set(False)
+        ob.hide_render = False
     glass = bpy.data.materials["mat_glass"]
     tree = glass.node_tree
     shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
@@ -66,6 +68,17 @@ def sr1():
             batches[obj.parent].append(obj)
     for pivot, pieces in batches.items():
         pieces.sort(key=lambda ob: ob.name)
+        # Joining with an undyed sibling fills its missing colour layer with black.
+        # glTF multiplies this into every material on the shared mesh, including
+        # the door paint, glass and stitching. White preserves each authored PBR colour.
+        if any("Leather" in ob.data.color_attributes for ob in pieces):
+            for ob in pieces:
+                if "Leather" not in ob.data.color_attributes:
+                    neutral = ob.data.color_attributes.new(
+                        name="Leather", type="BYTE_COLOR", domain="POINT"
+                    )
+                    for point in neutral.data:
+                        point.color = (1, 1, 1, 1)
         select(pieces)
         if len(pieces) > 1:
             bpy.ops.object.join()
@@ -133,5 +146,14 @@ def fixture():
 if not bpy.app.background or bpy.app.version != (5, 1, 1):
     raise RuntimeError("Use background Blender 5.1.1")
 STAGE.mkdir(parents=True, exist_ok=True)
-sr1()
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "--sr1-source",
+    type=Path,
+    default=ROOT / "assets/source/sr1/1.4.0/averenne_sr1.blend",
+)
+args = parser.parse_args(
+    sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+)
+sr1(args.sr1_source)
 fixture()

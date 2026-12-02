@@ -1,6 +1,6 @@
 # Roadmap and acceptance gates
 
-Phase 6 is accepted. Phase 7A exterior refinement is ready for visual review. Phase 7B is pending. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
+Phase 7A is accepted. The Phase 7B cockpit and mechanical asset is ready for visual review. Phase 7C is pending. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
 
 ## Phase 0 — Project foundation
 
@@ -74,6 +74,8 @@ The [inspection review](INSPECTION_REVIEW.md) records the SR1 and carrier covera
 **Gate.** Repeat native and matched-browser reviews, verify old configuration compatibility, inspect revealed faces and benchmark the refined geometry on physical reference hardware.
 
 **7A handoff.** SR1 1.3.0 introduces new exterior surfaces, glazing, wheel designs, lights and rear aero. The [exterior refinement review](EXTERIOR_REVIEW.md) includes paired studio and showroom renders, compatibility tests and before/after GPU measurements. Physical-phone validation remains open.
+
+**7B handoff.** The [interior and mechanical review](INTERIOR_REVIEW.md) covers the 1.4.0 complete master, cockpit and isolation comparisons, portable build checks and measured graphics costs.
 
 ## Phase 8 — Final polish and deployment
 

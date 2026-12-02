@@ -51,22 +51,27 @@ it("rejects malformed, oversized and unknown-version links", () => {
     expect(() => readLink(hash)).toThrow();
 });
 
-it("restores the shipped inspection-era SR1 build on the refined exterior", () => {
-  const old = parseVehicle(
-    JSON.parse(readFileSync("public/models/sr1/1.2.0/definition.json", "utf8")),
-  );
-  const configured = {
-    materials: {
-      ...old.defaults.materials,
-      calipers: { ...old.defaults.materials.calipers, color: "#314b3b" },
-    },
-    variants: Object.fromEntries(
-      old.variants.map((group) => [group.id, group.options.at(-1)?.id ?? ""]),
-    ),
-  };
-  const saved = snapshot(old, configured, "blackbox", "rear", null);
-  const restored = readLink(encode(saved));
-  expect(restored?.assetVersion).toBe("1.2.0");
-  if (!restored) throw Error("Missing SR1 build");
-  expect(resolveBuild(v, restored)).toEqual(configured);
-});
+it.each(["1.2.0", "1.3.0"])(
+  "restores the shipped SR1 %s fitment and material values",
+  (revision) => {
+    const old = parseVehicle(
+      JSON.parse(
+        readFileSync(`public/models/sr1/${revision}/definition.json`, "utf8"),
+      ),
+    );
+    const configured = {
+      materials: {
+        ...old.defaults.materials,
+        calipers: { ...old.defaults.materials.calipers, color: "#314b3b" },
+      },
+      variants: Object.fromEntries(
+        old.variants.map((group) => [group.id, group.options.at(-1)?.id ?? ""]),
+      ),
+    };
+    const saved = snapshot(old, configured, "blackbox", "rear", null);
+    const restored = readLink(encode(saved));
+    expect(restored?.assetVersion).toBe(revision);
+    if (!restored) throw Error("Missing SR1 build");
+    expect(resolveBuild(v, restored)).toEqual(configured);
+  },
+);

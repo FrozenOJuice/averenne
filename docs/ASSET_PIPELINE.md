@@ -63,7 +63,7 @@ Record every distributed external font, texture, HDR environment and reference-d
 
 ## Configuration components and previews
 
-The SR1 export opens the versioned exterior master in a disposable Blender session. Before batching, `tools/blender/sr1/configuration.py` separates the fork spokes, seats, wheel detailing and dashboard trim, then constructs the alternative blades, seat structures and aero components in vehicle coordinates. The normal export, pack and Blender round-trip commands build both tiers. The active manifest binds the resulting slots, sockets and stable IDs.
+The 1.4.0 SR1 native master contains both seat and wheel options, the fitted cockpit, mechanical groups and aero variants. Its generator prepares the alternative components in vehicle coordinates before saving. The exporter opens the versioned master in a disposable Blender session, enables the optional geometry, converts the evaluated parts and batches by rigid parent. The normal export, pack and Blender round-trip commands build both tiers. The active manifest binds the resulting slots, sockets and stable IDs.
 
 Serve the packed build on port 4183 and run `npm run assets:previews`. The tool selects every registered option in Gallery, frames it with its vehicle-authored camera and writes a 280 × 168 JPEG to the manifest path. Rebuild for the updated images. To inspect the studio and measure six configured orbits, use `npm run configuration:review`. Both review scripts accept `STUDY_URL`. The studio review also accepts `REVIEW_DIR` and `QUICK=1`.
 
@@ -73,4 +73,8 @@ The 1.2.0 SR1 preparation adds procedural mechanical modules and operating pivot
 
 ## Exterior revision 1.3.0
 
-Build the native master with the commands above. The exporter reads `assets/source/sr1/1.3.0/averenne_sr1.blend`. The unversioned master remains the Phase 1 comparison source. To reproduce its original geometry from Python, use the generator from the accepted Phase 6 revision. To regenerate thumbnails for just the featured vehicle, run `VEHICLE_ID=sr1 npm run assets:previews` against the built preview, then rebuild. The [exterior review](EXTERIOR_REVIEW.md#reproduction) gives the exact render, comparison and benchmark commands.
+At the accepted Phase 7A revision, the exporter read `assets/source/sr1/1.3.0/averenne_sr1.blend`. The retained 1.3.0 master contains its original default exterior. The unversioned master remains the Phase 1 comparison source. To reproduce its original geometry from Python, use the generator from the accepted Phase 6 revision. To regenerate thumbnails for just the featured vehicle, run `VEHICLE_ID=sr1 npm run assets:previews` against the built preview, then rebuild. The [exterior review](EXTERIOR_REVIEW.md#reproduction) gives the exact render, comparison and benchmark commands.
+
+## Interior and mechanical revision 1.4.0
+
+The current authoring input is `assets/source/sr1/1.4.0/averenne_sr1.blend`. Rebuild with `build_sr1.py` and compare clean native inventories. Wheel blades, Club buckets and optional aero are present in the master with their meshes hidden for the default view. Blender visibility can be toggled on the corresponding descendants for manual inspection. The export reveals all choices for their registered runtime sockets. Fixed metal colours on the suspension, brake hats, friction rings and powertrain use vertex attributes during batching. Upholstery insert dye is multiplied by the selected material colour. The [interior review](INTERIOR_REVIEW.md#reproduction) documents the matched browser captures, the offline GLB decode for Blender and the two inspection benchmarks.

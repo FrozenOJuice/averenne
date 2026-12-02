@@ -3,7 +3,7 @@
 from math import pi, sin, cos
 import bpy
 from body import fascia
-from geometry import group, solid, mesh, tube, patch, series
+from geometry import group, solid, mesh, patch, series
 
 
 def prepare():
@@ -12,9 +12,6 @@ def prepare():
     alloy = mats["mat_trim_metal"]
     carbon = mats["mat_carbon_satin"]
     rim = mats["mat_wheel_finish"]
-    dash = mats["mat_seat_upholstery"].copy()
-    dash.name = "mat_dash_trim"
-    objects["dash_cowl"].data.materials[0] = dash
     accent = alloy.copy()
     accent.name = "mat_wheel_accent"
     for key in ("lf", "rf", "lr", "rr"):
@@ -78,105 +75,6 @@ def prepare():
             for f in vane.data.polygons[:-2]:
                 if f.index % 6 == 0:
                     f.material_index = 1
-    cabin = objects["cockpit"]
-    touring = group("seat_touring", cabin)
-    bucket = group("seat_club", cabin)
-    for ob in list(cabin.children):
-        if ob.name.startswith(("seat_shell_", "seat_welt_")):
-            ob.parent = touring
-            copy = ob.copy()
-            copy.data = ob.data.copy()
-            bpy.context.collection.objects.link(copy)
-            copy.parent = bucket
-    upholstery = mats["mat_seat_upholstery"]
-    for parent, depth in [(touring, 0.034), (bucket, 0.068)]:
-        for side in (-1, 1):
-            center = side * 0.338
-
-            def cushion(u, t):
-                # Rounded waterfall nose, a shallow central dish and raised thigh bolsters.
-                width = 0.178 + 0.012 * sin(pi * u)
-                return (
-                    center + t * width,
-                    -0.32 + 0.50 * u + 0.028 * t * t,
-                    0.386 + 0.022 * (1 - u) + depth * abs(t) ** 3 + 0.009 * sin(pi * u),
-                )
-
-            patch(
-                "seat_pan",
-                cushion,
-                series(0, 1, 18),
-                series(-1, 1, 24),
-                upholstery,
-                parent,
-                (0, 0, 1),
-                0.055,
-            )
-            solid(
-                "seat_pedestal",
-                [
-                    (center - 0.14, -0.25, 0.34),
-                    (center + 0.14, -0.25, 0.34),
-                    (center + 0.14, 0.15, 0.34),
-                    (center - 0.14, 0.15, 0.34),
-                ],
-                (0, 0, 0.037),
-                carbon,
-                parent,
-                0.012,
-            )
-            for t in (-0.73, 0.73):
-                tube(
-                    "cushion_welt",
-                    [[cushion(u, t) for u in series(0.04, 0.96, 12)]],
-                    0.0023,
-                    mats["mat_stitch"],
-                    parent,
-                    1,
-                )
-            if parent == bucket:
-                for height in [0.52, 0.57, 0.62, 0.67]:
-                    path = [
-                        (
-                            center + t * 0.115,
-                            0.15 + (height - 0.49) * 0.3 - 0.032 * t * t - 0.007,
-                            height - 0.012 * t * t,
-                        )
-                        for t in series(-1, 1, 14)
-                    ]
-                    tube(
-                        "backrest_quilting",
-                        [path],
-                        0.0024,
-                        mats["mat_stitch"],
-                        parent,
-                        1,
-                    )
-    for sign in (-1, 1):
-        for side in (-1, 1):
-            # Sculpted shoulder and thigh restraints distinguish the deeper track shell.
-            x = sign * 0.338 + side * 0.15
-            solid(
-                "shoulder_bolster",
-                [
-                    (x, 0.10, 0.51),
-                    (x, 0.13, 0.73),
-                    (x, 0.19, 0.83),
-                    (x, -0.015, 0.76),
-                    (x, -0.055, 0.58),
-                ],
-                (0.042 * side, 0, 0),
-                mats["mat_seat_upholstery"],
-                bucket,
-                0.018,
-            )
-            tube(
-                "bolster_lacing",
-                [[(x, -0.05, 0.59), (x, -0.012, 0.75), (x, 0.17, 0.82)]],
-                0.003,
-                mats["mat_stitch"],
-                bucket,
-            )
     aero = objects["aero"]
     wing = group("wing_circuit", aero)
     spoiler = group("spoiler_lip", aero)

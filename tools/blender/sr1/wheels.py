@@ -16,14 +16,21 @@ def build_corner(asm, m, s, y, rear):
     def pt(x, r, a):
         return (s * (cx + x), y + r * cos(a), radius + r * sin(a))
 
-    def lathe(name, rings, mat, parent=wheel):
-        verts = [pt(x, r, a) for x, r in rings for a in series(0, 2 * pi, 96)[:-1]]
+    def lathe(name, rings, mat, parent=wheel, segments=96):
+        verts = [
+            pt(x, r, a) for x, r in rings for a in series(0, 2 * pi, segments)[:-1]
+        ]
         faces = []
         for i in range(len(rings)):
             nxt = (i + 1) % len(rings)
-            for j in range(96):
-                k = (j + 1) % 96
-                face = (96 * i + j, 96 * i + k, 96 * nxt + k, 96 * nxt + j)
+            for j in range(segments):
+                k = (j + 1) % segments
+                face = (
+                    segments * i + j,
+                    segments * i + k,
+                    segments * nxt + k,
+                    segments * nxt + j,
+                )
                 faces.append(face if s > 0 else face[::-1])
         return mesh(name + "_" + key, verts, faces, mat, parent)
 
@@ -52,7 +59,11 @@ def build_corner(asm, m, s, y, rear):
         "rim_barrel",
         [
             (-half * 0.77, rim),
-            (-half * 0.77, rim - 0.015),
+            (-half * 0.86, rim - 0.007),
+            (-half * 0.86, rim - 0.016),
+            (-half * 0.69, rim - 0.018),
+            (-half * 0.47, rim - 0.026),
+            (-half * 0.17, rim - 0.026),
             (half * 0.96, rim - 0.014),
             (half * 0.98, rim - 0.006),
             (half * 0.96, rim + 0.003),
@@ -182,16 +193,48 @@ def build_corner(asm, m, s, y, rear):
         [
             (half * 0.29, 0.054),
             (half * 0.29, disc),
+            (half * 0.326, disc),
+            (half * 0.332, disc - 0.008),
+            (half * 0.386, disc - 0.008),
+            (half * 0.392, disc),
             (half * 0.43, disc),
             (half * 0.43, 0.054),
         ],
         m.rotor,
         brake,
+        segments=64,
     )
     # Planar braking tracks and a separate bell prevent barrel-like shading
     # across the rotor face. Reuse one steel finish for the centre fasteners.
     for f in rotor.data.polygons:
         f.use_smooth = False
+    # Two friction rings are bridged by curved vanes in the ventilation channel.
+    vents, indices = [], []
+    for j in range(30):
+        a = 2 * pi * j / 30
+        start = len(vents)
+        for x in [0.329, 0.388]:
+            for r, offset in [
+                (disc - 0.012, -0.024),
+                (disc, 0.012),
+                (disc, 0.032),
+                (disc - 0.012, -0.004),
+            ]:
+                vents.append(pt(half * x, r, a + offset))
+        indices.extend(
+            [
+                tuple(start + i for i in f)
+                for f in [
+                    (0, 1, 2, 3),
+                    (4, 7, 6, 5),
+                    (0, 4, 5, 1),
+                    (1, 5, 6, 2),
+                    (2, 6, 7, 3),
+                    (3, 7, 4, 0),
+                ]
+            ]
+        )
+    mesh("disc_vents_" + key, vents, indices, m.rotor, brake, smooth_faces=False)
     lathe(
         "rotor_bell",
         [

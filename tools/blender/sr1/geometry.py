@@ -145,3 +145,55 @@ def solid(name, face, delta, mat, parent, bevel=0):
     bm.to_mesh(obj.data)
     bm.free()
     return obj
+
+
+def loft(name, rings, mat, parent, smooth_faces=True):
+    """Close a series of cross sections and orient their faces outwards."""
+    import bmesh
+
+    count = len(rings[0])
+    vertices = [p for ring in rings for p in ring]
+    faces = [
+        (
+            i * count + j,
+            i * count + (j + 1) % count,
+            (i + 1) * count + (j + 1) % count,
+            (i + 1) * count + j,
+        )
+        for i in range(len(rings) - 1)
+        for j in range(count)
+    ]
+    faces.extend(
+        [
+            tuple(reversed(range(count))),
+            tuple(range(len(vertices) - count, len(vertices))),
+        ]
+    )
+    obj = mesh(name, vertices, faces, mat, parent, smooth_faces=smooth_faces)
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(obj.data)
+    bm.free()
+    for face in obj.data.polygons[-2:]:
+        face.use_smooth = False
+    return obj
+
+
+def turned(name, a, b, stations, mat, parent, segments=16):
+    """A turned profile between two centres. Stations are (fraction, radius)."""
+    from math import cos, sin, tau
+
+    a, b = Vector(a), Vector(b)
+    axis = (b - a).normalized()
+    u = axis.cross(
+        Vector((0, 0, 1)) if abs(axis.z) < 0.9 else Vector((0, 1, 0))
+    ).normalized()
+    v = axis.cross(u)
+    circle = [
+        u * cos(tau * j / segments) + v * sin(tau * j / segments)
+        for j in range(segments)
+    ]
+    return loft(
+        name, [[a.lerp(b, t) + r * d for d in circle] for t, r in stations], mat, parent
+    )

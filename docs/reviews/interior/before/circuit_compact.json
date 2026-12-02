@@ -1,0 +1,17 @@
+[
+  {
+    "room": "Architectural",
+    "triangles": 155823,
+    "draws": 100
+  },
+  {
+    "room": "Gallery",
+    "triangles": 159439,
+    "draws": 96
+  },
+  {
+    "room": "Blackbox",
+    "triangles": 153411,
+    "draws": 96
+  }
+]

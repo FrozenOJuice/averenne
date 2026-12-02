@@ -1,0 +1,26 @@
+[
+  {
+    "area": "exploded",
+    "browser": "159.0.8154.6",
+    "fps": 60,
+    "p95": 16.8,
+    "draws": 89,
+    "triangles": 174760,
+    "assetBytes": 2656632,
+    "geometries": 86,
+    "textures": 4,
+    "dpr": 1
+  },
+  {
+    "area": "technical",
+    "browser": "159.0.8154.6",
+    "fps": 60,
+    "p95": 16.8,
+    "draws": 88,
+    "triangles": 175502,
+    "assetBytes": 2656632,
+    "geometries": 88,
+    "textures": 5,
+    "dpr": 1
+  }
+]

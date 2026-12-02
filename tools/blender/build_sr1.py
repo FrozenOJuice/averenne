@@ -24,6 +24,8 @@ from body import (
 from geometry import group, material, mesh, tube, series
 from wheels import build_corner
 import cabin
+import configuration
+import mechanics
 from studio import VIEWS, setup, render_studies
 from validation import inspect_vehicle
 import json
@@ -34,7 +36,12 @@ def finishes():
         paint=material("body_paint", (0.009, 0.072, 0.039), 0.61, 0.28, 0.53),
         glass=material("glass", (0.63, 0.72, 0.73), 0, 0.085, 0.05),
         backglass=material("engine_glass", (0.013, 0.022, 0.026), 0.04, 0.19, 0.08),
-        interior=material("seat_upholstery", (0.091, 0.069, 0.047), 0.02, 0.52),
+        dash=material("dash_trim", (0.0194, 0.0252, 0.0307), 0.015, 0.89),
+        display=material("instrument_glass", (0.006, 0.010, 0.012), 0.09, 0.30),
+        lum=material("dial_print", (0.77, 0.81, 0.74), 0.04, 0.44, 0, 0.60),
+        felt=material("floor_felt", (0.009, 0.010, 0.012), 0, 0.93),
+        rim_hide=material("wheel_hide", (0.024, 0.022, 0.020), 0.025, 0.51),
+        interior=material("seat_upholstery", (0.418, 0.138, 0.0545), 0.02, 0.52),
         seat_seam=material("stitch", (0.19, 0.159, 0.097), 0.10, 0.46),
         projector=material("optic_projector", (0.085, 0.126, 0.150), 0.54, 0.17, 0.25),
         lens=material("lamp_lens", (0.007, 0.013, 0.017), 0.52, 0.15, 0.64),
@@ -182,6 +189,14 @@ def main():
     for s in (1, -1):
         for y in AXLES:
             build_corner(asm, m, s, y, y > 0)
+    from seats import grade_inserts
+
+    grade_inserts(root, m.interior)
+    configuration.prepare()
+    mechanics.prepare(root)
+    for obj in root.children_recursive:
+        obj.name = obj.name.replace(".", "_")
+        obj["component_id"] = obj.name
     setup(scene)
     args.output.mkdir(parents=True, exist_ok=True)
     scene.frame_end = 48
@@ -194,6 +209,20 @@ def main():
     scene.frame_set(1)
     result = inspect_vehicle(scene, root)
     (args.output / "inventory.json").write_text(json.dumps(result, indent=2) + "\n")
+    for name in (
+        "seat_club",
+        "wing_circuit",
+        "spoiler_lip",
+        "splitter_blades",
+        "diffuser_strakes",
+        "blade_lf",
+        "blade_rf",
+        "blade_lr",
+        "blade_rr",
+    ):
+        for obj in bpy.data.objects[name].children_recursive:
+            obj.hide_set(True)
+            obj.hide_render = True
     bpy.context.preferences.filepaths.save_version = 0
     scene.render.filepath = "//front_three_quarter.jpg"
     bpy.context.view_layer.objects.active = root
