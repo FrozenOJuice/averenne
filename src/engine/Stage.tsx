@@ -64,6 +64,7 @@ type ShowroomOptions = {
   reveal?: boolean;
   onArrival?: () => void;
   onOrbit?: () => void;
+  onControlsReady?: (canvas: HTMLCanvasElement) => void;
 };
 type SceneProps = ShowroomOptions & {
   subject: Subject;
@@ -80,6 +81,7 @@ function Car({
   reveal,
   onArrival,
   onOrbit,
+  onControlsReady,
   inspection,
   studioCamera,
 }: SceneProps) {
@@ -255,6 +257,7 @@ function Car({
         reveal={Boolean(reveal)}
         onArrival={onArrival}
         onOrbit={onOrbit}
+        onControlsReady={onControlsReady}
       />
     </>
   );

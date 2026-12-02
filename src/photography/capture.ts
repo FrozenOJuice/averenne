@@ -42,38 +42,43 @@ export async function capture(
   const focusDepth = Math.max(cam.near, -cam.worldToLocal(focus.clone()).z);
   const radius = focusDepth * 0.008;
   try {
-    gl.setDrawingBufferSize(w, h, 1);
-    for (let i = 0; i < samples; i++) {
-      if (shallow) {
-        const a = i * 2.39996,
-          r = radius * Math.sqrt((i + 0.5) / samples);
-        lens.position
-          .copy(cam.position)
-          .addScaledVector(right, r * Math.cos(a))
-          .addScaledVector(up, r * Math.sin(a));
-        // Parallel lens samples meet at the focus plane. Toe-in would shear a
-        // focused door or wheel sideways at the edges of a wide photograph.
-        lens.projectionMatrix.copy(cam.projectionMatrix);
-        const projection = lens.projectionMatrix.elements;
-        projection[8] -= (projection[0] * r * Math.cos(a)) / focusDepth;
-        projection[9] -= (projection[5] * r * Math.sin(a)) / focusDepth;
-        lens.projectionMatrixInverse.copy(lens.projectionMatrix).invert();
+    try {
+      gl.setDrawingBufferSize(w, h, 1);
+      for (let i = 0; i < samples; i++) {
+        if (shallow) {
+          const a = i * 2.39996,
+            r = radius * Math.sqrt((i + 0.5) / samples);
+          lens.position
+            .copy(cam.position)
+            .addScaledVector(right, r * Math.cos(a))
+            .addScaledVector(up, r * Math.sin(a));
+          // Parallel lens samples meet at the focus plane. Toe-in would shear a
+          // focused door or wheel sideways at the edges of a wide photograph.
+          lens.projectionMatrix.copy(cam.projectionMatrix);
+          const projection = lens.projectionMatrix.elements;
+          projection[8] -= (projection[0] * r * Math.cos(a)) / focusDepth;
+          projection[9] -= (projection[5] * r * Math.sin(a)) / focusDepth;
+          lens.projectionMatrixInverse.copy(lens.projectionMatrix).invert();
+        }
+        gl.render(scene, lens);
+        ctx.globalAlpha = 1 / (i + 1);
+        ctx.drawImage(gl.domElement, 0, 0, w, h);
       }
-      gl.render(scene, lens);
-      ctx.globalAlpha = 1 / (i + 1);
-      ctx.drawImage(gl.domElement, 0, 0, w, h);
+    } finally {
+      gl.setDrawingBufferSize(size.x, size.y, ratio);
+      gl.render(scene, cam);
     }
+    return await new Promise<Blob>((resolve, reject) =>
+      out.toBlob(
+        (b) => (b ? resolve(b) : reject(Error("Image encoding failed."))),
+        "image/jpeg",
+        0.96,
+      ),
+    );
   } finally {
-    gl.setDrawingBufferSize(size.x, size.y, ratio);
-    gl.render(scene, cam);
+    // Release the large 2D backing store after encoding, including failed exports.
+    out.width = out.height = 0;
   }
-  return new Promise<Blob>((resolve, reject) =>
-    out.toBlob(
-      (b) => (b ? resolve(b) : reject(Error("Image encoding failed."))),
-      "image/jpeg",
-      0.96,
-    ),
-  );
 }
 export interface CameraAccess {
   orbit(): import("../builds/records").OrbitPose;

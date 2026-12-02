@@ -4,7 +4,7 @@ const button = (p: Page, name: string) =>
 const click = (p: Page, name: string) => button(p, name).click();
 const read = (p: Page) => p.evaluate(() => window.vehicleReading?.());
 async function toolbar(p: Page, open: boolean) {
-  const b = button(p, open ? "View controls" : "Close view controls");
+  const b = button(p, open ? "Views" : "Close views");
   if (await b.isVisible()) await b.click();
 }
 test("operates the fitted vehicle then restores its exact assembly poses and configuration", async ({

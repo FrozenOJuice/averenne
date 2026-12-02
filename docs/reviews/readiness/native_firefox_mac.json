@@ -1,0 +1,23 @@
+{
+  "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+  "checks": [
+    "Showroom and configuration history",
+    "Inspection playback and isolation",
+    "Local save, duplicate and share",
+    "Persistent record and portable restore",
+    "Photography JPEG encoding"
+  ],
+  "viewport": [
+    1280,
+    596
+  ],
+  "firstMs": 66913,
+  "tier": "standard",
+  "export": {
+    "type": "image/jpeg",
+    "bytes": 1511915,
+    "width": 3840,
+    "height": 2523
+  },
+  "ok": true
+}

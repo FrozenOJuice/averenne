@@ -16,7 +16,7 @@ async function open(p: Page) {
 }
 async function views(p: Page, open: boolean) {
   const b = p.getByRole("button", {
-    name: open ? "View controls" : "Close view controls",
+    name: open ? "Views" : "Close views",
     exact: true,
   });
   if (await b.isVisible()) await b.click();
@@ -209,7 +209,10 @@ test("keeps Showroom usable with a replacement definition without studio control
     route.fulfill({ json: { ...sr1, studio: undefined } }),
   );
   await page.goto("/?measure");
-  await expect.poll(async () => (await read(page))?.id).toBe("sr1");
+  await page.waitForFunction(
+    () => (window.vehicleReading?.()?.frames ?? 0) > 0,
+  );
+  expect((await read(page))?.id).toBe("sr1");
   await expect(
     page.getByRole("button", { name: "Configure", exact: true }),
   ).toBeDisabled();
@@ -237,11 +240,11 @@ test("navigates the touch studio by keyboard and returns focus from its sheets",
   await expect(
     page.getByRole("button", { name: "Expand", exact: true }),
   ).toBeFocused();
-  await click(page, "View controls");
+  await click(page, "Views");
   await page.getByLabel("Camera perspective").focus();
   await page.keyboard.press("Escape");
   await expect(
-    page.getByRole("button", { name: "View controls", exact: true }),
+    page.getByRole("button", { name: "Views", exact: true }),
   ).toBeFocused();
   await click(page, "Expand");
   await expect(options).toBeVisible();

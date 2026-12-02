@@ -1,0 +1,40 @@
+[
+  {
+    "name": "webkit",
+    "undoStyle": {
+      "fg": "rgb(28, 48, 39)",
+      "bg": "rgb(249, 247, 239)",
+      "disabled": false
+    },
+    "focus": {
+      "tag": "INPUT",
+      "value": "interior",
+      "visible": false,
+      "outline": "3px none rgb(255, 255, 255)"
+    },
+    "returned": true,
+    "legends": {
+      "fg": "rgb(67, 85, 71)",
+      "panel": "rgb(243, 240, 231)"
+    }
+  },
+  {
+    "name": "chromium",
+    "undoStyle": {
+      "fg": "rgb(28, 48, 39)",
+      "bg": "rgb(249, 247, 239)",
+      "disabled": false
+    },
+    "focus": {
+      "tag": "INPUT",
+      "value": "interior",
+      "visible": true,
+      "outline": "2px solid rgb(56, 95, 64)"
+    },
+    "returned": true,
+    "legends": {
+      "fg": "rgb(67, 85, 71)",
+      "panel": "rgb(243, 240, 231)"
+    }
+  }
+]

@@ -22,6 +22,7 @@ export function CameraRig({
   reveal,
   onArrival,
   onOrbit,
+  onControlsReady,
   studioCamera,
 }: {
   studioCamera?: StudioCamera | undefined;
@@ -33,6 +34,7 @@ export function CameraRig({
   reveal: boolean;
   onArrival: (() => void) | undefined;
   onOrbit: (() => void) | undefined;
+  onControlsReady: ((canvas: HTMLCanvasElement) => void) | undefined;
 }) {
   const fittedLens = studioCamera?.fittedLens;
   const showroom = !!environment,
@@ -256,9 +258,12 @@ export function CameraRig({
   useLayoutEffect(() => {
     const canvas = gl.domElement;
     canvas.tabIndex = 0;
+    canvas.setAttribute("role", "group");
     canvas.setAttribute(
       "aria-label",
-      "Vehicle view. Use arrow keys to orbit and plus or minus to zoom.",
+      preset.firstPerson
+        ? "Cockpit view. Use the arrow keys to look around."
+        : "Vehicle view. Use arrow keys to orbit and plus or minus to zoom.",
     );
     function keyboard(e: KeyboardEvent) {
       const orbit = controls.current;
@@ -299,8 +304,9 @@ export function CameraRig({
       invalidate();
     }
     canvas.addEventListener("keydown", keyboard);
+    onControlsReady?.(canvas);
     return () => canvas.removeEventListener("keydown", keyboard);
-  }, [gl, camera, invalidate, onOrbit]);
+  }, [gl, camera, invalidate, onOrbit, onControlsReady, preset.firstPerson]);
   useLayoutEffect(() => {
     if (!preset.firstPerson) return;
     const canvas = gl.domElement,

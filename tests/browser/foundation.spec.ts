@@ -152,11 +152,26 @@ test("retries a failed pavilion image on the selected vehicle tier", async ({
   await page.goto("/?measure");
   await expect(page.getByText("3D view unavailable")).toBeVisible();
   missing = false;
-  await page.getByRole("button", { name: "Retry showroom" }).click();
+  await page.getByRole("button", { name: "Retry showroom" }).press("Enter");
   await page.waitForFunction(
     () =>
       window.vehicleReading?.().id === "sr1" &&
       window.vehicleReading().frames > 0,
   );
   await expect(page.getByLabel("Camera perspective")).toBeEnabled();
+  await expect(page.locator("canvas")).toBeFocused();
+});
+
+test("offers a keyboard recovery when the studio module cannot load", async ({
+  page,
+}) => {
+  await page.route("**/assets/Showroom-*.js", (route) => route.abort());
+  await page.goto("/");
+  const reload = page.getByRole("button", { name: "Reload studio" });
+  await expect(reload).toBeVisible();
+  await page.unroute("**/assets/Showroom-*.js");
+  await reload.press("Enter");
+  await expect(
+    page.getByRole("button", { name: "Present", exact: true }),
+  ).toBeEnabled();
 });

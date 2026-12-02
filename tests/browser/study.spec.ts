@@ -152,7 +152,11 @@ test("allows orbit input to interrupt a moving preset and restores a lost contex
   await page.locator("canvas").press("ArrowLeft");
   const stopped = (await read(page))?.position;
   await page.waitForTimeout(650);
-  expect((await read(page))?.position).toEqual(stopped);
+  const after = (await read(page))?.position;
+  if (!stopped || !after) throw Error("The camera did not report its position");
+  // OrbitControls can round a coordinate when it converts from spherical space.
+  for (const [i, coordinate] of stopped.entries())
+    expect(after[i]).toBeCloseTo(coordinate, 10);
   await page.getByRole("button", { name: "Rear quarter" }).click();
   await expect
     .poll(async () => (await read(page))?.position[2])

@@ -1,0 +1,23 @@
+{
+  "files": 42,
+  "bytes": 11327867,
+  "modelsSource": 37246073,
+  "modelsShipped": 9004857,
+  "studyRoute": 200,
+  "absent": [
+    [
+      "/models/sr1/1.3.0/standard.glb",
+      404
+    ],
+    [
+      "/__qa/native.html",
+      404
+    ],
+    [
+      "/src/main.tsx",
+      404
+    ]
+  ],
+  "indexSha256": "c009640ed85da5cf9fada93dfa3e725fbe4f0a2e650c8ddb9c6035d4e25007a9",
+  "cleanInstallIdenticalFiles": 42
+}

@@ -44,3 +44,11 @@
 .arrival .marque {
   font: clamp(40px, 7vw, 96px) / 1 var(--font-display);
 }
+
+.arrival button {
+  justify-self: center;
+  padding: 10px 20px;
+  min-height: 44px;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}

@@ -1,0 +1,101 @@
+{
+  "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+  "checks": [
+    "Showroom and configuration history",
+    "Inspection playback and isolation",
+    "Local save, duplicate and share",
+    "Persistent record and portable restore",
+    "Photography JPEG encoding"
+  ],
+  "viewport": [
+    1280,
+    600
+  ],
+  "firstMs": 48271,
+  "load": {
+    "firstFrameMs": 48271,
+    "glbDownloadMs": 25,
+    "decodeMs": 147,
+    "lastResourceMs": 15114,
+    "visibility": "visible",
+    "resources": [
+      {
+        "file": "index-mFSrNu57.js",
+        "startMs": 76,
+        "endMs": 105,
+        "transferBytes": 222960
+      },
+      {
+        "file": "Showroom-BiaAIDmN.js",
+        "startMs": 259,
+        "endMs": 326,
+        "transferBytes": 57932
+      },
+      {
+        "file": "useMedia-Dbhu--Vv.js",
+        "startMs": 260,
+        "endMs": 410,
+        "transferBytes": 1152992
+      },
+      {
+        "file": "definition.json",
+        "startMs": 846,
+        "endMs": 890,
+        "transferBytes": 29922
+      },
+      {
+        "file": "standard.glb",
+        "startMs": 15092,
+        "endMs": 15114,
+        "transferBytes": 5076856
+      }
+    ]
+  },
+  "tier": "standard",
+  "reload": {
+    "firstFrameMs": 2913,
+    "glbDownloadMs": 19,
+    "decodeMs": 106,
+    "lastResourceMs": 505,
+    "visibility": "visible",
+    "resources": [
+      {
+        "file": "index-mFSrNu57.js",
+        "startMs": 56,
+        "endMs": 65,
+        "transferBytes": 222960
+      },
+      {
+        "file": "Showroom-BiaAIDmN.js",
+        "startMs": 113,
+        "endMs": 119,
+        "transferBytes": 57932
+      },
+      {
+        "file": "useMedia-Dbhu--Vv.js",
+        "startMs": 113,
+        "endMs": 119,
+        "transferBytes": 1152992
+      },
+      {
+        "file": "definition.json",
+        "startMs": 436,
+        "endMs": 460,
+        "transferBytes": 29922
+      },
+      {
+        "file": "standard.glb",
+        "startMs": 500,
+        "endMs": 505,
+        "transferBytes": 5076856
+      }
+    ]
+  },
+  "export": {
+    "type": "image/jpeg",
+    "bytes": 1106790,
+    "width": 3840,
+    "height": 1748
+  },
+  "ok": true
+}

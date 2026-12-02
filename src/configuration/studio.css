@@ -3,7 +3,7 @@
   --line: #c7cabd;
   --dark: #224432;
   --control: #f9f7ef;
-  --stroke: #929c8d;
+  --stroke: #76826f;
   --inset: clamp(18px, 2vw, 32px);
   --focus: #385f40;
   display: flex;
@@ -258,7 +258,7 @@
   color: white;
   background: var(--dark);
 }
-.category-index input:focus-visible + span,
+.category-index label:focus-within > span,
 .custom-colour:focus-within {
   outline: 2px solid var(--focus);
   outline-offset: 2px;

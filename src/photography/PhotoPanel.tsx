@@ -119,6 +119,7 @@ export function PhotoPanel({
           <input
             type="range"
             aria-label={r.label}
+            aria-valuetext={`${photo[r.k] ?? fittedLens}${r.unit}`}
             value={photo[r.k] ?? fittedLens}
             min={r.k === "lens" ? Math.min(r.min, fittedLens) : r.min}
             max={r.max}
@@ -153,6 +154,8 @@ export function PhotoPanel({
         type="button"
         className="text-action"
         onClick={() => {
+          setEdge(3840);
+          announce("");
           change(neutral);
           reset();
         }}

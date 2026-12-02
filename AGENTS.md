@@ -12,3 +12,5 @@ Read [the project spec](docs/PROJECT_SPEC.md) and [the roadmap](docs/ROADMAP.md)
 The active SR1 master is revision 1.4.0. Read the [interior and mechanical review](docs/INTERIOR_REVIEW.md) before editing its cockpit, mechanical parts or native variant visibility. The [exterior review](docs/EXTERIOR_REVIEW.md) records the accepted body and glass design. Consult the [lighting review](docs/LIGHTING_REVIEW.md) for matched reference frames and measured budgets before changing room lighting, glazing response or photographic composition.
 
 Consult the [asset replacement review](docs/ASSET_REPLACEMENT.md) before adding, retiring or revising a registered vehicle or environment.
+
+Consult the [production-readiness audit](docs/PRODUCTION_READINESS.md) before changing release packaging, platform requirements or final acceptance checks.

@@ -32,12 +32,13 @@ it("holds the whole focus plane still across aperture samples with a shifted fra
     render,
     domElement: {},
   };
-  vi.stubGlobal("document", {
-    createElement: () => ({
-      getContext: () => ({ drawImage: vi.fn() }),
-      toBlob: (callback: (b: Blob) => void) => callback(new Blob(["image"])),
-    }),
-  });
+  const output = {
+    width: 0,
+    height: 0,
+    getContext: () => ({ drawImage: vi.fn() }),
+    toBlob: (callback: (b: Blob) => void) => callback(new Blob(["image"])),
+  };
+  vi.stubGlobal("document", { createElement: () => output });
   await capture(
     gl as unknown as WebGLRenderer,
     new Scene(),
@@ -46,8 +47,23 @@ it("holds the whole focus plane still across aperture samples with a shifted fra
     true,
     2048,
   );
+  expect([output.width, output.height]).toEqual([0, 0]);
+  output.toBlob = () => {
+    throw Error("Encoder unavailable");
+  };
+  await expect(
+    capture(
+      gl as unknown as WebGLRenderer,
+      new Scene(),
+      camera,
+      focus,
+      false,
+      2048,
+    ),
+  ).rejects.toThrow("Encoder unavailable");
+  expect([output.width, output.height]).toEqual([0, 0]);
   expect(new Set(nearPixels.slice(0, 12)).size).toBe(12);
-  expect(render).toHaveBeenCalledTimes(13);
+  expect(render).toHaveBeenCalledTimes(15);
   expect(render.mock.lastCall?.[1]).toBe(camera);
   expect(gl.setDrawingBufferSize).toHaveBeenLastCalledWith(900, 600, 1.5);
 });

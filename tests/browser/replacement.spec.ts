@@ -115,3 +115,42 @@ test("reports a broken prepared binding and recovers by selecting a different as
     .poll(() => page.evaluate(() => window.vehicleReading?.()?.id))
     .toBe("sr1");
 });
+
+test("manual vehicle selection cancels a delayed shared restore", async ({
+  page,
+}) => {
+  let release = () => {};
+  const delayed = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const request = page.waitForRequest(/\/models\/rill\/.*\.glb$/);
+  await page.route(
+    "**/models/rill/**/*.glb",
+    async (route) => {
+      await delayed;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  await page.goto(`/?measure${legacy.hash}`);
+  const vehicle = page.getByLabel("Vehicle", { exact: true });
+  try {
+    await request;
+    await vehicle.selectOption("sr1");
+    await page.waitForFunction(() => window.vehicleReading?.().id === "sr1");
+  } finally {
+    release();
+  }
+  await vehicle.selectOption("rill");
+  await page.waitForFunction(
+    () =>
+      window.vehicleReading?.().id === "rill" &&
+      (window.vehicleReading?.().frames ?? 0) > 0,
+  );
+  await expect(
+    page.getByRole("button", { name: "Architectural", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(
+    await page.evaluate(() => window.vehicleReading?.().visible.foil),
+  ).toBe(false);
+});

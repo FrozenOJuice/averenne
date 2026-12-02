@@ -6,6 +6,7 @@
       "**",
       "!!**/package-lock.json",
       "!!docs/reviews/rendering/*.json",
+      "!!docs/reviews/readiness/*.json",
       "!!docs/reviews/showroom/*.json",
       "!!docs/reviews/configuration/*.json",
       "!!docs/reviews/inspection/*measurements.json"

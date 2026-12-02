@@ -102,9 +102,9 @@ try {
     await shot("aero");
     await category("exterior");
     for (const room of ["Architectural", "Gallery", "Blackbox"]) {
-      if (mobile) await click("View controls");
+      if (mobile) await click("Views");
       await click(room);
-      if (mobile) await click("Close view controls");
+      if (mobile) await click("Close views");
       await shot(room.toLowerCase());
       if (!process.env.QUICK) {
         if (!panelOrbit) {
@@ -144,17 +144,17 @@ try {
           await p.keyboard.press("Escape");
           await p.locator("nav").waitFor({ state: "visible" });
         }
-        if (mobile) await click("View controls");
+        if (mobile) await click("Views");
         await click("Reset camera");
-        if (mobile) await click("Close view controls");
+        if (mobile) await click("Close views");
       }
     }
-    if (mobile) await click("View controls");
+    if (mobile) await click("Views");
     await p
       .getByLabel("Vehicle", { exact: true })
       .selectOption({ label: "Carrier fixture" });
     await p.waitForFunction(() => window.vehicleReading?.().id === "carrier");
-    if (mobile) await click("Close view controls");
+    if (mobile) await click("Close views");
     await shot("carrier");
     if (errors.length) throw Error(errors.join("\n"));
     await context.close();

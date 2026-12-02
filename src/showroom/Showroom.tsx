@@ -371,6 +371,23 @@ export default function Showroom() {
   }, [present, close, wake]);
   const ready = !!subject && !error && !failed,
     intro = arrival && !reduced;
+  const retryFocus = useRef(false);
+  const recoveryObserver = useRef<ResizeObserver | null>(null);
+  useEffect(() => () => recoveryObserver.current?.disconnect(), []);
+  const focusRecoveredView = useCallback((canvas: HTMLCanvasElement) => {
+    if (!retryFocus.current) return;
+    recoveryObserver.current?.disconnect();
+    // Fiber can attach the controls before React reveals the recovered canvas.
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry?.contentRect.width || !entry.contentRect.height) return;
+      observer.disconnect();
+      recoveryObserver.current = null;
+      retryFocus.current = false;
+      if (document.activeElement === document.body) canvas.focus();
+    });
+    recoveryObserver.current = observer;
+    observer.observe(canvas);
+  }, []);
   function preset(id?: string) {
     setRestored(null);
     const view =
@@ -405,6 +422,7 @@ export default function Showroom() {
             disabled={lineup.length < 2}
             value={selected}
             onChange={(e) => {
+              setPending(null);
               setFree(false);
               setRestored(null);
               setPhoto(neutral);
@@ -484,7 +502,7 @@ export default function Showroom() {
           <button
             ref={viewToggle}
             className="view-toggle"
-            aria-label={viewsOpen ? "Close view controls" : "View controls"}
+            aria-label={viewsOpen ? "Close views" : "Views"}
             title={viewsOpen ? "Close view controls" : "View controls"}
             type="button"
             aria-expanded={viewsOpen}
@@ -536,6 +554,7 @@ export default function Showroom() {
                 reveal={intro}
                 onArrival={finish}
                 onOrbit={orbit}
+                onControlsReady={focusRecoveredView}
                 measure={new URLSearchParams(location.search).has("measure")}
                 failure={failure}
               />
@@ -558,10 +577,17 @@ export default function Showroom() {
                   </p>
                 </>
               )}
+              {failed && (
+                <p>
+                  Check your connection and browser graphics settings, then
+                  retry.
+                </p>
+              )}
               {failed || error ? (
                 <button
                   type="button"
                   onClick={() => {
+                    retryFocus.current = true;
                     clearRoomLoad(room, tier);
                     setFailed(false);
                     retry((v) => v + 1);

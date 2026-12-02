@@ -1,0 +1,36 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "checks": [
+    "Room change, material edits and history",
+    "Assembly playback, isolation and restoration",
+    "Saved build, duplicate, compare, share and restart",
+    "Native JPEG download and decoded image",
+    "Portrait tablet, short landscape and narrow phone reflow",
+    "Invalid link and development vehicle recovery"
+  ],
+  "accessibility": [],
+  "errors": [],
+  "first": {
+    "ms": 4507,
+    "glbBytes": 5076556,
+    "decodeMs": 109,
+    "geometryBytes": 11155788,
+    "triangles": 812674,
+    "draws": 181
+  },
+  "export": {
+    "dimensions": [
+      3840,
+      3612
+    ],
+    "bytes": 1380794,
+    "ms": 3748,
+    "textures": 6,
+    "geometries": 88
+  },
+  "categoryFocus": {
+    "category": "interior",
+    "outline": "2px solid rgb(56, 95, 64)"
+  }
+}

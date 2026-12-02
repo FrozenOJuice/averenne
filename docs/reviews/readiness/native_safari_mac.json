@@ -1,0 +1,23 @@
+{
+  "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+  "checks": [
+    "Showroom and configuration history",
+    "Inspection playback and isolation",
+    "Local save, duplicate and share",
+    "Persistent record and portable restore",
+    "Photography JPEG encoding"
+  ],
+  "viewport": [
+    1264,
+    652
+  ],
+  "firstMs": 2473,
+  "tier": "standard",
+  "export": {
+    "type": "image/jpeg",
+    "bytes": 730932,
+    "width": 3840,
+    "height": 1953
+  },
+  "ok": true
+}

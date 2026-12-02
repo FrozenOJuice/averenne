@@ -1,0 +1,23 @@
+{
+  "agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+  "checks": [
+    "Showroom and configuration history",
+    "Inspection playback and isolation",
+    "Local save, duplicate and share",
+    "Persistent record and portable restore",
+    "Photography JPEG encoding"
+  ],
+  "viewport": [
+    390,
+    619
+  ],
+  "firstMs": 5849,
+  "tier": "compact",
+  "export": {
+    "type": "image/jpeg",
+    "bytes": 1270517,
+    "width": 3840,
+    "height": 2688
+  },
+  "ok": true
+}

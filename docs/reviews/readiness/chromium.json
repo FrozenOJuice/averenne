@@ -1,0 +1,115 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.6",
+  "checks": [
+    "Room change, material edits and history",
+    "Assembly playback, isolation and restoration",
+    "Saved build, duplicate, compare, share and restart",
+    "Native JPEG download and decoded image",
+    "Portrait tablet, short landscape and narrow phone reflow",
+    "Invalid link and development vehicle recovery"
+  ],
+  "accessibility": [
+    {
+      "mode": "Showroom",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "mode": "Configure",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "button[aria-label=\"Undo\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Inspect",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "mode": "Builds",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "button[aria-label=\"Undo\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Photography",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "mode": "Phone configuration",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "section[aria-label=\"Wheel finish\"] > fieldset:nth-child(1) > legend"
+            ],
+            [
+              "section[aria-label=\"Wheel finish\"] > fieldset:nth-child(1) > p"
+            ],
+            [
+              ".finish-options > legend"
+            ],
+            [
+              "section[aria-label=\"Brake calipers\"] > fieldset > legend"
+            ],
+            [
+              "section[aria-label=\"Brake calipers\"] > fieldset > p"
+            ],
+            [
+              "section[aria-label=\"Wheel accents\"] > fieldset > legend"
+            ],
+            [
+              "section[aria-label=\"Wheel accents\"] > fieldset > p"
+            ],
+            [
+              "button[aria-label=\"Undo\"]"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "first": {
+    "ms": 3352.0999999940395,
+    "glbBytes": 5076556,
+    "decodeMs": 103.09999999403954,
+    "geometryBytes": 11155788,
+    "triangles": 812674,
+    "draws": 181
+  },
+  "export": {
+    "dimensions": [
+      3840,
+      3610
+    ],
+    "bytes": 1407182,
+    "ms": 1907,
+    "textures": 6,
+    "geometries": 88
+  },
+  "categoryFocus": {
+    "category": "interior",
+    "outline": "2px solid rgb(56, 95, 64)"
+  }
+}

@@ -1,0 +1,16 @@
+Averenne showroom asset credits
+
+Cars, components, room geometry, original surface treatments and lighting:
+Averenne project. See the project asset register for authoring and export sources.
+
+The following Poly Haven images are distributed under CC0.
+https://polyhaven.com/license
+Cape Hill — Greg Zaal (tonemapped and resized panorama)
+https://polyhaven.com/a/cape_hill
+Wood Textured Concrete — Dimitrios Savva (greyscale concrete derivative)
+https://polyhaven.com/a/wood_textured_concrete
+Smooth Concrete Floor — Dimitrios Savva (resized, tiled and colour-adjusted)
+https://polyhaven.com/a/smooth_concrete_floor
+
+Instrument Serif copyright and license: /licenses/instrument-serif.txt
+Bundled software notices: /licenses/dependencies.md

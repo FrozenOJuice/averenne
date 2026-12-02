@@ -181,6 +181,9 @@ test("exports composed stills and restores the live viewport", async ({
   expect(after?.textures).toBe(start?.textures);
   expect(after?.geometries).toBe(start?.geometries);
   await click(p, "Reset photograph");
+  await expect(p.getByLabel("Image size")).toHaveValue("3840");
+  await expect(p.getByLabel("Export focus")).toHaveValue("deep");
+  await expect(p.getByText("Photograph exported.")).toHaveCount(0);
   await click(p, "Present");
   await expect(p.getByLabel("Photography settings")).toBeHidden();
   await p.keyboard.press("Escape");

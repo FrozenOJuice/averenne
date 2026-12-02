@@ -47,3 +47,5 @@ Shell tokens live in `src/showroom/showroom.css`. Panel controls share `src/conf
 Use brief colour transitions for controls. The first visit has a skippable reveal, with the existing interruptible camera and lighting transitions. Reduced motion removes control easing, snaps camera moves and resolves disassembly playback to its endpoint. The canvas supports pointer orbit, touch pinch, arrow keys and zoom keys.
 
 Review changes on the running app at desktop, portrait tablet and phone sizes. Check narrow widths, short viewports, keyboard focus, reduced motion, zoom-equivalent layouts, overflow and renderer cost. The [Phase 8A review](INTERFACE_REVIEW.md) pairs the five modes at three sizes.
+
+The editor uses `#76826f` for active control outlines against ivory. Keyboard focus uses a separate two-pixel ring. The Views disclosure announces the same name printed on its button. The viewport describes the available orbit or seated-look keys and photography sliders include units in their accessible values. A failed graphics load offers recovery in the existing layout. [Measured contrast and manual checks](PRODUCTION_READINESS.md)
