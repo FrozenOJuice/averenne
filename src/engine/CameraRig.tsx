@@ -1,3 +1,4 @@
+import { capture, type StudioCamera } from "../photography/capture";
 import { OrbitControls } from "@react-three/drei/core/OrbitControls.js";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useLayoutEffect, useRef, type ComponentRef } from "react";
@@ -21,7 +22,9 @@ export function CameraRig({
   reveal,
   onArrival,
   onOrbit,
+  studioCamera,
 }: {
+  studioCamera?: StudioCamera | undefined;
   vehicle: Vehicle;
   preset: View;
   model: Object3D;
@@ -31,11 +34,12 @@ export function CameraRig({
   onArrival: (() => void) | undefined;
   onOrbit: (() => void) | undefined;
 }) {
+  const fittedLens = studioCamera?.fittedLens;
   const showroom = !!environment,
     exposure = environment?.lighting.exposure ?? 1,
     min = environment?.camera.minDistance ?? 0.4,
     max = environment?.camera.maxDistance ?? 8;
-  const { camera, size, invalidate, gl } = useThree();
+  const { camera, size, invalidate, gl, scene } = useThree();
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const introTime = useRef(0);
   const previousPreset = useRef<View | null>(null);
@@ -100,6 +104,7 @@ export function CameraRig({
       pose.fov = MathUtils.radToDeg(2 * Math.atan(horizontal / aspect));
     }
     camera.fov = pose.fov;
+    fittedLens?.(Math.round(camera.getFocalLength()));
     const extent = Math.max(...vehicle.dimensions);
     camera.near = extent * (preset.detail ? 0.001 : 0.012);
     camera.far = extent * 100;
@@ -167,6 +172,7 @@ export function CameraRig({
     invalidate();
   }, [
     camera,
+    fittedLens,
     size.width,
     size.height,
     model,
@@ -181,6 +187,55 @@ export function CameraRig({
     exposure,
     gl,
   ]);
+  const access = studioCamera?.access,
+    photo = studioCamera?.photo,
+    restored = studioCamera?.restored;
+  useLayoutEffect(() => {
+    const orbit = controls.current;
+    if (!access || !orbit || !(camera instanceof PerspectiveCamera)) return;
+    access.current = {
+      orbit: () => ({
+        eye: camera.position.toArray(),
+        target: orbit.target.toArray(),
+      }),
+
+      still: (shallow, edge) =>
+        capture(gl, scene, camera, orbit.target, shallow, edge),
+    };
+    return () => {
+      access.current = null;
+    };
+  }, [access, gl, scene, camera]);
+  useLayoutEffect(() => {
+    const orbit = controls.current;
+    if (!restored || !orbit) return;
+    transition.current = null;
+    camera.position.fromArray(restored.eye);
+    orbit.target.fromArray(restored.target);
+    orbit.update();
+    invalidate();
+  }, [restored, camera, invalidate]);
+  useLayoutEffect(() => {
+    if (!photo || !(camera instanceof PerspectiveCamera) || !environment)
+      return;
+    invalidate();
+    return () => {
+      gl.toneMappingExposure = environment.lighting.exposure;
+      scene.environmentIntensity = environment.lighting.reflection;
+    };
+  }, [photo, camera, environment, invalidate, gl, scene]);
+  useFrame(() => {
+    if (photo && environment && camera instanceof PerspectiveCamera) {
+      if (
+        photo.lens !== null &&
+        Math.abs(camera.getFocalLength() - photo.lens) > 0.001
+      )
+        camera.setFocalLength(photo.lens);
+      gl.toneMappingExposure = environment.lighting.exposure * 2 ** photo.ev;
+      scene.environmentIntensity =
+        environment.lighting.reflection * photo.reflection;
+    }
+  });
   useLayoutEffect(() => {
     const canvas = gl.domElement;
     canvas.tabIndex = 0;

@@ -58,6 +58,7 @@ declare global {
   }
 }
 type ShowroomOptions = {
+  studioCamera?: import("../photography/capture").StudioCamera | undefined;
   inspection?: InspectionControls | undefined;
   room?: Environment;
   reveal?: boolean;
@@ -80,6 +81,7 @@ function Car({
   onArrival,
   onOrbit,
   inspection,
+  studioCamera,
 }: SceneProps) {
   const { asset, definition, configuration, open, view } = subject;
   const { gl, scene, camera, invalidate, setDpr } = useThree();
@@ -242,6 +244,7 @@ function Car({
         />
       )}
       <CameraRig
+        studioCamera={studioCamera}
         model={asset.scene}
         vehicle={definition}
         preset={view}
@@ -310,6 +313,7 @@ export function Stage({
   return (
     <GraphicsBoundary failure={failure}>
       <Canvas
+        resize={{ debounce: 0 }}
         frameloop="demand"
         shadows={{ type: PCFShadowMap }}
         dpr={1}

@@ -168,7 +168,11 @@ test("manual orbit interrupts a component camera move", async ({ page }) => {
   await page.locator("canvas").press("ArrowLeft");
   const stopped = (await read(page))?.position;
   await page.waitForTimeout(750);
-  expect((await read(page))?.position).toEqual(stopped);
+  // OrbitControls can round-trip a stationary camera through spherical coordinates.
+  if (!stopped) throw Error("Missing camera reading");
+  expect((await read(page))?.position).toEqual(
+    stopped.map((n) => expect.closeTo(n, 10)),
+  );
 });
 
 test("keeps an edited build and its category camera during a responsive resize", async ({

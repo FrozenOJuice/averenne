@@ -301,24 +301,38 @@ export function Panel({
           </button>
         </div>
       </div>
-      <footer className="history-actions">
-        <button
-          type="button"
-          aria-label="Undo"
-          disabled={!history.past.length}
-          onClick={() => edit({ type: "undo" })}
-        >
-          ↶ <span>Undo</span>
-        </button>
-        <button
-          type="button"
-          aria-label="Redo"
-          disabled={!history.future.length}
-          onClick={() => edit({ type: "redo" })}
-        >
-          ↷ <span>Redo</span>
-        </button>
-      </footer>
+      <HistoryActions history={history} edit={edit} />
     </aside>
+  );
+}
+
+export function HistoryActions({
+  history,
+  edit,
+}: {
+  history: History;
+  edit: (action: Edit) => void;
+}) {
+  return (
+    <fieldset className="history-actions" aria-label="Configuration history">
+      <button
+        type="button"
+        aria-label="Undo"
+        title="Undo configuration change"
+        disabled={!history.past.length}
+        onClick={() => edit({ type: "undo" })}
+      >
+        ↶ <span>Undo</span>
+      </button>
+      <button
+        type="button"
+        aria-label="Redo"
+        title="Redo configuration change"
+        disabled={!history.future.length}
+        onClick={() => edit({ type: "redo" })}
+      >
+        ↷ <span>Redo</span>
+      </button>
+    </fieldset>
   );
 }

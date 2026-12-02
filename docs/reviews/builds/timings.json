@@ -1,0 +1,64 @@
+[
+  {
+    "mode": "photography",
+    "mobile": false,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "159.0.8154.6",
+    "fps": 60,
+    "p95": 16.7,
+    "draws": 90,
+    "triangles": 420038,
+    "textures": 5,
+    "geometries": 87,
+    "exportMs": 218
+  },
+  {
+    "mode": "comparison",
+    "mobile": false,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "159.0.8154.6",
+    "fps": 60,
+    "p95": 16.8,
+    "draws": 90,
+    "triangles": 420038,
+    "textures": 5,
+    "geometries": 87
+  },
+  {
+    "mode": "photography",
+    "mobile": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "159.0.8154.6",
+    "fps": 60,
+    "p95": 16.8,
+    "draws": 90,
+    "triangles": 166293,
+    "textures": 5,
+    "geometries": 87,
+    "exportMs": 275
+  },
+  {
+    "mode": "comparison",
+    "mobile": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "159.0.8154.6",
+    "fps": 60,
+    "p95": 16.7,
+    "draws": 90,
+    "triangles": 166293,
+    "textures": 5,
+    "geometries": 87
+  }
+]

@@ -9,6 +9,7 @@ export type Edit =
   | { type: "variant"; id: string; choice: string }
   | { type: "package"; category: string; id: string }
   | { type: "reset"; category?: string }
+  | { type: "restore"; configuration: Configuration }
   | { type: "undo" | "redo" };
 export interface History {
   past: Configuration[];
@@ -37,7 +38,8 @@ export function updateHistory(v: Vehicle, h: History, edit: Edit): History {
     };
   }
   let next = current;
-  if (edit.type === "material") {
+  if (edit.type === "restore") next = edit.configuration;
+  else if (edit.type === "material") {
     const slot = v.materials.find((s) => s.id === edit.id);
     if (!slot || !validFinish(slot, edit.values)) return h;
     next = {

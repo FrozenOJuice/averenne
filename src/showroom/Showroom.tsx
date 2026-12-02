@@ -1,3 +1,16 @@
+import { BuildPanel } from "../builds/BuildPanel";
+import {
+  snapshot,
+  resolveBuild,
+  readLink,
+  type Snapshot,
+  type OrbitPose,
+} from "../builds/records";
+import { PhotoPanel } from "../photography/PhotoPanel";
+import { neutral, type Photo, type CameraAccess } from "../photography/capture";
+import type { Configuration } from "../vehicles/contract";
+import "../builds/studio.css";
+import { useEffectEvent } from "react";
 import {
   startTransition,
   useState,
@@ -73,6 +86,81 @@ export default function Showroom() {
   const vehicle = subject?.definition,
     key = vehicle ? buildKey(vehicle) : "";
   const history = vehicle ? (builds[key] ?? initialHistory(vehicle)) : null;
+  const [studio, setStudio] = useState<"builds" | "photo" | null>(null),
+    [preview, setPreview] = useState<Configuration | null>(null),
+    [photo, setPhoto] = useState<Photo>(neutral),
+    [fittedLens, setFittedLens] = useState(50),
+    [restored, setRestored] = useState<OrbitPose | null>(null);
+  const access = useRef<CameraAccess | null>(null);
+  const [message, setMessage] = useState(""),
+    [pending, setPending] = useState<Snapshot | null>(null);
+  useEffect(() => {
+    function follow() {
+      try {
+        const shared = readLink(location.hash);
+        setPending(shared);
+        if (!shared) return;
+        const index = catalog.findIndex((v) => v.id === shared.vehicleId);
+        if (index < 0) throw Error("The shared vehicle is unavailable.");
+        choose(index);
+        finish();
+      } catch (e) {
+        setPending(null);
+        setMessage(e instanceof Error ? e.message : "Invalid build link.");
+      }
+    }
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, [finish]);
+  function restore(saved: Snapshot) {
+    if (!vehicle) return;
+    try {
+      const config = resolveBuild(vehicle, saved);
+      edit({ type: "restore", configuration: config });
+      const nextRoom = rooms.find((r) => r.id === saved.room);
+      setRoom(nextRoom ?? rooms[0]);
+      inspect(false);
+      configure(false);
+      setInspection(initialInspection());
+      setStudio(null);
+      toggleViews(false);
+      preset(vehicle.cameras.find((v) => v.id === saved.view)?.id);
+      setRestored(saved.orbit ? { ...saved.orbit } : null);
+      setFree(!!saved.orbit);
+      setMessage(
+        nextRoom
+          ? "Build restored."
+          : "Build restored in the default environment.",
+      );
+    } catch (e) {
+      setMessage(
+        e instanceof Error ? e.message : "Build could not be restored.",
+      );
+    }
+  }
+  const acceptLink = useEffectEvent(restore);
+  useEffect(() => {
+    if (pending && vehicle?.id === pending.vehicleId) {
+      acceptLink(pending);
+      setPending(null);
+    }
+  }, [pending, vehicle]);
+  useEffect(() => {
+    if (!message) return;
+    const t = setTimeout(() => setMessage(""), 6500);
+    return () => clearTimeout(t);
+  }, [message]);
+  function openStudio(mode: "builds" | "photo") {
+    if (mode === studio) return;
+    if (inspecting || configuring || studio === "photo") preset();
+    if (mode === "photo") setPhoto(neutral);
+    configure(false);
+    inspect(false);
+    setInspection(initialInspection());
+    toggleViews(false);
+    setStudio(mode);
+  }
   const categories = vehicle?.studio?.categories;
   const category =
     categories?.find((c) => c.id === categoryId) ?? categories?.[0];
@@ -185,7 +273,8 @@ export default function Showroom() {
     subject && history
       ? {
           ...subject,
-          configuration: history.current,
+          configuration:
+            studio === "builds" && preview ? preview : history.current,
           open: examining ? inspection.actions : subject.open,
         }
       : subject;
@@ -204,7 +293,8 @@ export default function Showroom() {
     if (subject?.view.id !== id || free) preset(id);
   }
   function switchMode(next: boolean) {
-    if (!inspecting && configuring === next) return;
+    if (!studio && !inspecting && configuring === next) return;
+    setStudio(null);
     inspect(false);
     setInspection(initialInspection());
     configure(next);
@@ -254,6 +344,7 @@ export default function Showroom() {
   const ready = !!subject && !error && !failed,
     intro = arrival && !reduced;
   function preset(id?: string) {
+    setRestored(null);
     const view =
       subject?.definition.cameras.find((c) => c.id === id) ??
       subject?.definition.studio?.views.find((c) => c.id === id) ??
@@ -266,7 +357,7 @@ export default function Showroom() {
   return (
     <main
       ref={shell}
-      className={`salon${active || examining ? " configuring" : ""}${viewsOpen ? " views-open" : ""}${present ? " presenting" : ""}${intro ? " arriving" : ""}`}
+      className={`salon${active || examining || studio ? " configuring" : ""}${viewsOpen ? " views-open" : ""}${present ? " presenting" : ""}${intro ? " arriving" : ""}`}
       onPointerMove={present ? wake : undefined}
       onPointerDown={present ? wake : undefined}
     >
@@ -278,7 +369,7 @@ export default function Showroom() {
         <nav aria-label="Application modes">
           <button
             type="button"
-            aria-current={!active && !examining ? "page" : undefined}
+            aria-current={!active && !examining && !studio ? "page" : undefined}
             onClick={() => switchMode(false)}
           >
             Showroom
@@ -297,6 +388,7 @@ export default function Showroom() {
             disabled={!ready || intro || !vehicle?.inspection.length}
             onClick={() => {
               if (examining) return;
+              setStudio(null);
               configure(false);
               inspect(true);
               toggleViews(false);
@@ -305,6 +397,22 @@ export default function Showroom() {
             }}
           >
             Inspect
+          </button>
+          <button
+            type="button"
+            disabled={!ready || intro}
+            aria-current={studio === "photo" ? "page" : undefined}
+            onClick={() => openStudio("photo")}
+          >
+            Photography
+          </button>
+          <button
+            type="button"
+            disabled={!ready || intro}
+            aria-current={studio === "builds" ? "page" : undefined}
+            onClick={() => openStudio("builds")}
+          >
+            Builds
           </button>
         </nav>
         <button
@@ -330,6 +438,12 @@ export default function Showroom() {
               <Stage
                 key={attempt}
                 tier={tier}
+                studioCamera={{
+                  fittedLens: studio === "photo" ? setFittedLens : undefined,
+                  access,
+                  photo: studio === "photo" ? photo : null,
+                  restored,
+                }}
                 inspection={
                   examining
                     ? { state: inspection, change, pick, camera }
@@ -345,6 +459,11 @@ export default function Showroom() {
                 failure={failure}
               />
             </div>
+          )}
+          {message && !present && (
+            <p role="status" className="build-notice">
+              {message}
+            </p>
           )}
           {(!ready || intro) && (
             <div className={ready ? "reveal-state" : "load-state"}>
@@ -379,6 +498,37 @@ export default function Showroom() {
             </div>
           )}
         </section>
+        {studio === "builds" && vehicle && history && (
+          <BuildPanel
+            history={history}
+            edit={edit}
+            key={key}
+            vehicle={vehicle}
+            restore={restore}
+            preview={setPreview}
+            make={() =>
+              snapshot(
+                vehicle,
+                history.current,
+                room.id,
+                subject?.view.id ?? "",
+                access.current?.orbit() ?? null,
+              )
+            }
+          />
+        )}
+        {studio === "photo" && vehicle && (
+          <PhotoPanel
+            fittedLens={fittedLens}
+            access={access}
+            vehicle={vehicle}
+            photo={photo}
+            change={setPhoto}
+            reset={() => preset()}
+            view={free ? "" : (subject?.view.id ?? "")}
+            preset={preset}
+          />
+        )}
         {examining && vehicle && history && (
           <InspectionPanel
             vehicle={vehicle}
@@ -421,7 +571,7 @@ export default function Showroom() {
           />
         )}
       </div>
-      {(active || examining) && (
+      {(active || examining || studio) && (
         <button
           className="view-toggle"
           type="button"
@@ -443,6 +593,9 @@ export default function Showroom() {
             value={selected}
             onChange={(e) => {
               setFree(false);
+              setRestored(null);
+              setPhoto(neutral);
+              setPreview(null);
               setCategory("");
               setInspection(initialInspection());
               choose(Number(e.target.value));

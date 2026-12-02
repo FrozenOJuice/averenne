@@ -34,7 +34,7 @@ At full separation the desktop emitted 423,334 triangles and 93 draws at 60.0 FP
 
 With X-ray, airflow and annotations enabled, desktop submitted 418,764 triangles in 92 draws. Compact submitted 168,973 triangles in 92 draws. Both held 60.0 FPS with p95 of 16.8 ms and 16.7 ms respectively. The first transparent-body benchmark submitted 263,772 triangles on compact. Drawing the translucent shell in one pass brought it inside the compact geometry budget. [Technical-view measurements](reviews/inspection/technical_measurements.json)
 
-Inspection state is separate from build history, which provides the handoff for Phase 6 review. The mechanical package, steering travel and airflow are design illustrations. Cockpit lighting, panel backs and mechanical castings retain prototype detail. Physical-phone thermal performance, mobile Safari and screen-reader interaction need hardware review. Phase 6 remains pending acceptance of these results.
+Inspection state is separate from build history, which provides the handoff for Phase 6 review. The mechanical package, steering travel and airflow are design illustrations. Cockpit lighting, panel backs and mechanical castings retain prototype detail. Physical-phone thermal performance, mobile Safari and screen-reader interaction need hardware review. Phase 5 was accepted before work began on the photography and build-management phase.
 
 ## Reproduce
 

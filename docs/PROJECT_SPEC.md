@@ -21,7 +21,7 @@ The visitor moves through one continuous experience with one persistent vehicle.
 ## Constraints and measures of success
 
 - Build the SR1 from scratch in Blender. Use original forms, independently addressable materials and finished mechanical surfaces. Treat aerodynamic diagrams as qualitative design explanations.
-- Ship a static browser application. Use free tools and redistributable assets. Native IndexedDB supplies local storage when builds arrive. The project excludes authentication, checkout, dealerships, pricing, marketing pages and freeform geometry editing.
+- Ship a static browser application. Use free tools and redistributable assets. Native IndexedDB stores named builds locally. The project excludes authentication, checkout, dealerships, pricing, marketing pages and freeform geometry editing.
 - Evaluate the portfolio at three distances. A recognizable silhouette reads in a small frame. Travelling architectural reflections reveal continuous bodywork at orbit distance. Close inspection reveals panel depth, correct pivot placement and mechanical construction.
 - Preserve interaction on touch and keyboard, respect reduced motion and keep the DOM usable during loading, graphics fallback and recovery. Measure the rendering budgets in [architecture](ARCHITECTURE.md) on named hardware.
 

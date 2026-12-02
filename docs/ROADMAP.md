@@ -1,6 +1,6 @@
 # Roadmap and acceptance gates
 
-Phase 4 is accepted. Phase 5 inspection and exploded views are ready for manual review. The prototype is provisionally accepted for application work. Final vehicle surfacing is scheduled for Phase 7. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
+Phase 5 is accepted. Phase 6 photography and build management are ready for manual review. The prototype is provisionally accepted for application work. Final vehicle surfacing is scheduled for Phase 7. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
 
 ## Phase 0 — Project foundation
 
@@ -62,6 +62,8 @@ The [inspection review](INSPECTION_REVIEW.md) records the SR1 and carrier covera
 **Deliver.** Camera framing, focal length, depth of field, exposure and image export. Add IndexedDB saves, duplication, comparison, shareable URLs, undo, redo and reset.  
 **Technical gate.** Round-trip builds through storage and URLs, migrate older schemas, handle malformed links and quota failures, and test history branching. Export a correctly sized image and restore live renderer state after success or failure.  
 **Visual gate.** Compare the photograph to its preview for framing, colour and focus. Compare two builds under matched lighting and camera so differences remain legible on phone and desktop.
+
+**Handoff.** The [photography and builds review](BUILD_REVIEW.md) records the stills, comparison views, compatibility rules and measured result.
 
 ## Phase 7 — Production vehicle refinement
 

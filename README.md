@@ -26,7 +26,7 @@ npx playwright install chromium
 npm run check
 ```
 
-The check runs Biome formatting and linting, Vitest, strict type checking, a production build and Playwright against the resulting `dist/` directory. Playwright uses loopback port 4173. Reviewed desktop and mobile Chromium screenshot references were captured on macOS arm64. See [architecture](docs/ARCHITECTURE.md) for baseline review and other hosts.
+The check runs Biome formatting and linting, Vitest, strict type checking, a production build and Playwright against the resulting `dist/` directory. Playwright uses loopback port 4173 by default. Set TEST_PORT to select a free test port. Reviewed desktop and mobile Chromium screenshot references were captured on macOS arm64. See [architecture](docs/ARCHITECTURE.md) for baseline review and other hosts.
 
 | Command                              | Purpose                                             |
 | ------------------------------------ | --------------------------------------------------- |
@@ -55,3 +55,5 @@ For showroom captures and per-environment performance, serve the same build on p
 For studio screenshots and the configured-vehicle benchmark, serve the production build on port 4183 and run `npm run configuration:review`. Set `QUICK=1` for screenshots alone. Run `npm run assets:previews` against the same preview after adding a fitted component, then rebuild to include its thumbnail.
 
 With the production preview running on port 4183, `npm run inspection:review` records the walkthroughs and screenshots. Set `BENCH=1` to measure exploded orbits or add `BENCH_AREA=technical` for the technical layers. `REVIEW_DIR` and `STUDY_URL` select the output directory and preview URL.
+
+Choose **Photography** to compose and export a high-resolution JPEG. **Builds** saves the configured vehicle, environment and camera on this browser origin. Select two saved builds for a matched-camera comparison, or share the current build by link. [Phase 6 evidence and reproduction](docs/BUILD_REVIEW.md)

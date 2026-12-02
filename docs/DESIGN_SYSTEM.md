@@ -43,3 +43,9 @@ An ivory side panel gives the selected category a serif heading. Material swatch
 ## Inspection
 
 The persistent stage shares its right rail with an inspection index. Four named experience buttons remain reachable while scrolling the panel. Assembly selection exposes its description, fitted parts and visibility controls. The separation percentage is also a native keyboard-operable slider. Pointer and touch gestures distinguish a tap from orbit. In the cockpit, dragging or pressing the arrows changes sightline around a fixed eye position. On phones the rail becomes a collapsible sheet. Reduced-motion playback moves to the requested endpoint.
+
+## Photography and builds
+
+The photo rail keeps the view interactive, with labelled focal length, EV and reflected light above the export controls. The live preview uses deep focus. Shallow focus applies to the exported image. Presentation and the collapsible phone panel provide clear views of the composition.
+
+The build library separates actions on the working configuration from actions on a named record. The selected record has a visible keyline and pressed state. A/B buttons name both builds and the differences list pairs their values under the same component or material. Both candidates share a single shot and room for direct comparison.
