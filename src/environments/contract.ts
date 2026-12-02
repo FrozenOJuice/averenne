@@ -8,6 +8,7 @@ export interface RoomInstance {
 export interface Environment {
   id: string;
   label: string;
+  fixture?: boolean;
   version: number;
   preview: string;
   lighting: {

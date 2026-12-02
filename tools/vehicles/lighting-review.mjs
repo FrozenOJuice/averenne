@@ -1,3 +1,4 @@
+import { selectCategory } from "./select-category.mjs";
 // Run against a built revision. Cameras, fitted materials and export settings match across runs.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
@@ -202,12 +203,12 @@ try {
       }
       await click("Gallery");
       await click("Configure");
-      await p.getByLabel("Configuration category").selectOption("wheels");
+      await selectCategory(p, "wheels");
       await shot(`configure${mobile ? "_mobile" : "_wheel"}`);
       if (!mobile) {
-        await p.getByLabel("Configuration category").selectOption("interior");
+        await selectCategory(p, "interior");
         await shot("configure_seat");
-        await p.getByLabel("Configuration category").selectOption("exterior");
+        await selectCategory(p, "exterior");
         await click("Pearlescent");
         await shot("configure_pearl");
         await click("Reset category");

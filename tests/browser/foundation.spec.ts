@@ -123,6 +123,11 @@ test("fits the full perspective name and touch controls at the narrowest layout"
       true,
     );
   }
+  for (const mode of await page.locator(".mode-link").all()) {
+    expect(
+      await mode.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+    ).toBe(true);
+  }
   for (const button of await page
     .locator(".environments button,.camera-field button")
     .all()) {

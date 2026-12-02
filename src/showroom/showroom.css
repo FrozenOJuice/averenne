@@ -1,156 +1,86 @@
-.salon {
-  --pad: clamp(16px, 3.6vw, 64px);
-  --ink: #eeeee5;
-  --muted: #adb3a8;
-  --edge: #4a5149;
-  background: #151917;
-  color: var(--ink);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  font:
-    15px / 1.4 system-ui,
-    sans-serif;
-}
-.salon-header,
-.salon-console {
-  padding-inline: var(--pad);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.salon-header {
-  min-height: 64px;
-  background: #131714;
-  border-bottom: 1px solid #394039;
-}
-.brand {
-  font: 600 clamp(15px, 1.45vw, 22px) / 1 system-ui;
-  letter-spacing: 0.25em;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.brand i {
-  display: block;
-  transform: skew(-23deg);
-  width: 16px;
-  height: 14px;
-  border-left: 5px solid #dce0cf;
-  border-right: 2px solid #dce0cf;
-}
-.salon nav {
-  display: flex;
-  align-self: stretch;
-  gap: 30px;
-}
-.salon nav span {
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  color: #a3aaa1;
-}
-.salon nav [aria-current] {
-  box-shadow: inset 0 -2px #c5d2b9;
-  color: var(--ink);
-}
 .salon button,
 .salon select {
   min-height: 44px;
   cursor: pointer;
-  font: inherit;
   color: inherit;
 }
 .salon :disabled {
   cursor: default;
 }
-.salon .present {
-  display: inline-flex;
+.salon {
+  --motion: 0.16s;
+  --rail: clamp(170px, 13.7vw, 222px);
+  --forest: #142c24;
+  --ink: #1c3027;
+  --milk: #f6f3e9;
+  --muted: #b8c5ba;
+  --rule: #50665a;
+  --pad: clamp(18px, 2.1vw, 36px);
+  --focus: #d3eaa4;
+  background: var(--forest);
+  color: var(--milk);
+  font:
+    15px / 1.4 system-ui,
+    sans-serif;
+}
+.salon,
+.salon.configuring {
+  height: 100svh;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / var(--rail) minmax(0, 1fr);
+}
+.salon .salon-header {
+  grid-area: 1 / 1 / -1 / 2;
+  padding: 27px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  border-right: 1px solid #283d32;
+}
+.brand {
+  display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 13px;
-  padding-inline: 6px;
+  font-size: clamp(13px, 1.02vw, 17px);
+  font-weight: 630;
+  letter-spacing: 0.16em;
+  margin-inline: 8px;
 }
-.screen-mark {
-  width: 15px;
-  height: 11px;
-  border: 1px solid currentColor;
-  outline: 1px solid currentColor;
-  outline-offset: 2px;
+.brand i {
+  width: 20px;
+  height: 16px;
+  background: #e8debc;
   clip-path: polygon(
-    0 0,
-    38% 0,
-    38% 20%,
-    62% 20%,
-    62% 0,
-    100% 0,
-    100% 35%,
-    85% 35%,
-    85% 65%,
-    100% 65%,
-    100% 100%,
-    62% 100%,
-    62% 80%,
-    38% 80%,
-    38% 100%,
     0 100%,
-    0 65%,
-    15% 65%,
-    15% 35%,
-    0 35%
+    40% 0,
+    57% 0,
+    17% 100%,
+    0 100%,
+    56% 50%,
+    67% 22%,
+    100% 100%,
+    79% 100%,
+    57% 49%
   );
-}
-.salon-scene {
-  position: relative;
-  flex: 1;
-  min-height: 270px;
-}
-.canvas-layer {
-  position: absolute;
-  inset: 0;
-}
-.salon canvas {
-  touch-action: none;
-}
-.salon-console {
-  background: #191d19;
-  border-top: 1px solid #42483f;
-  min-height: 92px;
-  padding-block: 11px;
-  transition: opacity 0.4s;
 }
 .identity {
   position: relative;
-  min-width: 112px;
+  margin: clamp(42px, 7vh, 82px) 8px clamp(22px, 4.5vh, 46px);
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
 }
-.vehicle-label,
-.salon legend {
-  display: block;
-  font:
-    10px / 1.25 ui-monospace,
-    monospace;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #b7beb1;
+.vehicle-label {
+  color: #c5d0bd;
+  font-size: 14px;
 }
 .identity h1 {
-  font: italic 400 clamp(39px, 3.4vw, 56px) / 0.98 var(--font-display);
-  letter-spacing: -0.028em;
+  font: italic 400 clamp(48px, 5.5vw, 90px) / 1 var(--font-display);
+  letter-spacing: -0.035em;
   display: flex;
-  gap: 15px;
   align-items: center;
-  margin-top: 2px;
-}
-.chevron {
-  display: block;
-  width: 7px;
-  height: 7px;
-  transform: translateY(-2px) rotate(45deg);
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  color: #d0d5c8;
-  flex: none;
+  gap: 14px;
 }
 .identity select,
 .perspective-select select {
@@ -159,69 +89,142 @@
   opacity: 0;
   width: 100%;
   height: 100%;
-  color-scheme: dark;
+}
+.chevron {
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) translateY(-2px);
+  flex: none;
+}
+.salon-header nav {
+  display: grid;
+  gap: 4px;
+}
+.salon .mode-link,
+.salon .present {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  text-align: left;
+  min-height: 46px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #e0e5d9;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition:
+    background var(--motion) ease,
+    color var(--motion) ease;
+}
+.salon .mode-link[aria-current] {
+  background: #eceada;
+  color: #193528;
+}
+.salon-header :is(.mode-link, .present):disabled {
+  opacity: 0.5;
+}
+.salon .present {
+  margin-top: auto;
+  border-color: var(--rule);
+}
+.salon .mode-link:hover:not(:disabled):not([aria-current]),
+.salon .present:hover:not(:disabled) {
+  background: #294438;
+}
+.salon-workspace {
+  grid-area: 1 / 2;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+.salon-scene {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.canvas-layer {
+  position: absolute;
+  inset: 0;
+}
+.salon canvas {
+  touch-action: none;
+}
+.salon .salon-console {
+  grid-area: 2 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 12px var(--pad) 15px;
+  background: #19231e;
+  border-top: 1px solid #455248;
 }
 .salon fieldset {
   min-width: 0;
   border: 0;
 }
-.salon legend {
-  margin-bottom: 4px;
+.salon-console legend {
+  color: #c8d0c3;
+  font-size: 13px;
+  font-weight: 525;
+  margin-bottom: 7px;
 }
 .environments,
-.camera-field > div {
+.camera-field > div,
+.perspective-select {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
-.environments button {
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 3px 11px 3px 6px;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  line-height: 1.2;
-}
-.environments button:before {
-  content: "";
-  width: 39px;
-  height: 27px;
-  background-color: #aca393;
-  background-image: var(--room-preview);
-  background-position: center;
-  background-size: cover;
-  border: 1px solid #a7ad9f6b;
-  border-radius: 1px;
-}
-.environments button[aria-pressed="true"] {
-  border-color: #7e8977;
-  background: #2a332c;
-}
+.salon .room-choice,
 .perspective-select,
-.camera-field button {
+.camera-reset {
   display: flex;
   align-items: center;
-  justify-content: center;
   min-height: 44px;
-  border: 1px solid var(--edge);
+  border: 1px solid #657368;
   border-radius: 3px;
+  font-size: 14px;
+}
+.salon .room-choice {
+  padding: 3px 11px 3px 4px;
+  gap: 9px;
+}
+.room-choice:before {
+  content: "";
+  display: block;
+  height: 34px;
+  width: clamp(30px, 3.1vw, 55px);
+  background: var(--room-preview) center / cover;
+}
+.salon .room-choice[aria-pressed="true"] {
+  background: #e6e5d7;
+  color: #192f24;
+  border-color: #e6e5d7;
 }
 .perspective-select {
   position: relative;
-  padding: 6px 12px;
-  gap: 14px;
-  font-size: 13px;
+  gap: 12px;
+  padding: 0 12px;
 }
-.camera-field button {
+.camera-reset {
   width: 44px;
-  font-size: 20px;
+  justify-content: center;
+}
+.salon-console :where(button:not(:disabled):not([aria-pressed="true"])):hover,
+.perspective-select:hover {
+  background: #304437;
 }
 .salon :focus-visible,
 .identity:focus-within,
 .perspective-select:focus-within {
-  outline: 2px solid #c9dcac;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .salon canvas:focus-visible {
@@ -229,179 +232,307 @@
 }
 .load-state,
 .arrival {
-  background: #151b17;
-  color: #dedfd4;
+  background: #14271f;
+  color: var(--milk);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
+  gap: 16px;
   flex-direction: column;
 }
 .load-state {
   position: absolute;
   inset: 0;
 }
-.arrival {
-  min-height: 100svh;
-}
 .marque {
-  font: clamp(40px, 7vw, 96px) / 1 var(--font-display);
-  letter-spacing: -0.04em;
+  font: 400 clamp(40px, 7vw, 96px) / 1 var(--font-display);
 }
 .load-state p[role="status"] {
-  font:
-    11px ui-monospace,
-    monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-size: 15px;
 }
 .load-state button,
 .reveal-state button,
 .exit-presentation {
-  background: #171c18;
-  color: #eee;
+  background: #193326;
+  color: #fbf6e9;
   padding: 8px 16px;
-  border: 1px solid #667263;
+  border: 1px solid #a2af9f;
+  border-radius: 3px;
 }
 .reveal-state {
   position: absolute;
   right: var(--pad);
   bottom: 20px;
 }
-.arriving .salon-console {
-  opacity: 0.5;
+.salon .view-toggle {
+  display: none;
 }
-.presenting {
+.salon.presenting {
   position: fixed;
   inset: 0;
   z-index: 20;
+  display: flex;
+  padding: 0;
 }
-.presenting .salon-header,
-.presenting .salon-console {
+.salon.presenting .salon-header,
+.salon.presenting .salon-console,
+.salon.presenting .view-toggle,
+.salon.presenting .config-panel {
   display: none;
+}
+.salon.presenting .salon-workspace {
+  flex: 1;
 }
 .exit-presentation {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  transition: opacity 0.25s;
+  top: 16px;
+  right: 16px;
+  transition: opacity var(--motion);
 }
 .concealed:not(:focus-visible) {
   opacity: 0;
   pointer-events: none;
 }
-.environments button:not(:disabled):hover,
-.perspective-select:hover,
-.camera-field button:not(:disabled):hover {
-  background-color: #29302a;
-}
-@media (max-width: 900px) {
-  .salon-header,
-  .salon-console {
-    gap: 12px;
+@media (min-width: 1120px) {
+  .salon.configuring:not(.presenting) {
+    grid-template-columns: var(--rail) minmax(0, 1fr) clamp(328px, 27vw, 424px);
   }
-  .environments {
-    gap: 1px;
+  .configuring:not(.presenting) .salon-workspace {
+    display: contents;
   }
-  .environments button {
-    padding-right: 6px;
-    gap: 6px;
+  .configuring .salon-scene {
+    grid-area: 1 / 2;
   }
-  .environments button:before {
-    width: 28px;
+  .config-panel {
+    grid-area: 1 / 3 / -1 / 4;
   }
-}
-@media (max-width: 710px) {
   .salon-header {
-    min-height: 0;
+    overflow-y: auto;
+  }
+  .configuring .environments {
     flex-wrap: wrap;
-    padding-top: 5px;
-    gap: 0;
+  }
+}
+@media (max-width: 1119px) {
+  .salon,
+  .salon.configuring {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+  .salon .salon-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+    padding: 6px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
   }
   .brand {
-    flex: 1;
-  }
-  .present {
-    order: 1;
-  }
-  .salon nav {
-    width: 100%;
-    order: 2;
-    gap: 22px;
-  }
-  .salon nav span {
-    min-height: 33px;
-  }
-  .salon-console {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 12px;
-    padding-block: 11px;
+    margin: 0;
+    font-size: 14px;
   }
   .identity {
-    min-width: 0;
+    margin: 0;
+    padding: 0 0 0 13px;
+    border: 0;
+    border-left: 1px solid var(--rule);
   }
   .identity h1 {
-    font-size: 39px;
-    gap: 11px;
+    font-size: 34px;
+    gap: 8px;
+    min-height: 44px;
   }
-  .salon-console fieldset:first-of-type {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  .vehicle-label {
+    display: none;
   }
-  .environments {
-    gap: 4px;
-    justify-content: space-between;
-  }
-  .environments button {
-    flex: 1;
-    padding: 3px 5px;
+  .salon .present {
+    margin: 0 0 0 auto;
+    min-height: 44px;
+    padding: 7px 9px;
     gap: 6px;
+    font-size: 14px;
+  }
+  .salon .salon-header nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    background: var(--forest);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    padding: 3px 4px calc(3px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--rule);
+  }
+  .salon .mode-link {
+    flex-direction: column;
     justify-content: center;
-    font-size: 12px;
+    gap: 3px;
+    padding: 4px 0;
+    min-height: 53px;
+    font-size: clamp(11px, 3vw, 14px);
+    line-height: 1.14;
   }
-  .environments button:before {
-    width: 26px;
-    height: 22px;
+  .salon .salon-workspace {
+    flex: 1;
   }
-  .camera-field > div {
-    gap: 4px;
+  .configuring .salon-workspace {
+    flex-direction: column;
   }
-  .perspective-select {
-    gap: 10px;
-    padding-inline: 9px;
+  .salon .salon-console {
+    gap: 12px;
+    padding: 10px 14px;
   }
-  .salon legend {
-    margin-bottom: 2px;
+  .configuring .salon-console {
+    display: none;
+  }
+  .configuring.views-open .salon-console {
+    display: flex;
+  }
+  .salon.configuring .view-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    min-height: 44px;
+    font-size: 14px;
+    color: var(--milk);
+    background: #213c30;
+    border: 1px solid var(--rule);
+    padding: 6px 9px;
+    border-radius: 3px;
+    margin-left: auto;
+  }
+  .salon.configuring .present {
+    margin-left: 0;
+  }
+  .salon .view-toggle[aria-expanded="true"] {
+    background: var(--milk);
+    color: var(--forest);
+  }
+  .salon.presenting {
+    padding: 0;
+  }
+  .salon.presenting .view-toggle,
+  .salon.presenting .salon-console {
+    display: none;
   }
 }
-@media (max-width: 359px) {
-  .environments button {
-    padding-inline: 3px;
-    gap: 4px;
+@media (max-width: 660px) {
+  .salon .salon-console,
+  .configuring.views-open .salon-console {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding: 9px 12px;
   }
-  .environments button:before {
-    width: 18px;
+  .salon.presenting .salon-console,
+  .salon.configuring:not(.views-open) .salon-console {
+    display: none;
+  }
+  .salon-console legend {
+    margin-bottom: 4px;
+  }
+  .environments {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .environments:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .salon .room-choice {
+    flex: 1;
+    justify-content: center;
+    gap: 5px;
+    padding: 3px 5px;
+    font-size: 13px;
+  }
+  .room-choice:before {
+    width: 24px;
+    height: 30px;
+  }
+  .salon-console .camera-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .salon-console .camera-field legend {
+    float: left;
+    line-height: 44px;
+    margin: 0;
+  }
+  .perspective-select {
+    font-size: 13px;
+    gap: 8px;
+    padding: 0 7px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .salon * {
-    transition: none;
+  .salon {
+    --motion: 0s;
   }
 }
-
-@media (max-width: 480px) {
-  .environments {
-    flex-wrap: wrap;
+@media (max-width: 510px) {
+  .configuring .present {
+    width: 44px;
+    justify-content: center;
   }
-  .environments button {
-    flex: 1 1 auto;
-    flex-direction: column;
-    gap: 3px;
-    min-height: 44px;
+  .configuring .present span {
+    display: none;
   }
-  .environments button:before {
-    height: 12px;
-    width: 28px;
+}
+@media (max-width: 380px) {
+  .salon .salon-header {
+    gap: 7px;
+    padding-inline: 9px;
+  }
+  .identity {
+    padding-left: 8px;
+  }
+  .identity h1 {
+    font-size: 30px;
+  }
+  .salon.configuring .view-toggle {
+    width: 44px;
+  }
+  .salon.configuring .view-toggle span {
+    display: none;
+  }
+}
+@media (max-height: 520px) and (max-width: 1119px) {
+  .salon.configuring:not(.presenting) {
+    min-height: 400px;
+  }
+  .config-panel.expanded {
+    height: 46svh;
+    min-height: 180px;
+  }
+}
+@media (max-width: 350px) {
+  .salon .salon-header nav {
+    grid-template-columns: 1fr 1fr 0.84fr 1.18fr 0.8fr;
+  }
+}
+@media (min-width: 580px) and (max-width: 1119px) and (max-height: 520px) {
+  .configuring:not(.views-open, .presenting)
+    .salon-workspace:has(.config-panel.expanded) {
+    flex-direction: row;
+  }
+  .configuring:not(.views-open, .presenting) .config-panel.expanded {
+    width: clamp(244px, 40vw, 335px);
+    height: auto;
+    max-height: none;
+    flex: none;
+    border-left: 1px solid var(--line);
+  }
+  .config-panel .category-index,
+  .inspect-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

@@ -19,3 +19,5 @@ All three entries retain their stable IDs and use revision 2 selector images. Th
 The requested cube face sizes are 256 and 128 pixels. The pinned Three.js PMREM implementation clamps both to 256. Compact uses a 1024-pixel shadow map, 256-pixel contact mask, lower display density and the smaller vehicle and landscape assets. The gallery generates a seeded 256-pixel paving texture at preparation. The water channel reuses the pavilion probe. The [lighting review](LIGHTING_REVIEW.md) records the measured cost, replacement checks and remaining approximation.
 
 Cape Road uses the stable ID `high_pass`. Its revision 2 replaces the validation mountain bowl while preserving saved room selections. [Outdoor provider and replacement evidence](ASSET_REPLACEMENT.md)
+
+An optional `fixture: true` registration limits a room to the development and measurement selectors. A restored build can still select that room by stable ID. Cape Road exercises this path.

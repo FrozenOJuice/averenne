@@ -1,3 +1,4 @@
+import { selectCategory } from "./select-category.mjs";
 // Capture the active vehicle's own variants with its authored component cameras.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -34,7 +35,7 @@ try {
       v.id,
     );
     for (const category of v.studio?.categories ?? []) {
-      await page.getByLabel("Configuration category").selectOption(category.id);
+      await selectCategory(page, category.id);
       for (const id of category.variants) {
         const group = v.variants.find((g) => g.id === id);
         for (const option of group.options.filter((o) => o.preview)) {

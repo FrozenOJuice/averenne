@@ -1,6 +1,6 @@
 # Asset replacement review · Phase 7D
 
-The public showroom offers the SR1 and Rill. The development carrier remains available in the neutral study, at `/?fixtures`, in measurement sessions and through its existing share links. Select **Rill → Cape Road** to review the new pair. Both registries use stable IDs independently of display names, array positions and delivery revisions.
+As of Phase 8A, the public showroom features the SR1. Use `/?fixtures` or `/?measure` to select the Rill, carrier and Cape Road. Existing share links can restore a registered development asset on the public route. Select **Rill → Cape Road** in the development showroom to reproduce the validation pair. Both registries use stable IDs independently of display names, array positions and delivery revisions.
 
 ## What was replaced
 
@@ -26,7 +26,7 @@ DEF=/models/rill/1.0.1/definition.json
 "$BLENDER" -t 1 --background --factory-startup --python-exit-code 1 --python tools/blender/build_rill.py
 npm run assets:pack -- "$DEF"
 "$BLENDER" --background --factory-startup --python-exit-code 1 --python tools/blender/check_runtime.py -- "$DEF"
-npm run assets:register -- "$DEF" Rill
+npm run assets:register -- "$DEF" Rill --fixture
 npm run check
 ```
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { StudioPanel } from "../showroom/StudioPanel";
 import type { Configuration, Vehicle } from "../vehicles/contract";
 import {
   areas,
@@ -7,6 +7,7 @@ import {
   actionKey,
   type InspectionControls,
   type Area,
+  type Target,
 } from "./state";
 import "./inspection.css";
 
@@ -31,7 +32,6 @@ export function InspectionPanel({
   viewsOpen: boolean;
   closeViews: () => void;
 }) {
-  const [expanded, expand] = useState(true);
   const { state: s, change, pick } = controls;
   const all = installed(v, config),
     choices = all.filter((t) =>
@@ -48,7 +48,16 @@ export function InspectionPanel({
     selected &&
     (actions.some((a) => a.target === selected.id) ||
       v.motions.some((m) => m.pivot === selected.component));
-  const open = expanded && !viewsOpen;
+  function componentState(target: Target) {
+    const motion = v.motions.find((m) => m.pivot === target.component);
+    const action = actions.find((a) => a.target === target.id);
+    if (s.hidden.includes(target.id)) return "Hidden";
+    if (!motion && !action) return undefined;
+    const active = isOn(v, s, target);
+    if (motion?.operation === "door") return active ? "Open" : "Closed";
+    if (action?.kind === "light") return active ? "On" : "Off";
+    return active ? "Active" : "At rest";
+  }
   function doors(on: boolean) {
     change({
       actions: {
@@ -58,276 +67,265 @@ export function InspectionPanel({
     });
   }
   return (
-    <aside
-      aria-label="Vehicle inspection"
-      className={`config-panel inspect-panel${expanded ? " expanded" : ""}`}
+    <StudioPanel
+      label="Vehicle inspection"
+      title={s.area}
+      className="inspect-panel"
+      viewsOpen={viewsOpen}
+      closeViews={closeViews}
+      footer={
+        <footer className="history-actions">
+          <button type="button" onClick={reset}>
+            Restore inspection
+          </button>
+        </footer>
+      }
     >
-      <div className="panel-head">
-        <div>
-          <p className="studio-caption">Inspection studio</p>
-          <h2>{s.area}</h2>
-        </div>
-        <button
-          className="panel-toggle"
-          type="button"
-          aria-expanded={open}
-          onClick={() => {
-            closeViews();
-            expand(!open);
-          }}
-        >
-          {open ? "Collapse" : "Expand"}
-        </button>
-      </div>
-      <div className="panel-content">
-        <nav aria-label="Inspection experiences" className="inspect-tabs">
-          {areas(v).map((name) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={s.area === name}
-              onClick={() => area(name)}
-            >
-              {name}
-            </button>
-          ))}
-        </nav>
-        {s.area === "Cockpit" && (
-          <fieldset>
-            <legend>Seated perspective</legend>
-            <div className="options-row">
-              {v.guide?.views
-                .filter((p) => p.firstPerson)
-                .map((p) => (
-                  <button
-                    type="button"
-                    key={p.id}
-                    aria-pressed={currentView === p.id}
-                    onClick={() => preset(p.id)}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-            </div>
-            <p className="inspect-note">
-              Drag or use the arrow keys to look around.
-            </p>
-          </fieldset>
-        )}
-        {s.area === "Assemblies" && (
-          <fieldset>
-            <legend>Separation</legend>
-            <label className="separation">
-              <output>{Math.round(100 * s.amount)}%</output>
-              <input
-                aria-label="Assembly separation"
-                type="range"
-                min={0}
-                max={100}
-                value={Math.round(s.amount * 100)}
-                onChange={(e) =>
-                  change({ amount: e.target.valueAsNumber / 100, playing: 0 })
-                }
-              />
-            </label>
-            <div className="options-row">
-              {(
-                [
-                  ["Disassemble", 1],
-                  ["Reassemble", -1],
-                ] as const
-              ).map(([label, dir]) => (
+      <nav aria-label="Inspection experiences" className="inspect-tabs">
+        {areas(v).map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={s.area === name}
+            onClick={() => area(name)}
+          >
+            {name}
+          </button>
+        ))}
+      </nav>
+      {s.area === "Cockpit" && (
+        <fieldset>
+          <legend>Seated perspective</legend>
+          <div className="options-row">
+            {v.guide?.views
+              .filter((p) => p.firstPerson)
+              .map((p) => (
                 <button
                   type="button"
-                  key={dir}
-                  aria-pressed={s.playing === dir}
-                  onClick={() =>
-                    change({ playing: s.playing === dir ? 0 : dir })
-                  }
+                  key={p.id}
+                  aria-pressed={currentView === p.id}
+                  onClick={() => preset(p.id)}
                 >
-                  {s.playing === dir ? "Pause" : label}
+                  {p.label}
                 </button>
               ))}
-            </div>
-          </fieldset>
-        )}
-        {s.area === "Technical" && (
-          <fieldset>
-            <legend>Layers</legend>
-            <div className="options-row">
-              {(
-                [
-                  ["xray", "X-ray bodywork", v.guide?.xray.length],
-                  ["airflow", "Airflow paths", v.guide?.flow.length],
-                  ["annotations", "Annotations", choices.length],
-                ] as const
-              ).map(([key, label, supported]) =>
-                supported ? (
-                  <button
-                    type="button"
-                    key={key}
-                    aria-pressed={s[key]}
-                    onClick={() =>
-                      change({
-                        [key]: !s[key],
-                        selected:
-                          key === "annotations" && !s.selected
-                            ? (choices[0]?.id ?? "")
-                            : s.selected,
-                      })
-                    }
-                  >
-                    {label}
-                  </button>
-                ) : null,
-              )}
-            </div>
-            {s.airflow && (
-              <p className="inspect-note">
-                Illustrative flow paths · no CFD simulation.
-              </p>
-            )}
-          </fieldset>
-        )}
+          </div>
+          <p className="inspect-note">
+            Drag or use the arrow keys to look around.
+          </p>
+        </fieldset>
+      )}
+      {s.area === "Assemblies" && (
         <fieldset>
-          <legend>
-            {s.area === "Assemblies" || s.area === "Technical"
-              ? "Assembly index"
-              : "Components"}
-          </legend>
-          <div className="inspect-index">
-            {choices.map((t) => (
+          <legend>Separation</legend>
+          <label className="separation">
+            <output>{Math.round(100 * s.amount)}%</output>
+            <input
+              aria-label="Assembly separation"
+              type="range"
+              min={0}
+              max={100}
+              value={Math.round(s.amount * 100)}
+              onChange={(e) =>
+                change({ amount: e.target.valueAsNumber / 100, playing: 0 })
+              }
+            />
+          </label>
+          <div className="options-row">
+            {(
+              [
+                ["Disassemble", 1],
+                ["Reassemble", -1],
+              ] as const
+            ).map(([label, dir]) => (
               <button
-                key={t.id}
                 type="button"
-                aria-pressed={t.id === s.selected}
-                onClick={() => pick(t.id)}
+                key={dir}
+                aria-pressed={s.playing === dir}
+                onClick={() => change({ playing: s.playing === dir ? 0 : dir })}
               >
-                {t.label}
-                {s.hidden.includes(t.id) ? " · hidden" : ""}
+                {s.playing === dir ? "Pause" : label}
               </button>
             ))}
           </div>
         </fieldset>
-        {selected &&
-          (s.area === "Assemblies" || s.area === "Technical") &&
-          all.some((t) => t.parent === (selected.parent ?? selected.id)) && (
-            <fieldset>
-              <legend>
-                {all.find((t) => t.id === selected.parent)?.label ??
-                  selected.label}{" "}
-                · Parts
-              </legend>
-              <div className="inspect-index">
-                {all
-                  .filter((t) => t.parent === (selected.parent ?? selected.id))
-                  .map((t) => (
-                    <button
-                      type="button"
-                      key={t.id}
-                      aria-pressed={selected.id === t.id}
-                      onClick={() => pick(t.id)}
-                    >
-                      {t.label}
-                    </button>
-                  ))}
-              </div>
-            </fieldset>
-          )}
-        {selected && (
-          <section className="inspect-detail">
-            <h3>{selected.label}</h3>
-            <p>{selected.note}</p>
-            <div className="options-row">
-              {hasAction && (
+      )}
+      {s.area === "Technical" && (
+        <fieldset>
+          <legend>Layers</legend>
+          <div className="options-row">
+            {(
+              [
+                ["xray", "X-ray bodywork", v.guide?.xray.length],
+                ["airflow", "Airflow paths", v.guide?.flow.length],
+                ["annotations", "Annotations", choices.length],
+              ] as const
+            ).map(([key, label, supported]) =>
+              supported ? (
                 <button
                   type="button"
-                  aria-pressed={isOn(v, s, selected)}
+                  key={key}
+                  aria-pressed={s[key]}
                   onClick={() =>
                     change({
-                      actions: {
-                        ...s.actions,
-                        [actionKey(v, selected)]: !isOn(v, s, selected),
-                      },
+                      [key]: !s[key],
+                      selected:
+                        key === "annotations" && !s.selected
+                          ? (choices[0]?.id ?? "")
+                          : s.selected,
                     })
                   }
                 >
-                  {closures.some((m) => m.pivot === selected.component)
-                    ? isOn(v, s, selected)
-                      ? "Close"
-                      : "Open"
-                    : actions.some(
-                          (a) => a.target === selected.id && a.kind === "light",
-                        )
-                      ? isOn(v, s, selected)
-                        ? "Switch off"
-                        : "Switch on"
-                      : isOn(v, s, selected)
-                        ? "Return to rest"
-                        : "Actuate"}
+                  {label}
                 </button>
-              )}
-              {(s.area === "Assemblies" || s.area === "Technical") && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => change({ frame: s.frame + 1 })}
-                  >
-                    Frame part
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={s.isolated}
-                    onClick={() => {
-                      change({
-                        isolated: !s.isolated,
-                        hidden: s.hidden.filter((id) => id !== selected.id),
-                        frame: s.isolated ? s.frame : s.frame + 1,
-                      });
-                      if (s.isolated)
-                        preset(
-                          (s.area === "Assemblies" && v.guide?.overview) ||
-                            v.cameras[0]?.id ||
-                            "",
-                        );
-                    }}
-                  >
-                    Isolate
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      change({
-                        isolated: false,
-                        hidden: s.hidden.includes(selected.id)
-                          ? s.hidden.filter((id) => id !== selected.id)
-                          : [...s.hidden, selected.id],
-                      })
-                    }
-                  >
-                    {s.hidden.includes(selected.id) ? "Show part" : "Hide part"}
-                  </button>
-                </>
-              )}
-            </div>
-          </section>
-        )}
-        {s.area === "Explore" && closures.length > 1 && (
-          <div className="options-row">
-            <button type="button" onClick={() => doors(true)}>
-              Open all doors
-            </button>
-            <button type="button" onClick={() => doors(false)}>
-              Close all doors
-            </button>
+              ) : null,
+            )}
           </div>
+          {s.airflow && (
+            <p className="inspect-note">
+              Illustrative flow paths · no CFD simulation.
+            </p>
+          )}
+        </fieldset>
+      )}
+      {selected && (
+        <section className="inspect-detail">
+          <h3>{selected.label}</h3>
+          <p>{selected.note}</p>
+          <div className="options-row">
+            {hasAction && (
+              <button
+                type="button"
+                aria-pressed={isOn(v, s, selected)}
+                onClick={() =>
+                  change({
+                    actions: {
+                      ...s.actions,
+                      [actionKey(v, selected)]: !isOn(v, s, selected),
+                    },
+                  })
+                }
+              >
+                {closures.some((m) => m.pivot === selected.component)
+                  ? isOn(v, s, selected)
+                    ? "Close"
+                    : "Open"
+                  : actions.some(
+                        (a) => a.target === selected.id && a.kind === "light",
+                      )
+                    ? isOn(v, s, selected)
+                      ? "Switch off"
+                      : "Switch on"
+                    : isOn(v, s, selected)
+                      ? "Return to rest"
+                      : "Actuate"}
+              </button>
+            )}
+            {(s.area === "Assemblies" || s.area === "Technical") && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => change({ frame: s.frame + 1 })}
+                >
+                  Frame part
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={s.isolated}
+                  onClick={() => {
+                    change({
+                      isolated: !s.isolated,
+                      hidden: s.hidden.filter((id) => id !== selected.id),
+                      frame: s.isolated ? s.frame : s.frame + 1,
+                    });
+                    if (s.isolated)
+                      preset(
+                        (s.area === "Assemblies" && v.guide?.overview) ||
+                          v.cameras[0]?.id ||
+                          "",
+                      );
+                  }}
+                >
+                  Isolate
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    change({
+                      isolated: false,
+                      hidden: s.hidden.includes(selected.id)
+                        ? s.hidden.filter((id) => id !== selected.id)
+                        : [...s.hidden, selected.id],
+                    })
+                  }
+                >
+                  {s.hidden.includes(selected.id) ? "Show part" : "Hide part"}
+                </button>
+              </>
+            )}
+          </div>
+        </section>
+      )}
+      <fieldset>
+        <legend>
+          {s.area === "Assemblies" || s.area === "Technical"
+            ? "Assembly index"
+            : "Components"}
+        </legend>
+        <div className="inspect-index">
+          {choices.map((t) => {
+            const status = componentState(t);
+            return (
+              <button
+                key={t.id}
+                type="button"
+                aria-label={t.label}
+                aria-description={status}
+                aria-pressed={t.id === s.selected}
+                onClick={() => pick(t.id)}
+              >
+                {t.label}
+                {status && <small>{status}</small>}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+      {selected &&
+        (s.area === "Assemblies" || s.area === "Technical") &&
+        all.some((t) => t.parent === (selected.parent ?? selected.id)) && (
+          <fieldset>
+            <legend>
+              {all.find((t) => t.id === selected.parent)?.label ??
+                selected.label}{" "}
+              · Parts
+            </legend>
+            <div className="inspect-index">
+              {all
+                .filter((t) => t.parent === (selected.parent ?? selected.id))
+                .map((t) => (
+                  <button
+                    type="button"
+                    key={t.id}
+                    aria-pressed={selected.id === t.id}
+                    onClick={() => pick(t.id)}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+            </div>
+          </fieldset>
         )}
-      </div>
-      <footer className="history-actions">
-        <button type="button" onClick={reset}>
-          Restore inspection
-        </button>
-      </footer>
-    </aside>
+      {s.area === "Explore" && closures.length > 1 && (
+        <div className="options-row">
+          <button type="button" onClick={() => doors(true)}>
+            Open all doors
+          </button>
+          <button type="button" onClick={() => doors(false)}>
+            Close all doors
+          </button>
+        </div>
+      )}
+    </StudioPanel>
   );
 }

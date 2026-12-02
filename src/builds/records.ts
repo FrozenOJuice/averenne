@@ -89,6 +89,12 @@ const recordSchema = z.object({
   id: z.uuid(),
   name: z.string().trim().min(1).max(64),
   build: snapshotSchema,
+  image: z
+    .string()
+    .max(108000)
+    .regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/)
+    .optional()
+    .catch(undefined),
 });
 export type Saved = z.infer<typeof recordSchema>;
 async function withStore<T>(

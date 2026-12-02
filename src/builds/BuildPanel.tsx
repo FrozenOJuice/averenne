@@ -1,3 +1,4 @@
+import { StudioPanel } from "../showroom/StudioPanel";
 import { HistoryActions } from "../configuration/Panel";
 import type { History, Edit } from "../configuration/history";
 import { useState, useEffect, useMemo, useRef } from "react";
@@ -55,13 +56,19 @@ export function BuildPanel({
   history,
   edit,
   make,
+  thumbnail,
   restore,
   preview,
+  viewsOpen,
+  closeViews,
 }: {
+  viewsOpen: boolean;
+  closeViews: () => void;
   vehicle: Vehicle;
   history: History;
   edit: (action: Edit) => void;
   make: () => Snapshot;
+  thumbnail: () => Promise<Blob> | undefined;
   restore: (s: Snapshot) => void;
   preview: (c: Configuration | null) => void;
 }) {
@@ -75,8 +82,7 @@ export function BuildPanel({
     [renaming, setRenaming] = useState<string | null>(null),
     [notice, announce] = useState(""),
     [link, setLink] = useState(""),
-    [confirm, setConfirm] = useState(false),
-    [expanded, expand] = useState(true);
+    [confirm, setConfirm] = useState(false);
   useEffect(() => {
     async function load() {
       try {
@@ -127,105 +133,143 @@ export function BuildPanel({
       );
     }
   }
+  const [saving, setSaving] = useState(false);
+  const field = useRef<HTMLInputElement>(null);
   const clean = name.trim();
+  async function save() {
+    if (saving || !clean) return;
+    setSaving(true);
+    const id = crypto.randomUUID(),
+      build = make();
+    await store(async () => {
+      let image: string | undefined;
+      try {
+        const blob = await thumbnail();
+        if (blob && blob.size < 80000)
+          image = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result));
+            reader.onerror = () => reject(reader.error);
+            reader.readAsDataURL(blob);
+          });
+      } catch {
+        /* A configuration can also be saved without a photograph. */
+      }
+      const record = { id, name: clean, build };
+      try {
+        await writeRecord({ ...record, image });
+      } catch (error) {
+        if (
+          !image ||
+          !(error instanceof DOMException) ||
+          error.name !== "QuotaExceededError"
+        )
+          throw error;
+        await writeRecord(record);
+      }
+      newRowFocus.current = id;
+      select(id);
+      setName((value) => (value.trim() === clean ? "" : value));
+    }, "Build saved.");
+    setSaving(false);
+  }
+  async function copy(url: string) {
+    try {
+      await navigator.clipboard.writeText(url);
+      announce("Build link copied.");
+    } catch {
+      requestAnimationFrame(() => {
+        field.current?.focus();
+        field.current?.select();
+      });
+      announce("Select and copy the build link.");
+    }
+  }
   async function share() {
     try {
       const url = shareURL(make());
       setLink(url);
-      try {
-        await navigator.clipboard.writeText(url);
-        announce("Build link copied.");
-      } catch {
-        announce("Select and copy the build link.");
-      }
+      await copy(url);
     } catch {
       announce("Could not create the link.");
     }
   }
   const changes = pair ? differences(vehicle, ...pair) : [];
   return (
-    <aside
-      className={`config-panel atelier ${expanded ? "expanded" : ""}`}
-      aria-label="Build library"
+    <StudioPanel
+      label="Build library"
+      title={pair ? "Comparison" : "Build library"}
+      className="atelier"
+      viewsOpen={viewsOpen}
+      closeViews={closeViews}
+      footer={!pair && <HistoryActions history={history} edit={edit} />}
     >
-      <header className="panel-head">
-        <div>
-          <span className="studio-caption">{vehicle.label}</span>
-          <h2>{pair ? "Comparison" : "Build library"}</h2>
-        </div>
-        <button
-          type="button"
-          className="panel-toggle"
-          aria-expanded={expanded}
-          onClick={() => expand(!expanded)}
-        >
-          {expanded ? "Collapse" : "Expand"}
-        </button>
-      </header>
-      <div className="panel-content">
-        {pair && a && b ? (
-          <>
-            <div className="compare-switch">
-              {(
-                [
-                  ["A", a],
-                  ["B", b],
-                ] as const
-              ).map(([id, r]) => (
-                <button
-                  type="button"
-                  key={id}
-                  aria-pressed={side === id}
-                  onClick={() => setSide(id)}
-                >
-                  <small>{id}</small>
-                  {r.name}
-                </button>
-              ))}
-            </div>
-            <label className="atelier-field">
-              Compare with
-              <select
-                value={b.id}
-                onChange={(e) => selectOther(e.target.value)}
+      {pair && a && b ? (
+        <>
+          <div className="compare-switch">
+            {(
+              [
+                ["A", a],
+                ["B", b],
+              ] as const
+            ).map(([id, r]) => (
+              <button
+                type="button"
+                key={id}
+                aria-pressed={side === id}
+                onClick={() => setSide(id)}
               >
-                {candidates.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <h3>Configuration differences</h3>
-            {changes.length === 0 ? (
-              <p>Both builds have the same specification.</p>
-            ) : (
-              <dl className="differences">
-                {changes.map((d) => (
-                  <div key={d.label}>
-                    <dt>{d.label}</dt>
-                    <dd>
-                      <span>
-                        <b>A</b> {d.a}
-                      </span>
-                      <span>
-                        <b>B</b> {d.b}
-                      </span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            <button
-              type="button"
-              className="text-action"
-              onClick={() => setCompare(false)}
-            >
-              Exit comparison
-            </button>
-          </>
-        ) : (
-          <>
+                <small>{id}</small>
+                {r.name}
+              </button>
+            ))}
+          </div>
+          <label className="atelier-field">
+            Compare with
+            <select value={b.id} onChange={(e) => selectOther(e.target.value)}>
+              {candidates.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <h3>Configuration differences</h3>
+          {changes.length === 0 ? (
+            <p>Both builds have the same specification.</p>
+          ) : (
+            <dl className="differences">
+              {changes.map((d) => (
+                <div key={d.label}>
+                  <dt>{d.label}</dt>
+                  <dd>
+                    <span>
+                      <b>A</b> {d.a}
+                    </span>
+                    <span>
+                      <b>B</b> {d.b}
+                    </span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <button
+            type="button"
+            className="text-action"
+            onClick={() => setCompare(false)}
+          >
+            Exit comparison
+          </button>
+        </>
+      ) : (
+        <>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              void save();
+            }}
+          >
             <label className="atelier-field">
               Build name
               <input
@@ -237,181 +281,198 @@ export function BuildPanel({
             </label>
             <div className="library-actions">
               <button
-                type="button"
+                type="submit"
                 className="ink-action"
-                disabled={!clean}
-                onClick={() =>
-                  store(async () => {
-                    const id = crypto.randomUUID();
-                    await writeRecord({ id, name: clean, build: make() });
-                    newRowFocus.current = id;
-                    select(id);
-                    setName((value) => (value === clean ? "" : value));
-                  }, "Build saved.")
-                }
+                disabled={!clean || saving}
               >
-                Save current build
+                {saving ? "Saving…" : "Save current build"}
               </button>
               <button type="button" onClick={share}>
                 Share current build
               </button>
             </div>
-            {link && (
+          </form>
+          {link && (
+            <div className="share-result">
               <label className="atelier-field">
                 Build link
                 <input
+                  ref={field}
                   readOnly
                   value={link}
                   onFocus={(e) => e.target.select()}
                 />
               </label>
-            )}
-            <h3>
-              Saved on this device <span>{mine.length}</span>
-            </h3>
-            {!a ? (
-              <p>Your saved builds for this vehicle will appear here.</p>
-            ) : (
-              <>
-                <div className="shelf">
-                  {mine.map((r) => (
+              <button
+                type="button"
+                className="text-action"
+                onClick={() => copy(link)}
+              >
+                Copy link
+              </button>
+            </div>
+          )}
+          <small role="status">{notice}</small>
+          <h3>
+            Saved on this device <span>{mine.length}</span>
+          </h3>
+          {!a ? (
+            <p>No builds saved for this model.</p>
+          ) : (
+            <>
+              <div className="shelf">
+                {mine.map((r) => (
+                  <button
+                    type="button"
+                    key={r.id}
+                    ref={(node) => {
+                      if (node && newRowFocus.current === r.id) {
+                        newRowFocus.current = "";
+                        node.focus({ preventScroll: true });
+                        node.scrollIntoView({ block: "nearest" });
+                      }
+                    }}
+                    aria-pressed={a.id === r.id}
+                    onClick={() => {
+                      select(r.id);
+                      setConfirm(false);
+                      setRenaming(null);
+                    }}
+                  >
+                    {r.image ? (
+                      <img src={r.image} width="76" height="50" alt="" />
+                    ) : (
+                      <i className="build-palette" aria-hidden="true">
+                        {Object.entries(r.build.materials)
+                          .filter(
+                            ([, m]) =>
+                              typeof m.color === "string" &&
+                              /^#[0-9a-f]{6}$/i.test(m.color),
+                          )
+                          .slice(0, 3)
+                          .map(([slot, m]) => (
+                            <b
+                              key={slot}
+                              style={{ backgroundColor: String(m.color) }}
+                            />
+                          ))}
+                      </i>
+                    )}
+                    {r.name}
+                  </button>
+                ))}
+              </div>
+              <div className="library-actions">
+                <button
+                  type="button"
+                  disabled={
+                    a.build.configurationVersion !==
+                    vehicle.configurationVersion
+                  }
+                  onClick={() => {
+                    restore(a.build);
+                  }}
+                >
+                  Restore build
+                </button>
+                <button
+                  type="button"
+                  disabled={
+                    !b ||
+                    a.build.configurationVersion !==
+                      vehicle.configurationVersion
+                  }
+                  onClick={() => {
+                    announce("");
+                    setSide("A");
+                    setCompare(true);
+                  }}
+                >
+                  Compare builds
+                </button>
+              </div>
+              <div className="library-actions secondary">
+                <button
+                  type="button"
+                  onClick={() =>
+                    store(async () => {
+                      const id = crypto.randomUUID();
+                      await writeRecord({
+                        ...a,
+                        id,
+                        name: `${a.name.slice(0, 59)} copy`,
+                      });
+                      newRowFocus.current = id;
+                      select(id);
+                    }, "Build duplicated.")
+                  }
+                >
+                  Duplicate
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirm(false);
+                    setRenaming(a.name);
+                  }}
+                >
+                  Rename
+                </button>
+                <button type="button" onClick={() => setConfirm(!confirm)}>
+                  Delete
+                </button>
+              </div>
+              {renaming !== null && (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (renaming.trim())
+                      void store(
+                        () => renameRecord(a.id, renaming.trim()),
+                        "Build renamed.",
+                      );
+                  }}
+                >
+                  <label className="atelier-field">
+                    New name
+                    <input
+                      maxLength={64}
+                      value={renaming}
+                      onChange={(e) => setRenaming(e.target.value)}
+                    />
+                  </label>
+                  <div className="library-actions">
                     <button
-                      type="button"
-                      key={r.id}
-                      ref={(node) => {
-                        if (node && newRowFocus.current === r.id) {
-                          newRowFocus.current = "";
-                          node.focus({ preventScroll: true });
-                          node.scrollIntoView({ block: "nearest" });
-                        }
-                      }}
-                      aria-pressed={a.id === r.id}
-                      onClick={() => {
-                        select(r.id);
-                        setConfirm(false);
-                        setRenaming(null);
-                      }}
+                      type="submit"
+                      disabled={!renaming.trim() || renaming.trim() === a.name}
                     >
-                      {r.name}
+                      Apply name
                     </button>
-                  ))}
-                </div>
+                    <button type="button" onClick={() => setRenaming(null)}>
+                      Cancel rename
+                    </button>
+                  </div>
+                </form>
+              )}
+              {confirm && (
                 <div className="library-actions">
                   <button
                     type="button"
-                    disabled={
-                      a.build.configurationVersion !==
-                      vehicle.configurationVersion
-                    }
-                    onClick={() => {
-                      restore(a.build);
-                    }}
-                  >
-                    Restore build
-                  </button>
-                  <button
-                    type="button"
-                    disabled={
-                      !b ||
-                      a.build.configurationVersion !==
-                        vehicle.configurationVersion
-                    }
-                    onClick={() => {
-                      announce("");
-                      setSide("A");
-                      setCompare(true);
-                    }}
-                  >
-                    Compare builds
-                  </button>
-                </div>
-                <div className="library-actions secondary">
-                  <button
-                    type="button"
                     onClick={() =>
-                      store(async () => {
-                        const id = crypto.randomUUID();
-                        await writeRecord({
-                          ...a,
-                          id,
-                          name: `${a.name.slice(0, 59)} copy`,
-                        });
-                        newRowFocus.current = id;
-                        select(id);
-                      }, "Build duplicated.")
+                      store(() => deleteRecord(a.id), "Build deleted.")
                     }
                   >
-                    Duplicate
+                    Delete “{a.name}”
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setConfirm(false);
-                      setRenaming(a.name);
-                    }}
-                  >
-                    Rename
-                  </button>
-                  <button type="button" onClick={() => setConfirm(!confirm)}>
-                    Delete
+                  <button type="button" onClick={() => setConfirm(false)}>
+                    Cancel
                   </button>
                 </div>
-                {renaming !== null && (
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      if (renaming.trim())
-                        void store(
-                          () => renameRecord(a.id, renaming.trim()),
-                          "Build renamed.",
-                        );
-                    }}
-                  >
-                    <label className="atelier-field">
-                      New name
-                      <input
-                        maxLength={64}
-                        value={renaming}
-                        onChange={(e) => setRenaming(e.target.value)}
-                      />
-                    </label>
-                    <div className="library-actions">
-                      <button
-                        type="submit"
-                        disabled={
-                          !renaming.trim() || renaming.trim() === a.name
-                        }
-                      >
-                        Apply name
-                      </button>
-                      <button type="button" onClick={() => setRenaming(null)}>
-                        Cancel rename
-                      </button>
-                    </div>
-                  </form>
-                )}
-                {confirm && (
-                  <div className="library-actions">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        store(() => deleteRecord(a.id), "Build deleted.")
-                      }
-                    >
-                      Delete “{a.name}”
-                    </button>
-                    <button type="button" onClick={() => setConfirm(false)}>
-                      Cancel
-                    </button>
-                  </div>
-                )}
-              </>
-            )}
-          </>
-        )}
-        <small role="status">{notice}</small>
-      </div>
-      {!pair && <HistoryActions history={history} edit={edit} />}
-    </aside>
+              )}
+            </>
+          )}
+        </>
+      )}
+    </StudioPanel>
   );
 }

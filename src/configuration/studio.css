@@ -1,106 +1,140 @@
-.salon-workspace {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-}
-.salon nav button {
-  font-size: 13px;
-  align-self: stretch;
-  color: #c4cabb;
-}
-.salon.configuring {
-  height: 100svh;
-  min-height: 560px;
-}
-.salon .view-toggle {
-  display: none;
-}
 .config-panel {
-  --paper: #e7e5db;
-  --line: #c5c5b8;
-  --dark: #243a30;
-  background: var(--paper);
-  color: #242a24;
-  width: clamp(320px, 26vw, 410px);
-  min-height: 0;
+  --paper: #f3f0e7;
+  --line: #c7cabd;
+  --dark: #224432;
+  --control: #f9f7ef;
+  --stroke: #929c8d;
+  --inset: clamp(18px, 2vw, 32px);
+  --focus: #385f40;
   display: flex;
   flex-direction: column;
-  border-left: 1px solid #696f60;
-  flex-shrink: 0;
+  min-width: 0;
+  min-height: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
   color-scheme: light;
+}
+.config-panel :where(button, summary, input, select) {
+  font: inherit;
+}
+.config-panel button {
+  border-radius: 3px;
+  transition:
+    background var(--motion),
+    color var(--motion);
+}
+.config-panel
+  :where(
+    .options-row,
+    .reset-options,
+    .history-actions,
+    .library-actions,
+    .compare-switch
+  )
+  button,
+.config-panel :where(.text-action, .panel-toggle, .ink-action) {
+  border: 1px solid var(--stroke);
+  background: var(--control);
+  color: var(--ink);
+  padding: 7px 10px;
+  font-size: 14px;
+  font-weight: 515;
 }
 .panel-head,
 .panel-content,
-.history-actions {
-  padding-inline: clamp(18px, 2vw, 32px);
+.history-actions,
+.print-foot {
+  padding-inline: var(--inset);
 }
 .panel-head {
-  padding-block: 23px 16px;
+  padding-block: 22px 18px;
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
-.studio-caption,
-.salon .config-panel legend {
-  font:
-    10px / 1.4 ui-monospace,
-    monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: #4a574a;
+.panel-head h2 {
+  font: 400 clamp(32px, 3.1vw, 48px) / 1.02 var(--font-display);
+  letter-spacing: -0.025em;
 }
-.category-choice {
-  font: 400 clamp(32px, 2.8vw, 45px) / 1.12 var(--font-display);
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
+.panel-toggle {
+  display: none;
+}
+.panel-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  padding-block: 20px 14px;
+  scrollbar-width: thin;
+}
+.config-panel fieldset {
+  min-width: 0;
+  margin: 0 0 18px;
+}
+.config-panel legend {
+  font: 600 14px / 1.4 system-ui;
+  color: #435547;
+  margin-bottom: 7px;
+}
+.config-panel .category-index,
+.inspect-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 20px;
+  background: #e0e3d6;
+  border: 1px solid #c1c8b8;
+  border-radius: 4px;
+}
+.category-index label {
   position: relative;
-  min-height: 44px;
+  cursor: pointer;
 }
-.category-choice select {
+.category-index input,
+.custom-colour input {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0;
+  cursor: pointer;
 }
-.category-choice .chevron {
-  color: var(--dark);
-}
-.panel-content {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  flex: 1;
-  padding-top: 21px;
-  padding-bottom: 12px;
-  scrollbar-width: thin;
-}
-.config-panel .panel-toggle {
-  display: none;
-}
-.config-panel fieldset {
-  margin: 0 0 18px;
-}
-.salon .config-panel legend {
-  margin-bottom: 7px;
+.category-index span,
+.inspect-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 5px 6px;
+  border-radius: 2px;
+  text-align: center;
+  font: 530 14px / 1.2 system-ui;
 }
 .finish-name {
-  font: 400 29px / 1.2 var(--font-display);
+  font: 400 32px / 1.2 var(--font-display);
   margin: 0 0 6px;
 }
 .paint-row,
 .options-row,
-.component-options {
+.component-options,
+.reset-options,
+.history-actions,
+.library-actions,
+.compare-switch,
+.print-foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  align-items: center;
+  gap: 6px;
 }
 .paint-row {
-  gap: 1px;
+  gap: 2px;
 }
-.salon .paint-chip,
+.paint-chip,
 .custom-colour {
   width: 44px;
   height: 44px;
@@ -109,224 +143,168 @@
   position: relative;
   cursor: pointer;
 }
+.paint-chip i,
+.custom-colour span {
+  width: 33px;
+  height: 26px;
+  border-radius: 5px;
+}
 .paint-chip i {
-  display: block;
-  width: 29px;
-  height: 29px;
   background: currentColor;
-  border-radius: 50%;
+  border: 1px solid #15281c55;
   box-shadow:
-    inset 0 1px 2px #ffffff42,
-    inset 0 -2px 4px #0003;
+    inset 0 3px 4px #fff3,
+    inset 0 -3px 4px #0002;
 }
 .paint-chip[aria-pressed="true"] i {
-  outline: 1px solid #263d2e;
+  outline: 2px solid var(--dark);
   outline-offset: 3px;
 }
-.custom-colour input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-  cursor: pointer;
-}
 .custom-colour span {
-  width: 29px;
-  height: 29px;
-  border: 1px dashed #627565;
-  border-radius: 50%;
+  border: 1px dashed #667865;
   display: grid;
   place-items: center;
 }
-.salon .options-row button,
-.salon .component-options button {
-  border: 1px solid #969f92;
-  border-radius: 2px;
-  font-size: 13px;
-  padding: 7px 12px;
-}
-.salon .options-row button[aria-pressed="true"] {
-  background: var(--dark);
-  color: #f6f7ea;
-  border-color: var(--dark);
-}
 .component-options {
-  flex-wrap: nowrap;
+  align-items: stretch;
 }
-.salon .component-options button {
-  padding: 0;
-  overflow: hidden;
-  flex: 1;
+.component-options button {
+  flex: 1 1 76px;
   min-width: 0;
-  background: #eeeee6;
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  background: var(--control);
+  font-size: 14px;
 }
 .component-options img {
   display: block;
   width: 100%;
-  height: 56px;
+  height: 70px;
   object-fit: cover;
 }
 .component-options span {
   display: block;
-  padding: 7px 2px;
+  padding: 9px 4px;
   line-height: 1.2;
 }
-.salon .component-options button[aria-pressed="true"] {
-  border-color: var(--dark);
-  box-shadow: inset 0 -3px var(--dark);
-}
 .advanced {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   border-block: 1px solid var(--line);
 }
 .advanced summary {
-  cursor: pointer;
   min-height: 44px;
   align-content: center;
-  font-size: 13px;
+  cursor: pointer;
   font-weight: 550;
 }
 .parameter {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
 }
 .parameter output {
-  font:
-    12px ui-monospace,
-    monospace;
+  font: 550 14px / 1.4 system-ui;
+  font-variant-numeric: tabular-nums;
+  color: var(--dark);
 }
-.parameter input {
-  grid-column: 1 / -1;
+.parameter input,
+.separation input {
   width: 100%;
   height: 44px;
   accent-color: var(--dark);
+  cursor: pointer;
+}
+.parameter input {
+  grid-column: 1 / -1;
 }
 .material-control + .material-control {
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-}
-.reset-options,
-.history-actions {
-  display: flex;
-  gap: 16px;
-  align-items: center;
+  padding-top: 10px;
 }
 .reset-options {
-  justify-content: space-between;
   border-top: 1px solid var(--line);
   margin-top: 15px;
+  padding-top: 12px;
 }
-.salon .reset-options button {
-  font-size: 12px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.history-actions {
+.config-panel .history-actions,
+.print-foot {
+  flex: none;
+  margin: 0;
+  padding-block: 8px;
   border-top: 1px solid var(--line);
-  background: #dedfd3;
-  justify-content: space-between;
+  background: #e7e8dc;
 }
-.salon .history-actions button {
-  font-size: 17px;
-}
-.history-actions span {
-  font-size: 13px;
+.history-actions button {
+  min-width: 72px;
 }
 .config-panel button:disabled {
-  color: #646d62;
+  opacity: 0.58;
 }
-.config-panel :focus-visible,
-.config-panel label:focus-within {
-  outline: 2px solid #426449;
+.config-panel :where(.options-row, .compare-switch) button[aria-pressed="true"],
+.config-panel .ink-action {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: white;
+}
+.component-options button[aria-pressed="true"] {
+  border-color: var(--dark);
+}
+.component-options button[aria-pressed="true"] span {
+  color: white;
+  background: var(--dark);
+}
+.category-index input:checked + span,
+.inspect-tabs button[aria-pressed="true"] {
+  color: white;
+  background: var(--dark);
+}
+.category-index input:focus-visible + span,
+.custom-colour:focus-within {
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
-.configuring.presenting .config-panel,
-.presenting .view-toggle {
-  display: none;
+.config-panel button:not(:disabled):hover {
+  outline: 1px solid var(--stroke);
+  outline-offset: -2px;
 }
-@media (max-width: 760px) {
-  .salon.configuring {
-    min-height: 510px;
-  }
-  .configuring .salon-workspace {
-    flex-direction: column;
-  }
-  .configuring .salon-scene {
-    min-height: 145px;
-  }
+@media (max-width: 1119px) {
   .config-panel {
-    width: auto;
+    --inset: clamp(14px, 3vw, 24px);
     border-left: 0;
-    border-top: 1px solid #7a8175;
+    border-top: 1px solid var(--line);
   }
   .config-panel.expanded {
     height: 43svh;
-    max-height: 420px;
-    min-height: 173px;
-  }
-  .panel-head {
-    padding-block: 7px;
-  }
-  .category-choice {
-    font-size: 30px;
-  }
-  .config-panel .panel-toggle,
-  .configuring .view-toggle {
-    display: block;
-    font-size: 12px;
-    min-height: 44px;
+    max-height: 480px;
   }
   .panel-content {
     padding-block: 12px;
   }
-  .history-actions {
-    padding-inline: 20px;
+  .panel-head {
+    padding-block: 6px;
   }
-  .config-panel:not(.expanded) .panel-content,
-  .config-panel:not(.expanded) .history-actions {
+  .panel-head h2 {
+    font-size: 30px;
+  }
+  .panel-toggle {
+    display: block;
+    min-width: 78px;
+  }
+  .config-panel .history-actions {
+    padding-block: 4px;
+  }
+  .config-panel:not(.expanded)
+    :is(.panel-content, .history-actions, .print-foot),
+  .views-open .config-panel :is(.panel-content, .history-actions, .print-foot) {
     display: none;
   }
-  .configuring .salon-console {
-    display: none;
-  }
-  .configuring .view-toggle {
-    background: #191d19;
-    text-align: center;
-  }
-  .configuring.views-open .salon-console {
-    display: grid;
-  }
-  .configuring.views-open .config-panel {
+  .views-open .config-panel {
     height: auto;
-    min-height: 0;
-  }
-  .views-open .config-panel .panel-content,
-  .views-open .config-panel .history-actions {
-    display: none;
-  }
-  .configuring.presenting .view-toggle,
-  .configuring.presenting .salon-console {
-    display: none;
   }
 }
-.category-choice .chevron {
-  width: 9px;
-  height: 9px;
-  border-color: #405b45;
-}
-.salon .history-actions button:disabled,
-.salon .reset-options button:disabled {
-  color: #62695e;
-  opacity: 0.72;
-}
-.component-options button[aria-pressed="true"] span {
-  background: var(--dark);
-  color: var(--paper);
-}
-.config-panel fieldset.history-actions {
-  margin: 0;
-  padding-inline: clamp(18px, 2vw, 32px);
-  border-top: 1px solid var(--line);
+@media (min-width: 600px) and (max-width: 1119px) {
+  .config-panel .category-index,
+  .inspect-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

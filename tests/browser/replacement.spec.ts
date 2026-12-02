@@ -59,10 +59,14 @@ test("keeps the public lineup separate and handles retired bindings and incompat
 }) => {
   await page.goto("/");
   const vehicles = page.getByLabel("Vehicle", { exact: true });
-  await expect(vehicles.locator("option")).toHaveText([
-    "Averenne SR1",
-    "Averenne Rill",
-  ]);
+  await expect(vehicles.locator("option")).toHaveText(["Averenne SR1"]);
+  await expect(
+    page.getByRole("button", { name: "Cape Road", exact: true }),
+  ).toHaveCount(0);
+  await page.goto(`/${legacy.hash}`);
+  await expect(
+    page.getByRole("button", { name: "Cape Road", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   const follow = async (changes: Record<string, unknown>) => {
     const hash = Buffer.from(
       JSON.stringify({ ...legacy.record.build, ...changes }),

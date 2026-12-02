@@ -1,3 +1,4 @@
+import { selectCategory } from "./select-category.mjs";
 import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import { sampleOrbit } from "./orbit.mjs";
@@ -51,7 +52,7 @@ try {
     );
     await click("Gallery");
     await click("Configure");
-    await p.getByLabel("Configuration category").selectOption("aero");
+    await selectCategory(p, "aero");
     await click("Circuit");
     await click("Inspect");
     if (!process.env.BENCH) {

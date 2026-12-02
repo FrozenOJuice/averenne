@@ -26,11 +26,11 @@ test("saves, compares, manages and shares vehicle builds", async ({
   await click(p, "Atlantic Blue");
   const blue = (await reading(p))?.colors.finish;
   const cat = p.getByLabel("Configuration category");
-  await cat.selectOption("wheels");
+  await cat.locator('input[value="wheels"]').check();
   await click(p, "Turbine five");
-  await cat.selectOption("interior");
+  await cat.locator('input[value="interior"]').check();
   await click(p, "Club bucket");
-  await cat.selectOption("aero");
+  await cat.locator('input[value="aero"]').check();
   await click(p, "Circuit");
   await click(p, "Builds");
   await name.fill("Atlantic Edition");
@@ -51,6 +51,14 @@ test("saves, compares, manages and shares vehicle builds", async ({
   await expect.poll(async () => (await reading(p))?.colors.finish).toBe(blue);
   await click(p, "Share current build");
   const link = await p.getByLabel("Build link").inputValue();
+  await context.grantPermissions(["clipboard-write", "clipboard-read"]);
+  await click(p, "Copy link");
+  await expect(p.getByText("Build link copied.")).toBeVisible();
+  expect(await p.evaluate(() => navigator.clipboard.readText())).toBe(link);
+  await expect(btn(p, "Atlantic Edition").locator("img")).toHaveJSProperty(
+    "complete",
+    true,
+  );
   await shot(p, "share");
   await click(p, "Duplicate");
   await expect(btn(p, "Atlantic Edition copy")).toHaveAttribute(

@@ -1,0 +1,272 @@
+[
+  {
+    "width": 320,
+    "height": 680,
+    "mode": "Showroom",
+    "stageWidth": 320,
+    "stageHeight": 378,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "height": 680,
+    "mode": "Configure",
+    "stageWidth": 320,
+    "stageHeight": 271,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "height": 680,
+    "mode": "Inspect",
+    "stageWidth": 320,
+    "stageHeight": 271,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "height": 680,
+    "mode": "Photography",
+    "stageWidth": 320,
+    "stageHeight": 271,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 320,
+    "height": 680,
+    "mode": "Builds",
+    "stageWidth": 320,
+    "stageHeight": 271,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 640,
+    "height": 400,
+    "mode": "Showroom",
+    "stageWidth": 640,
+    "stageHeight": 147,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 640,
+    "height": 400,
+    "mode": "Configure",
+    "stageWidth": 384,
+    "stageHeight": 283,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 640,
+    "height": 400,
+    "mode": "Inspect",
+    "stageWidth": 384,
+    "stageHeight": 283,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 640,
+    "height": 400,
+    "mode": "Photography",
+    "stageWidth": 384,
+    "stageHeight": 283,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 640,
+    "height": 400,
+    "mode": "Builds",
+    "stageWidth": 384,
+    "stageHeight": 283,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "mode": "Showroom",
+    "stageWidth": 820,
+    "stageHeight": 973,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "mode": "Configure",
+    "stageWidth": 820,
+    "stageHeight": 583,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "mode": "Inspect",
+    "stageWidth": 820,
+    "stageHeight": 583,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "mode": "Photography",
+    "stageWidth": 820,
+    "stageHeight": 583,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "mode": "Builds",
+    "stageWidth": 820,
+    "stageHeight": 583,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "mode": "Showroom",
+    "stageWidth": 1024,
+    "stageHeight": 561,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "mode": "Configure",
+    "stageWidth": 1024,
+    "stageHeight": 321,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "mode": "Inspect",
+    "stageWidth": 1024,
+    "stageHeight": 321,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "mode": "Photography",
+    "stageWidth": 1024,
+    "stageHeight": 321,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "mode": "Builds",
+    "stageWidth": 1024,
+    "stageHeight": 321,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1120,
+    "height": 780,
+    "mode": "Showroom",
+    "stageWidth": 950,
+    "stageHeight": 683,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1120,
+    "height": 780,
+    "mode": "Configure",
+    "stageWidth": 622,
+    "stageHeight": 606,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1120,
+    "height": 780,
+    "mode": "Inspect",
+    "stageWidth": 622,
+    "stageHeight": 606,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1120,
+    "height": 780,
+    "mode": "Photography",
+    "stageWidth": 622,
+    "stageHeight": 683,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1120,
+    "height": 780,
+    "mode": "Builds",
+    "stageWidth": 622,
+    "stageHeight": 606,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "Showroom",
+    "stageWidth": 1243,
+    "stageHeight": 803,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "Configure",
+    "stageWidth": 854,
+    "stageHeight": 803,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "Inspect",
+    "stageWidth": 854,
+    "stageHeight": 803,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "Photography",
+    "stageWidth": 854,
+    "stageHeight": 803,
+    "clipped": [],
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "Builds",
+    "stageWidth": 854,
+    "stageHeight": 803,
+    "clipped": [],
+    "overflow": false
+  }
+]

@@ -44,6 +44,7 @@ import type { CSSProperties } from "react";
 import { useMedia } from "../useMedia";
 import catalog from "../vehicles/catalog.json";
 import "./showroom.css";
+import { Icon } from "./Icon";
 function visited() {
   try {
     return localStorage.getItem("averenne.arrival") === "seen";
@@ -56,6 +57,9 @@ export default function Showroom() {
   const showFixtures = params.has("fixtures") || params.has("measure");
   const [selected, choose] = useState(catalog[0]?.id),
     entry = catalog.find((row) => row.id === selected) ?? catalog[0];
+  const lineup = catalog.filter(
+    (c) => !c.fixture || showFixtures || c.id === selected,
+  );
   const [free, setFree] = useState(false);
   const orbit = useCallback(() => setFree(true), []);
   const [room, setRoom] = useState(rooms[0]),
@@ -93,6 +97,17 @@ export default function Showroom() {
     [photo, setPhoto] = useState<Photo>(neutral),
     [fittedLens, setFittedLens] = useState(50),
     [restored, setRestored] = useState<OrbitPose | null>(null);
+  const viewToggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!viewsOpen) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      toggleViews(false);
+      viewToggle.current?.focus();
+    }
+    window.addEventListener("keydown", dismiss);
+    return () => window.removeEventListener("keydown", dismiss);
+  }, [viewsOpen]);
   const access = useRef<CameraAccess | null>(null);
   const [message, setMessage] = useState(""),
     [pending, setPending] = useState<{ hash: string; build: Snapshot } | null>(
@@ -227,7 +242,7 @@ export default function Showroom() {
     let handle = 0,
       previous = performance.now();
     const tick = (now: number) => {
-      const dt = Math.min(0.1, (now - previous) / 1000);
+      const dt = Math.max(0, Math.min(0.1, (now - previous) / 1000));
       previous = now;
       setInspection((s) => {
         if (s.playing !== playback) return s;
@@ -239,7 +254,7 @@ export default function Showroom() {
         return {
           ...s,
           amount,
-          playing: amount === 0 || amount === 1 ? 0 : playback,
+          playing: amount === (playback === 1 ? 1 : 0) ? 0 : playback,
         };
       });
       handle = requestAnimationFrame(tick);
@@ -379,23 +394,55 @@ export default function Showroom() {
           <i aria-hidden="true" />
           AVERENNE
         </div>
+        <div className="identity">
+          <span className="vehicle-label">Model</span>
+          <h1 aria-label={entry?.label}>
+            {entry?.displayName}
+            {lineup.length > 1 && <i className="chevron" aria-hidden="true" />}
+          </h1>
+          <select
+            aria-label="Vehicle"
+            disabled={lineup.length < 2}
+            value={selected}
+            onChange={(e) => {
+              setFree(false);
+              setRestored(null);
+              setPhoto(neutral);
+              setPreview(null);
+              setCategory("");
+              setInspection(initialInspection());
+              choose(e.target.value);
+            }}
+          >
+            {lineup.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+        </div>
         <nav aria-label="Application modes">
           <button
+            className="mode-link"
             type="button"
             aria-current={!active && !examining && !studio ? "page" : undefined}
             onClick={() => switchMode(false)}
           >
+            <Icon name="Showroom" />
             Showroom
           </button>
           <button
+            className="mode-link"
             type="button"
             aria-current={active ? "page" : undefined}
             disabled={!ready || intro || !categories?.length}
             onClick={() => switchMode(true)}
           >
+            <Icon name="Configure" />
             Configure
           </button>
           <button
+            className="mode-link"
             type="button"
             aria-current={examining ? "page" : undefined}
             disabled={!ready || intro || !vehicle?.inspection.length}
@@ -409,26 +456,47 @@ export default function Showroom() {
               preset();
             }}
           >
+            <Icon name="Inspect" />
             Inspect
           </button>
           <button
+            className="mode-link"
             type="button"
             disabled={!ready || intro}
             aria-current={studio === "photo" ? "page" : undefined}
             onClick={() => openStudio("photo")}
           >
+            <Icon name="Photography" />
             Photography
           </button>
           <button
+            className="mode-link"
             type="button"
             disabled={!ready || intro}
             aria-current={studio === "builds" ? "page" : undefined}
             onClick={() => openStudio("builds")}
           >
+            <Icon name="Builds" />
             Builds
           </button>
         </nav>
+        {(active || examining || studio) && (
+          <button
+            ref={viewToggle}
+            className="view-toggle"
+            aria-label={viewsOpen ? "Close view controls" : "View controls"}
+            title={viewsOpen ? "Close view controls" : "View controls"}
+            type="button"
+            aria-expanded={viewsOpen}
+            onClick={() => toggleViews(!viewsOpen)}
+          >
+            <Icon name="Controls" />
+            <span>Views</span>
+          </button>
+        )}
         <button
+          aria-label="Present"
+          title="Present"
           ref={presentButton}
           disabled={!ready || intro}
           type="button"
@@ -438,7 +506,7 @@ export default function Showroom() {
             void shell.current?.requestFullscreen?.().catch(() => {});
           }}
         >
-          <i className="screen-mark" aria-hidden="true" /> Present
+          <Icon name="Present" /> <span>Present</span>
         </button>
       </header>
       <div className="salon-workspace">
@@ -513,12 +581,15 @@ export default function Showroom() {
         </section>
         {studio === "builds" && vehicle && history && (
           <BuildPanel
+            viewsOpen={viewsOpen}
+            closeViews={() => toggleViews(false)}
             history={history}
             edit={edit}
             key={key}
             vehicle={vehicle}
             restore={restore}
             preview={setPreview}
+            thumbnail={() => access.current?.still(false, 320)}
             make={() =>
               snapshot(
                 vehicle,
@@ -532,6 +603,8 @@ export default function Showroom() {
         )}
         {studio === "photo" && vehicle && (
           <PhotoPanel
+            viewsOpen={viewsOpen}
+            closeViews={() => toggleViews(false)}
             fittedLens={fittedLens}
             access={access}
             vehicle={vehicle}
@@ -584,105 +657,74 @@ export default function Showroom() {
           />
         )}
       </div>
-      {(active || examining || studio) && (
-        <button
-          className="view-toggle"
-          type="button"
-          aria-expanded={viewsOpen}
-          onClick={() => toggleViews(!viewsOpen)}
-        >
-          {viewsOpen ? "Close view controls" : "View controls"}
-        </button>
-      )}
       <section className="salon-console" aria-label="Showroom controls">
-        <div className="identity">
-          <span className="vehicle-label">Vehicle</span>
-          <h1 aria-label={entry?.label}>
-            {entry?.displayName}
-            <i className="chevron" aria-hidden="true" />
-          </h1>
-          <select
-            aria-label="Vehicle"
-            value={selected}
-            onChange={(e) => {
-              setFree(false);
-              setRestored(null);
-              setPhoto(neutral);
-              setPreview(null);
-              setCategory("");
-              setInspection(initialInspection());
-              choose(e.target.value);
-            }}
-          >
-            {catalog.map(
-              (c) =>
-                (!c.fixture || showFixtures || c.id === selected) && (
-                  <option key={c.id} value={c.id}>
-                    {c.label}
-                  </option>
-                ),
-            )}
-          </select>
-        </div>
         <fieldset disabled={!ready || intro}>
           <legend>Environment</legend>
           <div className="environments">
-            {rooms.map((r) => (
+            {rooms
+              .filter((r) => !r.fixture || showFixtures || r.id === room.id)
+              .map((r) => (
+                <button
+                  type="button"
+                  key={r.id}
+                  className="room-choice"
+                  style={
+                    { "--room-preview": `url("${r.preview}")` } as CSSProperties
+                  }
+                  aria-pressed={r === room}
+                  onClick={() => {
+                    preloadRoom(r, tier);
+                    startTransition(() => setRoom(r));
+                  }}
+                >
+                  {r.label}
+                </button>
+              ))}
+          </div>
+        </fieldset>
+        {studio !== "photo" && (
+          <fieldset disabled={!ready || intro} className="camera-field">
+            <legend>Perspective</legend>
+            <div>
+              <label className="perspective-select">
+                <span aria-hidden="true">
+                  {free ? "Free orbit" : (subject?.view.label ?? "—")}
+                </span>
+                <i className="chevron" aria-hidden="true" />
+                <select
+                  aria-label="Camera perspective"
+                  value={free ? "" : (subject?.view.id ?? "")}
+                  onChange={(e) => preset(e.target.value)}
+                >
+                  {subject?.definition.cameras.map((c) => (
+                    <option value={c.id} key={c.id}>
+                      {c.label}
+                    </option>
+                  ))}
+                  {subject?.view.detail && !free && (
+                    <option value={subject.view.id}>
+                      {subject.view.label}
+                    </option>
+                  )}
+                  {free && (
+                    <option value="" disabled>
+                      Free orbit
+                    </option>
+                  )}
+                </select>
+              </label>
               <button
                 type="button"
-                key={r.id}
-                style={
-                  { "--room-preview": `url("${r.preview}")` } as CSSProperties
-                }
-                aria-pressed={r === room}
-                onClick={() => {
-                  preloadRoom(r, tier);
-                  startTransition(() => setRoom(r));
-                }}
+                className="camera-reset"
+                aria-label="Reset camera"
+                title="Reset camera"
+                onClick={() => preset()}
               >
-                {r.label}
+                <Icon name="Reset" />
               </button>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset disabled={!ready || intro} className="camera-field">
-          <legend>Perspective</legend>
-          <div>
-            <label className="perspective-select">
-              <span aria-hidden="true">
-                {free ? "Free orbit" : (subject?.view.label ?? "—")}
-              </span>
-              <i className="chevron" aria-hidden="true" />
-              <select
-                aria-label="Camera perspective"
-                value={free ? "" : (subject?.view.id ?? "")}
-                onChange={(e) => preset(e.target.value)}
-              >
-                {subject?.definition.cameras.map((c) => (
-                  <option value={c.id} key={c.id}>
-                    {c.label}
-                  </option>
-                ))}
-                {subject?.view.detail && !free && (
-                  <option value={subject.view.id}>{subject.view.label}</option>
-                )}
-                {free && (
-                  <option value="" disabled>
-                    Free orbit
-                  </option>
-                )}
-              </select>
-            </label>
-            <button
-              type="button"
-              aria-label="Reset camera"
-              title="Reset camera"
-              onClick={() => preset()}
-            >
-              ↺
-            </button>
-          </div>
-        </fieldset>
+            </div>
+          </fieldset>
+        )}
       </section>
       {present && (
         <button

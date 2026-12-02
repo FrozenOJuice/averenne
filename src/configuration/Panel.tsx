@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { StudioPanel } from "../showroom/StudioPanel";
+import { useRef } from "react";
 import type { Vehicle, Category, Finish } from "../vehicles/contract";
 import type { Edit, History } from "./history";
 import "./studio.css";
@@ -159,52 +160,33 @@ export function Panel({
   edit,
   focus,
 }: Props) {
-  const [expanded, expand] = useState(true);
-  const open = expanded && !showViews;
   const studio = vehicle.studio;
   if (!studio) return null;
   const { current } = history;
   return (
-    <aside
-      className={`config-panel${expanded ? " expanded" : ""}`}
-      aria-label="Configuration studio"
+    <StudioPanel
+      label="Configuration studio"
+      title="Configuration"
+      collapsedTitle={category.label}
+      viewsOpen={showViews}
+      closeViews={closeViews}
+      footer={<HistoryActions history={history} edit={edit} />}
     >
-      <div className="panel-head">
-        <div>
-          <p className="studio-caption">Configuration category</p>
-          <label className="category-choice">
-            <span>{category.label}</span>
-            <i className="chevron" aria-hidden="true" />
-            <select
-              aria-label="Configuration category"
-              value={category.id}
-              onChange={(e) => {
-                select(e.target.value);
-                expand(true);
-              }}
-            >
-              {studio.categories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
+      <fieldset className="category-index" aria-label="Configuration category">
+        {studio.categories.map((c) => (
+          <label key={c.id}>
+            <input
+              type="radio"
+              name="category"
+              value={c.id}
+              checked={c.id === category.id}
+              onChange={() => select(c.id)}
+            />
+            <span>{c.label}</span>
           </label>
-        </div>
-        <button
-          type="button"
-          className="panel-toggle"
-          aria-expanded={open}
-          aria-controls="config-controls"
-          onClick={() => {
-            closeViews();
-            expand(!open);
-          }}
-        >
-          {open ? "Collapse" : "Expand"}
-        </button>
-      </div>
-      <div id="config-controls" className="panel-content" key={category.id}>
+        ))}
+      </fieldset>
+      <div key={category.id}>
         {category.packages && (
           <fieldset>
             <legend>Package</legend>
@@ -217,7 +199,11 @@ export function Panel({
                     ([id, val]) => current.variants[id] === val,
                   )}
                   onClick={() => {
-                    edit({ type: "package", category: category.id, id: p.id });
+                    edit({
+                      type: "package",
+                      category: category.id,
+                      id: p.id,
+                    });
                     focus(category.view);
                   }}
                 >
@@ -301,8 +287,7 @@ export function Panel({
           </button>
         </div>
       </div>
-      <HistoryActions history={history} edit={edit} />
-    </aside>
+    </StudioPanel>
   );
 }
 

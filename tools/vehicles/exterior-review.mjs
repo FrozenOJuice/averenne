@@ -1,3 +1,4 @@
+import { selectCategory } from "./select-category.mjs";
 // Matched frames use the same production application and swap only the registered definition.
 
 import { mkdir, writeFile } from "node:fs/promises";
@@ -108,11 +109,11 @@ try {
       await shot("showroom_blackbox");
       await click("Gallery");
       await click("Configure");
-      await p.getByLabel("Configuration category").selectOption("wheels");
+      await selectCategory(p, "wheels");
       await shot("configure_wheel");
       await click("Turbine five");
       await shot("configure_turbine");
-      await p.getByLabel("Configuration category").selectOption("aero");
+      await selectCategory(p, "aero");
       await click("Circuit");
       await shot("configure_aero");
       await click("Inspect");

@@ -17,7 +17,7 @@ test("operates the fitted vehicle then restores its exact assembly poses and con
   await click(p, "Configure");
   await click(p, "Atlantic Blue");
   const color = (await read(p))?.colors.finish;
-  await p.getByLabel("Configuration category").selectOption("aero");
+  await p.locator('input[name="category"][value="aero"]').check();
   await click(p, "Circuit");
   await click(p, "Inspect");
   const original = (await read(p))?.centers;

@@ -16,6 +16,7 @@
     "label": "Averenne Rill",
     "definition": "/models/rill/1.0.1/definition.json",
     "displayName": "Rill",
-    "id": "rill"
+    "id": "rill",
+    "fixture": true
   }
 ]

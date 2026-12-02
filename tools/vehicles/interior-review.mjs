@@ -1,3 +1,4 @@
+import { selectCategory } from "./select-category.mjs";
 // Compare two registered revisions using the public controls on the production preview.
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
@@ -51,7 +52,7 @@ try {
         ["wheels", "Turbine five"],
         ["aero", "Circuit"],
       ]) {
-        await p.getByLabel("Configuration category").selectOption(category);
+        await selectCategory(p, category);
         await click(option);
       }
       await click("Showroom");
@@ -84,7 +85,7 @@ try {
     await click("Gallery");
     if (mobile && !process.env.BENCH) {
       await click("Configure");
-      await p.getByLabel("Configuration category").selectOption("interior");
+      await selectCategory(p, "interior");
       await shot("interior_mobile");
       await click("Inspect");
       await click("Cockpit");
@@ -97,7 +98,7 @@ try {
     }
     if (!process.env.BENCH) {
       await click("Configure");
-      await p.getByLabel("Configuration category").selectOption("interior");
+      await selectCategory(p, "interior");
       await shot("interior_configuration");
       await click("Saddle");
       await shot("seat_matched");

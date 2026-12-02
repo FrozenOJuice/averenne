@@ -84,6 +84,7 @@ export const rooms = registerEnvironments(
       compact: { ...base.tiers.compact, images: [compactLandscape] },
     },
     id: "high_pass",
+    fixture: true,
     label: "Cape Road",
     preview: pass,
     lighting: {

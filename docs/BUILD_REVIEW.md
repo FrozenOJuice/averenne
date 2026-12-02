@@ -44,3 +44,7 @@ Export times are individual observations and include JPEG encoding and download 
 Production vehicle surfacing remains a separate Phase 7 review. The desktop and touch-emulated evidence uses Chromium on Apple M1. Physical-phone export memory, sustained mobile thermals, Safari downloads and screen-reader interaction remain to be checked. The prototype materials and cockpit can now be reviewed at the exported still-image resolution.
 
 The [Phase 7C lighting review](LIGHTING_REVIEW.md) records the revised photographic composition and JPEG output. Each room supplies its base exposure and reflection intensity. EV remains relative to the room. Aperture samples preserve registration across the plane through the orbit target, including when the frame is shifted.
+
+## Phase 8A library presentation
+
+New records can include a bounded 320 px JPEG preview of the saved composition. The preview is optional in IndexedDB and omitted from portable snapshots. Records without it display their saved material colours. Copy link retries clipboard access, and the selectable URL supports manual copying. See the [interface review](INTERFACE_REVIEW.md).

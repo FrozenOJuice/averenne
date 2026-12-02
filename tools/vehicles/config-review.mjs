@@ -1,3 +1,4 @@
+import { selectCategory } from "./select-category.mjs";
 // Exercise the public studio and measure its configured vehicle with the Phase 2 orbit.
 import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -31,8 +32,7 @@ try {
     });
     const click = (name) =>
       p.getByRole("button", { name, exact: true }).click();
-    const category = (id) =>
-      p.getByLabel("Configuration category").selectOption(id);
+    const category = (id) => selectCategory(p, id);
     const shot = async (name) => {
       await p.getByLabel("Configuration category").waitFor();
       await p.locator("canvas").waitFor();

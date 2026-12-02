@@ -32,7 +32,7 @@ test("every advertised swatch, finish, component and package updates its rendere
     if (m.type() === "error") errors.push(m.text());
   });
   for (const c of sr1.studio?.categories ?? []) {
-    await page.getByLabel("Configuration category").selectOption(c.id);
+    await page.getByRole("radio", { name: c.label, exact: true }).check();
     for (const id of c.materials) {
       const slot = sr1.materials.find((s) => s.id === id);
       if (!slot) throw Error(id);
@@ -125,7 +125,7 @@ test("groups slider drags and retains each build through rooms, modes and replac
       .toBe("ac3377");
   }
   await click(page, "Configure");
-  await page.getByLabel("Configuration category").selectOption("aero");
+  await page.locator('input[name="category"][value="aero"]').check();
   await click(page, "Circuit");
   await click(page, "Reset category");
   await expect(
@@ -141,7 +141,7 @@ test("groups slider drags and retains each build through rooms, modes and replac
   await expect.poll(async () => (await read(page))?.id).toBe("carrier");
   await views(page, false);
   await expect(
-    page.getByLabel("Configuration category").locator("option"),
+    page.getByLabel("Configuration category").getByRole("radio"),
   ).toHaveCount(1);
   await click(page, "Cargo lid");
   await expect
@@ -168,7 +168,7 @@ test("groups slider drags and retains each build through rooms, modes and replac
 test("manual orbit interrupts a component camera move", async ({ page }) => {
   await open(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.getByLabel("Configuration category").selectOption("wheels");
+  await page.locator('input[name="category"][value="wheels"]').check();
   await page.locator("canvas").press("ArrowLeft");
   const stopped = (await read(page))?.position;
   await page.waitForTimeout(750);
@@ -184,7 +184,7 @@ test("keeps an edited build and its category camera during a responsive resize",
 }, info) => {
   const phone = info.project.name === "mobile";
   await open(page);
-  await page.getByLabel("Configuration category").selectOption("wheels");
+  await page.locator('input[name="category"][value="wheels"]').check();
   await click(page, "Champagne");
   const rims = (await read(page))?.colors.rims;
   await page.setViewportSize(
@@ -195,7 +195,9 @@ test("keeps an edited build and its category camera during a responsive resize",
     await click(page, "Expand");
   }
   await expect.poll(async () => (await read(page))?.tier).toBe("compact");
-  await expect(page.getByLabel("Configuration category")).toHaveValue("wheels");
+  await expect(
+    page.locator('input[name="category"][value="wheels"]'),
+  ).toBeChecked();
   expect((await read(page))?.colors.rims).toBe(rims);
   await views(page, true);
   await expect(page.getByLabel("Camera perspective")).toHaveValue("wheel");
@@ -203,12 +205,9 @@ test("keeps an edited build and its category camera during a responsive resize",
 test("keeps Showroom usable with a replacement definition without studio controls", async ({
   page,
 }) => {
-  await page.route("**/sr1/*/definition.json", async (route) => {
-    const response = await route.fetch();
-    const definition = await response.json();
-    delete definition.studio;
-    await route.fulfill({ response, json: definition });
-  });
+  await page.route("**/sr1/*/definition.json", (route) =>
+    route.fulfill({ json: { ...sr1, studio: undefined } }),
+  );
   await page.goto("/?measure");
   await expect.poll(async () => (await read(page))?.id).toBe("sr1");
   await expect(
@@ -216,4 +215,36 @@ test("keeps Showroom usable with a replacement definition without studio control
   ).toBeDisabled();
   await click(page, "Gallery");
   await expect(page.getByLabel("Reset camera")).toBeEnabled();
+});
+
+test("navigates the touch studio by keyboard and returns focus from its sheets", async ({
+  page,
+}, info) => {
+  const viewport =
+    info.project.name === "desktop"
+      ? { width: 820, height: 1180 }
+      : { width: 390, height: 844 };
+  await page.setViewportSize(viewport);
+  await open(page);
+  const options = page.getByRole("group", { name: "Configuration category" });
+  const current = options.getByRole("radio", { name: "Exterior" });
+  await current.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    options.getByRole("radio", { name: "Wheels & Brakes" }),
+  ).toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(
+    page.getByRole("button", { name: "Expand", exact: true }),
+  ).toBeFocused();
+  await click(page, "View controls");
+  await page.getByLabel("Camera perspective").focus();
+  await page.keyboard.press("Escape");
+  await expect(
+    page.getByRole("button", { name: "View controls", exact: true }),
+  ).toBeFocused();
+  await click(page, "Expand");
+  await expect(options).toBeVisible();
+  const box = await page.locator("canvas").boundingBox();
+  expect(box?.width).toBe(viewport.width);
 });
