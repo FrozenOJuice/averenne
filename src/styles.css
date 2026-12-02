@@ -15,30 +15,7 @@
   background: var(--color-obsidian);
 }
 
-.foundation {
-  --inset: clamp(1.25rem, 5vw, 5.5rem);
-  display: grid;
-  grid-template-rows: auto 1fr;
-  min-height: 100svh;
-  padding: var(--inset);
-  background:
-    linear-gradient(110deg, transparent 50%, #11251d44 50.1%, transparent 86%),
-    radial-gradient(
-      ellipse at 95% 5%,
-      var(--color-racing-green) 0%,
-      transparent 66%
-    ),
-    var(--color-obsidian);
-}
-
-.masthead {
-  align-self: start;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid #e3ddd334;
-}
-
-.wordmark,
-.annotation {
+.wordmark {
   font:
     0.75rem / 1.55 ui-monospace,
     monospace;
@@ -46,36 +23,24 @@
   text-transform: uppercase;
 }
 
-.wordmark span,
-.annotation {
+.wordmark span {
   color: var(--color-titanium);
-}
-
-.annotation {
-  text-align: right;
-}
-
-.model {
-  align-self: end;
-  padding-block: clamp(5rem, 13vh, 10rem) 0;
-  font-family: var(--font-display);
-}
-
-.model h1 {
-  font-size: clamp(7rem, min(34vw, 52vh), 27rem);
-  letter-spacing: -0.055em;
-  line-height: 0.9;
-}
-
-.tagline {
-  margin-top: 1.5rem;
-  font-size: clamp(1.65rem, 3.4vw, 3.5rem);
-  line-height: 1.1;
-  font-style: italic;
 }
 
 @media (max-width: 32rem) {
   .wordmark span {
     display: block;
   }
+}
+.arrival {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 10px;
+  color: #e3ddd3;
+  background: #151b17;
+}
+.arrival .marque {
+  font: clamp(40px, 7vw, 96px) / 1 var(--font-display);
 }

@@ -1,0 +1,377 @@
+.salon {
+  --pad: clamp(18px, 4vw, 76px);
+  background: #161a18;
+  color: #eeeae2;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font:
+    15px / 1.4 system-ui,
+    sans-serif;
+}
+.salon-header,
+.salon-console {
+  padding-inline: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 4vw, 72px);
+}
+.salon-header {
+  height: 72px;
+  background: #141815;
+  border-bottom: 1px solid #50564f;
+  justify-content: space-between;
+}
+.brand {
+  font: 600 clamp(15px, 1.7vw, 24px) / 1 system-ui;
+  letter-spacing: 0.23em;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+.brand i {
+  display: block;
+  transform: skew(-23deg);
+  width: 18px;
+  height: 15px;
+  border-left: 5px solid #d3dbcd;
+  border-right: 2px solid #d3dbcd;
+}
+.salon nav {
+  display: flex;
+  align-self: stretch;
+  gap: 32px;
+}
+.salon nav span {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: #969d96;
+}
+.salon nav [aria-current] {
+  border-bottom: 2px solid #ccd7bf;
+  color: white;
+}
+.salon button,
+.salon select {
+  min-height: 44px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.salon :disabled {
+  cursor: default;
+}
+.present {
+  font-size: 13px;
+}
+.present b {
+  font: 22px / 1 monospace;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.salon-scene {
+  position: relative;
+  flex: 1;
+  min-height: 290px;
+}
+.canvas-layer {
+  position: absolute;
+  inset: 0;
+}
+.salon canvas {
+  touch-action: none;
+}
+.salon-console {
+  background: #191d1a;
+  border-top: 1px solid #475047;
+  min-height: 142px;
+  padding-block: 20px;
+  justify-content: space-between;
+}
+.identity h1 {
+  font: clamp(46px, 5vw, 84px) / 1 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.salon select {
+  color-scheme: dark;
+  background: #191d1a;
+  max-width: 100%;
+  padding-right: 3px;
+}
+.identity select {
+  font-size: 12px;
+  color: #c9cfc5;
+}
+.salon fieldset {
+  min-width: 0;
+  border: 0;
+}
+.salon legend {
+  font:
+    10px / 1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #bbc3b9;
+  margin-bottom: 8px;
+}
+.environments,
+.camera-field > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.environments button,
+.camera-field button,
+.camera-field select {
+  border: 1px solid #515a50;
+  border-radius: 2px;
+  font-size: 13px;
+  padding: 0 13px;
+}
+.camera-field button {
+  font-size: 21px;
+}
+.salon :focus-visible {
+  outline: 2px solid #c6d8ae;
+  outline-offset: 2px;
+}
+.salon canvas:focus-visible {
+  outline-offset: -3px;
+}
+.load-state,
+.arrival {
+  background: #151b17;
+  color: #dedfd4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-direction: column;
+}
+.load-state {
+  position: absolute;
+  inset: 0;
+}
+.arrival {
+  min-height: 100svh;
+}
+.marque {
+  font: clamp(40px, 7vw, 96px) / 1 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.load-state p[role="status"] {
+  font:
+    11px ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.load-state button,
+.reveal-state button,
+.exit-presentation {
+  background: #171c18;
+  color: #eee;
+  padding: 8px 16px;
+  border: 1px solid #667263;
+}
+.reveal-state {
+  position: absolute;
+  right: var(--pad);
+  bottom: 20px;
+}
+.salon-console {
+  transition: opacity 0.4s;
+}
+.arriving .salon-console {
+  opacity: 0.5;
+}
+.presenting {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+.presenting .salon-header,
+.presenting .salon-console {
+  display: none;
+}
+.exit-presentation {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  transition: opacity 0.25s;
+}
+.concealed:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+.identity {
+  display: block;
+  position: relative;
+  min-width: 120px;
+}
+.vehicle-label {
+  display: block;
+  font:
+    10px / 1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #bbc3b9;
+}
+.identity h1 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.identity small {
+  font: 16px system-ui;
+  color: #cdd4c9;
+}
+.identity select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.identity:focus-within {
+  outline: 2px solid #c6d8ae;
+  outline-offset: 3px;
+}
+.environments {
+  gap: 18px;
+}
+.environments button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: 0 3px;
+}
+.environments button::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: #afa99d;
+  border: 1px solid #bdc4ba77;
+}
+.environments button:nth-child(2)::before {
+  background: #e6e4dc;
+}
+.environments button:nth-child(3)::before {
+  background: #262732;
+}
+.environments button[aria-pressed="true"] {
+  background: transparent;
+  color: #f4f4e9;
+  border-bottom-color: #dbe4d1;
+}
+.camera-field select,
+.camera-field button {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #697063;
+  border-radius: 0;
+}
+.camera-field select option {
+  background: #191d1a;
+}
+@media (max-width: 850px) {
+  .identity {
+    display: block;
+  }
+  .salon-header,
+  .salon-console {
+    gap: 16px;
+  }
+  .salon nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 650px) {
+  .salon-header {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    gap: 2px;
+  }
+  .brand {
+    flex: 1;
+  }
+  .present {
+    order: 1;
+  }
+  .salon nav {
+    width: 100%;
+    order: 2;
+    gap: 22px;
+  }
+  .salon nav span {
+    height: 39px;
+  }
+  .salon-console {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 11px;
+    padding-block: 15px;
+  }
+  .identity h1 {
+    font-size: 42px;
+  }
+  .salon-console fieldset:first-of-type {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .environments button {
+    flex: 1;
+  }
+  .salon legend {
+    margin: 0 0 4px;
+  }
+  .camera-field select {
+    max-width: 104px;
+  }
+  .camera-field button {
+    padding: 0;
+    width: 36px;
+  }
+}
+@media (max-width: 365px) {
+  .identity {
+    display: block;
+  }
+  .identity select {
+    display: block;
+  }
+  .salon-console {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .salon * {
+    transition: none;
+  }
+}
+@media (max-width: 650px) {
+  .salon-console {
+    row-gap: 12px;
+  }
+  .environments {
+    gap: 8px;
+  }
+  .identity {
+    min-width: 0;
+  }
+  .identity h1 {
+    gap: 9px;
+  }
+  .vehicle-label {
+    font-size: 9px;
+  }
+}

@@ -1,6 +1,8 @@
 import { sampleOrbit } from "./orbit.mjs";
 const frame = document.querySelector("iframe"),
   out = document.querySelector("output");
+const showroom = new URLSearchParams(location.search).has("showroom");
+frame.src = showroom ? "/?measure" : "/study?measure&plate";
 try {
   const win = frame.contentWindow,
     start = performance.now();
@@ -8,6 +10,13 @@ try {
     if (performance.now() - start > 20000)
       throw new Error(win.document.body.textContent);
     await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  if (showroom) {
+    const view = win.document;
+    view.querySelector(".reveal-state button")?.click();
+    while (view.querySelector(".present")?.disabled)
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    view.querySelector(".present")?.click();
   }
   const cold = win.vehicleReading(),
     width = win.innerWidth,

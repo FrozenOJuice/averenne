@@ -5,17 +5,7 @@ import catalog from "../vehicles/catalog.json";
 import type { Tier } from "../vehicles/contract";
 import "./study.css";
 
-function useMedia(query: string) {
-  const [matches, set] = useState(() => matchMedia(query).matches);
-  useEffect(() => {
-    const media = matchMedia(query);
-    const change = () => set(media.matches);
-    change();
-    media.addEventListener("change", change);
-    return () => media.removeEventListener("change", change);
-  }, [query]);
-  return matches;
-}
+import { useMedia } from "../useMedia";
 const initial = catalog[0]?.definition ?? "";
 const params = new URLSearchParams(window.location.search);
 export default function Study() {

@@ -5,7 +5,8 @@
     "includes": [
       "**",
       "!!**/package-lock.json",
-      "!!docs/reviews/rendering/*.json"
+      "!!docs/reviews/rendering/*.json",
+      "!!docs/reviews/showroom/*.json"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2 },

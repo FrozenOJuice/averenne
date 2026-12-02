@@ -1,0 +1,689 @@
+[
+  {
+    "room": "Architectural",
+    "mobile": false,
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "telemetry": {
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "transfer": 4598200
+    },
+    "initial": {
+      "id": "sr1",
+      "tier": "standard",
+      "frames": 1,
+      "draws": 114,
+      "triangles": 762514,
+      "geometries": 54,
+      "textures": 6,
+      "programs": 13,
+      "geometryBytes": 8241528,
+      "dpr": 1.5,
+      "position": [
+        5.459999999999999,
+        2.1699999999999995,
+        6.6499999999999995
+      ],
+      "assetBytes": 4197752,
+      "downloadMs": 17.5,
+      "decodeMs": 42.70000000298023,
+      "firstFrameMs": 877.2000000029802,
+      "colors": {
+        "finish": "194b37",
+        "rims": "676b6a"
+      },
+      "angles": {
+        "release_left": 0,
+        "release_right": 0
+      },
+      "visible": {
+        "body": true,
+        "aero": true,
+        "cockpit": true,
+        "door_left": true,
+        "door_right": true,
+        "wheel_socket_lf": true,
+        "wheel_socket_rf": true,
+        "wheel_socket_lr": true,
+        "wheel_socket_rr": true,
+        "wheel_lf": true,
+        "wheel_rf": true,
+        "wheel_lr": true,
+        "wheel_rr": true,
+        "wheels": true
+      }
+    },
+    "sample": {
+      "intervals": 1801,
+      "fps": 60.00233212840021,
+      "p50": 16.69999999999891,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000109,
+      "max": 16.80000000000291,
+      "dpr": [
+        1.25,
+        1.5
+      ],
+      "end": {
+        "id": "sr1",
+        "tier": "standard",
+        "frames": 2103,
+        "draws": 60,
+        "triangles": 385178,
+        "geometries": 54,
+        "textures": 6,
+        "programs": 13,
+        "geometryBytes": 8241528,
+        "dpr": 1.5,
+        "position": [
+          7.99878213909231,
+          2.170000000000007,
+          3.1373275159433183
+        ],
+        "assetBytes": 4197752,
+        "downloadMs": 17.5,
+        "decodeMs": 42.70000000298023,
+        "firstFrameMs": 877.2000000029802,
+        "colors": {
+          "finish": "194b37",
+          "rims": "676b6a"
+        },
+        "angles": {
+          "release_left": 0,
+          "release_right": 0
+        },
+        "visible": {
+          "body": true,
+          "aero": true,
+          "cockpit": true,
+          "door_left": true,
+          "door_right": true,
+          "wheel_socket_lf": true,
+          "wheel_socket_rf": true,
+          "wheel_socket_lr": true,
+          "wheel_socket_rr": true,
+          "wheel_lf": true,
+          "wheel_rf": true,
+          "wheel_lr": true,
+          "wheel_rr": true,
+          "wheels": true
+        }
+      }
+    }
+  },
+  {
+    "room": "Gallery",
+    "mobile": false,
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "telemetry": {
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "transfer": 4598200
+    },
+    "initial": {
+      "id": "sr1",
+      "tier": "standard",
+      "frames": 1,
+      "draws": 114,
+      "triangles": 762514,
+      "geometries": 54,
+      "textures": 6,
+      "programs": 13,
+      "geometryBytes": 8241528,
+      "dpr": 1.5,
+      "position": [
+        5.459999999999999,
+        2.1699999999999995,
+        6.6499999999999995
+      ],
+      "assetBytes": 4197752,
+      "downloadMs": 17.5,
+      "decodeMs": 42.70000000298023,
+      "firstFrameMs": 877.2000000029802,
+      "colors": {
+        "finish": "194b37",
+        "rims": "676b6a"
+      },
+      "angles": {
+        "release_left": 0,
+        "release_right": 0
+      },
+      "visible": {
+        "body": true,
+        "aero": true,
+        "cockpit": true,
+        "door_left": true,
+        "door_right": true,
+        "wheel_socket_lf": true,
+        "wheel_socket_rf": true,
+        "wheel_socket_lr": true,
+        "wheel_socket_rr": true,
+        "wheel_lf": true,
+        "wheel_rf": true,
+        "wheel_lr": true,
+        "wheel_rr": true,
+        "wheels": true
+      }
+    },
+    "sample": {
+      "intervals": 1801,
+      "fps": 60.002332128400326,
+      "p50": 16.69999999999709,
+      "p95": 16.70000000001164,
+      "p99": 16.80000000000291,
+      "max": 16.80000000000291,
+      "dpr": [
+        1.25,
+        1.5
+      ],
+      "end": {
+        "id": "sr1",
+        "tier": "standard",
+        "frames": 4211,
+        "draws": 62,
+        "triangles": 388502,
+        "geometries": 58,
+        "textures": 5,
+        "programs": 16,
+        "geometryBytes": 8241528,
+        "dpr": 1.5,
+        "position": [
+          7.999548751474095,
+          2.170000000000006,
+          3.1353534054580345
+        ],
+        "assetBytes": 4197752,
+        "downloadMs": 17.5,
+        "decodeMs": 42.70000000298023,
+        "firstFrameMs": 877.2000000029802,
+        "colors": {
+          "finish": "194b37",
+          "rims": "676b6a"
+        },
+        "angles": {
+          "release_left": 0,
+          "release_right": 0
+        },
+        "visible": {
+          "body": true,
+          "aero": true,
+          "cockpit": true,
+          "door_left": true,
+          "door_right": true,
+          "wheel_socket_lf": true,
+          "wheel_socket_rf": true,
+          "wheel_socket_lr": true,
+          "wheel_socket_rr": true,
+          "wheel_lf": true,
+          "wheel_rf": true,
+          "wheel_lr": true,
+          "wheel_rr": true,
+          "wheels": true
+        }
+      }
+    }
+  },
+  {
+    "room": "Blackbox",
+    "mobile": false,
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "telemetry": {
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "transfer": 4598200
+    },
+    "initial": {
+      "id": "sr1",
+      "tier": "standard",
+      "frames": 1,
+      "draws": 114,
+      "triangles": 762514,
+      "geometries": 54,
+      "textures": 6,
+      "programs": 13,
+      "geometryBytes": 8241528,
+      "dpr": 1.5,
+      "position": [
+        5.459999999999999,
+        2.1699999999999995,
+        6.6499999999999995
+      ],
+      "assetBytes": 4197752,
+      "downloadMs": 17.5,
+      "decodeMs": 42.70000000298023,
+      "firstFrameMs": 877.2000000029802,
+      "colors": {
+        "finish": "194b37",
+        "rims": "676b6a"
+      },
+      "angles": {
+        "release_left": 0,
+        "release_right": 0
+      },
+      "visible": {
+        "body": true,
+        "aero": true,
+        "cockpit": true,
+        "door_left": true,
+        "door_right": true,
+        "wheel_socket_lf": true,
+        "wheel_socket_rf": true,
+        "wheel_socket_lr": true,
+        "wheel_socket_rr": true,
+        "wheel_lf": true,
+        "wheel_rf": true,
+        "wheel_lr": true,
+        "wheel_rr": true,
+        "wheels": true
+      }
+    },
+    "sample": {
+      "intervals": 1799,
+      "fps": 59.969265334831185,
+      "p50": 16.69999999999709,
+      "p95": 16.70000000001164,
+      "p99": 16.80000000000291,
+      "max": 33.30000000000291,
+      "dpr": [
+        1.25,
+        1.5
+      ],
+      "end": {
+        "id": "sr1",
+        "tier": "standard",
+        "frames": 6317,
+        "draws": 60,
+        "triangles": 384734,
+        "geometries": 54,
+        "textures": 5,
+        "programs": 15,
+        "geometryBytes": 8241528,
+        "dpr": 1.5,
+        "position": [
+          8.008938468847024,
+          2.170000000000007,
+          3.1110557609726786
+        ],
+        "assetBytes": 4197752,
+        "downloadMs": 17.5,
+        "decodeMs": 42.70000000298023,
+        "firstFrameMs": 877.2000000029802,
+        "colors": {
+          "finish": "194b37",
+          "rims": "676b6a"
+        },
+        "angles": {
+          "release_left": 0,
+          "release_right": 0
+        },
+        "visible": {
+          "body": true,
+          "aero": true,
+          "cockpit": true,
+          "door_left": true,
+          "door_right": true,
+          "wheel_socket_lf": true,
+          "wheel_socket_rf": true,
+          "wheel_socket_lr": true,
+          "wheel_socket_rr": true,
+          "wheel_lf": true,
+          "wheel_rf": true,
+          "wheel_lr": true,
+          "wheel_rr": true,
+          "wheels": true
+        }
+      }
+    }
+  },
+  {
+    "room": "Architectural",
+    "mobile": true,
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "telemetry": {
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "transfer": 2214224
+    },
+    "initial": {
+      "id": "sr1",
+      "tier": "compact",
+      "frames": 1,
+      "draws": 114,
+      "triangles": 268924,
+      "geometries": 54,
+      "textures": 6,
+      "programs": 13,
+      "geometryBytes": 2880894,
+      "dpr": 1,
+      "position": [
+        5.459999999999999,
+        2.1699999999999995,
+        6.6499999999999995
+      ],
+      "assetBytes": 1813776,
+      "downloadMs": 24.099999994039536,
+      "decodeMs": 15.900000005960464,
+      "firstFrameMs": 607,
+      "colors": {
+        "finish": "194b37",
+        "rims": "676b6a"
+      },
+      "angles": {
+        "release_left": 0,
+        "release_right": 0
+      },
+      "visible": {
+        "body": true,
+        "aero": true,
+        "cockpit": true,
+        "door_left": true,
+        "door_right": true,
+        "wheel_socket_lf": true,
+        "wheel_socket_rf": true,
+        "wheel_socket_lr": true,
+        "wheel_socket_rr": true,
+        "wheel_lf": true,
+        "wheel_rf": true,
+        "wheel_lr": true,
+        "wheel_rr": true,
+        "wheels": true
+      }
+    },
+    "sample": {
+      "intervals": 1801,
+      "fps": 60.00253203355596,
+      "p50": 16.69999999999891,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000109,
+      "max": 16.80000000000291,
+      "dpr": [
+        1
+      ],
+      "end": {
+        "id": "sr1",
+        "tier": "compact",
+        "frames": 2099,
+        "draws": 60,
+        "triangles": 135727,
+        "geometries": 54,
+        "textures": 6,
+        "programs": 13,
+        "geometryBytes": 2880894,
+        "dpr": 1,
+        "position": [
+          7.9601987382360155,
+          2.170000000000007,
+          3.23487691616798
+        ],
+        "assetBytes": 1813776,
+        "downloadMs": 24.099999994039536,
+        "decodeMs": 15.900000005960464,
+        "firstFrameMs": 607,
+        "colors": {
+          "finish": "194b37",
+          "rims": "676b6a"
+        },
+        "angles": {
+          "release_left": 0,
+          "release_right": 0
+        },
+        "visible": {
+          "body": true,
+          "aero": true,
+          "cockpit": true,
+          "door_left": true,
+          "door_right": true,
+          "wheel_socket_lf": true,
+          "wheel_socket_rf": true,
+          "wheel_socket_lr": true,
+          "wheel_socket_rr": true,
+          "wheel_lf": true,
+          "wheel_rf": true,
+          "wheel_lr": true,
+          "wheel_rr": true,
+          "wheels": true
+        }
+      }
+    }
+  },
+  {
+    "room": "Gallery",
+    "mobile": true,
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "telemetry": {
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "transfer": 2214224
+    },
+    "initial": {
+      "id": "sr1",
+      "tier": "compact",
+      "frames": 1,
+      "draws": 114,
+      "triangles": 268924,
+      "geometries": 54,
+      "textures": 6,
+      "programs": 13,
+      "geometryBytes": 2880894,
+      "dpr": 1,
+      "position": [
+        5.459999999999999,
+        2.1699999999999995,
+        6.6499999999999995
+      ],
+      "assetBytes": 1813776,
+      "downloadMs": 24.099999994039536,
+      "decodeMs": 15.900000005960464,
+      "firstFrameMs": 607,
+      "colors": {
+        "finish": "194b37",
+        "rims": "676b6a"
+      },
+      "angles": {
+        "release_left": 0,
+        "release_right": 0
+      },
+      "visible": {
+        "body": true,
+        "aero": true,
+        "cockpit": true,
+        "door_left": true,
+        "door_right": true,
+        "wheel_socket_lf": true,
+        "wheel_socket_rf": true,
+        "wheel_socket_lr": true,
+        "wheel_socket_rr": true,
+        "wheel_lf": true,
+        "wheel_rf": true,
+        "wheel_lr": true,
+        "wheel_rr": true,
+        "wheels": true
+      }
+    },
+    "sample": {
+      "intervals": 1801,
+      "fps": 60.00233212840034,
+      "p50": 16.69999999999709,
+      "p95": 16.70000000001164,
+      "p99": 16.80000000000291,
+      "max": 16.80000000000291,
+      "dpr": [
+        1
+      ],
+      "end": {
+        "id": "sr1",
+        "tier": "compact",
+        "frames": 4206,
+        "draws": 62,
+        "triangles": 139051,
+        "geometries": 58,
+        "textures": 5,
+        "programs": 16,
+        "geometryBytes": 2880894,
+        "dpr": 1,
+        "position": [
+          7.986109230209664,
+          2.170000000000007,
+          3.169754666078331
+        ],
+        "assetBytes": 1813776,
+        "downloadMs": 24.099999994039536,
+        "decodeMs": 15.900000005960464,
+        "firstFrameMs": 607,
+        "colors": {
+          "finish": "194b37",
+          "rims": "676b6a"
+        },
+        "angles": {
+          "release_left": 0,
+          "release_right": 0
+        },
+        "visible": {
+          "body": true,
+          "aero": true,
+          "cockpit": true,
+          "door_left": true,
+          "door_right": true,
+          "wheel_socket_lf": true,
+          "wheel_socket_rf": true,
+          "wheel_socket_lr": true,
+          "wheel_socket_rr": true,
+          "wheel_lf": true,
+          "wheel_rf": true,
+          "wheel_lr": true,
+          "wheel_rr": true,
+          "wheels": true
+        }
+      }
+    }
+  },
+  {
+    "room": "Blackbox",
+    "mobile": true,
+    "browser": "159.0.8154.6",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "telemetry": {
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "transfer": 2214224
+    },
+    "initial": {
+      "id": "sr1",
+      "tier": "compact",
+      "frames": 1,
+      "draws": 114,
+      "triangles": 268924,
+      "geometries": 54,
+      "textures": 6,
+      "programs": 13,
+      "geometryBytes": 2880894,
+      "dpr": 1,
+      "position": [
+        5.459999999999999,
+        2.1699999999999995,
+        6.6499999999999995
+      ],
+      "assetBytes": 1813776,
+      "downloadMs": 24.099999994039536,
+      "decodeMs": 15.900000005960464,
+      "firstFrameMs": 607,
+      "colors": {
+        "finish": "194b37",
+        "rims": "676b6a"
+      },
+      "angles": {
+        "release_left": 0,
+        "release_right": 0
+      },
+      "visible": {
+        "body": true,
+        "aero": true,
+        "cockpit": true,
+        "door_left": true,
+        "door_right": true,
+        "wheel_socket_lf": true,
+        "wheel_socket_rf": true,
+        "wheel_socket_lr": true,
+        "wheel_socket_rr": true,
+        "wheel_lf": true,
+        "wheel_rf": true,
+        "wheel_lr": true,
+        "wheel_rr": true,
+        "wheels": true
+      }
+    },
+    "sample": {
+      "intervals": 1794,
+      "fps": 59.80239209568382,
+      "p50": 16.69999999999709,
+      "p95": 16.79999999998836,
+      "p99": 16.80000000000291,
+      "max": 116.60000000000582,
+      "dpr": [
+        1
+      ],
+      "end": {
+        "id": "sr1",
+        "tier": "compact",
+        "frames": 6307,
+        "draws": 60,
+        "triangles": 135283,
+        "geometries": 54,
+        "textures": 5,
+        "programs": 15,
+        "geometryBytes": 2880894,
+        "dpr": 1,
+        "position": [
+          7.999287060083275,
+          2.170000000000007,
+          3.136027451647025
+        ],
+        "assetBytes": 1813776,
+        "downloadMs": 24.099999994039536,
+        "decodeMs": 15.900000005960464,
+        "firstFrameMs": 607,
+        "colors": {
+          "finish": "194b37",
+          "rims": "676b6a"
+        },
+        "angles": {
+          "release_left": 0,
+          "release_right": 0
+        },
+        "visible": {
+          "body": true,
+          "aero": true,
+          "cockpit": true,
+          "door_left": true,
+          "door_right": true,
+          "wheel_socket_lf": true,
+          "wheel_socket_rf": true,
+          "wheel_socket_lr": true,
+          "wheel_socket_rr": true,
+          "wheel_lf": true,
+          "wheel_rf": true,
+          "wheel_lr": true,
+          "wheel_rr": true,
+          "wheels": true
+        }
+      }
+    }
+  }
+]

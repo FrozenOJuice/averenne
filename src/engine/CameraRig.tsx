@@ -8,13 +8,23 @@ export function CameraRig({
   vehicle,
   preset,
   reduced,
+  showroom,
+  reveal,
+  onArrival,
+  onOrbit,
 }: {
   vehicle: Vehicle;
   preset: View;
   reduced: boolean;
+  showroom: boolean;
+  reveal: boolean;
+  onArrival: (() => void) | undefined;
+  onOrbit: (() => void) | undefined;
 }) {
   const { camera, size, invalidate, gl } = useThree();
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
+  const introTime = useRef(0);
+  const previousPreset = useRef<View | null>(null);
   const last = useRef("");
   const transition = useRef<{
     from: Spherical;
@@ -26,7 +36,19 @@ export function CameraRig({
   useLayoutEffect(() => {
     const orbit = controls.current;
     if (!(camera instanceof PerspectiveCamera) || !orbit) return;
-    const pose = frameVehicle(vehicle, preset, size.width / size.height);
+    const aspect = size.width / size.height;
+    const pose = frameVehicle(
+      vehicle,
+      preset,
+      showroom ? Math.max(1.6, aspect) : aspect,
+    );
+    if (showroom && aspect < 1.6)
+      pose.fov = MathUtils.radToDeg(
+        2 *
+          Math.atan(
+            (Math.tan(MathUtils.degToRad(pose.fov) / 2) * 1.6) / aspect,
+          ),
+      );
     camera.fov = pose.fov;
     const extent = Math.max(...vehicle.dimensions);
     camera.near = extent * 0.012;
@@ -34,13 +56,43 @@ export function CameraRig({
     camera.updateProjectionMatrix();
     orbit.minDistance = extent * 0.4;
     orbit.maxDistance = Math.max(extent * 8, pose.offset.radius * 1.5);
+    if (showroom)
+      orbit.maxDistance = Math.max(pose.offset.radius * 1.12, extent * 2.2);
     const frameKey = [
       vehicle.id,
       vehicle.assetVersion,
       size.width,
       size.height,
     ].join("/");
-    if (reduced || last.current !== frameKey) {
+    if (
+      showroom &&
+      previousPreset.current === preset &&
+      last.current !== frameKey &&
+      !reveal
+    ) {
+      // A presentation or responsive resize changes the lens while keeping the visitor’s orbit.
+      transition.current = null;
+      orbit.update();
+    } else if (reveal && !reduced) {
+      const from = pose.offset.clone();
+      from.theta -= 0.47;
+      from.radius *= 1.1;
+      from.phi -= 0.08;
+      orbit.target.copy(pose.target);
+      camera.position.setFromSpherical(from).add(pose.target);
+      orbit.update();
+      transition.current = {
+        from,
+        to: pose.offset,
+        start: pose.target,
+        target: pose.target,
+        time: 0,
+      };
+      introTime.current = 0;
+      gl.toneMappingExposure = 0.25;
+    } else if (reduced || last.current !== frameKey || introTime.current > 0) {
+      introTime.current = 0;
+      gl.toneMappingExposure = 1;
       transition.current = null;
       orbit.target.copy(pose.target);
       camera.position.setFromSpherical(pose.offset).add(pose.target);
@@ -60,9 +112,21 @@ export function CameraRig({
         time: 0,
       };
     }
+    previousPreset.current = preset;
     last.current = frameKey;
     invalidate();
-  }, [camera, size.width, size.height, preset, vehicle, reduced, invalidate]);
+  }, [
+    camera,
+    size.width,
+    size.height,
+    preset,
+    vehicle,
+    reduced,
+    invalidate,
+    reveal,
+    showroom,
+    gl,
+  ]);
   useLayoutEffect(() => {
     const canvas = gl.domElement;
     canvas.tabIndex = 0;
@@ -85,7 +149,9 @@ export function CameraRig({
         ].includes(e.key)
       )
         return;
+      if (!orbit.enabled) return;
       e.preventDefault();
+      onOrbit?.();
       transition.current = null;
       const pos = new Spherical().setFromVector3(
         camera.position.clone().sub(orbit.target),
@@ -108,13 +174,20 @@ export function CameraRig({
     }
     canvas.addEventListener("keydown", keyboard);
     return () => canvas.removeEventListener("keydown", keyboard);
-  }, [gl, camera, invalidate]);
+  }, [gl, camera, invalidate, onOrbit]);
   useFrame((_, delta) => {
+    if (reveal) {
+      introTime.current += Math.min(delta, 0.1);
+      const u = Math.min(1, introTime.current / 1.75);
+      gl.toneMappingExposure = 0.25 + 0.75 * u * u * (3 - 2 * u);
+      if (u === 1) onArrival?.();
+      else invalidate();
+    }
     const t = transition.current,
       orbit = controls.current;
     if (!t || !orbit) return;
     t.time += Math.min(delta, 0.1);
-    const u = Math.min(1, t.time / 0.55),
+    const u = Math.min(1, t.time / (reveal ? 1.75 : 0.65)),
       ease = u * u * (3 - 2 * u);
     orbit.target.lerpVectors(t.start, t.target, ease);
     camera.position
@@ -133,9 +206,12 @@ export function CameraRig({
       ref={controls}
       domElement={gl.domElement}
       enablePan={false}
-      enableDamping={false}
+      enabled={!reveal}
+      enableDamping={showroom && !reduced}
+      dampingFactor={0.14}
       maxPolarAngle={Math.PI * 0.494}
       onStart={() => {
+        onOrbit?.();
         transition.current = null;
       }}
     />

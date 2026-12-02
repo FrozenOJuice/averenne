@@ -2,11 +2,11 @@
 
 An original mid-engine supercar and real-time 3D frontend portfolio project by Averenne Automotive. **Averenne SR1 · Performance, refined.**
 
-The [Phase 1 Blender prototype](assets/source/sr1/averenne_sr1.blend) is ready for inspection. Orbit the vehicle at frame 1 or scrub to frame 48 to open the doors. Choose **Open rendering study** from the identity page, or open **/study**. Orbit the SR1, change a material, operate a door, or switch to the architectural test fixture.
+The [Phase 1 Blender prototype](assets/source/sr1/averenne_sr1.blend) is ready for inspection. Orbit the vehicle at frame 1 or scrub to frame 48 to open the doors. Open **/** for the showroom. Choose an environment, select a perspective, or use **Present** for an unobstructed view. The vehicle selector also opens the carrier fixture. **/study** retains the neutral material and motion harness.
 
-[![Racing-green Averenne SR1 from the front three-quarter camera](docs/reviews/sr1/front_three_quarter.jpg)](docs/PROTOTYPE_VALIDATION.md)
+[![Racing-green Averenne SR1 from the front three-quarter camera](docs/reviews/showroom/architectural_desktop.jpg)](docs/SHOWROOM_REVIEW.md)
 
-See the [browser screenshots and measurements](docs/RENDERING_VALIDATION.md) and the [asset replacement guide](docs/VEHICLE_CONTRACT.md). See the [prototype validation report](docs/PROTOTYPE_VALIDATION.md) for the render set, measurements, reproducibility checks and visual assessment.
+See the [Showroom review](docs/SHOWROOM_REVIEW.md) for the three environments, responsive screenshots and performance comparison. See the [Phase 2 browser screenshots and measurements](docs/RENDERING_VALIDATION.md) and the [asset replacement guide](docs/VEHICLE_CONTRACT.md). See the [prototype validation report](docs/PROTOTYPE_VALIDATION.md) for the render set, measurements, reproducibility checks and visual assessment.
 
 ## Run locally
 
@@ -37,6 +37,8 @@ The check runs Biome formatting and linting, Vitest, strict type checking, a pro
 | `npm run test:e2e`                   | Rebuild and test the release at both viewport sizes |
 
 Blender 5.1.1 is the separate authoring runtime. Run its [headless preflight](docs/ASSET_PIPELINE.md#check-the-authoring-environment) before starting vehicle work. The native prototype is tracked with Git LFS. Run the [export and reimport procedure](docs/ASSET_PIPELINE.md#browser-export-and-replay) to rebuild the browser models. For the GPU benchmark, run `npm run build`, then `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`, and in a second terminal run `npm run study:review`. The review writes to `assets/generated/rendering-review/`.
+
+For showroom captures and per-environment performance, serve the same build on port 4183 and run `npm run showroom:review`. See the [review procedure](docs/SHOWROOM_REVIEW.md#reproduce) for capture options and the Safari harness.
 
 ## Project documents
 

@@ -18,7 +18,8 @@
     "test:e2e": "npm run build && playwright test",
     "check": "npm run format:check && npm run lint && npm test && npm run test:e2e",
     "assets:pack": "node tools/vehicles/pack.mjs",
-    "study:review": "node tools/vehicles/review.mjs"
+    "study:review": "node tools/vehicles/review.mjs",
+    "showroom:review": "node tools/vehicles/showroom-review.mjs"
   },
   "dependencies": {
     "@fontsource/instrument-serif": "5.3.0",

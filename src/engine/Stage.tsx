@@ -16,6 +16,7 @@ import type { Configuration, Tier, Vehicle, View } from "../vehicles/contract";
 import type { LoadedVehicle } from "./asset";
 import { ContactPatch } from "./ContactPatch";
 import { CameraRig } from "./CameraRig";
+import { ShowroomRoom, type Room } from "./ShowroomRoom";
 import { Studio } from "./Studio";
 
 export interface Subject {
@@ -50,13 +51,28 @@ declare global {
     vehicleReading?: () => Reading;
   }
 }
-type SceneProps = {
+type ShowroomOptions = {
+  room?: Room;
+  reveal?: boolean;
+  onArrival?: () => void;
+  onOrbit?: () => void;
+};
+type SceneProps = ShowroomOptions & {
   subject: Subject;
   tier: Tier;
   reduced: boolean;
   measure: boolean;
 };
-function Car({ subject, tier, reduced, measure }: SceneProps) {
+function Car({
+  subject,
+  tier,
+  reduced,
+  measure,
+  room,
+  reveal,
+  onArrival,
+  onOrbit,
+}: SceneProps) {
   const { asset, definition, configuration, open, view } = subject;
   const { gl, scene, camera, invalidate, setDpr } = useThree();
   const adaptation = useRef({ slow: 0, fast: 0 });
@@ -154,10 +170,27 @@ function Car({ subject, tier, reduced, measure }: SceneProps) {
   }, [asset, gl, scene, camera, measure, definition.id, tier]);
   return (
     <>
-      <Studio vehicle={definition} tier={tier} />
+      {room ? (
+        <ShowroomRoom
+          vehicle={definition}
+          tier={tier}
+          reveal={Boolean(reveal)}
+          room={room}
+        />
+      ) : (
+        <Studio vehicle={definition} tier={tier} />
+      )}
       <ContactPatch vehicle={definition} asset={asset} tier={tier} />
       <primitive object={asset.scene} dispose={null} />
-      <CameraRig vehicle={definition} preset={view} reduced={reduced} />
+      <CameraRig
+        vehicle={definition}
+        preset={view}
+        reduced={reduced}
+        showroom={Boolean(room)}
+        reveal={Boolean(reveal)}
+        onArrival={onArrival}
+        onOrbit={onOrbit}
+      />
     </>
   );
 }
@@ -206,7 +239,8 @@ export function Stage({
   measure,
   reduced,
   failure,
-}: {
+  ...showroom
+}: ShowroomOptions & {
   subject: Subject | null;
   tier: Tier;
   measure: boolean;
@@ -237,6 +271,7 @@ export function Stage({
             key={subject.definition.id + subject.definition.assetVersion}
             subject={subject}
             tier={tier}
+            {...showroom}
             measure={measure}
             reduced={reduced}
           />

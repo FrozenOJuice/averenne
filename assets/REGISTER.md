@@ -8,3 +8,5 @@
 The foundation's background is authored CSS. Record creator, revision, upstream source, redistribution terms, changes and export location for each new asset.
 
 The version 1.0.0 [runtime SR1 and carrier](../public/models/) are project-authored. The carrier is generated from dimensioned primitives solely for architecture tests. Five procedural studio reflectors and a computed contact map supply lighting without third-party imagery. The browser screenshots in [the rendering review](../docs/reviews/rendering/) depict these assets. The locally bundled Meshopt decoder is distributed under its upstream MIT license. Vite emits the bundled dependency notices to `dist/licenses/dependencies.md`.
+
+The three showroom environments, instanced architecture, seeded concrete grain, reflection cards and capture images are original project work. [Procedural room source](../src/engine/ShowroomRoom.tsx) · [Reviewed browser captures](../docs/reviews/showroom/).

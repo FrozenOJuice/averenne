@@ -29,3 +29,9 @@ When controls arrive, share the same focus ring, button states and value readout
 - Review at 320 CSS px, at desktop size and with 200% text zoom. Check clipped content, horizontal overflow, readable labels, touch conflicts and focus visibility. Use both keyboard walkthroughs and screenshot comparisons as controls appear.
 
 The Phase 2 rendering study uses a neutral grey stage, responsive control column and native focusable inputs. At narrow widths the controls follow the vehicle. A canvas keyboard path supports orbit and zoom. The two motion endpoints and all preset views remain available with reduced motion.
+
+## Showroom
+
+The manufacturer wordmark and mode status occupy a dark header. A separate lower rail holds the Instrument Serif vehicle selector, three labelled environment swatches and perspective controls. The middle of the viewport stays clear during exploration. On phones the environment choices span the lower row. Configure and Inspect are inactive text labels. The selected environment has an underline and a pressed state. The canvas supports arrow keys and +/−, pointer orbit, wheel zoom and touch pinch.
+
+The first visit pairs a 1.75-second camera arc with a moving key light and rising exposure. Skip is available during both loading and the reveal. Presentation hides the rails. Pointer movement or touch reveals the exit action, keyboard focus reveals it for keyboard users, and Escape restores the controls.
