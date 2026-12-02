@@ -17,7 +17,9 @@ export async function sampleOrbit(mobile, win = window) {
   // warm-up precede a 30 second orbit, including one full turn every 12 seconds.
   let previous = 0,
     prevFrame = 0,
-    lastX = 100;
+    lastX = 100,
+    peakDraws = 0,
+    peakTriangles = 0;
   const samples = [],
     dprs = new Set();
   send("pointerdown", lastX);
@@ -30,6 +32,8 @@ export async function sampleOrbit(mobile, win = window) {
         if (previous) samples.push(t - previous);
         previous = t;
         dprs.add(reading.dpr);
+        peakDraws = Math.max(peakDraws, reading.draws);
+        peakTriangles = Math.max(peakTriangles, reading.triangles);
       }
       lastX = 100 + (elapsed * canvas.clientHeight) / 12000;
       send("pointermove", lastX);
@@ -46,6 +50,8 @@ export async function sampleOrbit(mobile, win = window) {
   const percentile = (p) => samples[Math.ceil(samples.length * p) - 1];
   return {
     intervals: samples.length,
+    peakDraws,
+    peakTriangles,
     fps: (samples.length * 1000) / samples.reduce((a, b) => a + b),
     p50: percentile(0.5),
     p95: percentile(0.95),

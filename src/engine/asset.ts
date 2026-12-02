@@ -124,6 +124,26 @@ export async function loadVehicle(v: Vehicle, tier: Tier, signal: AbortSignal) {
         return [s.id, matches] as const;
       }),
     );
+    // Thin, alpha-blended laminate uses the vehicle's authored glass binding.
+    // Preserve opaque and transmissive glazing supplied by other definitions.
+    for (const mat of materials) {
+      if (
+        !(mat instanceof MeshStandardMaterial) ||
+        !mat.transparent ||
+        !v.guide?.glazing?.includes(mat.name) ||
+        (mat instanceof MeshPhysicalMaterial && mat.transmission > 0)
+      )
+        continue;
+      mat.depthWrite = false;
+      mat.onBeforeCompile = (shader) => {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          "#include <opaque_fragment>",
+          `float incidence = 1.0 - clamp(abs(dot(normalize(vViewPosition), normal)), 0.0, 1.0);
+           diffuseColor.a *= 0.70 + 0.30 * pow(incidence, 2.0);
+           #include <opaque_fragment>`,
+        );
+      };
+    }
     const patterns = new Map<MeshStandardMaterial, { value: number }>();
     for (const slot of v.materials.filter((s) =>
       s.properties.includes("surface"),
@@ -151,13 +171,20 @@ export async function loadVehicle(v: Vehicle, tier: Tier, signal: AbortSignal) {
             .replace(
               "#include <color_fragment>",
               `#include <color_fragment>
+          float textileRelief = 0.0;
           if(uSurface>0.5){
             vec2 uv=vec2(vGrain.x+vGrain.z*.57,vGrain.y-vGrain.z*.73)*1600.;
             float fade=1.-smoothstep(1.1,4.8,max(fwidth(uv.x),fwidth(uv.y)));
             float weave=sin(uv.x+uv.y*.42)*cos(uv.y-uv.x*.42);
             float grain=sin(uv.x*.57+cos(uv.y))*sin(uv.y*1.3);
-            diffuseColor.rgb*=1.+fade*(uSurface<1.5?.29*weave:(uSurface<2.5?.14:.07)*grain);
+            textileRelief = fade * (uSurface<1.5 ? weave : grain);
+            diffuseColor.rgb*=1.+textileRelief*(uSurface<1.5?.22:(uSurface<2.5?.13:.07));
           }`,
+            )
+            .replace(
+              "#include <roughnessmap_fragment>",
+              `#include <roughnessmap_fragment>
+              roughnessFactor = clamp(roughnessFactor + textileRelief * 0.065, 0.045, 1.0);`,
             );
         };
       }

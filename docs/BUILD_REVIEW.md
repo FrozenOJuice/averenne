@@ -2,6 +2,8 @@
 
 Open **Photography** to compose a still. Open **Builds**, enter a name and choose **Save current build** to keep a configuration on this device. Selecting a saved record makes its restore, compare, duplicate, rename and delete actions available. The library holds separate records for each registered vehicle. Rename has its own field and deletion has a confirmation.
 
+A shared build is applied only while its URL fragment is current. If a visitor follows another link during a vehicle download, the newer link determines the configuration and status message.
+
 | Workflow           | Desktop                                                  | Mobile                                                  |
 | ------------------ | -------------------------------------------------------- | ------------------------------------------------------- |
 | Camera controls    | [Photography](reviews/builds/photography_desktop.jpg)    | [Photography](reviews/builds/photography_mobile.jpg)    |
@@ -40,3 +42,5 @@ Export times are individual observations and include JPEG encoding and download 
 ## Readiness
 
 Production vehicle surfacing remains a separate Phase 7 review. The desktop and touch-emulated evidence uses Chromium on Apple M1. Physical-phone export memory, sustained mobile thermals, Safari downloads and screen-reader interaction remain to be checked. The prototype materials and cockpit can now be reviewed at the exported still-image resolution.
+
+The [Phase 7C lighting review](LIGHTING_REVIEW.md) records the revised photographic composition and JPEG output. Each room supplies its base exposure and reflection intensity. EV remains relative to the room. Aperture samples preserve registration across the plane through the orbit target, including when the frame is shifted.

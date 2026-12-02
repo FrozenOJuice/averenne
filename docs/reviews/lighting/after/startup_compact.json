@@ -1,0 +1,12 @@
+{
+  "total": 3352556,
+  "bytesByExtension": {
+    "document": 792,
+    "js": 398856,
+    "css": 7105,
+    "woff2": 43760,
+    "json": 5403,
+    "webp": 239708,
+    "glb": 2656932
+  }
+}

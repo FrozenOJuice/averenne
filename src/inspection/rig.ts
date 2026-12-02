@@ -1,6 +1,7 @@
 import {
   Box3,
   Group,
+  FrontSide,
   type Material,
   Mesh,
   MeshStandardMaterial,
@@ -110,10 +111,22 @@ export function mountRig(asset: LoadedVehicle, v: Vehicle) {
           }
           if (ghost) {
             copy.forceSinglePass = true;
+            copy.side = FrontSide;
+            // Leave the centre transparent; outline the assembled volume at grazing angles.
+            copy.onBeforeCompile = (shader) => {
+              shader.fragmentShader = shader.fragmentShader.replace(
+                "#include <opaque_fragment>",
+                `float rim = 1.0 - abs(dot(normalize(vViewPosition), normal));
+                 diffuseColor.a *= 0.34 + 1.66 * rim * rim;
+                 #include <opaque_fragment>`,
+              );
+            };
             copy.transparent = true;
             copy.opacity = 0.13;
             copy.depthWrite = false;
-            copy.color.set("#97bdbe");
+            copy.color.set("#9cbbc2");
+            copy.roughness = 0.58;
+            copy.metalness = 0.12;
           }
           if (off) {
             copy.emissiveIntensity = 0;

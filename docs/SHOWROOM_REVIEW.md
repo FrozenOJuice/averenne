@@ -1,5 +1,7 @@
 # Phase 3B showroom review
 
+The [Phase 7C lighting review](LIGHTING_REVIEW.md) documents the current rooms. The images below record the accepted Phase 3B presentation.
+
 The showroom opens in Architectural. The header identifies the active mode, the lower rail selects the vehicle, room and perspective, and presentation gives the entire viewport to the vehicle. The SR1 and the taller, shorter carrier use the same canvas, room builders and bounds-aware framing. Vehicle data supplies the available cameras. Configure and Inspect remain reserved for later phases.
 
 ## Visual evidence

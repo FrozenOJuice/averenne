@@ -93,15 +93,21 @@ export default function Showroom() {
     [restored, setRestored] = useState<OrbitPose | null>(null);
   const access = useRef<CameraAccess | null>(null);
   const [message, setMessage] = useState(""),
-    [pending, setPending] = useState<Snapshot | null>(null);
+    [pending, setPending] = useState<{ hash: string; build: Snapshot } | null>(
+      null,
+    );
   useEffect(() => {
     function follow() {
       try {
-        const shared = readLink(location.hash);
-        setPending(shared);
-        if (!shared) return;
+        const hash = location.hash;
+        const shared = readLink(hash);
+        if (!shared) {
+          setPending(null);
+          return;
+        }
         const index = catalog.findIndex((v) => v.id === shared.vehicleId);
         if (index < 0) throw Error("The shared vehicle is unavailable.");
+        setPending({ hash, build: shared });
         choose(index);
         finish();
       } catch (e) {
@@ -141,8 +147,13 @@ export default function Showroom() {
   }
   const acceptLink = useEffectEvent(restore);
   useEffect(() => {
-    if (pending && vehicle?.id === pending.vehicleId) {
-      acceptLink(pending);
+    // A replacement vehicle can finish loading after the visitor follows another link.
+    if (
+      pending &&
+      pending.hash === location.hash &&
+      vehicle?.id === pending.build.vehicleId
+    ) {
+      acceptLink(pending.build);
       setPending(null);
     }
   }, [pending, vehicle]);

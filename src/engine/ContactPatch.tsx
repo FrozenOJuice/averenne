@@ -53,8 +53,8 @@ export function ContactPatch({
          uniform float floor;
          uniform float falloff;
          void main() {
-           float contact = exp(-max(0.0, height - floor) / falloff);
-           gl_FragColor = vec4(vec3(contact), 1.0);
+           float clearance = max(0.0, height - floor) / falloff;
+           gl_FragColor = vec4(exp(-clearance), exp(-clearance * 6.0), 0.0, 1.0);
          }`,
     });
     asset.applyVariants(variants);
@@ -112,10 +112,11 @@ export function ContactPatch({
           uniform float bias;
           varying vec2 coord;
           void main() {
-            float contact = 0.35 * textureLod(contactMap, coord, 2.5 + bias).r
-                          + 0.36 * textureLod(contactMap, coord, 4.0 + bias).r
-                          + 0.29 * textureLod(contactMap, coord, 5.4 + bias).r;
-            gl_FragColor = vec4(0.012, 0.016, 0.018, min(0.88, contact * 0.96));
+            float tyre = textureLod(contactMap, coord, 1.25 + bias).g;
+            float middle = textureLod(contactMap, coord, 3.8 + bias).r;
+            float wide = textureLod(contactMap, coord, 5.45 + bias).r;
+            float contact = 1.0 - (1.0-0.81*tyre)*(1.0-0.64*middle)*(1.0-0.52*wide);
+            gl_FragColor = vec4(0.009, 0.012, 0.016, contact);
           }`}
       />
     </mesh>

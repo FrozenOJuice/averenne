@@ -39,7 +39,8 @@ export async function capture(
     samples = shallow ? 12 : 1;
   const right = new Vector3(1, 0, 0).applyQuaternion(cam.quaternion),
     up = new Vector3(0, 1, 0).applyQuaternion(cam.quaternion);
-  const radius = cam.position.distanceTo(focus) * 0.008;
+  const focusDepth = Math.max(cam.near, -cam.worldToLocal(focus.clone()).z);
+  const radius = focusDepth * 0.008;
   try {
     gl.setDrawingBufferSize(w, h, 1);
     for (let i = 0; i < samples; i++) {
@@ -50,7 +51,13 @@ export async function capture(
           .copy(cam.position)
           .addScaledVector(right, r * Math.cos(a))
           .addScaledVector(up, r * Math.sin(a));
-        lens.lookAt(focus);
+        // Parallel lens samples meet at the focus plane. Toe-in would shear a
+        // focused door or wheel sideways at the edges of a wide photograph.
+        lens.projectionMatrix.copy(cam.projectionMatrix);
+        const projection = lens.projectionMatrix.elements;
+        projection[8] -= (projection[0] * r * Math.cos(a)) / focusDepth;
+        projection[9] -= (projection[5] * r * Math.sin(a)) / focusDepth;
+        lens.projectionMatrixInverse.copy(lens.projectionMatrix).invert();
       }
       gl.render(scene, lens);
       ctx.globalAlpha = 1 / (i + 1);

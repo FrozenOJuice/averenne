@@ -2,6 +2,8 @@
 
 An original mid-engine supercar and real-time 3D frontend portfolio project by Averenne Automotive. **Averenne SR1 · Performance, refined.**
 
+The [environment and lighting review](docs/LIGHTING_REVIEW.md) includes front and rear comparisons in all three rooms, technical closeups and the downloadable reference photograph.
+
 Open the [complete SR1 1.4.0 master](assets/source/sr1/1.4.0/averenne_sr1.blend) in Blender. The [interior and mechanical review](docs/INTERIOR_REVIEW.md) pairs the two cockpit and assembly revisions, including browser closeups and neutral-light Blender studies. The [exterior review](docs/EXTERIOR_REVIEW.md) records the preceding body refinement. Orbit the vehicle at frame 1 or scrub to frame 48 to open the doors. Open **/** for the showroom and select **Configure** to edit the active vehicle. The SR1 offers exterior, wheel and brake, interior and aero controls. Undo, redo and resets apply to the current vehicle. On mobile, **View controls** opens the room and vehicle selectors. Choose an environment, select a perspective, or use **Present** for an unobstructed view. The vehicle selector also opens the carrier fixture. **/study** retains the neutral material and motion harness.
 
 [![Racing-green Averenne SR1 from the front three-quarter camera](docs/reviews/exterior/after/showroom_architectural.jpg)](docs/EXTERIOR_REVIEW.md)

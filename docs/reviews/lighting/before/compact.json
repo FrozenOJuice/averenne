@@ -1,0 +1,49 @@
+{
+  "browser": "159.0.8154.6",
+  "tier": "compact",
+  "transfer": 3350460,
+  "rooms": [
+    {
+      "room": "Architectural",
+      "fps": 60,
+      "p95": 16.7,
+      "draws": 94,
+      "triangles": 171146,
+      "peakDraws": 94,
+      "peakTriangles": 171146,
+      "geometries": 83,
+      "textures": 9,
+      "dpr": 1,
+      "minDpr": 1,
+      "maxDpr": 1
+    },
+    {
+      "room": "Gallery",
+      "fps": 60,
+      "p95": 16.8,
+      "draws": 90,
+      "triangles": 174762,
+      "peakDraws": 90,
+      "peakTriangles": 174762,
+      "geometries": 87,
+      "textures": 5,
+      "dpr": 1,
+      "minDpr": 1,
+      "maxDpr": 1
+    },
+    {
+      "room": "Blackbox",
+      "fps": 60,
+      "p95": 16.7,
+      "draws": 92,
+      "triangles": 168758,
+      "peakDraws": 93,
+      "peakTriangles": 168770,
+      "geometries": 81,
+      "textures": 5,
+      "dpr": 1,
+      "minDpr": 1,
+      "maxDpr": 1
+    }
+  ]
+}

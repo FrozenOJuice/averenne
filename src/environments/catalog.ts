@@ -9,7 +9,7 @@ import landscape from "../engine/room-assets/cape-hill.webp";
 import compactLandscape from "../engine/room-assets/cape-hill-compact.webp";
 
 const base = {
-  version: 1,
+  version: 2,
   camera: { minDistance: 0.4, maxDistance: 2.2, polarLimit: Math.PI * 0.494 },
   placement: { referenceLength: 4.6, referenceDistance: 9 },
   shadows: { radius: 3, strength: 0.89 },
@@ -25,13 +25,13 @@ export const rooms = registerEnvironments(
     label: "Architectural",
     preview: architecture,
     lighting: {
-      sky: "#b7c6cd",
-      key: "#ffebcf",
-      power: 2.75,
-      reflection: 0.9,
-      exposure: 1,
+      sky: "#829aa7",
+      key: "#ffead0",
+      power: 3.15,
+      reflection: 0.98,
+      exposure: 1.035,
     },
-    shadows: { radius: 3.4, strength: 0.78 },
+    shadows: { radius: 2.2, strength: 0.87 },
     tiers: {
       standard: {
         ...base.tiers.standard,
@@ -50,12 +50,13 @@ export const rooms = registerEnvironments(
     label: "Gallery",
     preview: gallery,
     lighting: {
-      sky: "#bebcb5",
-      key: "#fffaf3",
-      power: 1.15,
-      reflection: 0.88,
-      exposure: 1,
+      sky: "#767979",
+      key: "#fffcf5",
+      power: 1.6,
+      reflection: 1.0,
+      exposure: 1.04,
     },
+    shadows: { radius: 4.2, strength: 0.42 },
     build: prepareRoom("rotunda"),
   },
   {
@@ -64,12 +65,13 @@ export const rooms = registerEnvironments(
     label: "Blackbox",
     preview: blackbox,
     lighting: {
-      sky: "#06070a",
-      key: "#d8e3fa",
-      power: 0.44,
-      reflection: 1.04,
-      exposure: 1,
+      sky: "#141921",
+      key: "#e6eef8",
+      power: 0.72,
+      reflection: 1.12,
+      exposure: 1.015,
     },
+    shadows: { radius: 4.8, strength: 0.32 },
     build: prepareRoom("sweep"),
   },
 );

@@ -1,0 +1,26 @@
+[
+  {
+    "ev": -1,
+    "width": 2048,
+    "height": 1802,
+    "meanDifference": 1.59,
+    "meanLuma": 22.6,
+    "exportMs": 198
+  },
+  {
+    "ev": 0,
+    "width": 2048,
+    "height": 1802,
+    "meanDifference": 1.79,
+    "meanLuma": 40.7,
+    "exportMs": 174
+  },
+  {
+    "ev": 1,
+    "width": 2048,
+    "height": 1802,
+    "meanDifference": 1.92,
+    "meanLuma": 64.2,
+    "exportMs": 230
+  }
+]

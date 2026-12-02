@@ -190,6 +190,23 @@ export function CameraRig({
   const access = studioCamera?.access,
     photo = studioCamera?.photo,
     restored = studioCamera?.restored;
+  const composing = Boolean(photo);
+  useLayoutEffect(() => {
+    if (!composing || !(camera instanceof PerspectiveCamera)) return;
+    const { width, height } = size;
+    // Give the nose a little room in the frame while preserving the chosen orbit.
+    // A narrow phone frame keeps its full horizontal margin.
+    const lateral = new Vector3(...preset.eye)
+      .sub(new Vector3(...preset.target))
+      .normalize().x;
+    const lead = width > height ? -0.042 * lateral * width : 0;
+    camera.setViewOffset(width, height, lead, -0.028 * height, width, height);
+    invalidate();
+    return () => {
+      camera.clearViewOffset();
+      invalidate();
+    };
+  }, [composing, camera, size, preset, invalidate]);
   useLayoutEffect(() => {
     const orbit = controls.current;
     if (!access || !orbit || !(camera instanceof PerspectiveCamera)) return;

@@ -11,3 +11,9 @@ The first entry in the environment catalog opens on arrival. Each entry supplies
 5. Add the entry to the catalog. To replace an existing room, retain its ID and update its revision and asset references. The selector and runtime pick up the registered entry. Run the replacement test, switch rooms repeatedly on both vehicles and tiers, then capture the new room under the existing frame, draw and transfer budgets.
 
 The lifecycle test registers an unrelated courtyard, mounts it through the same function as the production host, and verifies that removal releases the courtyard while preserving the vehicle, fog and renderer exposure. The browser suite checks real room switches with an edited car, manual camera ownership and stable GPU resource counts. [Replacement test](../src/environments/lifecycle.test.ts) · [Production host](../src/engine/ShowroomRoom.tsx)
+
+## Built-in revision 2
+
+All three entries retain their stable IDs and use revision 2 selector images. The pavilion, rotunda and photographic sweep each supply their own key, exposure, negative fill and diffusion panels. Capture-only panels use scene-linear radiance. They are filtered once on mount. The provider owns the panel geometry, materials, local maps and cube target. Its frame callback only handles the existing introduction, overhead cutaway and backdrop positioning.
+
+The requested cube face sizes are 256 and 128 pixels. The pinned Three.js PMREM implementation clamps both to 256. Compact uses a 1024-pixel shadow map, 256-pixel contact mask, lower display density and the smaller vehicle and landscape assets. The gallery generates a seeded 256-pixel paving texture at preparation. The water channel reuses the pavilion probe. The [lighting review](LIGHTING_REVIEW.md) records the measured cost, replacement checks and remaining approximation.

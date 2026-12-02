@@ -89,13 +89,32 @@ test("saves, compares, manages and shares vehicle builds", async ({
   await click(shared, "Builds");
   await expect(btn(shared, "Atlantic Edition")).toHaveCount(0);
   await click(shared, "Share current build");
-  const carrier = await shared.getByLabel("Build link").inputValue();
-  await p.goto(carrier);
+  const carrier = new URL(await shared.getByLabel("Build link").inputValue());
+  carrier.search = "measure";
+  let release = () => {};
+  const hold = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await p.route("**/carrier/**/*.glb", async (route) => {
+    await hold;
+    await route.continue();
+  });
+  const requested = p.waitForRequest(
+    (r) => r.url().includes("/carrier/") && r.url().endsWith(".glb"),
+  );
+  await p.goto(carrier.href);
+  await requested;
   await expect(
     p.getByRole("heading", { name: "Carrier fixture" }),
   ).toBeVisible();
   await shared.close();
-  await p.goto("/#build=broken");
+  await p.goto("/?measure#build=broken");
+  try {
+    await expect(p.getByText(/link is invalid/)).toBeVisible();
+  } finally {
+    release();
+  }
+  await expect.poll(async () => (await reading(p))?.id).toBe("carrier");
   await expect(p.getByText(/link is invalid/)).toBeVisible();
 });
 test("exports composed stills and restores the live viewport", async ({
