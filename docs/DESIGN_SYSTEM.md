@@ -1,0 +1,29 @@
+# Design system
+
+Use architectural space and broad reflections to frame the car. Dark fields, precise alignments and restrained type leave room for the SR1's stance and finish to carry the image. The Phase 0 identity sheet establishes this hierarchy in ordinary HTML and CSS.
+
+## Tokens and type
+
+The canonical tokens live in `src/styles.css` under Tailwind's `@theme`. Changes to them require a check against the actual background and new reference images when intentional.
+
+| Token        | Value     | Role                                                     |
+| ------------ | --------- | -------------------------------------------------------- |
+| Obsidian     | `#141719` | Primary surface and dark edge of the architectural field |
+| Titanium     | `#A7A9A8` | Metadata and secondary text on dark surfaces             |
+| Ivory        | `#E3DDD3` | Primary text and high-visibility focus indication        |
+| Racing Green | `#234638` | Signature field and sRGB reference for the launch paint  |
+
+Instrument Serif regular sets the display name, with italic reserved for the tagline. Use the locally bundled Latin subset. Compact system monospace sets the foundation's technical labels. Use sentence case and an easily scanned system sans for future operation names, values and instructions. Give sliders explicit units. Translate the paint swatch to a lit PBR material and judge it under neutral light before matching it in the showroom.
+
+## Composition and controls
+
+Use one dominant subject per view. The shell uses a fluid 20–88 px outer inset, a single hairline and generous breathing room. At narrow widths the manufacturer mark wraps. Start component spacing at 4, 8, 12, 16, 24 and 32 px. Panels should sit on an opaque or sufficiently dark surface so that a white reflection passing behind them cannot erase labels.
+
+When controls arrive, share the same focus ring, button states and value readouts across modes. Use semantic buttons for actions, labelled native ranges for continuous values and radio groups for exclusive selections. Every swatch has a name, selected state and visible non-colour cue. Anchor the desktop inspector to the stage edge and use an accessible sheet on narrow screens. Keep the subject and the close control visible when the viewport shrinks or text zooms.
+
+## Interaction acceptance
+
+- Aim for WCAG 2.2 AA. Check normal text at 4.5:1, large text and meaningful graphical control boundaries at 3:1. Provide a visible focus indicator and generous touch targets, aiming for 44 × 44 CSS px.
+- Offer semantic equivalents for canvas picking, orbit presets and draggable separation. Dialogs and sheets have names, a logical tab order, Escape dismissal and focus restoration. Announce completed configuration changes succinctly.
+- Respect `prefers-reduced-motion` in CSS and the animation controller. Start at the intro's final frame, snap between camera poses and present exploded endpoints directly when requested. Keep skip and interrupt actions available in the normal-motion path. The foundation itself is static.
+- Review at 320 CSS px, at desktop size and with 200% text zoom. Check clipped content, horizontal overflow, readable labels, touch conflicts and focus visibility. Use both keyboard walkthroughs and screenshot comparisons as controls appear.
