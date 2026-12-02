@@ -2,7 +2,11 @@
 
 An original mid-engine supercar and real-time 3D frontend portfolio project by Averenne Automotive. **Averenne SR1 · Performance, refined.**
 
-Phase 0 provides a static React foundation, a verified Blender toolchain entry point and the design and engineering contracts for the first prototype. Open the app to see the responsive identity sheet.
+The [Phase 1 Blender prototype](assets/source/sr1/averenne_sr1.blend) is ready for inspection. Orbit the vehicle at frame 1 or scrub to frame 48 to open the doors. The browser app currently shows the responsive identity sheet.
+
+[![Racing-green Averenne SR1 from the front three-quarter camera](docs/reviews/sr1/front_three_quarter.jpg)](docs/PROTOTYPE_VALIDATION.md)
+
+See the [prototype validation report](docs/PROTOTYPE_VALIDATION.md) for the render set, measurements, reproducibility checks and visual assessment.
 
 ## Run locally
 

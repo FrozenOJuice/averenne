@@ -1,6 +1,6 @@
 # Roadmap and acceptance gates
 
-Phase 0 is the current handoff. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
+Phase 1 is the current handoff. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
 
 ## Phase 0 — Project foundation
 
@@ -17,6 +17,8 @@ Phase 0 is the current handoff. Each phase ends with a review on a specific revi
 **Deliver.** Scripted original blockout at real scale, proportion sheet, baseline wheel package, canopy, primary shoulder and intake volumes, separated body/glass/wheel roles, one hinge and one swap socket. Produce neutral clay and racing-green studies from fixed cameras.  
 **Technical gate.** Two clean builds match in inventory and dimensions. Demonstrate the hinge arc, wheel alignment, stable IDs and scale. Record source version and deviations from the proposed package.  
 **Visual gate A.** Review front, true side, rear and both three-quarter views, including a thumbnail silhouette and one moving highlight. Require a convincing mid-engine stance, coherent glass-to-body ratio, continuous intentional highlights and an original visual signature. Record pass or specific revisions with the images. Rework massing before adding surface detail.
+
+**Handoff evidence (2026-12-01).** The [native prototype review](PROTOTYPE_VALIDATION.md) records the Phase 1 visual assessment, full turn of fixed views, moving reflection, hinge study and clean-build comparison. The delivered candidate measures 4.626 × 2.019 × 1.160 m excluding mirrors. Gate A is accepted for prototype use. Gate B and production modelling are pending.
 
 ## Phase 2 — Browser rendering and asset pipeline validation
 
@@ -71,10 +73,10 @@ Phase 0 is the current handoff. Each phase ends with a review on a specific revi
 
 ## Open risks at handoff
 
-| Risk                                                                        | Evidence needed to resolve it                                                                                               |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| A procedural prototype may lack the surfacing quality of a flagship vehicle | Gate A reflection-strip and silhouette studies. Retain hand-authored source surfaces if they materially improve the result. |
-| Browser paint and lighting may diverge from Blender                         | Gate B matched-camera comparisons, neutral reference light and exposure notes.                                              |
-| Mobile budgets may conflict with complete exploded internals                | Named GPU/device captures, tiered meshes and independently loadable internal assemblies in Phases 2–3.                      |
-| Large source history and generated binaries may exceed free storage         | Measure the first candidate, test a fresh LFS checkout and record the free delivery path before expanding asset production. |
-| Native storage can be unavailable or evicted                                | Exercise denied storage, migration, quota and share-link recovery paths when build management lands.                        |
+| Risk                                                                        | Evidence needed to resolve it                                                                                                      |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| A procedural prototype may lack the surfacing quality of a flagship vehicle | Gate A established the silhouette and broad reflections. Revisit the sail termination and closure reveals for production closeups. |
+| Browser paint and lighting may diverge from Blender                         | Gate B matched-camera comparisons, neutral reference light and exposure notes.                                                     |
+| Mobile budgets may conflict with complete exploded internals                | Named GPU/device captures, tiered meshes and independently loadable internal assemblies in Phases 2–3.                             |
+| Large source history and generated binaries may exceed free storage         | Measure the first candidate, test a fresh LFS checkout and record the free delivery path before expanding asset production.        |
+| Native storage can be unavailable or evicted                                | Exercise denied storage, migration, quota and share-link recovery paths when build management lands.                               |

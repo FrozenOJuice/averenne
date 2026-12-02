@@ -10,7 +10,7 @@ From the repository root, use the Blender 5.1.1 executable. On macOS:
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python tools/blender/preflight.py
 ```
 
-On another system substitute the path to `blender`. The preflight checks the version, GLB format and required exporter settings in a disposable process. It does not save a scene. The next asset gate requires running a real export on the first approved prototype.
+On another system substitute the path to `blender`. The preflight checks the version, GLB format and required exporter settings in a disposable process. It does not save a scene. The Phase 1 procedure below builds and tests the native asset. The first GLB export belongs to Phase 2.
 
 ## Author a revision
 
@@ -20,9 +20,23 @@ On another system substitute the path to `blender`. The preflight checks the ver
 4. Rebuild in a **fresh background process** with the same inputs twice. Write generated files to ignored `assets/generated/`. Compare the sorted component/material inventory, parent IDs, transforms, bounds, triangle counts and preview renders. Record tool versions, input hashes and output digest for each candidate. Binary timestamps or packing order can differ without a geometric change.
 5. Keep high-detail authoring meshes intact. Create a separate export collection with applied modifiers, consistent winding, UVs, normals, material slots and geometry appropriate to the target tier. Preserve animation pivots, sockets and complete inspection surfaces through optimization.
 
+## Rebuild the Phase 1 prototype
+
+Use the Blender 5.1.1 binary from the preflight. From the repository root, the modelling entry point imports the body, wheel, cabin, studio, geometry and validation modules from `tools/blender/sr1/`. All dimensions and finishes are versioned there. The build needs Blender's bundled Python and NumPy. Inputs are procedural and require no downloads.
+
+```sh
+blender --background --factory-startup --python-exit-code 1 --python tools/blender/build_sr1.py -- --output assets/generated/sr1-a --views front_three_quarter rear_three_quarter side_profile front_ortho rear_ortho top_down neutral_front neutral_rear hinge_study reflection_b --sweep
+blender --background --factory-startup --python-exit-code 1 --python tools/blender/build_sr1.py -- --output assets/generated/sr1-b --views side_profile
+cmp assets/generated/sr1-a/inventory.json assets/generated/sr1-b/inventory.json
+```
+
+The first command saves the editable closed car before rendering material alternatives or the hinge pose. It writes the native file, evaluated inventory, fixed JPEG views and nineteen strip-light frames. Use `--draft` for half-resolution previews. Omit `--views` and `--sweep` for a geometry-only build. Compare decoded RGB pixels on the same Blender version, device and colour configuration. Blender includes run-specific JPEG metadata. For example, load each side profile in Pillow, call `convert("RGB").tobytes()` on each image and compare the byte arrays. Preserve the reviewed copy under `assets/source/sr1/` and write experiments to `assets/generated/`.
+
+The [proportion sheet helper](../tools/blender/proportion_sheet.py) accepts a render directory and JPEG destination. It uses Pillow 12+ outside Blender. The individual views and measurements have no Pillow dependency. Add `--metal` to both Blender commands on a compatible Mac to reproduce the retained Cycles Metal studies. The default is CPU rendering. The [prototype review](PROTOTYPE_VALIDATION.md) links the retained images.
+
 ## Export and validate
 
-The Phase 1 generator and Phase 2 export/validation commands will land with their first real inputs. Apply the following contract to those scripts:
+Phase 2 will add runtime export and GLB validation using the accepted native asset. Apply this contract to the export scripts.
 
 - Export the selected runtime hierarchy and its parent empties using Blender's `export_scene.gltf` operator. Select the full dependency subtree explicitly. Set `export_format="GLB"`, `export_yup=True`, `export_extras=True` and `use_selection=True`. Enable animations for named, baked clips. Exclude helper rigs, cameras, lights, guides and high-poly source collections from the selection.
 - Start with portable metallic/roughness PBR and embedded textures. Mark colour/emission maps sRGB and normal, roughness, metalness and occlusion maps as data. Record required extensions. Test clearcoat and any later texture/geometry compression with the actual loader before adopting an extension. Keep decoders and lighting assets same-origin.
