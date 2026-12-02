@@ -13,7 +13,7 @@ The canonical tokens live in `src/styles.css` under Tailwind's `@theme`. Changes
 | Ivory        | `#E3DDD3` | Primary text and high-visibility focus indication        |
 | Racing Green | `#234638` | Signature field and sRGB reference for the launch paint  |
 
-Instrument Serif regular sets the display name, with italic reserved for the tagline. Use the locally bundled Latin subset. Compact system monospace sets the foundation's technical labels. Use sentence case and an easily scanned system sans for future operation names, values and instructions. Give sliders explicit units. Translate the paint swatch to a lit PBR material and judge it under neutral light before matching it in the showroom.
+Instrument Serif regular sets the display name, with italic for the tagline and compact showroom model signature. Use the locally bundled Latin subset. Compact system monospace sets the foundation's technical labels. Use sentence case and an easily scanned system sans for future operation names, values and instructions. Give sliders explicit units. Translate the paint swatch to a lit PBR material and judge it under neutral light before matching it in the showroom.
 
 ## Composition and controls
 
@@ -32,6 +32,6 @@ The Phase 2 rendering study uses a neutral grey stage, responsive control column
 
 ## Showroom
 
-The manufacturer wordmark and mode status occupy a dark header. A separate lower rail holds the Instrument Serif vehicle selector, three labelled environment swatches and perspective controls. The middle of the viewport stays clear during exploration. On phones the environment choices span the lower row. Configure and Inspect are inactive text labels. The selected environment has an underline and a pressed state. The canvas supports arrow keys and +/−, pointer orbit, wheel zoom and touch pinch.
+The manufacturer wordmark and mode status occupy a dark header. A 92 px desktop rail holds the italic Instrument Serif vehicle selector, three named photographic swatches and the perspective controls. Each swatch samples a feature of the actual room. The middle of the viewport stays clear during exploration. On phones the environment choices span the lower row. Configure and Inspect are inactive text labels. The selected environment has an enclosing keyline and a pressed state. The perspective selector retains native keyboard and touch interaction with a visible label sized to the selected name. Camera reset and all room choices have at least 44 × 44 px targets at the reference sizes. The canvas supports arrow keys and +/−, pointer orbit, wheel zoom and touch pinch.
 
 The first visit pairs a 1.75-second camera arc with a moving key light and rising exposure. Skip is available during both loading and the reveal. Presentation hides the rails. Pointer movement or touch reveals the exit action, keyboard focus reveals it for keyboard users, and Escape restores the controls.

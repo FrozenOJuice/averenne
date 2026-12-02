@@ -1,320 +1,534 @@
 import { useLayoutEffect, useRef } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import {
   BackSide,
-  type BufferGeometry,
-  BoxGeometry,
   CanvasTexture,
+  PlaneGeometry,
+  BoxGeometry,
+  type BufferGeometry,
   Color,
-  CylinderGeometry,
   DirectionalLight,
   DoubleSide,
+  SphereGeometry,
+  ExtrudeGeometry,
+  Float32BufferAttribute,
   Group,
   HemisphereLight,
+  ImageLoader,
   InstancedMesh,
-  type Matrix4,
-  Mesh,
   LatheGeometry,
-  Vector2,
-  SpotLight,
+  type Material,
+  Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
-  MeshPhysicalMaterial,
   Object3D,
   PMREMGenerator,
   RepeatWrapping,
   Scene,
+  Shape,
+  SpotLight,
   SRGBColorSpace,
+  Texture,
+  Vector2,
   Vector3,
 } from "three";
 import type { Tier, Vehicle } from "../vehicles/contract";
+import concreteUrl from "./room-assets/board-cast.webp";
+import floorUrl from "./room-assets/honed-slab.webp";
+import compactLandscapeUrl from "./room-assets/cape-hill-compact.webp";
+import landscapeUrl from "./room-assets/cape-hill.webp";
+
 export const rooms = ["Architectural", "Gallery", "Blackbox"] as const;
 export type Room = (typeof rooms)[number];
-
-// Seamless formwork grain, aggregate and tie holes in one repeating concrete panel.
-function concrete() {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 512;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Concrete texture unavailable");
-  const pixels = ctx.createImageData(512, 512);
-  let seed = 731;
-  for (let y = 0; y < 512; y++)
-    for (let x = 0; x < 512; x++) {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      const grain = (seed / 4294967296 - 0.5) * 15;
-      const seam = x < 2 || y < 2 ? -23 : 0;
-      const pore = Math.hypot((x % 256) - 46, (y % 256) - 46) < 2.4 ? -43 : 0;
-      const n =
-        201 +
-        grain +
-        seam +
-        pore +
-        2 * Math.sin(x * 0.18) +
-        2 * Math.cos((y * Math.PI) / 128);
-      const at = (y * 512 + x) * 4;
-      pixels.data.set([n + 3, n + 1, n - 3, 255], at);
-    }
-  ctx.putImageData(pixels, 0, 0);
-  const tex = new CanvasTexture(canvas);
-  tex.wrapS = tex.wrapT = RepeatWrapping;
-  tex.colorSpace = SRGBColorSpace;
-  return tex;
+type Props = { room: Room; vehicle: Vehicle; tier: Tier; reveal: boolean };
+const outdoorImages = {
+  standard: [landscapeUrl, concreteUrl, floorUrl],
+  compact: [compactLandscapeUrl, concreteUrl, floorUrl],
+};
+export function preloadPavilion(tier: Tier) {
+  useLoader.preload(ImageLoader, outdoorImages[tier]);
+}
+export function clearRoomLoad(tier: Tier) {
+  useLoader.clear(ImageLoader, outdoorImages[tier]);
+}
+function Pavilion(props: Props) {
+  const images = useLoader(ImageLoader, outdoorImages[props.tier]);
+  return <RoomLighting {...props} images={images} />;
+}
+export function ShowroomRoom(props: Props) {
+  return props.room === "Architectural" ? (
+    <Pavilion {...props} />
+  ) : (
+    <RoomLighting {...props} />
+  );
 }
 
-export function ShowroomRoom({
+// Wall and floor share a continuous curved section. Vertex shading describes
+// the wall wash and loss of indirect light in the foot of the sweep.
+function cyclorama(radius: number, gallery: boolean) {
+  const section = Array.from({ length: 13 }, (_, i) => {
+    const a = (i * Math.PI) / 24;
+    return new Vector2(
+      radius - (gallery ? 0.68 : 2) * (1 - Math.sin(a)),
+      (gallery ? 0.68 : 2) * (1 - Math.cos(a)) - 0.017,
+    );
+  });
+  section.unshift(new Vector2(0, -0.017), new Vector2(4, -0.017));
+  for (const y of [1.15, 1.9, 2.48, 2.79, 3.0, 3.55, 4.5, 6.5]) {
+    if (y > (gallery ? 0.68 : 2)) section.push(new Vector2(radius, y));
+  }
+  const geo = new LatheGeometry(section, 112);
+  const pos = geo.attributes.position;
+  if (!pos) throw new Error("Missing cyclorama vertices");
+  const colors = [];
+  for (let i = 0; i < pos.count; i++) {
+    const angle = Math.atan2(pos.getX(i), pos.getZ(i)),
+      y = pos.getY(i);
+    const wash = ((1 + Math.cos(angle + 2.45)) / 2) ** (gallery ? 2 : 9);
+    const wallMix =
+      Math.min(1, Math.hypot(pos.getX(i), pos.getZ(i)) / radius) ** 5;
+    const light = gallery
+      ? 0.48 +
+        0.42 * wash +
+        0.12 * Math.min(1, y) +
+        0.52 * Math.exp(-(((y - 2.8) / 0.45) ** 2))
+      : 0.18 + 0.95 * wallMix * wash * Math.exp(-(((y - 0.75) / 1.3) ** 2));
+    colors.push(light, light, light);
+  }
+  geo.setAttribute("color", new Float32BufferAttribute(colors, 3));
+  return geo;
+}
+
+// A continuous poured spandrel with arched openings. Extrusion UVs use metres.
+function arcade() {
+  const wall = new Shape();
+  wall.moveTo(-15, 4.45);
+  wall.lineTo(-15, 0);
+  for (const start of [-14.6, -4.6, 5.4]) {
+    wall.lineTo(start, 0);
+    wall.lineTo(start, 0.42);
+    wall.bezierCurveTo(start, 2.15, start + 1.72, 3.56, start + 4.47, 3.56);
+    wall.bezierCurveTo(
+      start + 7.16,
+      3.56,
+      start + 8.94,
+      2.15,
+      start + 8.94,
+      0.42,
+    );
+    wall.lineTo(start + 8.94, 0);
+  }
+  wall.lineTo(15, 0);
+  wall.lineTo(15, 4.45);
+  wall.closePath();
+  return new ExtrudeGeometry(wall, {
+    depth: 0.75,
+    bevelEnabled: true,
+    bevelSegments: 2,
+    bevelSize: 0.033,
+    bevelThickness: 0.033,
+    curveSegments: 18,
+  });
+}
+
+function RoomLighting({
   room,
   vehicle,
   tier,
   reveal,
-}: {
-  room: Room;
-  vehicle: Vehicle;
-  tier: Tier;
-  reveal: boolean;
-}) {
+  images,
+}: Props & { images?: HTMLImageElement[] }) {
   const { gl, scene, invalidate } = useThree();
   const key = useRef<DirectionalLight | null>(null),
-    sweep = useRef(0),
-    restX = useRef(0);
-  const overhead = useRef<Group | null>(null);
-  useFrame(({ camera }, delta) => {
-    if (overhead.current)
-      overhead.current.visible =
-        camera.position.y < overhead.current.userData.cutawayHeight;
+    restX = useRef(0),
+    sweep = useRef(0);
+  const roof = useRef<Group | null>(null);
+  const horizon = useRef<Mesh | null>(null);
+  useFrame(({ camera }, dt) => {
+    if (horizon.current) horizon.current.position.copy(camera.position);
+    if (roof.current)
+      roof.current.visible =
+        camera.position.y < roof.current.userData.cutawayHeight;
     if (!key.current || (!reveal && sweep.current === 0)) return;
     sweep.current = reveal
-      ? Math.min(1, sweep.current + Math.min(0.1, delta) / 1.75)
+      ? Math.min(1, sweep.current + Math.min(dt, 0.1) / 1.75)
       : 0;
     key.current.position.x =
       restX.current * (reveal ? 0.6 + 0.4 * sweep.current : 1);
     gl.shadowMap.needsUpdate = true;
   });
+
   useLayoutEffect(() => {
     const arch = room === "Architectural",
       gallery = room === "Gallery";
-    const sky = new Color(arch ? "#d4dcdd" : gallery ? "#e7e7e4" : "#101217");
-    const world = new Group(),
-      cube = new BoxGeometry(),
-      grain = arch ? concrete() : null;
-    const surface = (color: string, roughness = 0.8) =>
-      new MeshStandardMaterial({ color, roughness });
-    const floor = new MeshPhysicalMaterial({
-      color: arch ? "#b9b3a9" : gallery ? "#c7c7c2" : "#0c0d11",
-      roughness: gallery ? 0.55 : 0.65,
-      specularIntensity: arch ? 0.55 : gallery ? 0.4 : 0.18,
-    });
-    const wall = surface(arch ? "#b0aba0" : gallery ? "#d7d5ce" : "#101116");
-    const trim = surface(arch ? "#615e56" : gallery ? "#9c9a91" : "#0d0e11");
-    const glow = new MeshBasicMaterial({
-      color: new Color(
-        ...((arch
-          ? [3, 2.9, 2.6]
-          : gallery
-            ? [3.8, 3.8, 3.7]
-            : [5, 5.2, 5.6]) as [number, number, number]),
-      ),
-      side: DoubleSide,
-    });
     const scale = Math.max(
       Math.max(...vehicle.dimensions) / 4.6,
       ...vehicle.cameras.map(
-        (view) =>
-          new Vector3(...view.eye).distanceTo(new Vector3(...view.target)) / 9,
+        (c) => new Vector3(...c.eye).distanceTo(new Vector3(...c.target)) / 9,
       ),
     );
-    const roof = new Group();
-    world.add(roof);
-    const overheadMaterial = arch ? wall.clone() : glow.clone();
-    roof.userData.cutawayHeight =
-      vehicle.bounds.min[1] + (arch ? 5.1 : gallery ? 5.3 : 4.4) * scale;
-    overhead.current = roof;
-    const geometries: BufferGeometry[] = [cube];
-    const materials = [floor, wall, trim, glow, overheadMaterial];
-    const tile = grain?.clone();
-    if (grain && tile) {
-      grain.repeat.set(5, 1);
-      wall.map = grain;
-      tile.repeat.set(20, 20);
-      floor.map = tile;
-      tile.needsUpdate = true;
+    const world = new Group(),
+      ceiling = new Group();
+    const geometries = new Set<BufferGeometry>(),
+      materials = new Set<Material>(),
+      textures: Texture[] = [];
+    function mesh(
+      geometry: BufferGeometry,
+      material: Material,
+      parent = world,
+    ) {
+      geometries.add(geometry);
+      materials.add(material);
+      const m = new Mesh(geometry, material);
+      parent.add(m);
+      return m;
     }
-    // Batch repeated rigid elements by finish. All room dimensions use a normalized bay.
-    const batches = new Map<(typeof materials)[number], Matrix4[]>();
+    const cubes = new BoxGeometry();
     function box(
-      mat: (typeof materials)[number],
+      mat: Material,
       x: number,
       y: number,
       z: number,
       w: number,
       h: number,
       d: number,
-      ry = 0,
+      yaw = 0,
+      parent = world,
     ) {
-      const transform = new Object3D();
-      transform.position.set(x, y, z);
-      transform.scale.set(w, h, d);
-      transform.rotation.y = ry;
-      transform.updateMatrix();
-      const list = batches.get(mat) ?? [];
-      list.push(transform.matrix);
-      batches.set(mat, list);
+      const m = mesh(cubes, mat, parent);
+      m.position.set(x, y, z);
+      m.scale.set(w, h, d);
+      m.rotation.y = yaw;
+      return m;
     }
-    box(floor, 0, -0.104, 0, 64, 0.2, 64);
-    if (arch) {
-      // Offset panel courses leave actual recessed horizontal and vertical joints.
-      for (let row = 0; row < 4; row++)
-        for (let col = 0; col < 7; col++)
-          box(
-            wall,
-            -13 + col * 4.05 + (row % 2) * 1.65,
-            0.66 + row * 1.34,
-            -11.5,
-            4.035,
-            1.329,
-            0.38,
-          );
-      box(trim, 0, 2.6, -11.74, 32, 5.4, 0.15);
-      box(wall, -14, 1.25, 0, 0.5, 2.5, 26);
-      box(overheadMaterial, -11.2, 5.32, -0.5, 3.4, 0.24, 25);
-      for (let j = 0; j < 13; j++)
-        box(wall, -11.2, 2.6, -11 + j * 1.86, 0.36, 5.2, 1.2, -0.48);
-      for (let j = 0; j < 9; j++)
-        box(overheadMaterial, -0.6, 5.55, -8 + j * 1.48, 13, 0.22, 0.24);
-      box(trim, 0, 0.09, -11.28, 24, 0.18, 0.08);
-      for (let j = 0; j < 4; j++)
-        box(wall, 9 + j * 3.1, 1.7, 14, 3.08, 3.4, 1.2);
-      box(wall, 14, 3.65, 10, 12, 0.46, 9);
-    } else if (gallery) {
-      const curve = Array.from({ length: 17 }, (_, i) => {
-        const angle = (i * Math.PI) / 32;
-        return new Vector2(
-          11 + 2 * Math.sin(angle),
-          -0.002 + 2 * (1 - Math.cos(angle)),
-        );
+    function finish(color: string, roughness: number, metalness = 0) {
+      const mat = new MeshStandardMaterial({ color, roughness, metalness });
+      materials.add(mat);
+      return mat;
+    }
+    function emitter(r: number, g: number, b: number) {
+      const mat = new MeshBasicMaterial({
+        color: new Color(r, g, b),
+        side: DoubleSide,
       });
-      curve.push(new Vector2(13, 7));
-      const drum = new LatheGeometry(curve, 96);
-      geometries.push(drum);
-      wall.side = BackSide;
-      const surround = new Mesh(drum, wall);
-      world.add(surround);
-      const ring = (
-        r: number,
-        y: number,
-        h: number,
-        mat: (typeof materials)[number],
-      ) => {
-        const geo = new CylinderGeometry(r, r, h, 96, 1, true);
-        geometries.push(geo);
-        const mesh = new Mesh(geo, mat);
-        mesh.position.y = y;
-        (mat === overheadMaterial ? roof : world).add(mesh);
-      };
-      ring(12.95, 2.04, 0.05, glow);
-      ring(12.9, 5.3, 0.29, glow);
-      ring(7.4, 5.5, 0.25, overheadMaterial);
-      for (let i = 0; i < 16; i++) {
-        const a = (i * Math.PI) / 8;
-        box(
-          trim,
-          12.98 * Math.sin(a),
-          3.68,
-          12.98 * Math.cos(a),
-          0.015,
-          3.27,
-          0.08,
-          a,
-        );
+      materials.add(mat);
+      return mat;
+    }
+    const skin = finish(
+      arch ? "#d1c5b4" : gallery ? "#c4c1b8" : "#161c26",
+      arch ? 0.75 : gallery ? 0.66 : 0.48,
+    );
+    const revealMat = finish(gallery ? "#6c6250" : "#292a28", 0.39, 0.52);
+    const light = emitter(
+      gallery ? 3.6 : 5.2,
+      gallery ? 3.48 : 5.25,
+      gallery ? 3.25 : 5.5,
+    );
+    const sky = new Color(arch ? "#b7c6cd" : gallery ? "#bebcb5" : "#06070a");
+    let dome: Mesh | undefined;
+    world.add(ceiling);
+    roof.current = ceiling;
+    ceiling.userData.cutawayHeight =
+      vehicle.bounds.min[1] + (arch ? 4.3 : 5.1) * scale;
+    if (arch && images) {
+      const floor = finish("#b5b0a5", 0.63);
+      box(floor, 0, -0.109, 0, 41, 0.2, 36).receiveShadow = true;
+      const panorama = new Texture(images[0]);
+      panorama.colorSpace = SRGBColorSpace;
+
+      panorama.needsUpdate = true;
+      const backdrop = new MeshBasicMaterial({
+        map: panorama,
+        side: BackSide,
+        depthWrite: false,
+      });
+      dome = mesh(new SphereGeometry(38, 64, 32), backdrop);
+      dome.scale.z = -1;
+      dome.rotation.y = -1.6;
+      dome.renderOrder = -10;
+
+      const cast = new Texture(images[1]);
+      cast.colorSpace = SRGBColorSpace;
+      cast.wrapS = cast.wrapT = RepeatWrapping;
+      cast.repeat.set(0.38, 0.38);
+      cast.anisotropy = Math.min(4, gl.capabilities.getMaxAnisotropy());
+      cast.needsUpdate = true;
+      skin.map = cast;
+      skin.bumpMap = cast;
+      skin.bumpScale = 0.045;
+      const slab = new Texture(images[2]);
+      slab.colorSpace = SRGBColorSpace;
+      slab.wrapS = slab.wrapT = RepeatWrapping;
+      slab.anisotropy = cast.anisotropy;
+      slab.repeat.set(9, 12);
+      slab.rotation = Math.PI / 2;
+      slab.needsUpdate = true;
+      floor.map = slab;
+      floor.bumpMap = slab;
+      floor.bumpScale = 0.018;
+      floor.roughnessMap = slab;
+      textures.push(panorama, cast, slab);
+      const arcadeWall = arcade();
+      const piers = [
+        [0.9, -10.8, -0.17],
+        [0, 13.8, 3.0],
+      ] as const;
+      // Short-range occlusion beneath the concrete carries across direct-light changes.
+      const mask = document.createElement("canvas");
+      mask.width = mask.height = 64;
+      const ctx = mask.getContext("2d");
+      if (!ctx) throw new Error("Missing contact texture context");
+      const penumbra = ctx.createRadialGradient(32, 32, 4, 32, 32, 32);
+      penumbra.addColorStop(0, "rgba(18,17,16,0.42)");
+      penumbra.addColorStop(0.48, "rgba(18,17,16,0.17)");
+      penumbra.addColorStop(1, "rgba(18,17,16,0)");
+      ctx.fillStyle = penumbra;
+      ctx.fillRect(0, 0, 64, 64);
+      const contact = new CanvasTexture(mask);
+      textures.push(contact);
+      const occlusion = new MeshBasicMaterial({
+        map: contact,
+        transparent: true,
+        depthWrite: false,
+      });
+      const plane = new PlaneGeometry(1, 1);
+      materials.add(occlusion);
+      geometries.add(plane);
+      const feet = new InstancedMesh(plane, occlusion, piers.length * 4);
+      world.add(feet);
+      let index = 0;
+      for (const [x, z, yaw] of piers) {
+        const m = mesh(arcadeWall, skin);
+        m.scale.y = 0.84;
+        m.position.set(x, 0, z);
+        m.rotation.y = yaw;
+        m.castShadow = m.receiveShadow = true;
+        m.updateMatrix();
+        for (const footX of [-14.8, -5.13, 4.87, 14.7]) {
+          const foot = new Object3D();
+          foot.position.set(footX, 0, 0.36).applyMatrix4(m.matrix);
+          foot.position.y = -0.007;
+          foot.rotation.set(-Math.PI / 2, 0, yaw, "YXZ");
+          foot.scale.set(3.4, 2.8, 1);
+          foot.updateMatrix();
+          feet.setMatrixAt(index++, foot.matrix);
+        }
+      }
+      // Along the open elevation a low parapet leads the eye to the distant headland.
+      box(skin, -15.2, 0.66, 0, 0.38, 1.32, 26).castShadow = true;
+      const parapet = finish("#8d867a", 0.82);
+      for (const z of [-12.2, 16.8]) {
+        box(parapet, 0, 0.16, z, 39, 0.32, 0.55).receiveShadow = true;
+        box(skin, 0, 0.34, z, 39, 0.04, 0.64);
+      }
+      // Broad roof planes frame an open court and leave a single bank of sunlight.
+      for (const [x, z, w, d] of [
+        [2, -11.8, 23, 3.8],
+        [4, 13.5, 23, 4.6],
+      ] as const) {
+        box(skin, x, 3.76, z, w, 0.29, d, -0.17, ceiling).castShadow = true;
       }
     } else {
-      for (let i = 0; i < 12; i++) {
-        const a = (i * Math.PI) / 6,
-          x = Math.sin(a),
-          z = Math.cos(a);
-        box(wall, x * 12, 3.45, z * 12, 6.49, 7, 0.18, a);
-        if (i % 3 === 1)
-          for (const offset of [-0.49, 0.49])
-            box(
-              glow,
-              x * 11.76 + z * offset,
-              2.35,
-              z * 11.76 - x * offset,
-              0.065,
-              3.6,
-              0.05,
-              a,
-            );
+      skin.side = BackSide;
+      skin.vertexColors = true;
+      const radius = gallery ? 11 : 10.5;
+      const sweepWall = mesh(cyclorama(radius, gallery), skin);
+      sweepWall.receiveShadow = true;
+      function rim(
+        profile: [number, number][],
+        material: Material,
+        parent = world,
+      ) {
+        const geo = new LatheGeometry(
+          profile.map(([r, y]) => new Vector2(r, y)),
+          112,
+        );
+        material.side = DoubleSide;
+        return mesh(geo, material, parent);
       }
-      for (const x of [-2.5, 2.5])
-        box(overheadMaterial, x, 4.5, 0, 0.34, 0.04, 7.5);
-    }
-    for (const [mat, transforms] of batches) {
-      const batch = new InstancedMesh(cube, mat, transforms.length);
-      for (const [index, matrix] of transforms.entries())
-        batch.setMatrixAt(index, matrix);
-      batch.castShadow = mat === wall || (arch && mat === overheadMaterial);
-      batch.receiveShadow = mat !== glow;
-      (mat === overheadMaterial ? roof : world).add(batch);
+      if (gallery) {
+        // The slab sits flush with tyre contact. The rolled bronze edge drops to the gallery floor.
+
+        const terrazzo = finish("#c0bdb3", 0.43);
+        rim(
+          [
+            [0.001, -0.003],
+            [3.61, -0.003],
+            [3.65, -0.014],
+            [3.67, -0.045],
+          ],
+          terrazzo,
+        ).receiveShadow = true;
+        rim(
+          [
+            [3.67, -0.045],
+            [3.67, -0.1],
+            [3.61, -0.12],
+            [3.61, -0.174],
+          ],
+          revealMat,
+        );
+        sweepWall.position.y = -0.17;
+        rim(
+          [
+            [10.92, 0.12],
+            [10.72, 0.14],
+            [10.72, 0.24],
+            [10.96, 0.26],
+          ],
+          revealMat,
+        );
+        rim(
+          [
+            [10.99, 2.52],
+            [10.74, 2.55],
+            [10.74, 2.63],
+            [10.98, 2.69],
+          ],
+          revealMat,
+        );
+        rim(
+          [
+            [10.97, 2.68],
+            [10.97, 2.78],
+          ],
+          light,
+        );
+        // Closely spaced flutes follow two curved wall bays, leaving openings to the cove.
+        const slats = new InstancedMesh(cubes, revealMat, 192);
+        geometries.add(cubes);
+        const t = new Object3D();
+        for (let i = 0; i < 192; i++) {
+          const a = (i < 96 ? -2.26 : 0.86) + (i % 96) * 0.0115;
+          t.position.set(10.79 * Math.sin(a), 1.395, 10.79 * Math.cos(a));
+          t.rotation.y = a + 0.17;
+          t.scale.set(0.047, 2.35, 0.15);
+          t.updateMatrix();
+          slats.setMatrixAt(i, t.matrix);
+        }
+        world.add(slats);
+        rim(
+          [
+            [5.7, 5.1],
+            [6.2, 5.1],
+            [6.2, 5.21],
+          ],
+          light,
+          ceiling,
+        );
+      } else {
+        // Narrow standing softboxes expose the far shoulder against the seamless sweep.
+        for (const a of [-1.2, 1.14]) {
+          const stand = new Group();
+          world.add(stand);
+          stand.position.set(8.1 * Math.sin(a), 0, 8.1 * Math.cos(a));
+          stand.rotation.y = a;
+          box(revealMat, 0, 0.63, 0, 0.042, 1.22, 0.04, 0, stand);
+          box(revealMat, 0, 1.92, 0, 0.34, 2.44, 0.15, 0, stand);
+          box(
+            emitter(1.8, 1.89, 2.05),
+            0,
+            1.93,
+            -0.081,
+            0.255,
+            2.32,
+            0.015,
+            0,
+            stand,
+          );
+          box(revealMat, 0, 0.035, 0, 0.72, 0.05, 0.4, 0, stand);
+        }
+        // Suspended strip banks above a seamless photographic sweep.
+        for (const [x, y, z, yaw] of [
+          [-3.5, 5.0, 0, -0.48],
+          [3.8, 5.7, -1.7, 0.42],
+        ] as const) {
+          box(revealMat, x, y, z, 0.65, 0.12, 6.3, yaw, ceiling);
+          box(light, x, y - 0.07, z, 0.47, 0.025, 6.08, yaw, ceiling);
+        }
+      }
     }
     const sunlight = new DirectionalLight(
-      arch ? "#fff0d8" : gallery ? "#fffaf4" : "#dce3ff",
-      arch ? 3.4 : gallery ? 1.2 : 0.28,
+      arch ? "#ffebcf" : gallery ? "#fffaf3" : "#d8e3fa",
+      arch ? 2.75 : gallery ? 1.15 : 0.44,
     );
-    sunlight.position.set(arch ? 3 : 4, arch ? 6 : 8, arch ? -5 : 3);
+    sunlight.position.set(arch ? -5 : 4, arch ? 4.8 : 7, arch ? -4.3 : 2.4);
     const ambient = new HemisphereLight(
-      arch ? "#e2ebfa" : "#ffffff",
-      gallery ? "#ccc8bf" : "#53504a",
-      arch ? 0.46 : gallery ? 0.52 : 0.11,
+      arch ? "#d3e4f7" : gallery ? "#fffdfa" : "#acbdd7",
+      arch ? "#716659" : "#44434a",
+      arch ? 0.6 : gallery ? 0.47 : 0.12,
     );
     const capture = new Scene();
     capture.background = sky;
-    capture.add(world, ambient, sunlight);
-    // Off-camera softboxes stay visible to glossy surfaces around the complete orbit.
-    const cardMat = new MeshBasicMaterial({
-      color: new Color(gallery ? 5 : 4, gallery ? 5 : 4, gallery ? 5 : 4),
-    });
-    const boxes: [number, number, number, number, number, number][] = [
-      [-4, 3, 1, 0.35, 2, 5],
-      [4, 3, -1, 0.4, 2.8, 6],
-      [1, 5, 0, 3, 0.1, 4],
-    ];
-    if (arch) boxes.splice(1, 1);
-    for (const [x, y, z, w, h, d] of boxes) {
-      const card = new Mesh(cube, cardMat);
-      card.position.set(x, y, z);
-      card.scale.set(w, h, d);
-      capture.add(card);
-    }
-    const flag = new MeshBasicMaterial({
-      color: new Color(0.016, 0.019, 0.021),
-    });
-    const lowerFlag = new Mesh(cube, flag);
-    lowerFlag.position.y = 0.025;
-    lowerFlag.scale.set(50, 0.03, 50);
-    capture.add(lowerFlag);
-    if (gallery) {
-      for (const x of [-4.5, 5.5]) {
-        const panel = new Mesh(cube, flag);
-        panel.scale.set(0.1, 1.75, 8);
-        panel.position.set(x, 0.9, 0);
-        capture.add(panel);
+    capture.add(world, sunlight, ambient);
+    const cards = new Group();
+    capture.add(cards);
+    const flag = emitter(0.009, 0.011, 0.012);
+    box(flag, 0, 0.032, 0, 48, 0.026, 48, 0, cards);
+    if (arch) {
+      box(emitter(1.35, 1.45, 1.55), 4, 2.5, 2, 0.18, 1.25, 5.4, 0.48, cards);
+      box(
+        emitter(2.2, 2.45, 2.65),
+        -4,
+        3.8,
+        1.6,
+        0.16,
+        1.75,
+        6.7,
+        -0.36,
+        cards,
+      );
+    } else if (gallery) {
+      box(
+        emitter(3.5, 3.55, 3.65),
+        -4,
+        3.5,
+        0.8,
+        0.22,
+        2.45,
+        6.6,
+        -0.18,
+        cards,
+      );
+      box(emitter(2.0, 1.96, 1.85), 4, 3.9, -1, 0.2, 1.9, 6, 0.46, cards);
+      box(flag, 4.1, 0.88, -1, 0.25, 1.48, 7, 0.25, cards);
+    } else {
+      // A wide key graduates into its black flag, with a narrow opposing rim.
+      for (let i = 0; i < 6; i++) {
+        const l = 0.35 + 5.8 * (i / 5) ** 1.7;
+        box(
+          emitter(l, l * 1.02, l * 1.06),
+          -3.65,
+          2.18 + i * 0.23,
+          0.35,
+          0.08,
+          0.235,
+          6.2,
+          -0.3,
+          cards,
+        );
       }
+      box(emitter(7, 6.4, 5.6), 3.5, 2.25, -2.4, 0.09, 0.4, 5.3, 0.58, cards);
+      box(emitter(1.2, 1.35, 1.62), 0, 2.9, 5.1, 5.2, 0.62, 0.09, 0, cards);
     }
-    const pmrem = new PMREMGenerator(gl);
-    const env = pmrem.fromScene(capture, 0.018, 0.05, 60, {
+    const generator = new PMREMGenerator(gl);
+    const env = generator.fromScene(capture, 0.018, 0.05, 60, {
       size: tier === "compact" ? 128 : 256,
-      position: new Vector3(0, 0.85, 0),
+      position: new Vector3(0, 0.88, 0),
     });
-    pmrem.dispose();
-    cardMat.dispose();
-    flag.dispose();
-    scene.background = sky;
+    generator.dispose();
+    scene.background = capture.background;
+
     scene.environment = env.texture;
-    scene.environmentIntensity = arch ? 0.82 : gallery ? 0.95 : 0.85;
+    scene.environmentIntensity = arch ? 0.9 : gallery ? 0.88 : 1.04;
+    if (dome) {
+      scene.add(dome);
+      dome.scale.multiplyScalar(scale);
+      horizon.current = dome;
+    }
     world.scale.setScalar(scale);
-    world.position.y = vehicle.bounds.min[1] - 0.002;
-    sunlight.position.multiplyScalar(scale * 2);
+    world.position.y = vehicle.bounds.min[1];
+    sunlight.position.multiplyScalar(2 * scale);
     key.current = sunlight;
     restX.current = sunlight.position.x;
     sunlight.castShadow = true;
@@ -326,41 +540,44 @@ export function ShowroomRoom({
       top: 12 * scale,
       bottom: -12 * scale,
       near: 0.1 * scale,
-      far: 45 * scale,
+      far: 48 * scale,
     });
     shadow.camera.updateProjectionMatrix();
-    shadow.bias = -0.00015;
+    shadow.bias = -0.00014;
     shadow.normalBias = 0.003 * scale;
+    shadow.radius = arch ? 3.4 : 3;
+    shadow.intensity = arch ? 0.78 : 0.89;
     const pool = new SpotLight(
-      gallery ? "#ffffff" : "#c5d6ed",
-      (arch ? 0 : gallery ? 78 : 140) * scale * scale,
+      gallery ? "#fffdfa" : "#c7d8f4",
+      (arch ? 0 : gallery ? 50 : 95) * scale * scale,
       0,
-      0.92,
-      0.8,
+      0.95,
+      0.94,
     );
-    pool.position.set(-3 * scale, 4.8 * scale, -3 * scale);
-    scene.add(world, ambient, sunlight, pool);
+    pool.position.set(-3 * scale, 5.4 * scale, 1.5 * scale);
+    scene.add(world, sunlight, ambient, pool);
     gl.shadowMap.autoUpdate = false;
     gl.shadowMap.needsUpdate = true;
     invalidate();
     return () => {
+      roof.current = null;
       key.current = null;
-      overhead.current = null;
-      scene.remove(world, ambient, sunlight, pool);
-      pool.dispose();
+      scene.remove(world, sunlight, ambient, pool);
       scene.environment = null;
       scene.background = null;
+      if (dome) scene.remove(dome);
+      horizon.current = null;
       scene.environmentIntensity = 1;
-      env.dispose();
+      pool.dispose();
       shadow.dispose();
+      env.dispose();
       world.traverse((o) => {
         if (o instanceof InstancedMesh) o.dispose();
       });
       for (const g of geometries) g.dispose();
       for (const m of materials) m.dispose();
-      grain?.dispose();
-      tile?.dispose();
+      for (const tex of textures) tex.dispose();
     };
-  }, [room, vehicle, tier, gl, scene, invalidate]);
+  }, [room, vehicle, tier, gl, scene, invalidate, images]);
   return null;
 }

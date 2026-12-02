@@ -99,3 +99,57 @@ test("hands camera ownership to the visitor after a mid-reveal skip", async ({
   await expect(page.getByRole("navigation")).toBeHidden();
   expect(await camera()).toEqual(stopped);
 });
+
+test("fits the full perspective name and touch controls at the narrowest layout", async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize(
+    testInfo.project.name === "mobile"
+      ? { width: 320, height: 680 }
+      : { width: 1280, height: 800 },
+  );
+  await page.goto("/");
+  const perspective = page.getByLabel("Camera perspective");
+  await expect(perspective).toBeEnabled();
+  for (const option of await perspective.locator("option").all()) {
+    const value = await option.getAttribute("value");
+    if (!value) throw new Error("Preset missing its contract ID");
+    await perspective.selectOption(value);
+    const label = page.locator(".perspective-select span");
+    await expect(label).toHaveText((await option.textContent()) ?? "");
+    expect(await label.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    );
+  }
+  for (const button of await page
+    .locator(".environments button,.camera-field button")
+    .all()) {
+    const size = await button.boundingBox();
+    expect(size?.height).toBeGreaterThanOrEqual(44);
+    expect(size?.width).toBeGreaterThanOrEqual(44);
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("retries a failed pavilion image on the selected vehicle tier", async ({
+  page,
+}) => {
+  let missing = true;
+  await page.route("**/cape-hill*.webp", (route) =>
+    missing ? route.fulfill({ status: 503 }) : route.continue(),
+  );
+  await page.goto("/?measure");
+  await expect(page.getByText("3D view unavailable")).toBeVisible();
+  missing = false;
+  await page.getByRole("button", { name: "Retry showroom" }).click();
+  await page.waitForFunction(
+    () =>
+      window.vehicleReading?.().id === "sr1" &&
+      window.vehicleReading().frames > 0,
+  );
+  await expect(page.getByLabel("Camera perspective")).toBeEnabled();
+});

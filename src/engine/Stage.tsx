@@ -183,6 +183,7 @@ function Car({
       <ContactPatch vehicle={definition} asset={asset} tier={tier} />
       <primitive object={asset.scene} dispose={null} />
       <CameraRig
+        model={asset.scene}
         vehicle={definition}
         preset={view}
         reduced={reduced}

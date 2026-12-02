@@ -1,6 +1,6 @@
 # Roadmap and acceptance gates
 
-Phase 3 is the current handoff. Phase 2 is accepted. The prototype is provisionally accepted for application work. Final vehicle surfacing is scheduled for Phase 7. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
+Phase 3B showroom refinement is the current review. Phase 2 is accepted. The prototype is provisionally accepted for application work. Final vehicle surfacing is scheduled for Phase 7. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
 
 ## Phase 0 — Project foundation
 
@@ -34,7 +34,7 @@ Phase 3 is the current handoff. Phase 2 is accepted. The prototype is provisiona
 **Technical gate.** Test skip during load and mid-intro, repeated preset interruption, touch, keyboard, reduced motion and context recovery. Verify one mounted vehicle and stable resource counts after repeated environment changes.  
 **Visual gate.** Review every preset/environment combination. The body reads in silhouette, launch paint retains detail in shadow and framing survives narrow and wide aspect ratios.
 
-**Handoff.** The [Showroom review](SHOWROOM_REVIEW.md) records the environment plates, arrival and presentation checks, fixture compatibility, and measured frame budgets.
+**Handoff.** The [Showroom review](SHOWROOM_REVIEW.md) records the refined environment plates, responsive rail, arrival and presentation checks, fixture compatibility and measured frame budgets.
 
 ## Phase 4 — Configuration Studio
 

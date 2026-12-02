@@ -1,7 +1,12 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Stage } from "../engine/Stage";
 import { useVehicle } from "../engine/useVehicle";
-import { rooms, type Room } from "../engine/ShowroomRoom";
+import {
+  clearRoomLoad,
+  preloadPavilion,
+  rooms,
+  type Room,
+} from "../engine/ShowroomRoom";
 import { useMedia } from "../useMedia";
 import catalog from "../vehicles/catalog.json";
 import "./showroom.css";
@@ -31,6 +36,7 @@ export default function Showroom() {
   }, []);
   const failure = useCallback(() => setFailed(true), []);
   const tier = compact ? "compact" : "standard";
+  useEffect(() => preloadPavilion(tier), [tier]);
   const { subject, setSubject, error } = useVehicle(
     entry?.definition ?? "",
     tier,
@@ -117,7 +123,7 @@ export default function Showroom() {
             void shell.current?.requestFullscreen?.().catch(() => {});
           }}
         >
-          <b aria-hidden="true">⛶</b> Present
+          <i className="screen-mark" aria-hidden="true" /> Present
         </button>
       </header>
       <section className="salon-scene" aria-label={`${room} environment`}>
@@ -153,6 +159,7 @@ export default function Showroom() {
               <button
                 type="button"
                 onClick={() => {
+                  clearRoomLoad(tier);
                   setFailed(false);
                   retry((v) => v + 1);
                 }}
@@ -174,7 +181,7 @@ export default function Showroom() {
           <span className="vehicle-label">Vehicle</span>
           <h1 aria-label={entry?.label}>
             {entry?.displayName}
-            <small aria-hidden="true">⌄</small>
+            <i className="chevron" aria-hidden="true" />
           </h1>
           <select
             aria-label="Vehicle"
@@ -209,22 +216,28 @@ export default function Showroom() {
         <fieldset disabled={!ready || intro} className="camera-field">
           <legend>Perspective</legend>
           <div>
-            <select
-              aria-label="Camera perspective"
-              value={free ? "" : (subject?.view.id ?? "")}
-              onChange={(e) => preset(e.target.value)}
-            >
-              {subject?.definition.cameras.map((c) => (
-                <option value={c.id} key={c.id}>
-                  {c.label}
-                </option>
-              ))}
-              {free && (
-                <option value="" disabled>
-                  Free orbit
-                </option>
-              )}
-            </select>
+            <label className="perspective-select">
+              <span aria-hidden="true">
+                {free ? "Free orbit" : (subject?.view.label ?? "—")}
+              </span>
+              <i className="chevron" aria-hidden="true" />
+              <select
+                aria-label="Camera perspective"
+                value={free ? "" : (subject?.view.id ?? "")}
+                onChange={(e) => preset(e.target.value)}
+              >
+                {subject?.definition.cameras.map((c) => (
+                  <option value={c.id} key={c.id}>
+                    {c.label}
+                  </option>
+                ))}
+                {free && (
+                  <option value="" disabled>
+                    Free orbit
+                  </option>
+                )}
+              </select>
+            </label>
             <button
               type="button"
               aria-label="Reset camera"

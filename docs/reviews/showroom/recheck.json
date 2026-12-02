@@ -1,0 +1,76 @@
+[
+  {
+    "mobile": false,
+    "cold": {
+      "frame": 760.2000000029802,
+      "fetch": 17,
+      "decode": 24.900000005960464,
+      "transfer": 5242303
+    },
+    "gallery": {
+      "intervals": 1800,
+      "fps": 60.00220008066949,
+      "p50": 16.69999999999891,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000109,
+      "max": 16.80000000000291,
+      "dpr": [
+        1
+      ],
+      "end": {
+        "id": "sr1",
+        "tier": "standard",
+        "frames": 2102,
+        "draws": 64,
+        "triangles": 395050,
+        "geometries": 61,
+        "textures": 5,
+        "programs": 14,
+        "geometryBytes": 8241528,
+        "dpr": 1,
+        "position": [
+          8.077294328492854,
+          1.8264560713650368,
+          3.0974075152300036
+        ],
+        "assetBytes": 4197752,
+        "downloadMs": 17,
+        "decodeMs": 24.900000005960464,
+        "firstFrameMs": 760.2000000029802,
+        "colors": {
+          "finish": "194b37",
+          "rims": "676b6a"
+        },
+        "angles": {
+          "release_left": 0,
+          "release_right": 0
+        },
+        "visible": {
+          "body": true,
+          "aero": true,
+          "cockpit": true,
+          "door_left": true,
+          "door_right": true,
+          "wheel_socket_lf": true,
+          "wheel_socket_rf": true,
+          "wheel_socket_lr": true,
+          "wheel_socket_rr": true,
+          "wheel_lf": true,
+          "wheel_rf": true,
+          "wheel_lr": true,
+          "wheel_rr": true,
+          "wheels": true
+        }
+      }
+    }
+  },
+  {
+    "mobile": true,
+    "cold": {
+      "frame": 600,
+      "fetch": 8.5,
+      "decode": 20.100000008940697,
+      "transfer": 2481283
+    }
+  }
+]

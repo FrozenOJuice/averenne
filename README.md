@@ -6,7 +6,7 @@ The [Phase 1 Blender prototype](assets/source/sr1/averenne_sr1.blend) is ready f
 
 [![Racing-green Averenne SR1 from the front three-quarter camera](docs/reviews/showroom/architectural_desktop.jpg)](docs/SHOWROOM_REVIEW.md)
 
-See the [Showroom review](docs/SHOWROOM_REVIEW.md) for the three environments, responsive screenshots and performance comparison. See the [Phase 2 browser screenshots and measurements](docs/RENDERING_VALIDATION.md) and the [asset replacement guide](docs/VEHICLE_CONTRACT.md). See the [prototype validation report](docs/PROTOTYPE_VALIDATION.md) for the render set, measurements, reproducibility checks and visual assessment.
+See the [Showroom review](docs/SHOWROOM_REVIEW.md) for the Phase 3B environment refinements, revised desktop and mobile screenshots, and measured performance. See the [Phase 2 browser screenshots and measurements](docs/RENDERING_VALIDATION.md) and the [asset replacement guide](docs/VEHICLE_CONTRACT.md). See the [prototype validation report](docs/PROTOTYPE_VALIDATION.md) for the render set, measurements, reproducibility checks and visual assessment.
 
 ## Run locally
 

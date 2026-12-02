@@ -1,12 +1,20 @@
 import { OrbitControls } from "@react-three/drei/core/OrbitControls.js";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useLayoutEffect, useRef, type ComponentRef } from "react";
-import { MathUtils, PerspectiveCamera, Spherical, type Vector3 } from "three";
+import {
+  MathUtils,
+  PerspectiveCamera,
+  Spherical,
+  Vector3,
+  Mesh,
+  type Object3D,
+} from "three";
 import type { Vehicle, View } from "../vehicles/contract";
 import { frameVehicle } from "./framing";
 export function CameraRig({
   vehicle,
   preset,
+  model,
   reduced,
   showroom,
   reveal,
@@ -15,6 +23,7 @@ export function CameraRig({
 }: {
   vehicle: Vehicle;
   preset: View;
+  model: Object3D;
   reduced: boolean;
   showroom: boolean;
   reveal: boolean;
@@ -42,13 +51,41 @@ export function CameraRig({
       preset,
       showroom ? Math.max(1.6, aspect) : aspect,
     );
-    if (showroom && aspect < 1.6)
-      pose.fov = MathUtils.radToDeg(
-        2 *
-          Math.atan(
-            (Math.tan(MathUtils.degToRad(pose.fov) / 2) * 1.6) / aspect,
-          ),
-      );
+    if (showroom)
+      pose.offset.phi = Math.PI / 2 - (Math.PI / 2 - pose.offset.phi) * 0.79;
+    if (showroom && aspect < 1.6) {
+      let horizontal = Math.tan(MathUtils.degToRad(pose.fov) / 2) * 1.6;
+      if (aspect < 1.15) {
+        // Measure the visible mesh at the authored angle. A diagonal bounding box
+        // includes empty space beyond the nose and tail of a tapered vehicle.
+        const lens = new PerspectiveCamera();
+        lens.position.setFromSpherical(pose.offset).add(pose.target);
+        lens.lookAt(pose.target);
+        lens.updateMatrixWorld();
+        model.updateWorldMatrix(true, true);
+        let required = 0;
+        const p = new Vector3();
+        model.traverseVisible((node) => {
+          if (!(node instanceof Mesh)) return;
+          const positions = node.geometry.getAttribute("position");
+          if (!positions) return;
+          const toCamera = lens.matrixWorldInverse
+            .clone()
+            .multiply(node.matrixWorld);
+          const stride = Math.max(1, Math.floor(positions.count / 640));
+          for (let i = 0; i < positions.count; i += stride) {
+            p.fromBufferAttribute(positions, i).applyMatrix4(toCamera);
+            if (p.z < 0) required = Math.max(required, Math.abs(p.x) / -p.z);
+          }
+        });
+        horizontal = MathUtils.lerp(
+          horizontal,
+          Math.max(horizontal * 0.77, required / 0.9),
+          MathUtils.smoothstep(1.15 - aspect, 0, 0.38),
+        );
+      }
+      pose.fov = MathUtils.radToDeg(2 * Math.atan(horizontal / aspect));
+    }
     camera.fov = pose.fov;
     const extent = Math.max(...vehicle.dimensions);
     camera.near = extent * 0.012;
@@ -119,6 +156,7 @@ export function CameraRig({
     camera,
     size.width,
     size.height,
+    model,
     preset,
     vehicle,
     reduced,

@@ -9,28 +9,28 @@
     },
     "telemetry": {
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
-      "transfer": 4598200
+      "transfer": 5242267
     },
     "initial": {
       "id": "sr1",
       "tier": "standard",
       "frames": 1,
-      "draws": 114,
-      "triangles": 762514,
-      "geometries": 54,
-      "textures": 6,
-      "programs": 13,
+      "draws": 125,
+      "triangles": 771018,
+      "geometries": 57,
+      "textures": 9,
+      "programs": 17,
       "geometryBytes": 8241528,
       "dpr": 1.5,
       "position": [
-        5.459999999999999,
-        2.1699999999999995,
-        6.6499999999999995
+        5.497526346212214,
+        1.8264560713650462,
+        6.695498976543014
       ],
       "assetBytes": 4197752,
-      "downloadMs": 17.5,
-      "decodeMs": 42.70000000298023,
-      "firstFrameMs": 877.2000000029802,
+      "downloadMs": 16.600000008940697,
+      "decodeMs": 30.399999991059303,
+      "firstFrameMs": 1377,
       "colors": {
         "finish": "194b37",
         "rims": "676b6a"
@@ -57,36 +57,35 @@
       }
     },
     "sample": {
-      "intervals": 1801,
-      "fps": 60.00233212840021,
+      "intervals": 1800,
+      "fps": 60.00220008066961,
       "p50": 16.69999999999891,
       "p95": 16.700000000004366,
-      "p99": 16.80000000000109,
+      "p99": 16.800000000000182,
       "max": 16.80000000000291,
       "dpr": [
-        1.25,
         1.5
       ],
       "end": {
         "id": "sr1",
         "tier": "standard",
         "frames": 2103,
-        "draws": 60,
-        "triangles": 385178,
-        "geometries": 54,
-        "textures": 6,
-        "programs": 13,
+        "draws": 68,
+        "triangles": 391434,
+        "geometries": 57,
+        "textures": 9,
+        "programs": 17,
         "geometryBytes": 8241528,
         "dpr": 1.5,
         "position": [
-          7.99878213909231,
-          2.170000000000007,
-          3.1373275159433183
+          8.056921164021581,
+          1.8264560713650373,
+          3.1505278223937485
         ],
         "assetBytes": 4197752,
-        "downloadMs": 17.5,
-        "decodeMs": 42.70000000298023,
-        "firstFrameMs": 877.2000000029802,
+        "downloadMs": 16.600000008940697,
+        "decodeMs": 30.399999991059303,
+        "firstFrameMs": 1377,
         "colors": {
           "finish": "194b37",
           "rims": "676b6a"
@@ -124,28 +123,28 @@
     },
     "telemetry": {
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
-      "transfer": 4598200
+      "transfer": 5242267
     },
     "initial": {
       "id": "sr1",
       "tier": "standard",
       "frames": 1,
-      "draws": 114,
-      "triangles": 762514,
-      "geometries": 54,
-      "textures": 6,
-      "programs": 13,
+      "draws": 125,
+      "triangles": 771018,
+      "geometries": 57,
+      "textures": 9,
+      "programs": 17,
       "geometryBytes": 8241528,
       "dpr": 1.5,
       "position": [
-        5.459999999999999,
-        2.1699999999999995,
-        6.6499999999999995
+        5.497526346212214,
+        1.8264560713650462,
+        6.695498976543014
       ],
       "assetBytes": 4197752,
-      "downloadMs": 17.5,
-      "decodeMs": 42.70000000298023,
-      "firstFrameMs": 877.2000000029802,
+      "downloadMs": 16.600000008940697,
+      "decodeMs": 30.399999991059303,
+      "firstFrameMs": 1377,
       "colors": {
         "finish": "194b37",
         "rims": "676b6a"
@@ -172,10 +171,10 @@
       }
     },
     "sample": {
-      "intervals": 1801,
-      "fps": 60.002332128400326,
+      "intervals": 1800,
+      "fps": 60.002400096003846,
       "p50": 16.69999999999709,
-      "p95": 16.70000000001164,
+      "p95": 16.799999999995634,
       "p99": 16.80000000000291,
       "max": 16.80000000000291,
       "dpr": [
@@ -185,23 +184,23 @@
       "end": {
         "id": "sr1",
         "tier": "standard",
-        "frames": 4211,
-        "draws": 62,
-        "triangles": 388502,
-        "geometries": 58,
+        "frames": 4209,
+        "draws": 64,
+        "triangles": 395050,
+        "geometries": 61,
         "textures": 5,
-        "programs": 16,
+        "programs": 14,
         "geometryBytes": 8241528,
         "dpr": 1.5,
         "position": [
-          7.999548751474095,
-          2.170000000000006,
-          3.1353534054580345
+          8.060529956163801,
+          1.8264560713650368,
+          3.141194201488928
         ],
         "assetBytes": 4197752,
-        "downloadMs": 17.5,
-        "decodeMs": 42.70000000298023,
-        "firstFrameMs": 877.2000000029802,
+        "downloadMs": 16.600000008940697,
+        "decodeMs": 30.399999991059303,
+        "firstFrameMs": 1377,
         "colors": {
           "finish": "194b37",
           "rims": "676b6a"
@@ -239,28 +238,28 @@
     },
     "telemetry": {
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
-      "transfer": 4598200
+      "transfer": 5242267
     },
     "initial": {
       "id": "sr1",
       "tier": "standard",
       "frames": 1,
-      "draws": 114,
-      "triangles": 762514,
-      "geometries": 54,
-      "textures": 6,
-      "programs": 13,
+      "draws": 125,
+      "triangles": 771018,
+      "geometries": 57,
+      "textures": 9,
+      "programs": 17,
       "geometryBytes": 8241528,
       "dpr": 1.5,
       "position": [
-        5.459999999999999,
-        2.1699999999999995,
-        6.6499999999999995
+        5.497526346212214,
+        1.8264560713650462,
+        6.695498976543014
       ],
       "assetBytes": 4197752,
-      "downloadMs": 17.5,
-      "decodeMs": 42.70000000298023,
-      "firstFrameMs": 877.2000000029802,
+      "downloadMs": 16.600000008940697,
+      "decodeMs": 30.399999991059303,
+      "firstFrameMs": 1377,
       "colors": {
         "finish": "194b37",
         "rims": "676b6a"
@@ -287,12 +286,12 @@
       }
     },
     "sample": {
-      "intervals": 1799,
-      "fps": 59.969265334831185,
+      "intervals": 1800,
+      "fps": 60.00240009600386,
       "p50": 16.69999999999709,
       "p95": 16.70000000001164,
       "p99": 16.80000000000291,
-      "max": 33.30000000000291,
+      "max": 16.80000000000291,
       "dpr": [
         1.25,
         1.5
@@ -300,23 +299,23 @@
       "end": {
         "id": "sr1",
         "tier": "standard",
-        "frames": 6317,
-        "draws": 60,
-        "triangles": 384734,
-        "geometries": 54,
+        "frames": 6315,
+        "draws": 67,
+        "triangles": 389058,
+        "geometries": 55,
         "textures": 5,
-        "programs": 15,
+        "programs": 12,
         "geometryBytes": 8241528,
         "dpr": 1.5,
         "position": [
-          8.008938468847024,
-          2.170000000000007,
-          3.1110557609726786
+          8.059545626538844,
+          1.8264560713650368,
+          3.1437432179502127
         ],
         "assetBytes": 4197752,
-        "downloadMs": 17.5,
-        "decodeMs": 42.70000000298023,
-        "firstFrameMs": 877.2000000029802,
+        "downloadMs": 16.600000008940697,
+        "decodeMs": 30.399999991059303,
+        "firstFrameMs": 1377,
         "colors": {
           "finish": "194b37",
           "rims": "676b6a"
@@ -354,28 +353,28 @@
     },
     "telemetry": {
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
-      "transfer": 2214224
+      "transfer": 2481247
     },
     "initial": {
       "id": "sr1",
       "tier": "compact",
       "frames": 1,
-      "draws": 114,
-      "triangles": 268924,
-      "geometries": 54,
-      "textures": 6,
-      "programs": 13,
+      "draws": 125,
+      "triangles": 277428,
+      "geometries": 57,
+      "textures": 9,
+      "programs": 17,
       "geometryBytes": 2880894,
       "dpr": 1,
       "position": [
-        5.459999999999999,
-        2.1699999999999995,
-        6.6499999999999995
+        5.497526346212214,
+        1.8264560713650462,
+        6.695498976543014
       ],
       "assetBytes": 1813776,
-      "downloadMs": 24.099999994039536,
-      "decodeMs": 15.900000005960464,
-      "firstFrameMs": 607,
+      "downloadMs": 8.5,
+      "decodeMs": 17.5,
+      "firstFrameMs": 939.5,
       "colors": {
         "finish": "194b37",
         "rims": "676b6a"
@@ -402,8 +401,8 @@
       }
     },
     "sample": {
-      "intervals": 1801,
-      "fps": 60.00253203355596,
+      "intervals": 1800,
+      "fps": 60.00240009600373,
       "p50": 16.69999999999891,
       "p95": 16.700000000004366,
       "p99": 16.80000000000109,
@@ -414,23 +413,23 @@
       "end": {
         "id": "sr1",
         "tier": "compact",
-        "frames": 2099,
-        "draws": 60,
-        "triangles": 135727,
-        "geometries": 54,
-        "textures": 6,
-        "programs": 13,
+        "frames": 2098,
+        "draws": 68,
+        "triangles": 141983,
+        "geometries": 57,
+        "textures": 9,
+        "programs": 17,
         "geometryBytes": 2880894,
         "dpr": 1,
         "position": [
-          7.9601987382360155,
-          2.170000000000007,
-          3.23487691616798
+          8.04139077565974,
+          1.8264560713650373,
+          3.1903333568987295
         ],
         "assetBytes": 1813776,
-        "downloadMs": 24.099999994039536,
-        "decodeMs": 15.900000005960464,
-        "firstFrameMs": 607,
+        "downloadMs": 8.5,
+        "decodeMs": 17.5,
+        "firstFrameMs": 939.5,
         "colors": {
           "finish": "194b37",
           "rims": "676b6a"
@@ -468,28 +467,28 @@
     },
     "telemetry": {
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
-      "transfer": 2214224
+      "transfer": 2481247
     },
     "initial": {
       "id": "sr1",
       "tier": "compact",
       "frames": 1,
-      "draws": 114,
-      "triangles": 268924,
-      "geometries": 54,
-      "textures": 6,
-      "programs": 13,
+      "draws": 125,
+      "triangles": 277428,
+      "geometries": 57,
+      "textures": 9,
+      "programs": 17,
       "geometryBytes": 2880894,
       "dpr": 1,
       "position": [
-        5.459999999999999,
-        2.1699999999999995,
-        6.6499999999999995
+        5.497526346212214,
+        1.8264560713650462,
+        6.695498976543014
       ],
       "assetBytes": 1813776,
-      "downloadMs": 24.099999994039536,
-      "decodeMs": 15.900000005960464,
-      "firstFrameMs": 607,
+      "downloadMs": 8.5,
+      "decodeMs": 17.5,
+      "firstFrameMs": 939.5,
       "colors": {
         "finish": "194b37",
         "rims": "676b6a"
@@ -516,35 +515,35 @@
       }
     },
     "sample": {
-      "intervals": 1801,
-      "fps": 60.00233212840034,
+      "intervals": 1786,
+      "fps": 59.535714761923806,
       "p50": 16.69999999999709,
       "p95": 16.70000000001164,
       "p99": 16.80000000000291,
-      "max": 16.80000000000291,
+      "max": 233.40000000000146,
       "dpr": [
         1
       ],
       "end": {
         "id": "sr1",
         "tier": "compact",
-        "frames": 4206,
-        "draws": 62,
-        "triangles": 139051,
-        "geometries": 58,
+        "frames": 4190,
+        "draws": 64,
+        "triangles": 145599,
+        "geometries": 61,
         "textures": 5,
-        "programs": 16,
+        "programs": 14,
         "geometryBytes": 2880894,
         "dpr": 1,
         "position": [
-          7.986109230209664,
-          2.170000000000007,
-          3.169754666078331
+          8.062128079426481,
+          1.8264560713650368,
+          3.1370505893073912
         ],
         "assetBytes": 1813776,
-        "downloadMs": 24.099999994039536,
-        "decodeMs": 15.900000005960464,
-        "firstFrameMs": 607,
+        "downloadMs": 8.5,
+        "decodeMs": 17.5,
+        "firstFrameMs": 939.5,
         "colors": {
           "finish": "194b37",
           "rims": "676b6a"
@@ -582,28 +581,28 @@
     },
     "telemetry": {
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
-      "transfer": 2214224
+      "transfer": 2481247
     },
     "initial": {
       "id": "sr1",
       "tier": "compact",
       "frames": 1,
-      "draws": 114,
-      "triangles": 268924,
-      "geometries": 54,
-      "textures": 6,
-      "programs": 13,
+      "draws": 125,
+      "triangles": 277428,
+      "geometries": 57,
+      "textures": 9,
+      "programs": 17,
       "geometryBytes": 2880894,
       "dpr": 1,
       "position": [
-        5.459999999999999,
-        2.1699999999999995,
-        6.6499999999999995
+        5.497526346212214,
+        1.8264560713650462,
+        6.695498976543014
       ],
       "assetBytes": 1813776,
-      "downloadMs": 24.099999994039536,
-      "decodeMs": 15.900000005960464,
-      "firstFrameMs": 607,
+      "downloadMs": 8.5,
+      "decodeMs": 17.5,
+      "firstFrameMs": 939.5,
       "colors": {
         "finish": "194b37",
         "rims": "676b6a"
@@ -630,35 +629,35 @@
       }
     },
     "sample": {
-      "intervals": 1794,
-      "fps": 59.80239209568382,
+      "intervals": 1800,
+      "fps": 60.00260011267156,
       "p50": 16.69999999999709,
       "p95": 16.79999999998836,
       "p99": 16.80000000000291,
-      "max": 116.60000000000582,
+      "max": 16.80000000000291,
       "dpr": [
         1
       ],
       "end": {
         "id": "sr1",
         "tier": "compact",
-        "frames": 6307,
-        "draws": 60,
-        "triangles": 135283,
-        "geometries": 54,
+        "frames": 6296,
+        "draws": 66,
+        "triangles": 139595,
+        "geometries": 55,
         "textures": 5,
-        "programs": 15,
+        "programs": 12,
         "geometryBytes": 2880894,
         "dpr": 1,
         "position": [
-          7.999287060083275,
-          2.170000000000007,
-          3.136027451647025
+          8.065025520051478,
+          1.8264560713650373,
+          3.1295218815989543
         ],
         "assetBytes": 1813776,
-        "downloadMs": 24.099999994039536,
-        "decodeMs": 15.900000005960464,
-        "firstFrameMs": 607,
+        "downloadMs": 8.5,
+        "decodeMs": 17.5,
+        "firstFrameMs": 939.5,
         "colors": {
           "finish": "194b37",
           "rims": "676b6a"
