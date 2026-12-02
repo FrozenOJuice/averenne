@@ -1,7 +1,7 @@
 """Turned tyre and wheel profiles with dished, swept fork spokes."""
 
 from math import sin, cos, pi
-from geometry import mesh, group, solid, tube, series
+from geometry import mesh, group, tube, series
 
 
 def build_corner(asm, m, s, y, rear):
@@ -79,44 +79,82 @@ def build_corner(asm, m, s, y, rear):
             ],
             m.rubber,
         )
+
+    def forged_spoke(name, angle, rows):
+        # Closed, six-sided forged section. Shoulder facets catch a narrow
+        # turned highlight; depth and twist are controlled independently.
+        verts, faces = [], []
+        for r, turn, span, dish in rows:
+            for offset, relief in (
+                (-1, -0.004),
+                (-0.70, 0.002),
+                (0.35, 0.005),
+                (1, -0.002),
+                (0.86, -0.018),
+                (-0.85, -0.020),
+            ):
+                verts.append(pt(half * dish + relief, r, angle + turn + span * offset))
+        for i in range(len(rows) - 1):
+            for k in range(6):
+                a = 6 * i + k
+                b = 6 * i + (k + 1) % 6
+                faces.append((a, b, b + 6, a + 6))
+        faces.extend(
+            [tuple(range(5, -1, -1)), tuple(range(len(verts) - 6, len(verts)))]
+        )
+        # radial path then transverse profile: point the cap surfaces outboard.
+        if s > 0:
+            faces = [f[::-1] for f in faces]
+        ob = mesh(name, verts, faces, m.wheel, wheel, smooth_faces=False)
+        ob.data.materials.append(m.alloy)
+        for f in ob.data.polygons[:-2]:
+            if f.index % 6 == 0:
+                f.material_index = 1
+
     for j in range(7):
         a = 2 * pi * j / 7
-
-        def blade(name, outline, mat):
-            face = [
-                pt(half * (0.63 + 0.36 * (r / rim) ** 1.6), r, a + ang)
-                for r, ang in outline
-            ]
-            solid(
-                name + "_%02d_" % j + key, face, (-s * 0.015, 0, 0), mat, wheel, 0.003
-            )
-
-        blade(
-            "fork",
+        forged_spoke(
+            "fork_%02d_" % j + key,
+            a,
             [
-                (0.058, -0.24),
-                (0.102, -0.16),
-                (rim * 0.70, 0.10),
-                (rim - 0.009, 0.095),
-                (rim - 0.008, 0.209),
-                (rim * 0.65, 0.264),
-                (0.102, 0.30),
-                (0.06, 0.42),
+                (0.047, -0.05, 0.31, 0.69),
+                (0.078, -0.005, 0.29, 0.70),
+                (0.117, 0.065, 0.193, 0.78),
+                (0.152, 0.122, 0.120, 0.84),
+                (0.193, 0.162, 0.077, 0.91),
+                (rim - 0.025, 0.175, 0.067, 0.97),
+                (rim - 0.005, 0.169, 0.085, 0.975),
             ],
-            m.wheel,
         )
-        blade(
-            "fork_return",
+        forged_spoke(
+            "fork_branch_%02d_" % j + key,
+            a,
             [
-                (0.136, 0.146),
-                (0.17, 0.21),
-                (rim - 0.01, 0.426),
-                (rim - 0.008, 0.493),
-                (rim * 0.70, 0.323),
-                (0.14, 0.25),
+                (0.110, 0.102, 0.068, 0.762),
+                (0.139, 0.189, 0.077, 0.812),
+                (0.163, 0.273, 0.071, 0.85),
+                (0.202, 0.364, 0.049, 0.913),
+                (rim - 0.026, 0.401, 0.044, 0.959),
+                (rim - 0.006, 0.417, 0.057, 0.974),
             ],
-            m.alloy,
         )
+    # A shallow relief along the outer tread shoulders breaks the perfect
+    # lathed rings without introducing close-up geometry around the whole tyre.
+    verts, faces = [], []
+    for j in range(62):
+        a = 2 * pi * j / 62
+        for t, dr, da in [
+            (0.75, -0.0031, -0.025),
+            (0.88, -0.0056, 0),
+            (0.95, -0.0129, 0.035),
+            (0.982, -0.0178, 0.060),
+        ]:
+            for k in (-0.004, 0.004):
+                verts.append(pt(half * t + 0.0007, radius + dr + 0.0008, a + da + k))
+        end = len(verts)
+        for i in range(end - 8, end - 2, 2):
+            faces.append((i, i + 1, i + 3, i + 2))
+    mesh("tread_sipes_" + key, verts, faces, m.rubber, wheel, smooth_faces=False)
     lathe(
         "hub",
         [
@@ -139,7 +177,7 @@ def build_corner(asm, m, s, y, rear):
         m.alloy,
     )
     disc = 0.209 if rear else 0.216
-    lathe(
+    rotor = lathe(
         "rotor",
         [
             (half * 0.29, 0.054),
@@ -150,32 +188,126 @@ def build_corner(asm, m, s, y, rear):
         m.rotor,
         brake,
     )
+    # Planar braking tracks and a separate bell prevent barrel-like shading
+    # across the rotor face. Reuse one steel finish for the centre fasteners.
+    for f in rotor.data.polygons:
+        f.use_smooth = False
+    lathe(
+        "rotor_bell",
+        [
+            (half * 0.41, 0.046),
+            (half * 0.41, disc * 0.57),
+            (half * 0.48, disc * 0.52),
+            (half * 0.49, 0.046),
+        ],
+        m.duct,
+        brake,
+    )
+    for f in wheel.children:
+        if f.name.startswith(("hub_", "centre_lock_")):
+            for poly in f.data.polygons:
+                poly.use_smooth = False
+    verts, faces = [], []
+    for j in range(10):
+        a = 2 * pi * j / 10
+        for i in range(8):
+            t = 2 * pi * i / 8
+            verts.append(
+                (
+                    s * (cx + half * 0.51),
+                    y + disc * 0.53 * cos(a) + 0.005 * cos(t),
+                    radius + disc * 0.53 * sin(a) + 0.005 * sin(t),
+                )
+            )
+        faces.append(tuple(range(len(verts) - 8, len(verts))))
+    mesh("bell_bobbins_" + key, verts, faces, m.rotor, brake, smooth_faces=False)
+    # Broached centre nut, chamfered hex and dark recessed bore.
+    verts, faces = [], []
+    for xx, rr in [
+        (half * 0.80, 0.034),
+        (half * 0.88, 0.034),
+        (half * 0.90, 0.028),
+        (half * 0.90, 0.014),
+        (half * 0.83, 0.013),
+    ]:
+        for j in range(6):
+            verts.append(pt(xx, rr, 2 * pi * j / 6 + pi / 6))
+    for i in range(4):
+        for j in range(6):
+            faces.append(
+                (
+                    i * 6 + j,
+                    i * 6 + (j + 1) % 6,
+                    (i + 1) * 6 + (j + 1) % 6,
+                    (i + 1) * 6 + j,
+                )
+            )
+    mesh(
+        "nut_" + key,
+        verts,
+        faces if s > 0 else [f[::-1] for f in faces],
+        m.alloy,
+        wheel,
+        smooth_faces=False,
+    )
     slots = []
-    for j in range(30):
-        a = 2 * pi * j / 30
+    for j in range(22):
+        a = 2 * pi * j / 22
         slots.append(
             [
-                pt(half * 0.43 + 0.0007, disc * (0.66 + 0.29 * t), a + 0.13 * t)
+                pt(half * 0.43 + 0.0007, disc * (0.68 + 0.245 * t), a + 0.17 * t)
                 for t in series(0, 1, 5)
             ]
         )
-    tube("rotor_slots_" + key, slots, 0.0022, m.duct, brake, 1)
-    solid(
+    tube("rotor_slots_" + key, slots, 0.0015, m.duct, brake, 1)
+    # Cast opposed-piston housing. Two bosses swell from the curved outer
+    # shell, joined by the narrower bridge over the centre of the brake pad.
+    verts, faces = [], []
+    for j in range(21):
+        u = j / 20
+        a = 2.54 + 0.98 * u
+        crown = sin(pi * u) ** 0.55
+        boss = sin(2 * pi * u) ** 2
+        outer = disc + 0.005 + 0.018 * crown
+        inner = disc - 0.031 - 0.025 * crown
+        for x, r in [
+            (half * 0.17, inner),
+            (half * 0.18, outer - 0.006),
+            (half * 0.25, outer),
+            (half * 0.50 + 0.008 * boss, outer - 0.003),
+            (half * 0.55 + 0.010 * boss, outer - 0.012),
+            (half * 0.55 + 0.010 * boss, inner + 0.009),
+            (half * 0.48, inner),
+        ]:
+            verts.append(pt(x, r, a))
+    for j in range(20):
+        for k in range(7):
+            a = 7 * j + k
+            b = 7 * j + (k + 1) % 7
+            faces.append((a, b, b + 7, a + 7))
+    faces.extend([tuple(range(6, -1, -1)), tuple(range(140, 147))])
+    mesh(
         "caliper_" + key,
-        [
-            pt(half * 0.49, r, a)
-            for r, a in [
-                (disc - 0.045, 2.59),
-                (disc + 0.012, 2.67),
-                (disc + 0.023, 2.91),
-                (disc + 0.021, 3.27),
-                (disc + 0.003, 3.49),
-                (disc - 0.049, 3.49),
-                (disc - 0.058, 3.10),
-            ]
-        ],
-        (-s * 0.055, 0, 0),
+        verts,
+        faces if s > 0 else [f[::-1] for f in faces],
         m.caliper,
         brake,
-        0.008,
+    )
+    # The machined pad slot remains dark through the bridge.
+    tube(
+        "pad_channel_" + key,
+        [
+            [
+                pt(
+                    half * 0.551 + 0.010 * sin(2 * pi * u) ** 2,
+                    disc - 0.013,
+                    2.54 + 0.98 * u,
+                )
+                for u in series(0.16, 0.84, 16)
+            ]
+        ],
+        0.0018,
+        m.duct,
+        brake,
+        1,
     )

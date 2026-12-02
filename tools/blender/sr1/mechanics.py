@@ -204,7 +204,8 @@ def prepare(root):
                     2,
                 )
             a = Vector((s * 0.67, y, 0.25))
-            b = Vector((s * 0.43, y, 0.57))
+            # Keep the front top mount and coil below the bonnet channel.
+            b = Vector((s * 0.43, y, 0.478 if key == "f" else 0.57))
             tube("damper", [[a, b]], 0.031, dark, parent, 2)
             normal = (b - a).normalized().cross(Vector((0, 1, 0)))
             coil = [

@@ -10,7 +10,7 @@ From the repository root, use the Blender 5.1.1 executable. On macOS:
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python tools/blender/preflight.py
 ```
 
-On another system substitute the path to `blender`. The preflight checks the version, GLB format and required exporter settings in a disposable process. It does not save a scene. The Phase 1 procedure below builds and tests the native asset. The Phase 2 commands below produce and reimport the browser exports.
+On another system substitute the path to `blender`. The preflight checks the version, GLB format and required exporter settings in a disposable process. It does not save a scene. The authoring procedure below builds and tests the current native asset. The runtime commands produce and reimport its browser exports.
 
 ## Author a revision
 
@@ -20,7 +20,7 @@ On another system substitute the path to `blender`. The preflight checks the ver
 4. Rebuild in a **fresh background process** with the same inputs twice. Write generated files to ignored `assets/generated/`. Compare the sorted component/material inventory, parent IDs, transforms, bounds, triangle counts and preview renders. Record tool versions, input hashes and output digest for each candidate. Binary timestamps or packing order can differ without a geometric change.
 5. Keep high-detail authoring meshes intact. Create a separate export collection with applied modifiers, consistent winding, UVs, normals, material slots and geometry appropriate to the target tier. Preserve animation pivots, sockets and complete inspection surfaces through optimization.
 
-## Rebuild the Phase 1 prototype
+## Rebuild the SR1 master
 
 Use the Blender 5.1.1 binary from the preflight. From the repository root, the modelling entry point imports the body, wheel, cabin, studio, geometry and validation modules from `tools/blender/sr1/`. All dimensions and finishes are versioned there. The build needs Blender's bundled Python and NumPy. Inputs are procedural and require no downloads.
 
@@ -63,10 +63,14 @@ Record every distributed external font, texture, HDR environment and reference-d
 
 ## Configuration components and previews
 
-The SR1 export opens the Phase 1 source in a disposable Blender session. Before batching, `tools/blender/sr1/configuration.py` separates the fork spokes, seats, wheel detailing and dashboard trim, then constructs the alternative blades, seat structures and aero components in vehicle coordinates. The normal export, pack and Blender round-trip commands build both tiers. Slots, sockets and stable IDs are declared in the 1.1.0 manifest.
+The SR1 export opens the versioned exterior master in a disposable Blender session. Before batching, `tools/blender/sr1/configuration.py` separates the fork spokes, seats, wheel detailing and dashboard trim, then constructs the alternative blades, seat structures and aero components in vehicle coordinates. The normal export, pack and Blender round-trip commands build both tiers. The active manifest binds the resulting slots, sockets and stable IDs.
 
 Serve the packed build on port 4183 and run `npm run assets:previews`. The tool selects every registered option in Gallery, frames it with its vehicle-authored camera and writes a 280 × 168 JPEG to the manifest path. Rebuild for the updated images. To inspect the studio and measure six configured orbits, use `npm run configuration:review`. Both review scripts accept `STUDY_URL`. The studio review also accepts `REVIEW_DIR` and `QUICK=1`.
 
 ## Inspection assets
 
 The 1.2.0 SR1 preparation adds procedural mechanical modules and operating pivots before the existing batching stage. Run the same Blender export, packing and decoded reimport commands. Suspension hardware carries vertex colours so each corner can share one material draw while retaining separate metal and spring colours. Both tiers include the small mechanical assemblies for immediate inspection. The optional flow overlay allocates its geometry only while visible. [Mechanical authoring source](../tools/blender/sr1/mechanics.py)
+
+## Exterior revision 1.3.0
+
+Build the native master with the commands above. The exporter reads `assets/source/sr1/1.3.0/averenne_sr1.blend`. The unversioned master remains the Phase 1 comparison source. To reproduce its original geometry from Python, use the generator from the accepted Phase 6 revision. To regenerate thumbnails for just the featured vehicle, run `VEHICLE_ID=sr1 npm run assets:previews` against the built preview, then rebuild. The [exterior review](EXTERIOR_REVIEW.md#reproduction) gives the exact render, comparison and benchmark commands.

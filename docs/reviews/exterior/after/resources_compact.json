@@ -1,0 +1,27 @@
+{
+  "browser": "159.0.8154.6",
+  "transfer": 3141429,
+  "rooms": [
+    {
+      "room": "Architectural",
+      "triangles": 155703,
+      "draws": 96,
+      "geometries": 85,
+      "textures": 9
+    },
+    {
+      "room": "Gallery",
+      "triangles": 159319,
+      "draws": 92,
+      "geometries": 89,
+      "textures": 5
+    },
+    {
+      "room": "Blackbox",
+      "triangles": 153291,
+      "draws": 92,
+      "geometries": 83,
+      "textures": 5
+    }
+  ]
+}

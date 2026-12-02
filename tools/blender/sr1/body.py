@@ -2,32 +2,33 @@
 
 from math import cos, sin, exp, sqrt, pi
 from mathutils import Vector
-from geometry import group, patch, solid, tube, series, mix, profile, smooth
+from geometry import group, mesh, patch, solid, tube, series, mix, profile, smooth
 
 NOSE, TAIL = -2.28, 2.27
 AXLES = (-1.35, 1.35)
 WIDTH = [
-    (NOSE, 0.837),
+    (NOSE, 0.819),
     (-1.88, 0.951),
     (-1.38, 0.983),
     (-0.92, 0.947),
-    (-0.25, 0.917),
-    (0.5, 0.933),
-    (1.3, 0.99),
+    (-0.25, 0.902),
+    (0.5, 0.946),
+    (1.3, 1.002),
     (1.7, 0.986),
     (TAIL, 0.919),
 ]
 DECK = [
     (NOSE, 0.456),
-    (-1.97, 0.489),
-    (-1.38, 0.568),
+    (-1.97, 0.475),
+    (-1.38, 0.551),
     (-0.88, 0.64),
     (-0.38, 0.655),
     (0.45, 0.686),
     (1.2, 0.738),
     (1.66, 0.736),
-    (2.07, 0.716),
-    (TAIL, 0.731),
+    (2.01, 0.695),
+    (2.18, 0.714),
+    (TAIL, 0.748),
 ]
 SHOULDER = [
     (NOSE, 0.491),
@@ -39,7 +40,7 @@ SHOULDER = [
     (0.38, 0.706),
     (0.85, 0.784),
     (1.34, 0.831),
-    (1.75, 0.798),
+    (1.75, 0.803),
     (TAIL, 0.718),
 ]
 
@@ -59,8 +60,8 @@ def crest(y):
 def plan_y(y, p):
     return (
         y
-        + 0.32 * p**2.3 * (1 - smooth(NOSE, -1.82, y))
-        - 0.16 * p**3 * smooth(1.85, TAIL, y)
+        + 0.385 * p**2.6 * (1 - smooth(NOSE, -1.82, y))
+        - 0.217 * p**3 * smooth(1.85, TAIL, y)
     )
 
 
@@ -80,6 +81,10 @@ def upper(y, p, s=1):
             (1, crest(y) - 0.058),
         ],
         p,
+    )
+    bonnet = smooth(-2.27, -1.88, y) * (1 - smooth(-1.25, -0.80, y))
+    h += bonnet * (
+        0.012 * exp(-((p / 0.34) ** 2)) - 0.018 * exp(-(((p - 0.59) / 0.133) ** 2))
     )
     return (s * p * width(y), plan_y(y, p), h)
 
@@ -105,6 +110,14 @@ def flank(y, v, s):
     span = top - rocker
     depth = (top - z) / span
     x += span * (0.14 * sin(pi * depth) - 0.12 * depth - 0.105 * sin(pi * depth) ** 3)
+    # A concave draw behind the front axle deepens towards the intake. The
+    # shoulder and lower return remain convex, so a strip light traces both.
+    draw = smooth(-1.02, -0.48, y) * (1 - smooth(0.68, 1.11, y))
+    line = 0.70 - 0.31 * smooth(-0.82, 0.75, y)
+    x -= draw * (
+        0.031 * sin(pi * depth) ** 2
+        + 0.057 * exp(-(((depth - line) / 0.24) ** 2)) * sin(pi * depth)
+    )
     return x * s, yp, z
 
 
@@ -121,7 +134,12 @@ def arch_stations(axle, r, start, end):
 
 
 def boundaries(v):
-    return [NOSE, mix(-0.848, -0.72, v), 0.69 - 0.47 * v + 0.07 * sin(pi * v), TAIL]
+    return [
+        NOSE,
+        mix(-0.848, -0.72, v),
+        0.69 - 0.47 * smooth(0, 1, v) + 0.083 * sin(pi * v),
+        TAIL,
+    ]
 
 
 def build_shell(asm, m):
@@ -244,7 +262,7 @@ def build_shell(asm, m):
         # distinct surfaces. The dark throat has a clean geometry boundary.
         def intake_rows(v):
             start = boundaries(v)[2] + 0.002
-            opening = 0.004 + 0.171 * sin(pi * v) ** 1.45
+            opening = 0.004 + 0.217 * sin(pi * v) ** 1.45
             return [
                 start,
                 start + 0.014,
@@ -255,7 +273,7 @@ def build_shell(asm, m):
                 TAIL,
             ]
 
-        depths = [0, 0.004, 0.068, 0.089, 0.055, 0, 0]
+        depths = [0, 0.004, 0.072, 0.112, 0.053, 0, 0]
         for i, (label, count) in enumerate(
             (
                 ("intake_edge", 3),
@@ -326,15 +344,45 @@ def build_shell(asm, m):
                 0.004,
             )
 
+        # Turn the lower skin in towards the pan until it meets the wheelhouse.
+        # This closes the daylight slot under the rear quarter in side elevation.
+        for tag, start, end in [
+            ("front_chin", NOSE, -1.754),
+            ("rear_spat", 1.768, TAIL),
+        ]:
+
+            def return_edge(t, v):
+                y = mix(start, end, t)
+                x, yp, z = flank(y, 1, s)
+                drop = (
+                    0.077 * smooth(1.77, 2.20, y)
+                    if tag == "rear_spat"
+                    else 0.018 * (1 - t)
+                )
+                x -= s * (0.025 * v + 0.165 * v * v * v)
+                return x, yp, z - v * drop - 0.011 * sin(pi * v)
+
+            patch(
+                tag + "_" + side,
+                return_edge,
+                series(0, 1, 30),
+                [0, 0.35, 0.70, 1],
+                m.carbon,
+                asm["aero"],
+                (s, 0, -0.5),
+                0.005,
+            )
+
         def sill(t, v):
             y = mix(-0.956, 0.937, t)
             x, yp, z = flank(y, 1, s)
             x = abs(x)
-            ext = 0.034 + 0.029 * sin(pi * t) ** 0.8
+            ext = 0.014 + 0.058 * sin(pi * t) ** 1.35
+            sweep = 0.058 * smooth(0.55, 1, t) + 0.016 * (1 - smooth(0, 0.23, t))
             xx, zz = [
-                (x - 0.01, z + 0.033),
-                (x + ext, z + 0.021 + 0.026 * t**3),
-                (x + ext + 0.006, 0.118),
+                (x - 0.016, z + 0.034 + sweep),
+                (x + ext, z - 0.009 + sweep),
+                (x + ext + 0.003, 0.120 + 0.36 * sweep),
                 (x - 0.04, 0.112),
             ][v]
             return s * xx, yp, zz
@@ -352,13 +400,17 @@ def build_shell(asm, m):
     solid(
         "underfloor",
         [
-            (-0.72, -2.14, 0.145),
-            (0.72, -2.14, 0.145),
-            (0.77, 2.09, 0.145),
-            (-0.77, 2.09, 0.145),
+            (-0.61, -1.94, 0.145),
+            (0.61, -1.94, 0.145),
+            (0.77, -1.48, 0.145),
+            (0.77, 1.48, 0.145),
+            (0.69, 1.77, 0.145),
+            (-0.69, 1.77, 0.145),
+            (-0.77, 1.48, 0.145),
+            (-0.77, -1.48, 0.145),
         ],
         (0, 0, -0.024),
-        m.carbon,
+        m.tunnel,
         asm["chassis"],
         0.012,
     )
@@ -368,11 +420,11 @@ def build_shell(asm, m):
 CAB = [
     (-1.18, 0.604, 0.62, 0.631),
     (-0.91, 0.677, 0.637, 0.761),
-    (-0.56, 0.72, 0.585, 0.972),
-    (-0.29, 0.747, 0.548, 1.109),
-    (-0.09, 0.753, 0.551, 1.152),
-    (0.25, 0.751, 0.553, 1.16),
-    (0.48, 0.748, 0.527, 1.134),
+    (-0.56, 0.72, 0.594, 0.948),
+    (-0.29, 0.747, 0.561, 1.069),
+    (-0.09, 0.753, 0.552, 1.118),
+    (0.24, 0.751, 0.537, 1.138),
+    (0.48, 0.748, 0.516, 1.119),
     (0.76, 0.752, 0.488, 1.043),
     (1.12, 0.764, 0.425, 0.912),
     (1.51, 0.71, 0.355, 0.784),
@@ -388,7 +440,7 @@ def roof(y, p, s):
     base, w, h = cab(y)
     bend = 0.19 * (1 - smooth(-1.18, -0.03, y)) + 0.085 * smooth(0.25, 1.65, y)
     yp = y + bend * p * p
-    z = h - (0.009 + 0.032 * smooth(-1.18, -0.35, y)) * p**2.4
+    z = h - (0.009 + 0.048 * smooth(-1.18, -0.35, y)) * p**2.05
     # Seat the front edge on the actual bonnet rather than a planar header.
     if y < -0.90:
         foot = upper(-1.18 + 0.19 * p * p, 0.62 * p / width(-1.18 + 0.19 * p * p))[2]
@@ -481,13 +533,66 @@ def build_canopy(asm, m):
             m.seal,
             asm["body"],
         )
+
+        # The ceramic frit follows the curvature of the laminated screen.
+        def ceramic(t, v):
+            p = t * 0.933
+            y = -1.179 + v * (0.023 + 0.052 * p**5)
+            return Vector(roof(y, p, s)) + Vector((0, -0.0009, 0.0012))
+
+        patch(
+            "screen_frit_" + side,
+            ceramic,
+            series(0, 1, 36),
+            [0, 1],
+            m.seal,
+            asm["body"],
+            (0, -0.4, 1),
+        )
+        patch(
+            "screen_header_" + side,
+            lambda p, t: (
+                Vector(roof(-0.255 - 0.014 * t, p, s)) + Vector((0, -0.0005, 0.0012))
+            ),
+            series(0, 0.936, 30),
+            [0, 1],
+            m.seal,
+            asm["body"],
+            (0, 0, 1),
+        )
+        patch(
+            "screen_edge_" + side,
+            lambda y, p: Vector(roof(y, p, s)) + Vector((s * 0.0008, -0.0005, 0.0012)),
+            series(-1.175, -0.254, 44),
+            [0.905, 0.933],
+            m.seal,
+            asm["body"],
+            (0, 0, 1),
+        )
+        # Flush secondary planes close the shadow gap beneath each shut line.
+        for end in (1, 2):
+
+            def gutter(v, t):
+                y = boundaries(v)[end] + 0.010 * t
+                x, yp, z = flank(y, v, s)
+                return x - 0.007 * s, yp, z
+
+            patch(
+                "closure_gutter_" + side + str(end),
+                gutter,
+                series(0, 1, 30),
+                [-1, 1],
+                m.seal,
+                asm["body"],
+                (s, 0, 0),
+            )
     # Distinct parallel heat-extraction blades across the rear backlight.
-    for i in range(6):
-        y = 0.99 + i * 0.094
+    for i in range(5):
+        y = 1.00 + i * 0.109
 
         def louver(p, v):
             x, yp, z = roof(y + 0.038 * v, abs(p) * 0.93, 1 if p >= 0 else -1)
-            return x, yp, z + 0.014 + 0.009 * v
+            return x, yp + 0.026 * (1 - p * p), z + 0.006 + 0.010 * v - 0.003 * p * p
 
         patch(
             "deck_louver_%02d" % i,
@@ -510,6 +615,8 @@ def fascia(rear, p, v, s):
         + (0.050 if rear else 0.018) * (1 - p * p)
         + (0 if rear else 0.021 * p * p)
     )
+    if rear:
+        low -= 0.062 * smooth(0.82, 1, p)
     z = mix(z, low, v)
     x += (ex - s * width(y)) * p
     yp += (
@@ -581,35 +688,49 @@ def build_ends(asm, m):
                     well,
                     series(0, 1, 44 if is_open else 10),
                     series(v1, v2, 22),
-                    m.duct if is_open else m.paint,
+                    (m.tunnel if rear else m.duct) if is_open else m.paint,
                     asm["body"],
                     (0, n, 0),
                 )
                 if is_open:
                     # Staggered perforations lie on the back wall of each mouth.
-                    cells = []
-                    rows = 5
-                    cols = 29 if rear else (19 if k == 1 else 9)
+                    verts, faces = [], []
+                    rows, cols = (6, 35) if rear else (5, 22 if k == 1 else 12)
                     for row in range(rows):
                         for col in range(cols - 1):
-                            ct = 0.055 + (col + 0.5 * (row % 2)) * 0.90 / (cols - 1)
-                            cv = mix(v1 + 0.10, v2 - 0.09, (row + 0.5) / rows)
-                            loop = []
-                            for angle in series(0, 2 * pi, 6):
-                                q = well(
-                                    ct + 0.44 / cols * cos(angle),
-                                    cv + 0.024 * sin(angle),
+                            ct = 0.048 + (col + 0.5 * (row % 2)) * 0.90 / (cols - 1)
+                            cv = mix(v1 + 0.048, v2 - 0.048, (row + 0.5) / rows)
+                            base = len(verts)
+                            for scale in (1, 0.79):
+                                for corner in range(6):
+                                    angle = pi / 6 + corner * pi / 3
+                                    q = well(
+                                        ct + scale * 0.52 / cols * cos(angle),
+                                        cv
+                                        + scale
+                                        * 0.55
+                                        * (v2 - v1 - 0.096)
+                                        / rows
+                                        * sin(angle),
+                                    )
+                                    q.y += n * 0.004
+                                    verts.append(q)
+                            for corner in range(6):
+                                i2 = (corner + 1) % 6
+                                loop = (
+                                    base + corner,
+                                    base + i2,
+                                    base + 6 + i2,
+                                    base + 6 + corner,
                                 )
-                                q.y += n * 0.005
-                                loop.append(q)
-                            cells.append(loop)
-                    tube(
-                        "inlet_mesh_" + str(k) + suf,
-                        cells,
-                        0.0016,
+                                faces.append(loop if s * n > 0 else loop[::-1])
+                    mesh(
+                        "perforated_grille_" + str(k) + suf,
+                        verts,
+                        faces,
                         m.grille,
                         asm["body"],
-                        1,
+                        smooth_faces=False,
                     )
                     slats = []
                     for v in series(v1 + 0.10, v2 - 0.09, 2 if rear else 3):
@@ -630,29 +751,39 @@ def build_ends(asm, m):
             # Front splitter and diffuser share a fitted planform with the bumper.
             def splitter(p, v):
                 pos = point(p, 1)
-                pos.y += n * mix(-0.08, 0.042 * (1 - 0.65 * p**3), v)
+                pos.y += n * (
+                    mix(-0.12, 0.004, v)
+                    if rear
+                    else mix(-0.08, 0.048 * (1 - 0.65 * p**3), v)
+                )
                 pos.x += s * 0.012 * p * v
                 pos.z += (
-                    (-0.055 - 0.068 * (1 - p * p) if rear else -0.008)
-                    - 0.014 * v
+                    (-0.008 if rear else -0.002)
+                    - (0.014 if rear else 0.022) * v
                     + 0.007 * (1 - p)
                 )
                 return pos
 
             patch(
-                "lower_lip" + suf,
+                "bumper_return" + suf if rear else "lower_lip" + suf,
                 splitter,
                 series(0, 1, 60),
                 [0, 0.65, 1],
-                m.carbon,
+                m.tunnel if rear else m.carbon,
                 asm["aero"],
                 (0, 0, 1),
-                0.013,
+                0.009,
             )
             if rear:
 
                 def stripe(p, v):
-                    pos = point(p, 0.13 + 0.055 * p**2 + 0.036 * v)
+                    pos = point(
+                        p,
+                        0.125
+                        + 0.066 * p**2
+                        + 0.021 * v
+                        + 0.058 * smooth(0.87, 0.99, p),
+                    )
                     pos.y += n * 0.003
                     return pos
 
@@ -666,7 +797,7 @@ def build_ends(asm, m):
                     (0, 1, 0),
                     0.001,
                 )
-                for a, b in [(0.075, 0.71), (0.726, 0.963)]:
+                for a, b in [(0.058, 0.81), (0.823, 0.978)]:
                     patch(
                         "tail_ribbon_" + str(round(a * 100)) + suf,
                         lambda p, v: stripe(p, v) + Vector((0, 0.002, 0)),
@@ -676,27 +807,11 @@ def build_ends(asm, m):
                         asm["body"],
                         (0, 1, 0),
                     )
-                for j, p in enumerate((0.22, 0.46, 0.73)):
-                    pos = point(p, 1)
-                    x, yy, z = pos
-                    solid(
-                        "diffuser_fence_" + str(j) + suf,
-                        [
-                            (x, yy + 0.005, z - 0.065),
-                            (x, yy + 0.032, 0.125),
-                            (x, yy - 0.35, 0.115),
-                            (x, yy - 0.46, z - 0.09),
-                        ],
-                        (s * 0.01, 0, 0),
-                        m.carbon,
-                        asm["aero"],
-                        0.002,
-                    )
             else:
                 # Return the outboard end of the light over the shoulder.
                 def lamp(t, v):
-                    p = 0.953 - 0.068 * t + 0.020 * sin(pi * t) ** 0.6 * v
-                    yy = NOSE + 0.342 * t
+                    p = 0.953 - 0.135 * t + 0.066 * sin(pi * t) ** 0.75 * (v - 0.55)
+                    yy = NOSE + 0.467 * t
                     x, yp, z = upper(yy, p, s)
                     return Vector((x, yp, z + 0.0025))
 
@@ -747,9 +862,9 @@ def lamps_and_valance(asm, m):
     for s, side in [(1, "left"), (-1, "right")]:
 
         def lens(t, v):
-            p = mix(0.48, 0.966, t)
-            mid = 0.156 - 0.056 * sin(pi * t) + 0.060 * t**4
-            half = 0.072 * (0.26 + 0.74 * sin(pi * t) ** 0.55)
+            p = mix(0.408, 0.966, t)
+            mid = 0.17 - 0.061 * sin(pi * t) - 0.073 * t**3
+            half = 0.109 * (0.12 + 0.88 * sin(pi * t) ** 0.63)
             pos = fascia(False, p, mid + half * v, s)
             pos.y -= 0.004
             return pos
@@ -767,14 +882,14 @@ def lamps_and_valance(asm, m):
         # The upper blade remains legible head-on; the shorter return and
         # three optical modules give the corner a second depth plane.
         for j, (a, b, v, r) in enumerate(
-            ((0.025, 0.971, -0.56, 0.0043), (0.66, 0.968, 0.63, 0.003))
+            ((0.018, 0.971, -0.70, 0.0038), (0.71, 0.968, 0.67, 0.0027))
         ):
             path = [lens(t, v) + Vector((0, -0.002, 0)) for t in series(a, b, 42)]
             tube("optic_trace_" + str(j) + "_" + side, [path], r, m.white, asm["body"])
 
         def light_corner(t):
-            p = mix(0.48 + (0.966 - 0.48) * 0.971, 0.953, t)
-            v = mix(0.174, 0, t)
+            p = mix(0.408 + (0.966 - 0.408) * 0.971, 0.953, t)
+            v = mix(0.082, 0, t)
             pos = fascia(False, p, v, s)
             pos.y -= 0.003 * (1 - t)
             pos.z += 0.003 * t
@@ -788,65 +903,126 @@ def lamps_and_valance(asm, m):
             asm["body"],
         )
         for j in range(3):
-            t = 0.21 + j * 0.135
+            center = 0.28 + 0.157 * j
+
+            def optic(a, r):
+                u = center + 0.029 * cos(a) * r
+                q = lens(u, 0.12 + 0.52 * sin(a) * r)
+                q.y -= 0.004 + 0.0017 * (1 - r * r)
+                return q
+
             patch(
-                "optic_module_%d_" % j + side,
-                lambda a, b: lens(t + 0.061 * a, b) + Vector((0, -0.0035, 0)),
-                series(0, 1, 6),
-                [0.02, 0.65],
+                "collimator_" + str(j) + "_" + side,
+                optic,
+                series(0, 2 * pi, 18),
+                [0.12, 0.58, 0.86, 1],
                 m.projector,
                 asm["body"],
                 (0, -1, 0),
-                0.002,
             )
 
         # Under the overhanging transom, the diffuser tunnels rise inboard
         # around two metal-lined exhaust outlets.
-        def ramp(p, v):
-            pos = fascia(True, p, 1, s)
-            pos.y += mix(-0.36, 0.018, v)
-            pos.z -= mix(0.04, 0.094 - 0.046 * p * p, v)
-            return pos
+        # A moulded diffuser cassette. Each section runs from the painted
+        # lower bumper around the exit lip and forward under the floor.
+        # The two venae separate at a centre keel, rising towards the exits.
+        def cassette(p, row):
+            edge = fascia(True, p, 1, s)
+            tunnel = sin(pi * p) ** 1.6
+            z = 0.141 + 0.079 * tunnel + 0.019 * p
+            stations = [
+                (-0.011, edge.z + 0.004),
+                (0.005, edge.z - 0.010),
+                (0.003, edge.z - 0.025),
+                (-0.012, z + 0.014),
+                (-0.024, z),
+                (-0.064, z - 0.006),
+                (-0.19, 0.135 + 0.031 * tunnel),
+                (-0.49, 0.116 + 0.009 * p),
+            ]
+            dy, zz = stations[row]
+            # The exhaust recesses are fully backed faces with a pressed return.
+            recess = exp(-(((p - 0.64) / 0.117) ** 4))
+            dy -= recess * [0, 0, 0.035, 0.068, 0.009, 0, 0, 0][row]
+            return Vector((edge.x * (1 - 0.012 * row / 7), edge.y + dy, zz))
 
         patch(
-            "venturi_tray_" + side,
-            ramp,
-            series(0, 1, 40),
-            series(0, 1, 10),
-            m.carbon,
+            "diffuser_cassette_" + side,
+            cassette,
+            series(0, 1, 64),
+            range(8),
+            m.tunnel,
             asm["aero"],
-            (0, 0, -1),
-            0.009,
-        )
-
-        def outlet(theta, v):
-            c, h = cos(theta), sin(theta)
-            x = 0.536 + 0.093 * (1 if c > 0 else -1) * abs(c) ** 0.67 + 0.012 * h
-            z = 0.266 + 0.041 * (1 if h > 0 else -1) * abs(h) ** 0.72
-            return (
-                s * (x + 0.008 * v * cos(theta)),
-                2.212 + 0.067 * v,
-                z + 0.006 * v * sin(theta),
-            )
-
-        patch(
-            "exhaust_tip_" + side,
-            outlet,
-            series(0, 2 * pi, 60),
-            [0, 0.84, 1],
-            m.alloy,
-            asm["aero"],
-            (0, 0, -1),
+            (0, 1, -0.4),
             0.005,
         )
         patch(
-            "exhaust_throat_" + side,
-            lambda a, v: outlet(a, -v),
-            series(0, 2 * pi, 60),
-            [0, 1.6],
-            m.duct,
+            "diffuser_end_return_" + side,
+            lambda t, row: cassette(1, row) + Vector((-s * 0.075 * t, -0.017 * t, 0)),
+            [0, 1],
+            range(8),
+            m.tunnel,
             asm["aero"],
-            (0, 0, 1),
+            (s, 0, 0),
+            0.004,
+        )
+        for j, p in enumerate((0.145, 0.385, 0.838)):
+            edge = fascia(True, p, 1, s)
+            z = cassette(p, 4).z
+            solid(
+                "diffuser_fence_%d_" % j + side,
+                [
+                    (edge.x, edge.y - 0.016, z + 0.005),
+                    (edge.x, edge.y - 0.028, 0.126 + 0.010 * p),
+                    (edge.x - s * 0.010, edge.y - 0.20, 0.116),
+                    (edge.x - s * 0.017, edge.y - 0.45, 0.114),
+                    (edge.x - s * 0.016, edge.y - 0.41, 0.125),
+                    (edge.x - s * 0.005, edge.y - 0.13, z - 0.014),
+                ],
+                (s * 0.009, 0, 0),
+                m.tunnel,
+                asm["aero"],
+                0.0025,
+            )
+        # A ceramic-lined exhaust mouth with a narrow rolled metal rim; the
+        # sunk dark back prevents the environment from showing through the tip.
+        center = fascia(True, 0.64, 1, s)
+
+        def outlet(a, ring):
+            c, h = cos(a), sin(a)
+            w, height, dy = [
+                (0.087, 0.033, -0.075),
+                (0.095, 0.038, 0.001),
+                (0.094, 0.037, 0.006),
+                (0.087, 0.031, 0.006),
+                (0.079, 0.027, -0.074),
+            ][ring]
+            x = w * (1 if c > 0 else -1) * abs(c) ** 0.70 + 0.007 * h
+            zz = height * (1 if h > 0 else -1) * abs(h) ** 0.75
+            return (center.x + s * x, center.y + dy - 0.28 * x, center.z - 0.046 + zz)
+
+        for tag, rows, finish in [
+            ("sleeve", [0, 1], m.tunnel),
+            ("rim", [1, 2, 3], m.alloy),
+            ("bore", [3, 4], m.tunnel),
+        ]:
+            patch(
+                "exhaust_" + tag + "_" + side,
+                outlet,
+                series(0, 2 * pi, 56),
+                rows,
+                finish,
+                asm["aero"],
+                (0, 1, 0),
+            )
+        plug = [outlet(a, 4) for a in series(0, 2 * pi, 48)[:-1]]
+        mesh(
+            "exhaust_back_" + side,
+            plug,
+            [tuple(range(len(plug)))],
+            m.tunnel,
+            asm["aero"],
+            smooth_faces=False,
         )
 
         # Compact, dark nostrils on the engine deck anchor the trailing shoulders.
@@ -865,6 +1041,22 @@ def lamps_and_valance(asm, m):
             asm["body"],
             (0, 0, 1),
         )
+        for j in range(5):
+            t = 0.19 + j * 0.143
+            patch(
+                "engine_gill_" + str(j) + "_" + side,
+                lambda u, v: (
+                    Vector(gill(t + 0.043 * u + 0.041 * v, v))
+                    + Vector((0, 0, 0.003 + 0.007 * u * sin(v * pi)))
+                ),
+                [0, 0.55, 1],
+                series(0, 1, 8),
+                m.carbon,
+                asm["body"],
+                (0, 0, 1),
+                0.002,
+            )
+
     import bpy
     from geometry import attach
 

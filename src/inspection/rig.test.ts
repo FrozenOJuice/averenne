@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { expect, it, vi } from "vitest";
 import {
   BoxGeometry,
   Group,
@@ -8,13 +7,21 @@ import {
   type Object3D,
   Vector3,
 } from "three";
+import { expect, it, vi } from "vitest";
 import type { LoadedVehicle } from "../engine/asset";
+import catalog from "../vehicles/catalog.json";
 import { parseVehicle } from "../vehicles/contract";
-import { initialInspection } from "./state";
 import { mountRig } from "./rig";
+import { initialInspection } from "./state";
+
 it("composes parent-space offsets and restores materials, visibility and actuator rest poses", () => {
   const v = parseVehicle(
-    JSON.parse(readFileSync("public/models/sr1/1.2.0/definition.json", "utf8")),
+    JSON.parse(
+      readFileSync(
+        `public${catalog.find((entry) => entry.id === "sr1")?.definition}`,
+        "utf8",
+      ),
+    ),
   );
   const scene = new Group(),
     nodes = new Map<string, Object3D>();

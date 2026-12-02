@@ -9,4 +9,4 @@ Read [the project spec](docs/PROJECT_SPEC.md) and [the roadmap](docs/ROADMAP.md)
 - **Synchronize documentation in the same change as implementation.** Update the relevant contracts, [README](README.md) commands, acceptance evidence and phase status when behavior, assets, budgets, decisions or prerequisites change. Identify targets as targets until measured. Record the reason when a significant decision changes.
 - Carry forward work already present in the checkout. Keep changes scoped and review source provenance, lockfile changes and binary size. Obtain explicit approval before committing, pushing or deploying. Include a one-sentence suggested commit message with each completed task.
 
-The prototype is provisionally accepted for application work. Review native and matched-browser views again when Phase 7 replaces its surfaces.
+The active SR1 exterior is revision 1.3.0. Consult the [exterior refinement review](docs/EXTERIOR_REVIEW.md) for its source, matched cameras, compatibility checks and performance measurements before changing its surfaces.

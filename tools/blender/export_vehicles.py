@@ -40,7 +40,7 @@ def export(root, name):
 
 def sr1():
     bpy.ops.wm.open_mainfile(
-        filepath=str(ROOT / "assets/source/sr1/averenne_sr1.blend")
+        filepath=str(ROOT / "assets/source/sr1/1.3.0/averenne_sr1.blend")
     )
     bpy.context.scene.frame_set(1)
     root = bpy.data.objects["sr1"]
@@ -54,8 +54,8 @@ def sr1():
     shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
     output = next(n for n in tree.nodes if n.type == "OUTPUT_MATERIAL")
     tree.links.new(shader.outputs[0], output.inputs["Surface"])
-    shader.inputs["Alpha"].default_value = 0.84
-    shader.inputs["Roughness"].default_value = 0.13
+    shader.inputs["Alpha"].default_value = 0.63
+    shader.inputs["Roughness"].default_value = 0.066
     # Convert curves, lettering and stacks with their evaluated split normals intact.
     select([ob for ob in root.children_recursive if ob.type != "EMPTY"])
     bpy.ops.object.convert(target="MESH")

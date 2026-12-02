@@ -143,8 +143,8 @@ def render_studies(scene, m, views, output, draft, sweep):
         shader.inputs["Base Color"].default_value = (
             (0.33, 0.33, 0.33, 1) if clay else m.paint.diffuse_color
         )
-        shader.inputs["Metallic"].default_value = 0.15 if clay else 0.72
-        shader.inputs["Roughness"].default_value = 0.31 if clay else 0.245
+        shader.inputs["Metallic"].default_value = 0.15 if clay else m.paint.metallic
+        shader.inputs["Roughness"].default_value = 0.31 if clay else m.paint.roughness
         bg.inputs["Strength"].default_value = 0.66 if clay else 0.32
         fill.energy = 230 if clay else 95
         fill.size = 5 if clay else 3.3

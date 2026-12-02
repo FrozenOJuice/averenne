@@ -1,8 +1,10 @@
 // Capture the active vehicle's own variants with its authored component cameras.
-import { chromium } from "@playwright/test";
+
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { chromium } from "@playwright/test";
 import catalog from "../../src/vehicles/catalog.json" with { type: "json" };
+
 const browser = await chromium.launch({
   channel: "chromium",
   args:
@@ -20,6 +22,7 @@ try {
   await page.getByRole("button", { name: "Gallery", exact: true }).click();
   await page.getByRole("button", { name: "Configure", exact: true }).click();
   for (const [i, entry] of catalog.entries()) {
+    if (process.env.VEHICLE_ID && entry.id !== process.env.VEHICLE_ID) continue;
     const v = JSON.parse(
       await readFile(path.join("public", entry.definition), "utf8"),
     );

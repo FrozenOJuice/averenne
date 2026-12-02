@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
-import { it, expect } from "vitest";
-import { readLink, resolveBuild, snapshot } from "./records";
-import { parseVehicle } from "../vehicles/contract";
+import { expect, it } from "vitest";
 import catalog from "../vehicles/catalog.json";
+import { parseVehicle } from "../vehicles/contract";
+import { readLink, resolveBuild, snapshot } from "./records";
+
 const v = parseVehicle(
   JSON.parse(readFileSync(`public${catalog[0]?.definition}`, "utf8")),
 );
@@ -48,4 +49,24 @@ it("rejects malformed, oversized and unknown-version links", () => {
     `#build=${"x".repeat(33000)}`,
   ])
     expect(() => readLink(hash)).toThrow();
+});
+
+it("restores the shipped inspection-era SR1 build on the refined exterior", () => {
+  const old = parseVehicle(
+    JSON.parse(readFileSync("public/models/sr1/1.2.0/definition.json", "utf8")),
+  );
+  const configured = {
+    materials: {
+      ...old.defaults.materials,
+      calipers: { ...old.defaults.materials.calipers, color: "#314b3b" },
+    },
+    variants: Object.fromEntries(
+      old.variants.map((group) => [group.id, group.options.at(-1)?.id ?? ""]),
+    ),
+  };
+  const saved = snapshot(old, configured, "blackbox", "rear", null);
+  const restored = readLink(encode(saved));
+  expect(restored?.assetVersion).toBe("1.2.0");
+  if (!restored) throw Error("Missing SR1 build");
+  expect(resolveBuild(v, restored)).toEqual(configured);
 });

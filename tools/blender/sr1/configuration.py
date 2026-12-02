@@ -2,6 +2,7 @@
 
 from math import pi, sin, cos
 import bpy
+from body import fascia
 from geometry import group, solid, mesh, tube, patch, series
 
 
@@ -21,9 +22,12 @@ def prepare():
         fork = group("fork_" + key, wheel)
         blade = group("blade_" + key, wheel)
         for ob in list(wheel.children):
-            if ob.name.startswith(("diamond_cut_lip", "centre_lock", "fork_return")):
+            if ob.name.startswith(("diamond_cut_lip", "centre_lock", "nut_")):
                 ob.data.materials[0] = accent
             if ob.name.startswith(("fork_", "fork_return_")) and ob.type == "MESH":
+                for slot in ob.material_slots:
+                    if slot.material == alloy:
+                        slot.material = accent
                 ob.parent = fork
         x, y, z = wheel.parent.location
         sign = 1 if x > 0 else -1
@@ -31,32 +35,49 @@ def prepare():
         # Five dished directional blades share the original barrels and centre locks.
         for i in range(5):
             a = 2 * pi * i / 5
-            outline = [
-                (0.053, -0.35),
-                (0.084, -0.24),
-                (edge * 0.73, 0.025),
-                (edge - 0.007, 0.07),
-                (edge - 0.007, 0.35),
-                (edge * 0.70, 0.24),
-                (0.095, 0.42),
-                (0.054, 0.56),
-            ]
-            face = [
-                (
-                    x + sign * half * (0.68 + 0.30 * r / edge),
-                    y + r * cos(a + t),
-                    z + r * sin(a + t),
-                )
-                for r, t in outline
-            ]
-            solid(
+            vertices, faces = [], []
+            for r, turn, w, d in [
+                (0.049, -0.07, 0.35, 0.66),
+                (0.094, -0.02, 0.38, 0.71),
+                (0.147, 0.09, 0.30, 0.80),
+                (0.196, 0.215, 0.197, 0.88),
+                (edge - 0.028, 0.301, 0.145, 0.95),
+                (edge - 0.008, 0.306, 0.136, 0.97),
+            ]:
+                for shift, depth in [
+                    (-1, -0.005),
+                    (-0.69, 0.002),
+                    (0.37, 0.006),
+                    (1, -0.006),
+                    (0.98, -0.018),
+                    (-0.94, -0.022),
+                ]:
+                    angle = a + turn + w * shift
+                    vertices.append(
+                        (
+                            x + sign * (half * d + depth),
+                            y + r * cos(angle),
+                            z + r * sin(angle),
+                        )
+                    )
+            for j in range(5):
+                for k in range(6):
+                    u = 6 * j + k
+                    v = 6 * j + (k + 1) % 6
+                    faces.append((u, v, v + 6, u + 6))
+            faces += [tuple(range(5, -1, -1)), tuple(range(30, 36))]
+            vane = mesh(
                 "turbine_%s_%d" % (key, i),
-                face,
-                (-sign * 0.019, 0, 0),
+                vertices,
+                [f[::-1] for f in faces] if sign > 0 else faces,
                 rim,
                 blade,
-                0.004,
+                smooth_faces=False,
             )
+            vane.data.materials.append(accent)
+            for f in vane.data.polygons[:-2]:
+                if f.index % 6 == 0:
+                    f.material_index = 1
     cabin = objects["cockpit"]
     touring = group("seat_touring", cabin)
     bucket = group("seat_club", cabin)
@@ -212,31 +233,40 @@ def prepare():
     planes = group("splitter_blades", aero)
     fins = group("diffuser_strakes", aero)
     for s in (-1, 1):
-        solid(
+
+        def canard(t, chord):
+            p = 0.59 + 0.395 * t
+            base = fascia(False, p, 0.89 - 0.32 * t, s)
+            width = 0.008 + 0.066 * sin(pi * t) ** 0.76
+            base.x += s * (0.19 + 0.46 * t) * (width * chord - 0.004)
+            base.y -= width * chord - 0.004
+            base.z += 0.011 * chord * sin(pi * t)
+            return base
+
+        patch(
             "splitter_vane",
-            [
-                (s * 0.65, -2.245, 0.18),
-                (s * 0.83, -2.17, 0.2),
-                (s * 0.958, -1.94, 0.257),
-                (s * 0.943, -1.87, 0.265),
-                (s * 0.77, -2.08, 0.195),
-            ],
-            (0, 0, -0.013),
+            canard,
+            series(0, 1, 30),
+            series(0, 1, 5),
             carbon,
             planes,
-            0.003,
+            (0, 0, 1),
+            0.006,
         )
-        for x in (0.26, 0.63):
+        for p in (0.26, 0.64):
+            edge = fascia(True, p, 1, s)
+            exit_z = 0.141 + 0.079 * sin(pi * p) ** 1.6 + 0.019 * p
             solid(
                 "venturi_strake",
                 [
-                    (s * x, 1.81, 0.11),
-                    (s * x, 2.26, 0.105),
-                    (s * x, 2.27, 0.236),
-                    (s * x, 2.10, 0.204),
+                    (edge.x, edge.y - 0.033, exit_z),
+                    (edge.x, edge.y + 0.003, 0.102),
+                    (edge.x - s * 0.015, edge.y - 0.43, 0.107),
+                    (edge.x - s * 0.014, edge.y - 0.39, 0.132),
+                    (edge.x - s * 0.004, edge.y - 0.13, exit_z - 0.007),
                 ],
-                (s * 0.018, 0, 0),
+                (s * 0.012, 0, 0),
                 carbon,
                 fins,
-                0.004,
+                0.003,
             )

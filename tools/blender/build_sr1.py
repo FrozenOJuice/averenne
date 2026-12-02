@@ -31,17 +31,18 @@ import json
 
 def finishes():
     m = SimpleNamespace(
-        paint=material("body_paint", (0.010, 0.071, 0.038), 0.72, 0.245, 0.40),
+        paint=material("body_paint", (0.009, 0.072, 0.039), 0.61, 0.28, 0.53),
         glass=material("glass", (0.63, 0.72, 0.73), 0, 0.085, 0.05),
-        backglass=material("engine_glass", (0.017, 0.027, 0.032), 0.30, 0.14, 0.25),
+        backglass=material("engine_glass", (0.013, 0.022, 0.026), 0.04, 0.19, 0.08),
         interior=material("seat_upholstery", (0.091, 0.069, 0.047), 0.02, 0.52),
         seat_seam=material("stitch", (0.19, 0.159, 0.097), 0.10, 0.46),
-        projector=material("optic_projector", (0.22, 0.32, 0.36), 0.6, 0.14, 0.55),
+        projector=material("optic_projector", (0.085, 0.126, 0.150), 0.54, 0.17, 0.25),
         lens=material("lamp_lens", (0.007, 0.013, 0.017), 0.52, 0.15, 0.64),
         white=material("lamp_emitter", (0.79, 0.915, 1), 0.14, 0.20, 0.2, 2.8),
         red=material("tail_emitter", (0.67, 0.007, 0.012), 0.16, 0.19, 0.4, 2.1),
-        carbon=material("carbon_satin", (0.028, 0.033, 0.036), 0.32, 0.30, 0.18),
+        carbon=material("carbon_satin", (0.015, 0.019, 0.020), 0.12, 0.43, 0.08),
         duct=material("intake_graphite", (0.010, 0.013, 0.015), 0.22, 0.38),
+        tunnel=material("diffuser_composite", (0.007, 0.010, 0.012), 0.035, 0.69),
         grille=material("grille_fins", (0.046, 0.054, 0.055), 0.58, 0.34),
         seal=material("seal", (0.009, 0.011, 0.013), 0.02, 0.46),
         wheel=material("wheel_finish", (0.137, 0.146, 0.143), 0.84, 0.24, 0.2),
@@ -51,20 +52,25 @@ def finishes():
         caliper=material("brake_caliper", (0.32, 0.215, 0.097), 0.68, 0.28),
     )
 
+    composite = next(n for n in m.tunnel.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    composite.inputs["IOR"].default_value = 1.32
+    composite.inputs["Specular IOR Level"].default_value = 0.17
     # Thin smoked laminate. Transparent transmission preserves cockpit cues
     # under the softboxes without the refraction of a solid block of glass.
     tree = m.glass.node_tree
     shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
     shader.inputs["Base Color"].default_value = (0.024, 0.041, 0.045, 1)
-    shader.inputs["Metallic"].default_value = 0.32
+    shader.inputs["Metallic"].default_value = 0.0
+    shader.inputs["IOR"].default_value = 1.46
+    shader.inputs["Coat Weight"].default_value = 0.0
     transparent = tree.nodes.new("ShaderNodeBsdfTransparent")
     transparent.inputs[0].default_value = (0.71, 0.76, 0.76, 1)
     fresnel = tree.nodes.new("ShaderNodeLayerWeight")
     blend = tree.nodes.new("ShaderNodeMath")
     blend.operation = "MULTIPLY_ADD"
     tree.links.new(fresnel.outputs["Fresnel"], blend.inputs[0])
-    blend.inputs[1].default_value = 0.60
-    blend.inputs[2].default_value = 0.24
+    blend.inputs[1].default_value = 0.44
+    blend.inputs[2].default_value = 0.16
     mixer = tree.nodes.new("ShaderNodeMixShader")
     tree.links.new(blend.outputs[0], mixer.inputs[0])
     tree.links.new(transparent.outputs[0], mixer.inputs[1])
@@ -101,10 +107,10 @@ def mirrors_and_handles(asm, m):
         verts = []
         rings = [
             (-0.84, 0.006, 0.008),
-            (-0.814, 0.047, 0.025),
-            (-0.743, 0.083, 0.041),
-            (-0.657, 0.097, 0.043),
-            (-0.604, 0.087, 0.037),
+            (-0.817, 0.042, 0.016),
+            (-0.750, 0.081, 0.031),
+            (-0.653, 0.097, 0.035),
+            (-0.604, 0.086, 0.031),
         ]
         for y, rx, rz in rings:
             for a in series(0, 2 * math.pi, 40)[:-1]:
@@ -126,6 +132,10 @@ def mirrors_and_handles(asm, m):
             faces = [face[::-1] for face in faces]
         ob = mesh("mirror_housing_" + key, verts, faces, m.paint, parent)
         ob.data.materials.append(m.glass)
+        ob.data.materials.append(m.carbon)
+        for poly in ob.data.polygons[:-2]:
+            if math.sin(2 * math.pi * ((poly.index % 40) + 0.5) / 40) < -0.32:
+                poly.material_index = 2
         ob.data.polygons[-1].material_index = 1
         path = [
             Vector(flank(y, 0.21, s)) + Vector((s * 0.002, 0, 0))
