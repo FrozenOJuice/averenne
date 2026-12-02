@@ -28,3 +28,5 @@ The visitor moves through one continuous experience with one persistent vehicle.
 ## Assumptions to validate
 
 Visual credibility takes priority over physical simulation. The package dimensions and assembly depth in [the vehicle spec](VEHICLE_SPEC.md) are design targets. Target hardware, the final reflection environment, paint implementation and the feasible level of mechanical detail require prototype evidence. The [roadmap](ROADMAP.md) governs when these decisions become production commitments.
+
+The Phase 1 SR1 is provisionally accepted for application development. All product modes consume a prepared, replaceable vehicle definition through the shared engine. The second asset is an architectural test fixture. Final SR1 modelling follows the working inspection and photography tools in Phase 7.

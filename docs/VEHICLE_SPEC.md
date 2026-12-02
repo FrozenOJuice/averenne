@@ -63,3 +63,7 @@ sr1
 Start with `mat_body_paint`, `mat_trim_metal`, `mat_glass`, `mat_wheel_finish`, `mat_brake_caliper`, `mat_tyre`, `mat_seat_upholstery`, `mat_stitch`, `mat_lamp_lens` and `mat_lamp_emitter`. Use separate slots for independently configurable surfaces. Share role materials across compatible meshes and clone deliberately for per-instance edits. Define the mapping from user-facing option to ID in the manifest. Keep colours in sRGB at the UI boundary and non-colour maps linear.
 
 Use grazing highlights and neutral studio lighting to judge the paint before adding clearcoat and a restrained viewing-angle tint. Keep glass legible at the silhouette. Review leather scale, seam depth, tyre contact and brake thickness at intended camera distances. Signature lamp, intake and surfacing geometry must be original. Compare the silhouette across several references and remove cues that make it read as a replica.
+
+## Browser revision 1.0.0
+
+The standard GLB retains the prototype silhouette and triangle count. Rigid surfaces share batches inside their nearest pivot. Four wheel sockets and both independently animated closures remain addressable. Glass uses a portable alpha of 0.84 and roughness 0.13. Exterior finish and wheel finish have semantic material slots. The rear aero is fixed. The [definition](../public/models/sr1/1.0.0/definition.json) provides bounds, clip origins, camera views and wheel separation offsets.

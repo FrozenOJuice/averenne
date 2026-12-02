@@ -1,0 +1,128 @@
+[
+  {
+    "vehicle": "sr1",
+    "assetVersion": "1.0.0",
+    "tier": "standard",
+    "bytes": 4197752,
+    "sha256": "a5fb8a9ee3f7f2d4cc85c6390d67aece22b6d1e6bd5ec64156cf1e3bc4eb8870",
+    "triangles": 376652,
+    "primitives": 52,
+    "nodes": 35,
+    "materials": 18,
+    "textures": 0,
+    "clips": [
+      "door_left_open",
+      "door_right_open"
+    ],
+    "checks": [
+      {
+        "label": "shipping",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          "UNSUPPORTED_EXTENSION",
+          "UNUSED_OBJECT"
+        ]
+      },
+      {
+        "label": "decoded",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  },
+  {
+    "vehicle": "sr1",
+    "assetVersion": "1.0.0",
+    "tier": "compact",
+    "bytes": 1813776,
+    "sha256": "5adb57e7cdfe04cf2616431990ad69044bf986f9f8db0a960ee34d8442c6f326",
+    "triangles": 132513,
+    "primitives": 52,
+    "nodes": 35,
+    "materials": 18,
+    "textures": 0,
+    "clips": [
+      "door_left_open",
+      "door_right_open"
+    ],
+    "checks": [
+      {
+        "label": "shipping",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          "UNSUPPORTED_EXTENSION",
+          "UNUSED_OBJECT"
+        ]
+      },
+      {
+        "label": "decoded",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  },
+  {
+    "vehicle": "carrier",
+    "assetVersion": "1.0.0",
+    "tier": "standard",
+    "bytes": 40232,
+    "sha256": "95351b0990db176a99660e0a0f46aa97cdfd207b5353c1725e98e03239fe180b",
+    "triangles": 1268,
+    "primitives": 7,
+    "nodes": 8,
+    "materials": 3,
+    "textures": 0,
+    "clips": [],
+    "checks": [
+      {
+        "label": "shipping",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          "UNSUPPORTED_EXTENSION",
+          "UNUSED_OBJECT"
+        ]
+      },
+      {
+        "label": "decoded",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  },
+  {
+    "vehicle": "carrier",
+    "assetVersion": "1.0.0",
+    "tier": "compact",
+    "bytes": 40232,
+    "sha256": "95351b0990db176a99660e0a0f46aa97cdfd207b5353c1725e98e03239fe180b",
+    "triangles": 1268,
+    "primitives": 7,
+    "nodes": 8,
+    "materials": 3,
+    "textures": 0,
+    "clips": [],
+    "checks": [
+      {
+        "label": "shipping",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [
+          "UNSUPPORTED_EXTENSION",
+          "UNUSED_OBJECT"
+        ]
+      },
+      {
+        "label": "decoded",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  }
+]

@@ -27,3 +27,5 @@ When controls arrive, share the same focus ring, button states and value readout
 - Offer semantic equivalents for canvas picking, orbit presets and draggable separation. Dialogs and sheets have names, a logical tab order, Escape dismissal and focus restoration. Announce completed configuration changes succinctly.
 - Respect `prefers-reduced-motion` in CSS and the animation controller. Start at the intro's final frame, snap between camera poses and present exploded endpoints directly when requested. Keep skip and interrupt actions available in the normal-motion path. The foundation itself is static.
 - Review at 320 CSS px, at desktop size and with 200% text zoom. Check clipped content, horizontal overflow, readable labels, touch conflicts and focus visibility. Use both keyboard walkthroughs and screenshot comparisons as controls appear.
+
+The Phase 2 rendering study uses a neutral grey stage, responsive control column and native focusable inputs. At narrow widths the controls follow the vehicle. A canvas keyboard path supports orbit and zoom. The two motion endpoints and all preset views remain available with reduced motion.

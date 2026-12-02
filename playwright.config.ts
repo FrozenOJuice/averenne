@@ -3,10 +3,19 @@ import { defineConfig } from "@playwright/test";
 const baseURL = "http://127.0.0.1:4173";
 
 export default defineConfig({
+  workers: 1,
+  timeout: 45000,
   testDir: "./tests/browser",
   use: {
     baseURL,
     browserName: "chromium",
+    channel: "chromium",
+    launchOptions: {
+      args:
+        process.platform === "darwin"
+          ? ["--enable-gpu", "--use-angle=metal"]
+          : ["--enable-unsafe-swiftshader"],
+    },
     deviceScaleFactor: 1,
     reducedMotion: "reduce",
   },

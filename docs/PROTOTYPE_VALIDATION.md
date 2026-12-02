@@ -1,6 +1,6 @@
 # Averenne SR1 · Native prototype review
 
-**Decision.** Retain this design as the Phase 1 prototype. At normal orbit distance the low canopy and rising rear shoulder establish the mid-engine stance. The front blade turning up each fender, the swept door cut feeding a recessed duct and the two rear light ribbons give the car distinct front, side and rear identities. The native asset is ready for a matched-camera rendering study when Phase 2 is authorized.
+**Decision.** Retain this design as the Phase 1 prototype. At normal orbit distance the low canopy and rising rear shoulder establish the mid-engine stance. The front blade turning up each fender, the swept door cut feeding a recessed duct and the two rear light ribbons give the car distinct front, side and rear identities. The prototype was provisionally accepted for application development. The [Phase 2 review](RENDERING_VALIDATION.md) includes the matched-camera comparison.
 
 [Open the editable Blender file](../assets/source/sr1/averenne_sr1.blend). It opens at frame 1 with both doors closed. Scrub to frame 48 to see both hinges at full travel. For the lit presentation, render the active camera. For surface inspection, orbit in Material Preview or select one of the named cameras under Studio.
 

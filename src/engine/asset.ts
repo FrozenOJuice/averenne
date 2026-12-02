@@ -1,0 +1,198 @@
+import { MeshoptDecoder } from "meshoptimizer/decoder";
+import {
+  AnimationMixer,
+  Box3,
+  type BufferGeometry,
+  InterleavedBufferAttribute,
+  LoopOnce,
+  type Material,
+  Mesh,
+  MeshPhysicalMaterial,
+  MeshStandardMaterial,
+  type Object3D,
+  Texture,
+  Vector3,
+} from "three";
+import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
+import type { Configuration, Tier, Vehicle } from "../vehicles/contract";
+
+export async function fetchResource(url: string, signal: AbortSignal) {
+  const response = await fetch(url, { signal });
+  if (!response.ok)
+    throw new Error(
+      `Could not load ${url.split("/").at(-1)} (HTTP ${response.status}).`,
+    );
+  return response;
+}
+
+function inventory(model: GLTF) {
+  const geometries = new Set<BufferGeometry>(),
+    materials = new Set<Material>(),
+    textures = new Set<Texture>();
+  const components = new Map<string, Object3D>();
+  const duplicates = new Set<string>();
+  for (const scene of model.scenes)
+    scene.traverse((obj) => {
+      const id = obj.userData.component_id;
+      if (typeof id === "string") {
+        if (components.has(id)) duplicates.add(id);
+        components.set(id, obj);
+      }
+      if (obj instanceof Mesh) {
+        geometries.add(obj.geometry);
+        for (const mat of Array.isArray(obj.material)
+          ? obj.material
+          : [obj.material])
+          materials.add(mat);
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+      }
+    });
+  for (const mat of materials)
+    for (const v of Object.values(mat))
+      if (v instanceof Texture) textures.add(v);
+  return { geometries, materials, textures, components, duplicates };
+}
+export async function loadVehicle(v: Vehicle, tier: Tier, signal: AbortSignal) {
+  const start = performance.now();
+  const bytes = await (
+    await fetchResource(v.resources[tier], signal)
+  ).arrayBuffer();
+  const download = performance.now() - start;
+  signal.throwIfAborted();
+  const model = await new GLTFLoader()
+    .setMeshoptDecoder(MeshoptDecoder)
+    .parseAsync(bytes, "");
+  const { geometries, materials, textures, components, duplicates } =
+    inventory(model);
+  const mixer = new AnimationMixer(model.scene);
+  function dispose() {
+    // React DOM and Fiber commit independently. Retire the root before releasing its
+    // buffers so a final demand frame cannot upload a disposed mesh again.
+    model.scene.visible = false;
+    mixer.stopAllAction();
+    mixer.uncacheRoot(model.scene);
+    for (const geo of geometries) geo.dispose();
+    for (const mat of materials) mat.dispose();
+    const images = new Set<ImageBitmap>();
+    for (const tex of textures) {
+      if (
+        typeof ImageBitmap !== "undefined" &&
+        tex.image instanceof ImageBitmap
+      )
+        images.add(tex.image);
+      tex.dispose();
+    }
+    for (const image of images) image.close();
+  }
+  try {
+    signal.throwIfAborted();
+    if (duplicates.size || model.scenes.length !== 1)
+      throw new Error("Ambiguous component or scene.");
+    const nodes = new Map(
+      Object.entries(v.components).map(([id, binding]) => {
+        const node = components.get(binding.node);
+        if (!node) throw new Error(`Missing component ${id}.`);
+        return [id, node] as const;
+      }),
+    );
+    const slots = new Map(
+      v.materials.map((s) => {
+        const matches = [...materials].filter(
+          (m): m is MeshStandardMaterial =>
+            m instanceof MeshStandardMaterial && m.name === s.material,
+        );
+        if (
+          !matches.length ||
+          (s.properties.includes("clearcoat") &&
+            matches.some((m) => !(m instanceof MeshPhysicalMaterial)))
+        )
+          throw new Error(`Unsupported material binding ${s.id}.`);
+        return [s.id, matches] as const;
+      }),
+    );
+    const bounds = new Box3().setFromObject(model.scene, true);
+    for (const k of ["min", "max"] as const)
+      if (bounds[k].distanceTo(new Vector3(...v.bounds[k])) > 0.01)
+        throw new Error("Geometry differs from declared bounds.");
+    const motions = v.motions.map((m) => {
+      const clip = model.animations.find((c) => c.name === m.clip);
+      const pivot = nodes.get(m.pivot);
+      if (
+        !clip ||
+        !pivot ||
+        pivot
+          .getWorldPosition(new Vector3())
+          .distanceTo(new Vector3(...m.origin)) > 0.002 ||
+        !clip.tracks.some((t) => t.name.startsWith(`${pivot.name}.`))
+      )
+        throw new Error(`Invalid motion binding ${m.id}.`);
+      const action = mixer.clipAction(clip);
+      action.setLoop(LoopOnce, 1);
+      action.clampWhenFinished = true;
+      action.play();
+      action.paused = true;
+      return { id: m.id, action, duration: clip.duration, pivot };
+    });
+    function apply(config: Configuration) {
+      for (const [id, bindings] of slots) {
+        const value = config.materials[id];
+        if (!value) continue;
+        for (const mat of bindings) {
+          if (value.color) mat.color.set(value.color);
+          if (value.metalness !== undefined) mat.metalness = value.metalness;
+          if (value.roughness !== undefined) mat.roughness = value.roughness;
+          if (
+            value.clearcoat !== undefined &&
+            mat instanceof MeshPhysicalMaterial
+          )
+            mat.clearcoat = value.clearcoat;
+        }
+      }
+      for (const variant of v.variants)
+        for (const option of variant.options)
+          for (const id of option.components) {
+            const node = nodes.get(id);
+            if (node) node.visible = config.variants[variant.id] === option.id;
+          }
+    }
+    apply(v.defaults);
+    const buffers = new Set<ArrayBufferLike>();
+    for (const geometry of geometries) {
+      for (const att of [
+        ...Object.values(geometry.attributes),
+        geometry.index,
+      ]) {
+        if (att)
+          buffers.add(
+            (att instanceof InterleavedBufferAttribute
+              ? att.data.array
+              : att.array
+            ).buffer,
+          );
+      }
+    }
+    const geometryBytes = [...buffers].reduce(
+      (sum, b) => sum + b.byteLength,
+      0,
+    );
+    return {
+      scene: model.scene,
+      mixer,
+      motions,
+      nodes,
+      slots,
+      bounds,
+      apply,
+      dispose,
+      geometryBytes,
+      bytes: bytes.byteLength,
+      download,
+      decode: performance.now() - start - download,
+    };
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+}
+export type LoadedVehicle = Awaited<ReturnType<typeof loadVehicle>>;

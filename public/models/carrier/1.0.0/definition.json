@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "carrier",
+  "label": "Carrier fixture",
+  "assetVersion": "1.0.0",
+  "configurationVersion": 1,
+  "resources": {
+    "standard": "/models/carrier/1.0.0/standard.glb",
+    "compact": "/models/carrier/1.0.0/compact.glb",
+    "textures": []
+  },
+  "orientation": {
+    "up": "+Y",
+    "front": "+Z",
+    "unit": "m"
+  },
+  "bounds": {
+    "min": [-0.59, 0, -0.9],
+    "max": [0.59, 1.34, 0.9]
+  },
+  "dimensions": [1.18, 1.34, 1.8],
+  "components": {
+    "carrier": {
+      "node": "carrier",
+      "label": "Carrier"
+    },
+    "hull": {
+      "node": "hull",
+      "label": "Hull"
+    },
+    "capsule": {
+      "node": "capsule",
+      "label": "Capsule"
+    },
+    "cargo_lid": {
+      "node": "cargo_lid",
+      "label": "Cargo Lid"
+    }
+  },
+  "materials": [
+    {
+      "id": "enamel",
+      "label": "Hull enamel",
+      "material": "enamel",
+      "properties": ["color", "roughness"]
+    }
+  ],
+  "motions": [],
+  "variants": [
+    {
+      "id": "module",
+      "label": "Upper module",
+      "socket": "carrier",
+      "options": [
+        {
+          "id": "capsule",
+          "label": "Passenger pod",
+          "components": ["capsule"]
+        },
+        {
+          "id": "cargo_lid",
+          "label": "Cargo lid",
+          "components": ["cargo_lid"]
+        }
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "id": "isometric",
+      "label": "Overview",
+      "eye": [2.65, 1.85, 3.15],
+      "target": [0, 0.63, 0],
+      "focalLength": 52
+    },
+    {
+      "id": "end",
+      "label": "End view",
+      "eye": [0.02, 1.1, -3.8],
+      "target": [0, 0.63, 0],
+      "focalLength": 52
+    }
+  ],
+  "inspection": [
+    {
+      "id": "capsule",
+      "label": "Capsule",
+      "component": "capsule"
+    }
+  ],
+  "assemblies": [
+    {
+      "component": "capsule",
+      "translation": [0, 0.45, 0]
+    }
+  ],
+  "defaults": {
+    "materials": {
+      "enamel": {
+        "color": "#d07e2c",
+        "roughness": 0.5
+      }
+    },
+    "variants": {
+      "module": "capsule"
+    }
+  },
+  "capabilities": {
+    "materials": true,
+    "motion": false,
+    "variants": true,
+    "inspection": true,
+    "explosion": true
+  }
+}

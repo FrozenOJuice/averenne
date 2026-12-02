@@ -10,7 +10,7 @@ From the repository root, use the Blender 5.1.1 executable. On macOS:
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python tools/blender/preflight.py
 ```
 
-On another system substitute the path to `blender`. The preflight checks the version, GLB format and required exporter settings in a disposable process. It does not save a scene. The Phase 1 procedure below builds and tests the native asset. The first GLB export belongs to Phase 2.
+On another system substitute the path to `blender`. The preflight checks the version, GLB format and required exporter settings in a disposable process. It does not save a scene. The Phase 1 procedure below builds and tests the native asset. The Phase 2 commands below produce and reimport the browser exports.
 
 ## Author a revision
 
@@ -34,15 +34,24 @@ The first command saves the editable closed car before rendering material altern
 
 The [proportion sheet helper](../tools/blender/proportion_sheet.py) accepts a render directory and JPEG destination. It uses Pillow 12+ outside Blender. The individual views and measurements have no Pillow dependency. Add `--metal` to both Blender commands on a compatible Mac to reproduce the retained Cycles Metal studies. The default is CPU rendering. The [prototype review](PROTOTYPE_VALIDATION.md) links the retained images.
 
-## Export and validate
+## Browser export and replay
 
-Phase 2 will add runtime export and GLB validation using the accepted native asset. Apply this contract to the export scripts.
+Run from the root after `npm ci` with Node 26 and Blender 5.1.1. Substitute the absolute Blender executable from the preflight on macOS.
 
-- Export the selected runtime hierarchy and its parent empties using Blender's `export_scene.gltf` operator. Select the full dependency subtree explicitly. Set `export_format="GLB"`, `export_yup=True`, `export_extras=True` and `use_selection=True`. Enable animations for named, baked clips. Exclude helper rigs, cameras, lights, guides and high-poly source collections from the selection.
-- Start with portable metallic/roughness PBR and embedded textures. Mark colour/emission maps sRGB and normal, roughness, metalness and occlusion maps as data. Record required extensions. Test clearcoat and any later texture/geometry compression with the actual loader before adopting an extension. Keep decoders and lighting assets same-origin.
-- Write a candidate GLB and a manifest into a staging directory. Include schema version, asset revision, component IDs, parent IDs, material bindings, animation names, variant socket compatibility, rest transforms, bounds and tier statistics. Exposed inspection assemblies also need a separation vector and distance. Reject duplicate IDs, unknown material references, missing parents, non-finite transforms, unapplied negative scales and absent clips.
-- Run the Khronos glTF Validator on the exported bytes. Require zero errors and explain each remaining warning. Reimport into a clean file and load in the target browser. Check the metre scale, nose direction, corner handedness, seam shading, socket fit, paint response, animation endpoints, backside coverage and selection IDs against the source. Measure transfer size, triangle and draw-call budgets at normal orbit. [Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator)
-- Compare fixed cameras under the same light. Save source render, browser capture, validator report, measured statistics and revision together. Promote only a validated, budgeted export and its matching manifest to a versioned directory under `public/models/`. Keep the previous known-good revision until all checks on the candidate pass.
+```sh
+blender --background --factory-startup --python-exit-code 1 --python tools/blender/preflight.py
+blender --background --factory-startup --python-exit-code 1 --python tools/blender/export_vehicles.py
+npm run assets:pack
+blender --background --factory-startup --python-exit-code 1 --python tools/blender/check_runtime.py
+```
+
+The exporter opens the native SR1 in a disposable background process, selects its subtree and evaluates mesh, curve and lettering geometry. It batches rigid siblings in parent space, retains the hinges and sockets, and adapts the thin smoked glass to portable alpha-blended PBR. A separate factory scene generates the short carrier fixture. Source scenes are never saved by this recipe.
+
+The packer welds vertices, reorders indices and meshopt-compresses both tiers. Standard retains all source triangles. Compact uses error-bounded simplification with a target ratio of 0.32 and relative error limit 0.0015. Embedded texture inputs are capped to 2048 or 1024 pixels per axis, retaining aspect and PNG data. This revision has zero embedded textures. Independently validate any future map sets and high-frequency normals at intended viewing distance.
+
+Khronos validation runs on both shipping bytes and a decoded GLB. The second pass checks accessors inside the compression extension. The packer verifies semantic references, sockets, bound material names, motion channels and pivot origins, positive scales, rest bounds and texture inventory before writing any delivery model. Staged decoded files support an independent Blender import at both tiers. Sizes, hashes, clips, complexity and validator messages are recorded in the [export report](reviews/rendering/exports.json).
+
+Promote a new revision using the [vehicle replacement procedure](VEHICLE_CONTRACT.md#replace-a-model). Repeat the four commands in a clean process, compare the SHA-256 values in the export report, then compare the Blender and browser frames. Run the [browser review](RENDERING_VALIDATION.md) against the built static site.
 
 ## Git, attribution and delivery
 

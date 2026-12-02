@@ -4,5 +4,6 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: { license: { fileName: "licenses/dependencies.md" } },
   test: { include: ["src/**/*.test.{ts,tsx}"], environment: "node" },
 });
