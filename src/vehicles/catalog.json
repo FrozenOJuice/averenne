@@ -1,12 +1,12 @@
 [
   {
     "label": "Averenne SR1",
-    "definition": "/models/sr1/1.1.0/definition.json",
+    "definition": "/models/sr1/1.2.0/definition.json",
     "displayName": "SR1"
   },
   {
     "label": "Carrier fixture",
-    "definition": "/models/carrier/1.1.0/definition.json",
+    "definition": "/models/carrier/1.2.0/definition.json",
     "displayName": "Carrier"
   }
 ]

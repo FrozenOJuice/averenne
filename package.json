@@ -19,6 +19,7 @@
     "check": "npm run format:check && npm run lint && npm test && npm run test:e2e",
     "assets:pack": "node tools/vehicles/pack.mjs",
     "study:review": "node tools/vehicles/review.mjs",
+    "inspection:review": "node tools/vehicles/inspect-review.mjs",
     "configuration:review": "node tools/vehicles/config-review.mjs",
     "assets:previews": "node tools/vehicles/component-previews.mjs",
     "showroom:review": "node tools/vehicles/showroom-review.mjs"

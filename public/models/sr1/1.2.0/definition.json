@@ -1,0 +1,1275 @@
+{
+  "schemaVersion": 1,
+  "id": "sr1",
+  "label": "Averenne SR1",
+  "assetVersion": "1.2.0",
+  "configurationVersion": 1,
+  "resources": {
+    "standard": "/models/sr1/1.2.0/standard.glb",
+    "compact": "/models/sr1/1.2.0/compact.glb",
+    "textures": []
+  },
+  "orientation": {
+    "up": "+Y",
+    "front": "+Z",
+    "unit": "m"
+  },
+  "bounds": {
+    "min": [-1.088, 0, -2.31155],
+    "max": [1.088, 1.16, 2.31429]
+  },
+  "dimensions": [2.176, 1.16, 4.62584],
+  "components": {
+    "body": {
+      "node": "body",
+      "label": "Body"
+    },
+    "aero": {
+      "node": "aero",
+      "label": "Aero"
+    },
+    "cockpit": {
+      "node": "cockpit",
+      "label": "Cockpit"
+    },
+    "door_left": {
+      "node": "door_left",
+      "label": "Door Left"
+    },
+    "door_right": {
+      "node": "door_right",
+      "label": "Door Right"
+    },
+    "wheel_socket_lf": {
+      "node": "wheel_socket_lf",
+      "label": "Wheel Socket Lf"
+    },
+    "wheel_socket_rf": {
+      "node": "wheel_socket_rf",
+      "label": "Wheel Socket Rf"
+    },
+    "wheel_socket_lr": {
+      "node": "wheel_socket_lr",
+      "label": "Wheel Socket Lr"
+    },
+    "wheel_socket_rr": {
+      "node": "wheel_socket_rr",
+      "label": "Wheel Socket Rr"
+    },
+    "wheel_lf": {
+      "node": "wheel_lf",
+      "label": "Wheel Lf"
+    },
+    "wheel_rf": {
+      "node": "wheel_rf",
+      "label": "Wheel Rf"
+    },
+    "wheel_lr": {
+      "node": "wheel_lr",
+      "label": "Wheel Lr"
+    },
+    "wheel_rr": {
+      "node": "wheel_rr",
+      "label": "Wheel Rr"
+    },
+    "wheels": {
+      "label": "Wheel assemblies",
+      "node": "wheels"
+    },
+    "fork_lf": {
+      "node": "fork_lf",
+      "label": "Seven fork"
+    },
+    "fork_lr": {
+      "node": "fork_lr",
+      "label": "Seven fork"
+    },
+    "fork_rf": {
+      "node": "fork_rf",
+      "label": "Seven fork"
+    },
+    "fork_rr": {
+      "node": "fork_rr",
+      "label": "Seven fork"
+    },
+    "blade_lf": {
+      "node": "blade_lf",
+      "label": "Turbine five"
+    },
+    "blade_lr": {
+      "node": "blade_lr",
+      "label": "Turbine five"
+    },
+    "blade_rf": {
+      "node": "blade_rf",
+      "label": "Turbine five"
+    },
+    "blade_rr": {
+      "node": "blade_rr",
+      "label": "Turbine five"
+    },
+    "seat_touring": {
+      "node": "seat_touring",
+      "label": "Touring shell"
+    },
+    "seat_club": {
+      "node": "seat_club",
+      "label": "Club bucket"
+    },
+    "spoiler_lip": {
+      "node": "spoiler_lip",
+      "label": "Deck spoiler"
+    },
+    "wing_circuit": {
+      "node": "wing_circuit",
+      "label": "Circuit wing"
+    },
+    "splitter_blades": {
+      "node": "splitter_blades",
+      "label": "Club blades"
+    },
+    "diffuser_strakes": {
+      "node": "diffuser_strakes",
+      "label": "Extended strakes"
+    },
+    "chassis": {
+      "label": "Chassis",
+      "node": "chassis"
+    },
+    "powertrain": {
+      "label": "Powertrain",
+      "node": "powertrain"
+    },
+    "suspension": {
+      "label": "Suspension",
+      "node": "suspension"
+    },
+    "brakes": {
+      "label": "Brakes",
+      "node": "brakes"
+    },
+    "brake_lf": {
+      "label": "Brake lf",
+      "node": "brake_lf"
+    },
+    "links_lf": {
+      "label": "Links lf",
+      "node": "links_lf"
+    },
+    "brake_rf": {
+      "label": "Brake rf",
+      "node": "brake_rf"
+    },
+    "links_rf": {
+      "label": "Links rf",
+      "node": "links_rf"
+    },
+    "brake_lr": {
+      "label": "Brake lr",
+      "node": "brake_lr"
+    },
+    "links_lr": {
+      "label": "Links lr",
+      "node": "links_lr"
+    },
+    "brake_rr": {
+      "label": "Brake rr",
+      "node": "brake_rr"
+    },
+    "links_rr": {
+      "label": "Links rr",
+      "node": "links_rr"
+    },
+    "headlights": {
+      "label": "Headlights",
+      "node": "headlights"
+    },
+    "taillights": {
+      "label": "Taillights",
+      "node": "taillights"
+    },
+    "helm": {
+      "label": "Helm",
+      "node": "helm"
+    },
+    "dashboard": {
+      "label": "Dashboard",
+      "node": "dashboard"
+    },
+    "wing_slide": {
+      "node": "wing_slide",
+      "label": "Wing slider"
+    }
+  },
+  "materials": [
+    {
+      "id": "finish",
+      "label": "Exterior",
+      "controlLabel": "Paint colour",
+      "material": "mat_body_paint",
+      "properties": [
+        "color",
+        "metalness",
+        "roughness",
+        "clearcoat",
+        "clearcoatRoughness",
+        "iridescence"
+      ],
+      "advanced": true,
+      "palette": [
+        {
+          "label": "Racing Green",
+          "color": "#194b37"
+        },
+        {
+          "label": "Ivory Mist",
+          "color": "#ded9c7"
+        },
+        {
+          "label": "Signal Red",
+          "color": "#a52d34"
+        },
+        {
+          "label": "Atlantic Blue",
+          "color": "#244d73"
+        },
+        {
+          "label": "Titanium",
+          "color": "#838985"
+        },
+        {
+          "label": "Obsidian",
+          "color": "#292c30"
+        }
+      ],
+      "presets": [
+        {
+          "id": "metallic",
+          "label": "Metallic",
+          "values": {
+            "metalness": 0.72,
+            "roughness": 0.245,
+            "clearcoat": 0.4,
+            "clearcoatRoughness": 0.14,
+            "iridescence": 0
+          }
+        },
+        {
+          "id": "gloss",
+          "label": "Gloss",
+          "values": {
+            "metalness": 0.12,
+            "roughness": 0.21,
+            "clearcoat": 0.92,
+            "clearcoatRoughness": 0.08,
+            "iridescence": 0
+          }
+        },
+        {
+          "id": "satin",
+          "label": "Satin",
+          "values": {
+            "metalness": 0.45,
+            "roughness": 0.44,
+            "clearcoat": 0.19,
+            "clearcoatRoughness": 0.38,
+            "iridescence": 0
+          }
+        },
+        {
+          "id": "matte",
+          "label": "Matte",
+          "values": {
+            "metalness": 0.12,
+            "roughness": 0.76,
+            "clearcoat": 0.04,
+            "clearcoatRoughness": 0.68,
+            "iridescence": 0
+          }
+        },
+        {
+          "id": "pearlescent",
+          "label": "Pearlescent",
+          "values": {
+            "metalness": 0.48,
+            "roughness": 0.25,
+            "clearcoat": 0.76,
+            "clearcoatRoughness": 0.12,
+            "iridescence": 0.78
+          }
+        }
+      ]
+    },
+    {
+      "id": "rims",
+      "label": "Wheel finish",
+      "material": "mat_wheel_finish",
+      "properties": ["color", "metalness", "roughness"],
+      "palette": [
+        {
+          "label": "Titanium",
+          "color": "#676b6a"
+        },
+        {
+          "label": "Champagne",
+          "color": "#af9061"
+        },
+        {
+          "label": "Obsidian",
+          "color": "#303137"
+        },
+        {
+          "label": "Silver",
+          "color": "#afb3b4"
+        }
+      ],
+      "presets": [
+        {
+          "id": "machined",
+          "label": "Machined",
+          "values": {
+            "metalness": 0.84,
+            "roughness": 0.24
+          }
+        },
+        {
+          "id": "brushed",
+          "label": "Brushed",
+          "values": {
+            "metalness": 0.81,
+            "roughness": 0.42
+          }
+        },
+        {
+          "id": "ceramic",
+          "label": "Ceramic",
+          "values": {
+            "metalness": 0.18,
+            "roughness": 0.31
+          }
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "label": "Exterior trim",
+      "material": "mat_carbon_satin",
+      "properties": ["color", "metalness", "roughness", "surface"],
+      "presets": [
+        {
+          "id": "satin",
+          "label": "Satin graphite",
+          "values": {
+            "color": "#2f3335",
+            "metalness": 0.32,
+            "roughness": 0.3,
+            "surface": "plain"
+          }
+        },
+        {
+          "id": "carbon",
+          "label": "Exposed carbon",
+          "values": {
+            "color": "#424649",
+            "metalness": 0.4,
+            "roughness": 0.28,
+            "surface": "twill"
+          }
+        },
+        {
+          "id": "titanium",
+          "label": "Titanium",
+          "values": {
+            "color": "#8d8980",
+            "metalness": 0.82,
+            "roughness": 0.38,
+            "surface": "plain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calipers",
+      "label": "Brake calipers",
+      "material": "mat_brake_caliper",
+      "properties": ["color"],
+      "palette": [
+        {
+          "label": "Bronze",
+          "color": "#997f58"
+        },
+        {
+          "label": "Corsa",
+          "color": "#bc3324"
+        },
+        {
+          "label": "Sulphur",
+          "color": "#e6b731"
+        },
+        {
+          "label": "Graphite",
+          "color": "#42464b"
+        }
+      ]
+    },
+    {
+      "id": "accent",
+      "label": "Wheel accents",
+      "material": "mat_wheel_accent",
+      "properties": ["color"],
+      "palette": [
+        {
+          "label": "Alloy",
+          "color": "#b5b5ac"
+        },
+        {
+          "label": "Bronze",
+          "color": "#ac8652"
+        },
+        {
+          "label": "Graphite",
+          "color": "#393c40"
+        }
+      ]
+    },
+    {
+      "id": "upholstery",
+      "label": "Upholstery",
+      "material": "mat_seat_upholstery",
+      "properties": ["color", "roughness", "surface"],
+      "palette": [
+        {
+          "label": "Espresso",
+          "color": "#554a3d"
+        },
+        {
+          "label": "Saddle",
+          "color": "#ad6842"
+        },
+        {
+          "label": "Chalk",
+          "color": "#d9ceae"
+        },
+        {
+          "label": "Charcoal",
+          "color": "#30363a"
+        }
+      ],
+      "presets": [
+        {
+          "id": "nappa",
+          "label": "Nappa leather",
+          "values": {
+            "roughness": 0.52,
+            "surface": "plain"
+          }
+        },
+        {
+          "id": "grained",
+          "label": "Grained leather",
+          "values": {
+            "roughness": 0.62,
+            "surface": "grain"
+          }
+        },
+        {
+          "id": "suede",
+          "label": "Microsuede",
+          "values": {
+            "roughness": 0.91,
+            "surface": "suede"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stitch",
+      "label": "Contrast stitching",
+      "material": "mat_stitch",
+      "properties": ["color"],
+      "palette": [
+        {
+          "label": "Tonal",
+          "color": "#796f58"
+        },
+        {
+          "label": "Ivory",
+          "color": "#ded7c0"
+        },
+        {
+          "label": "Crimson",
+          "color": "#c53939"
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "label": "Dashboard trim",
+      "material": "mat_dash_trim",
+      "properties": ["color", "roughness", "surface"],
+      "presets": [
+        {
+          "id": "hide",
+          "label": "Leather",
+          "values": {
+            "color": "#554a3d",
+            "roughness": 0.52,
+            "surface": "plain"
+          }
+        },
+        {
+          "id": "carbon",
+          "label": "Carbon twill",
+          "values": {
+            "color": "#393e44",
+            "roughness": 0.28,
+            "surface": "twill"
+          }
+        },
+        {
+          "id": "suede",
+          "label": "Microsuede",
+          "values": {
+            "color": "#262c31",
+            "roughness": 0.89,
+            "surface": "suede"
+          }
+        }
+      ],
+      "view": "dash"
+    }
+  ],
+  "motions": [
+    {
+      "id": "release_left",
+      "label": "Left door",
+      "clip": "door_left_open",
+      "pivot": "door_left",
+      "origin": [0.903, 0.52, 0.84],
+      "axis": [0, 1, 0],
+      "operation": "door"
+    },
+    {
+      "id": "release_right",
+      "label": "Right door",
+      "clip": "door_right_open",
+      "pivot": "door_right",
+      "origin": [-0.903, 0.52, 0.84],
+      "axis": [0, 1, 0],
+      "operation": "door"
+    }
+  ],
+  "variants": [
+    {
+      "id": "wheels",
+      "label": "Wheel design",
+      "socket": "wheels",
+      "options": [
+        {
+          "id": "fork",
+          "label": "Seven fork",
+          "components": ["fork_lf", "fork_lr", "fork_rf", "fork_rr"],
+          "preview": "/models/sr1/1.1.0/previews/wheels-fork.jpg"
+        },
+        {
+          "id": "blade",
+          "label": "Turbine five",
+          "components": ["blade_lf", "blade_lr", "blade_rf", "blade_rr"],
+          "preview": "/models/sr1/1.1.0/previews/wheels-blade.jpg"
+        }
+      ]
+    },
+    {
+      "id": "seats",
+      "label": "Seat design",
+      "socket": "cockpit",
+      "options": [
+        {
+          "id": "touring",
+          "label": "Touring shell",
+          "components": ["seat_touring"],
+          "preview": "/models/sr1/1.1.0/previews/seats-touring.jpg"
+        },
+        {
+          "id": "club",
+          "label": "Club bucket",
+          "components": ["seat_club"],
+          "preview": "/models/sr1/1.1.0/previews/seats-club.jpg"
+        }
+      ]
+    },
+    {
+      "id": "rear_aero",
+      "label": "Rear aero",
+      "socket": "aero",
+      "options": [
+        {
+          "id": "clean",
+          "label": "Clean deck",
+          "components": [],
+          "preview": "/models/sr1/1.1.0/previews/rear_aero-clean.jpg"
+        },
+        {
+          "id": "lip",
+          "label": "Deck spoiler",
+          "components": ["spoiler_lip"],
+          "preview": "/models/sr1/1.1.0/previews/rear_aero-lip.jpg"
+        },
+        {
+          "id": "wing",
+          "label": "Circuit wing",
+          "components": ["wing_circuit"],
+          "preview": "/models/sr1/1.1.0/previews/rear_aero-wing.jpg"
+        }
+      ],
+      "view": "deck"
+    },
+    {
+      "id": "splitter",
+      "label": "Front splitter",
+      "socket": "aero",
+      "options": [
+        {
+          "id": "road",
+          "label": "Road lip",
+          "components": [],
+          "preview": "/models/sr1/1.1.0/previews/splitter-road.jpg"
+        },
+        {
+          "id": "club",
+          "label": "Club blades",
+          "components": ["splitter_blades"],
+          "preview": "/models/sr1/1.1.0/previews/splitter-club.jpg"
+        }
+      ],
+      "view": "nose"
+    },
+    {
+      "id": "diffuser",
+      "label": "Rear diffuser",
+      "socket": "aero",
+      "options": [
+        {
+          "id": "road",
+          "label": "Road tunnels",
+          "components": [],
+          "preview": "/models/sr1/1.1.0/previews/diffuser-road.jpg"
+        },
+        {
+          "id": "club",
+          "label": "Extended strakes",
+          "components": ["diffuser_strakes"],
+          "preview": "/models/sr1/1.1.0/previews/diffuser-club.jpg"
+        }
+      ],
+      "view": "tunnels"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "front",
+      "label": "Front quarter",
+      "eye": [5.46, 2.17, 6.65],
+      "target": [0, 0.52, 0.03],
+      "focalLength": 59
+    },
+    {
+      "id": "rear",
+      "label": "Rear quarter",
+      "eye": [5.45, 2.41, -6.62],
+      "target": [0, 0.54, -0.09],
+      "focalLength": 59
+    },
+    {
+      "id": "profile",
+      "label": "Profile",
+      "eye": [8.7, 0.86, 0],
+      "target": [0, 0.58, 0],
+      "focalLength": 59
+    }
+  ],
+  "inspection": [
+    {
+      "id": "body",
+      "label": "Bodywork",
+      "component": "body",
+      "note": "The painted shell carries the glazing, light signatures and independently hinged doors.",
+      "assembly": true
+    },
+    {
+      "id": "aero",
+      "label": "Aerodynamics",
+      "component": "aero",
+      "note": "The underfloor, splitter and rear deck carry the currently fitted aero package.",
+      "assembly": true
+    },
+    {
+      "id": "cockpit",
+      "label": "Interior",
+      "component": "cockpit",
+      "note": "Cockpit furniture, seat shells and interior trim retain the selected upholstery.",
+      "assembly": true
+    },
+    {
+      "id": "chassis",
+      "label": "Chassis",
+      "component": "chassis",
+      "note": "The floor, sill rails and cradle illustrate the central load-bearing structure.",
+      "assembly": true
+    },
+    {
+      "id": "powertrain",
+      "label": "Powertrain & drive",
+      "component": "powertrain",
+      "note": "Twin cylinder banks, intake runners, transaxle and half-shafts illustrate mid-engine packaging.",
+      "assembly": true,
+      "direction": [1, 0.7, -1.35]
+    },
+    {
+      "id": "suspension",
+      "label": "Suspension",
+      "component": "suspension",
+      "note": "Paired wishbones locate each upright alongside a coil-over damper.",
+      "assembly": true
+    },
+    {
+      "id": "brakes",
+      "label": "Brakes",
+      "component": "brakes",
+      "note": "Four slotted discs and calipers sit inboard of the removable wheels.",
+      "assembly": true
+    },
+    {
+      "id": "wheels",
+      "label": "Wheels",
+      "component": "wheels",
+      "note": "Tyres, barrels and fitted wheel faces separate together from each axle.",
+      "assembly": true
+    },
+    {
+      "id": "door_left",
+      "label": "Left door",
+      "component": "door_left",
+      "note": "Driver-side closure with glazing and mirror.",
+      "view": "front",
+      "interior": false,
+      "parent": "body"
+    },
+    {
+      "id": "door_right",
+      "label": "Right door",
+      "component": "door_right",
+      "note": "Passenger-side closure with glazing and mirror.",
+      "view": "rear",
+      "interior": false,
+      "parent": "body"
+    },
+    {
+      "id": "headlights",
+      "label": "Headlights",
+      "component": "headlights",
+      "note": "Front signature emitter strips.",
+      "view": "nose",
+      "interior": false,
+      "parent": "body"
+    },
+    {
+      "id": "taillights",
+      "label": "Taillights",
+      "component": "taillights",
+      "note": "Rear light ribbon across the transom.",
+      "view": "deck",
+      "interior": false,
+      "parent": "body"
+    },
+    {
+      "id": "wing_circuit",
+      "label": "Active wing",
+      "component": "wing_circuit",
+      "note": "Raise the fitted circuit wing on its supports.",
+      "view": "deck",
+      "interior": false,
+      "parent": "aero"
+    },
+    {
+      "id": "helm",
+      "label": "Steering",
+      "component": "helm",
+      "note": "Turn the steering wheel and both front wheel assemblies.",
+      "view": "dash",
+      "interior": true,
+      "parent": "cockpit"
+    },
+    {
+      "id": "dashboard",
+      "label": "Dashboard",
+      "component": "dashboard",
+      "note": "Inspect the configured dashboard surface.",
+      "view": "dash",
+      "interior": true,
+      "parent": "cockpit"
+    },
+    {
+      "id": "seat_touring",
+      "label": "Touring upholstery",
+      "component": "seat_touring",
+      "note": "Touring seat shell, cushion and welt.",
+      "view": "cabin",
+      "interior": true,
+      "parent": "cockpit"
+    },
+    {
+      "id": "seat_club",
+      "label": "Club upholstery",
+      "component": "seat_club",
+      "note": "Club bolsters and contrast quilting.",
+      "view": "cabin",
+      "interior": true,
+      "parent": "cockpit"
+    },
+    {
+      "id": "wheel_socket_lf",
+      "component": "wheel_socket_lf",
+      "label": "Left front wheel",
+      "parent": "wheels",
+      "note": "Tyre, barrel, fitted spokes and centre lock."
+    },
+    {
+      "id": "brake_lf",
+      "component": "brake_lf",
+      "label": "Left front brake",
+      "parent": "brakes",
+      "note": "Slotted disc and configured caliper on the upright."
+    },
+    {
+      "id": "links_lf",
+      "component": "links_lf",
+      "label": "Left front links",
+      "parent": "suspension",
+      "note": "Upper and lower arms with a coil-over spring and damper."
+    },
+    {
+      "id": "wheel_socket_rf",
+      "component": "wheel_socket_rf",
+      "label": "Right front wheel",
+      "parent": "wheels",
+      "note": "Tyre, barrel, fitted spokes and centre lock."
+    },
+    {
+      "id": "brake_rf",
+      "component": "brake_rf",
+      "label": "Right front brake",
+      "parent": "brakes",
+      "note": "Slotted disc and configured caliper on the upright."
+    },
+    {
+      "id": "links_rf",
+      "component": "links_rf",
+      "label": "Right front links",
+      "parent": "suspension",
+      "note": "Upper and lower arms with a coil-over spring and damper."
+    },
+    {
+      "id": "wheel_socket_lr",
+      "component": "wheel_socket_lr",
+      "label": "Left rear wheel",
+      "parent": "wheels",
+      "note": "Tyre, barrel, fitted spokes and centre lock."
+    },
+    {
+      "id": "brake_lr",
+      "component": "brake_lr",
+      "label": "Left rear brake",
+      "parent": "brakes",
+      "note": "Slotted disc and configured caliper on the upright."
+    },
+    {
+      "id": "links_lr",
+      "component": "links_lr",
+      "label": "Left rear links",
+      "parent": "suspension",
+      "note": "Upper and lower arms with a coil-over spring and damper."
+    },
+    {
+      "id": "wheel_socket_rr",
+      "component": "wheel_socket_rr",
+      "label": "Right rear wheel",
+      "parent": "wheels",
+      "note": "Tyre, barrel, fitted spokes and centre lock."
+    },
+    {
+      "id": "brake_rr",
+      "component": "brake_rr",
+      "label": "Right rear brake",
+      "parent": "brakes",
+      "note": "Slotted disc and configured caliper on the upright."
+    },
+    {
+      "id": "links_rr",
+      "component": "links_rr",
+      "label": "Right rear links",
+      "parent": "suspension",
+      "note": "Upper and lower arms with a coil-over spring and damper."
+    }
+  ],
+  "assemblies": [
+    {
+      "component": "body",
+      "translation": [0, 1.68, 0]
+    },
+    {
+      "component": "door_left",
+      "translation": [0.8, 0.12, 0]
+    },
+    {
+      "component": "door_right",
+      "translation": [-0.8, 0.12, 0]
+    },
+    {
+      "component": "aero",
+      "translation": [0, 0.31, 1.07]
+    },
+    {
+      "component": "cockpit",
+      "translation": [0, 0.83, 0.17]
+    },
+    {
+      "component": "powertrain",
+      "translation": [0, 0.52, -1.6]
+    },
+    {
+      "component": "suspension",
+      "translation": [0, 0.38, 0]
+    },
+    {
+      "component": "brakes",
+      "translation": [0, 0.23, 0]
+    },
+    {
+      "component": "wheels",
+      "translation": [0, 0.16, 0]
+    },
+    {
+      "component": "wheel_socket_lf",
+      "translation": [1.28, 0, 0]
+    },
+    {
+      "component": "brake_lf",
+      "translation": [0.67, 0, 0]
+    },
+    {
+      "component": "links_lf",
+      "translation": [0.26, 0, 0]
+    },
+    {
+      "component": "wheel_socket_rf",
+      "translation": [-1.28, 0, 0]
+    },
+    {
+      "component": "brake_rf",
+      "translation": [-0.67, 0, 0]
+    },
+    {
+      "component": "links_rf",
+      "translation": [-0.26, 0, 0]
+    },
+    {
+      "component": "wheel_socket_lr",
+      "translation": [1.28, 0, 0]
+    },
+    {
+      "component": "brake_lr",
+      "translation": [0.67, 0, 0]
+    },
+    {
+      "component": "links_lr",
+      "translation": [0.26, 0, 0]
+    },
+    {
+      "component": "wheel_socket_rr",
+      "translation": [-1.28, 0, 0]
+    },
+    {
+      "component": "brake_rr",
+      "translation": [-0.67, 0, 0]
+    },
+    {
+      "component": "links_rr",
+      "translation": [-0.26, 0, 0]
+    }
+  ],
+  "defaults": {
+    "materials": {
+      "finish": {
+        "color": "#194b37",
+        "metalness": 0.72,
+        "roughness": 0.245,
+        "clearcoat": 0.4,
+        "clearcoatRoughness": 0.14,
+        "iridescence": 0
+      },
+      "rims": {
+        "color": "#676b6a",
+        "metalness": 0.84,
+        "roughness": 0.24
+      },
+      "trim": {
+        "color": "#2f3335",
+        "metalness": 0.32,
+        "roughness": 0.3,
+        "surface": "plain"
+      },
+      "calipers": {
+        "color": "#997f58"
+      },
+      "accent": {
+        "color": "#b5b5ac"
+      },
+      "upholstery": {
+        "color": "#554a3d",
+        "roughness": 0.52,
+        "surface": "plain"
+      },
+      "stitch": {
+        "color": "#796f58"
+      },
+      "dashboard": {
+        "color": "#554a3d",
+        "roughness": 0.52,
+        "surface": "plain"
+      }
+    },
+    "variants": {
+      "wheels": "fork",
+      "seats": "touring",
+      "rear_aero": "clean",
+      "splitter": "road",
+      "diffuser": "road"
+    }
+  },
+  "capabilities": {
+    "materials": true,
+    "motion": true,
+    "variants": true,
+    "inspection": true,
+    "explosion": true
+  },
+  "studio": {
+    "categories": [
+      {
+        "id": "exterior",
+        "label": "Exterior",
+        "view": "front",
+        "materials": ["finish", "trim"],
+        "variants": []
+      },
+      {
+        "id": "wheels",
+        "label": "Wheels & Brakes",
+        "view": "wheel",
+        "materials": ["rims", "calipers", "accent"],
+        "variants": ["wheels"]
+      },
+      {
+        "id": "interior",
+        "label": "Interior",
+        "view": "cabin",
+        "materials": ["upholstery", "stitch", "dashboard"],
+        "variants": ["seats"]
+      },
+      {
+        "id": "aero",
+        "label": "Aerodynamics",
+        "view": "rear",
+        "materials": [],
+        "variants": ["rear_aero", "splitter", "diffuser"],
+        "packages": [
+          {
+            "id": "touring",
+            "label": "Touring",
+            "variants": {
+              "rear_aero": "clean",
+              "splitter": "road",
+              "diffuser": "road"
+            }
+          },
+          {
+            "id": "sport",
+            "label": "Sport",
+            "variants": {
+              "rear_aero": "lip",
+              "splitter": "club",
+              "diffuser": "road"
+            }
+          },
+          {
+            "id": "circuit",
+            "label": "Circuit",
+            "variants": {
+              "rear_aero": "wing",
+              "splitter": "club",
+              "diffuser": "club"
+            }
+          }
+        ]
+      }
+    ],
+    "views": []
+  },
+  "guide": {
+    "views": [
+      {
+        "id": "exploded",
+        "label": "Assembly overview",
+        "eye": [6.8, 3.8, 6.9],
+        "target": [0, 1, 0],
+        "focalLength": 39,
+        "detail": true
+      },
+      {
+        "id": "driver",
+        "label": "Driver seat",
+        "eye": [0.338, 0.895, -0.04],
+        "target": [0.31, 0.66, 1.32],
+        "focalLength": 17,
+        "detail": true,
+        "firstPerson": true
+      },
+      {
+        "id": "passenger",
+        "label": "Passenger seat",
+        "eye": [-0.338, 0.895, -0.04],
+        "target": [-0.29, 0.66, 1.32],
+        "focalLength": 17,
+        "detail": true,
+        "firstPerson": true
+      }
+    ],
+    "overview": "exploded",
+    "actions": [
+      {
+        "target": "headlights",
+        "kind": "light",
+        "material": "mat_lamp_emitter"
+      },
+      {
+        "target": "taillights",
+        "kind": "light",
+        "material": "mat_tail_emitter"
+      },
+      {
+        "target": "wing_circuit",
+        "kind": "lift",
+        "parts": ["wing_slide"],
+        "axis": [0, 1, 0],
+        "amount": 0.105
+      },
+      {
+        "target": "helm",
+        "kind": "turn",
+        "parts": ["helm"],
+        "axis": [0, 0, 1],
+        "amount": 0.68
+      },
+      {
+        "target": "helm",
+        "kind": "turn",
+        "parts": ["wheel_socket_lf", "wheel_socket_rf", "brake_lf", "brake_rf"],
+        "axis": [0, 1, 0],
+        "amount": -0.22
+      }
+    ],
+    "xray": ["body", "aero"],
+    "flow": [
+      [
+        [-0.38, 0.26, 2.7],
+        [-0.4, 0.52, 1.94],
+        [-0.42, 0.7, 1.15],
+        [-0.39, 1.14, 0.32],
+        [-0.35, 1.23, -0.34],
+        [-0.39, 1.02, -1.12],
+        [-0.5, 0.82, -1.89],
+        [-0.54, 0.77, -2.76]
+      ],
+      [
+        [0.38, 0.26, 2.7],
+        [0.4, 0.52, 1.94],
+        [0.42, 0.7, 1.15],
+        [0.39, 1.14, 0.32],
+        [0.35, 1.23, -0.34],
+        [0.39, 1.02, -1.12],
+        [0.5, 0.82, -1.89],
+        [0.54, 0.77, -2.76]
+      ],
+      [
+        [-0.77, 0.29, 2.55],
+        [-0.91, 0.41, 1.89],
+        [-1.07, 0.49, 1.08],
+        [-1.11, 0.47, 0.1],
+        [-1.13, 0.53, -1.0],
+        [-1.04, 0.57, -1.91],
+        [-1.07, 0.61, -2.66]
+      ],
+      [
+        [0.77, 0.29, 2.55],
+        [0.91, 0.41, 1.89],
+        [1.07, 0.49, 1.08],
+        [1.11, 0.47, 0.1],
+        [1.13, 0.53, -1.0],
+        [1.04, 0.57, -1.91],
+        [1.07, 0.61, -2.66]
+      ]
+    ],
+    "glazing": ["mat_glass"]
+  },
+  "detailViews": [
+    {
+      "id": "wheel",
+      "label": "Front wheel",
+      "eye": [2.65, 0.68, 2.0],
+      "target": [0.8, 0.36, 1.39],
+      "focalLength": 49,
+      "detail": true
+    },
+    {
+      "id": "cabin",
+      "label": "Seat detail",
+      "eye": [0.03, 0.91, 0.52],
+      "target": [0.33, 0.66, -0.19],
+      "focalLength": 25,
+      "detail": true
+    },
+    {
+      "id": "dash",
+      "label": "Dashboard",
+      "eye": [0.08, 0.97, -0.44],
+      "target": [0.28, 0.62, 0.67],
+      "focalLength": 26,
+      "detail": true
+    },
+    {
+      "id": "nose",
+      "label": "Front aero",
+      "eye": [2.55, 0.64, 3.85],
+      "target": [0.29, 0.24, 1.9],
+      "focalLength": 44,
+      "detail": true
+    },
+    {
+      "id": "deck",
+      "label": "Rear deck",
+      "eye": [2.15, 1.34, -3.94],
+      "target": [0, 0.71, -1.8],
+      "focalLength": 45,
+      "detail": true
+    },
+    {
+      "id": "tunnels",
+      "label": "Diffuser detail",
+      "eye": [1.97, 0.55, -3.82],
+      "target": [0.21, 0.235, -1.97],
+      "focalLength": 47,
+      "detail": true
+    }
+  ]
+}

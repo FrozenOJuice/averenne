@@ -5,6 +5,16 @@ import {
   useEffect,
   useRef,
 } from "react";
+import { InspectionPanel } from "../inspection/Panel";
+import {
+  initialInspection,
+  installed,
+  isOn,
+  actionKey,
+  type Area,
+  type Inspection,
+} from "../inspection/state";
+import type { View } from "../vehicles/contract";
 import { Panel } from "../configuration/Panel";
 import {
   updateHistory,
@@ -57,6 +67,8 @@ export default function Showroom() {
   const [configuring, configure] = useState(false),
     [categoryId, setCategory] = useState(""),
     [viewsOpen, toggleViews] = useState(false);
+  const [inspecting, inspect] = useState(false),
+    [inspection, setInspection] = useState(initialInspection);
   const [builds, setBuilds] = useState<Record<string, History>>({});
   const vehicle = subject?.definition,
     key = vehicle ? buildKey(vehicle) : "";
@@ -65,25 +77,117 @@ export default function Showroom() {
   const category =
     categories?.find((c) => c.id === categoryId) ?? categories?.[0];
   const active = configuring && !!category;
+  const examining = inspecting && !!vehicle?.inspection.length;
+  const camera = useCallback(
+    (view: View) => {
+      setFree(false);
+      setSubject((s) => (s ? { ...s, view } : s));
+    },
+    [setSubject],
+  );
+  function change(patch: Partial<Inspection>) {
+    setInspection((s) => ({ ...s, ...patch }));
+  }
+  function area(name: Area) {
+    setInspection((s) => ({
+      ...initialInspection(),
+      area: name,
+      actions: s.actions,
+    }));
+    preset(
+      name === "Assemblies"
+        ? vehicle?.guide?.overview
+        : name === "Cockpit"
+          ? vehicle?.guide?.views.find((p) => p.firstPerson)?.id
+          : undefined,
+    );
+  }
+  function pick(id: string, operate = false) {
+    if (!vehicle || !history) return;
+    const t = installed(vehicle, history.current).find((t) => t.id === id);
+    if (!t) return;
+    setInspection((s) => ({
+      ...s,
+      selected: id,
+      actions: operate
+        ? { ...s.actions, [actionKey(vehicle, t)]: !isOn(vehicle, s, t) }
+        : s.actions,
+      frame: s.isolated ? s.frame + 1 : s.frame,
+    }));
+    if (
+      t.view &&
+      (inspection.area === "Explore" || inspection.area === "Cockpit")
+    )
+      preset(t.view);
+  }
+  const playback = inspection.playing;
+  useEffect(() => {
+    if (!playback || !examining) return;
+    let handle = 0,
+      previous = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.1, (now - previous) / 1000);
+      previous = now;
+      setInspection((s) => {
+        if (s.playing !== playback) return s;
+        const amount = reduced
+          ? playback === 1
+            ? 1
+            : 0
+          : Math.max(0, Math.min(1, s.amount + (playback * dt) / 1.85));
+        return {
+          ...s,
+          amount,
+          playing: amount === 0 || amount === 1 ? 0 : playback,
+        };
+      });
+      handle = requestAnimationFrame(tick);
+    };
+    handle = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(handle);
+  }, [playback, examining, reduced]);
   const loadedAsset = subject?.asset;
   const previousAsset = useRef(loadedAsset);
   useEffect(() => {
     if (previousAsset.current === loadedAsset) return;
     previousAsset.current = loadedAsset;
-    if (!loadedAsset || !active || !category || !vehicle) return;
-    const view = [...vehicle.cameras, ...(vehicle.studio?.views ?? [])].find(
-      (v) => v.id === category.view,
-    );
+    if (!loadedAsset || !vehicle) return;
+    const id = active
+      ? category?.view
+      : examining && inspection.area === "Cockpit"
+        ? vehicle.guide?.views.find((p) => p.firstPerson)?.id
+        : examining && inspection.area === "Assemblies"
+          ? vehicle.guide?.overview
+          : undefined;
+    if (!id) return;
+    const view = [
+      ...vehicle.cameras,
+      ...(vehicle.detailViews ?? []),
+      ...(vehicle.studio?.views ?? []),
+      ...(vehicle.guide?.views ?? []),
+    ].find((p) => p.id === id);
     if (view) {
       setFree(false);
       setSubject((s) =>
         s?.asset === loadedAsset && s.view !== view ? { ...s, view } : s,
       );
     }
-  }, [loadedAsset, active, category, vehicle, setSubject]);
+  }, [
+    loadedAsset,
+    active,
+    examining,
+    inspection.area,
+    category,
+    vehicle,
+    setSubject,
+  ]);
   const configured =
     subject && history
-      ? { ...subject, configuration: history.current }
+      ? {
+          ...subject,
+          configuration: history.current,
+          open: examining ? inspection.actions : subject.open,
+        }
       : subject;
   function edit(action: Edit) {
     if (vehicle)
@@ -100,7 +204,9 @@ export default function Showroom() {
     if (subject?.view.id !== id || free) preset(id);
   }
   function switchMode(next: boolean) {
-    if (configuring === next) return;
+    if (!inspecting && configuring === next) return;
+    inspect(false);
+    setInspection(initialInspection());
     configure(next);
     toggleViews(false);
     preset(next ? category?.view : undefined);
@@ -151,6 +257,8 @@ export default function Showroom() {
     const view =
       subject?.definition.cameras.find((c) => c.id === id) ??
       subject?.definition.studio?.views.find((c) => c.id === id) ??
+      subject?.definition.guide?.views.find((c) => c.id === id) ??
+      subject?.definition.detailViews?.find((c) => c.id === id) ??
       subject?.definition.cameras[0];
     setFree(false);
     if (view) setSubject((s) => (s ? { ...s, view: { ...view } } : s));
@@ -158,7 +266,7 @@ export default function Showroom() {
   return (
     <main
       ref={shell}
-      className={`salon${active ? " configuring" : ""}${viewsOpen ? " views-open" : ""}${present ? " presenting" : ""}${intro ? " arriving" : ""}`}
+      className={`salon${active || examining ? " configuring" : ""}${viewsOpen ? " views-open" : ""}${present ? " presenting" : ""}${intro ? " arriving" : ""}`}
       onPointerMove={present ? wake : undefined}
       onPointerDown={present ? wake : undefined}
     >
@@ -170,7 +278,7 @@ export default function Showroom() {
         <nav aria-label="Application modes">
           <button
             type="button"
-            aria-current={!active ? "page" : undefined}
+            aria-current={!active && !examining ? "page" : undefined}
             onClick={() => switchMode(false)}
           >
             Showroom
@@ -183,9 +291,21 @@ export default function Showroom() {
           >
             Configure
           </button>
-          <span aria-disabled="true" title="Available in a future phase">
+          <button
+            type="button"
+            aria-current={examining ? "page" : undefined}
+            disabled={!ready || intro || !vehicle?.inspection.length}
+            onClick={() => {
+              if (examining) return;
+              configure(false);
+              inspect(true);
+              toggleViews(false);
+              setInspection(initialInspection());
+              preset();
+            }}
+          >
             Inspect
-          </span>
+          </button>
         </nav>
         <button
           ref={presentButton}
@@ -210,6 +330,11 @@ export default function Showroom() {
               <Stage
                 key={attempt}
                 tier={tier}
+                inspection={
+                  examining
+                    ? { state: inspection, change, pick, camera }
+                    : undefined
+                }
                 room={room}
                 subject={configured}
                 reduced={reduced}
@@ -254,6 +379,29 @@ export default function Showroom() {
             </div>
           )}
         </section>
+        {examining && vehicle && history && (
+          <InspectionPanel
+            vehicle={vehicle}
+            config={history.current}
+            currentView={subject?.view.id ?? ""}
+            controls={{ state: inspection, change, pick, camera }}
+            preset={preset}
+            area={area}
+            reset={() => {
+              const name = inspection.area;
+              setInspection({ ...initialInspection(), area: name });
+              preset(
+                name === "Assemblies"
+                  ? vehicle.guide?.overview
+                  : name === "Cockpit"
+                    ? vehicle.guide?.views.find((p) => p.firstPerson)?.id
+                    : undefined,
+              );
+            }}
+            viewsOpen={viewsOpen}
+            closeViews={() => toggleViews(false)}
+          />
+        )}
         {active && vehicle && category && history && (
           <Panel
             key={key}
@@ -273,7 +421,7 @@ export default function Showroom() {
           />
         )}
       </div>
-      {active && (
+      {(active || examining) && (
         <button
           className="view-toggle"
           type="button"
@@ -296,6 +444,7 @@ export default function Showroom() {
             onChange={(e) => {
               setFree(false);
               setCategory("");
+              setInspection(initialInspection());
               choose(Number(e.target.value));
             }}
           >

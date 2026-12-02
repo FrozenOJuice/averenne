@@ -1,0 +1,38 @@
+[
+  {
+    "mobile": false,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "159.0.8154.6",
+    "fps": 60.002400096003775,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "dpr": [1.25, 1.5],
+    "draws": 93,
+    "triangles": 423334,
+    "geometries": 90,
+    "textures": 4,
+    "assetBytes": 5205028,
+    "firstFrameMs": 765.5
+  },
+  {
+    "mobile": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "159.0.8154.6",
+    "fps": 60.002200080669546,
+    "p95": 16.700000000004366,
+    "p99": 16.80000000000109,
+    "dpr": [1],
+    "draws": 93,
+    "triangles": 168231,
+    "geometries": 90,
+    "textures": 4,
+    "assetBytes": 2562548,
+    "firstFrameMs": 784.0999999940395
+  }
+]

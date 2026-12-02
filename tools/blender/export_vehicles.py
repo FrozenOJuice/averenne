@@ -47,6 +47,8 @@ def sr1():
     sys.path.insert(0,str(ROOT / "tools/blender/sr1"))
     from configuration import prepare
     prepare()
+    from mechanics import prepare as prepare_mechanics, batch_link_finishes
+    prepare_mechanics(root)
     glass = bpy.data.materials["mat_glass"]
     tree = glass.node_tree
     shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
@@ -57,6 +59,7 @@ def sr1():
     # Convert curves, lettering and stacks with their evaluated split normals intact.
     select([ob for ob in root.children_recursive if ob.type != "EMPTY"])
     bpy.ops.object.convert(target="MESH")
+    batch_link_finishes(root)
     batches = defaultdict(list)
     for obj in root.children_recursive:
         if obj.type == "MESH":

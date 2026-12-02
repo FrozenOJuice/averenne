@@ -14,7 +14,12 @@ import {
   Vector3,
 } from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
-import type { Configuration, Tier, Vehicle } from "../vehicles/contract";
+import {
+  inspectionMaterials,
+  type Configuration,
+  type Tier,
+  type Vehicle,
+} from "../vehicles/contract";
 
 export async function fetchResource(url: string, signal: AbortSignal) {
   const response = await fetch(url, { signal });
@@ -96,6 +101,9 @@ export async function loadVehicle(v: Vehicle, tier: Tier, signal: AbortSignal) {
         return [id, node] as const;
       }),
     );
+    const names = new Set([...materials].map((m) => m.name));
+    for (const name of inspectionMaterials(v))
+      if (!names.has(name)) throw Error(`Missing inspection surface: ${name}`);
     const slots = new Map(
       v.materials.map((s) => {
         const matches = [...materials].filter(

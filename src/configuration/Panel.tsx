@@ -171,7 +171,7 @@ export function Panel({
     >
       <div className="panel-head">
         <div>
-          <p className="studio-caption">Configuration studio</p>
+          <p className="studio-caption">Configuration category</p>
           <label className="category-choice">
             <span>{category.label}</span>
             <i className="chevron" aria-hidden="true" />
@@ -276,11 +276,27 @@ export function Panel({
         <div className="reset-options">
           <button
             type="button"
+            disabled={
+              category.materials.every(
+                (id) =>
+                  JSON.stringify(current.materials[id]) ===
+                  JSON.stringify(vehicle.defaults.materials[id]),
+              ) &&
+              category.variants.every(
+                (id) => current.variants[id] === vehicle.defaults.variants[id],
+              )
+            }
             onClick={() => edit({ type: "reset", category: category.id })}
           >
             Reset category
           </button>
-          <button type="button" onClick={() => edit({ type: "reset" })}>
+          <button
+            type="button"
+            disabled={
+              JSON.stringify(current) === JSON.stringify(vehicle.defaults)
+            }
+            onClick={() => edit({ type: "reset" })}
+          >
             Reset all
           </button>
         </div>

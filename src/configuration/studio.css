@@ -311,3 +311,17 @@
     display: none;
   }
 }
+.category-choice .chevron {
+  width: 9px;
+  height: 9px;
+  border-color: #405b45;
+}
+.salon .history-actions button:disabled,
+.salon .reset-options button:disabled {
+  color: #62695e;
+  opacity: 0.72;
+}
+.component-options button[aria-pressed="true"] span {
+  background: var(--dark);
+  color: var(--paper);
+}

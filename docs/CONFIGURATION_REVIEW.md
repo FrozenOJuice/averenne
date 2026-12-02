@@ -1,17 +1,19 @@
 # Phase 4 · Configuration Studio
 
+This review records the accepted 1.1.0 configuration assets. The [inspection review](INSPECTION_REVIEW.md) covers the 1.2.0 revision.
+
 Open the showroom and choose **Configure**. On the SR1, the category selector switches between Exterior, Wheels & Brakes, Interior and Aerodynamics. The carrier exposes its enamel and upper module through the same panel. On phones, **Collapse** gives more space to the vehicle, and **View controls** exposes the environment, camera and vehicle selectors.
 
 ## Studio evidence
 
-| View | Desktop, 1440 × 900 | Phone layout, 390 × 844 |
-| --- | --- | --- |
-| Atlantic Blue exterior | [Exterior](reviews/configuration/exterior_desktop.jpg) | [Exterior](reviews/configuration/exterior_mobile.jpg) |
-| Paint editor | [Advanced controls](reviews/configuration/advanced_desktop.jpg) | [Advanced controls](reviews/configuration/advanced_mobile.jpg) |
-| Turbine five, Champagne, Corsa calipers | [Wheels & Brakes](reviews/configuration/wheels_desktop.jpg) | [Wheels & Brakes](reviews/configuration/wheels_mobile.jpg) |
-| Club bucket, Chalk, Crimson stitching | [Interior](reviews/configuration/interior_desktop.jpg) | [Interior](reviews/configuration/interior_mobile.jpg) |
-| Circuit wing, splitter and diffuser package | [Aerodynamics](reviews/configuration/aero_desktop.jpg) | [Aerodynamics](reviews/configuration/aero_mobile.jpg) |
-| Compact carrier fixture | [Carrier](reviews/configuration/carrier_desktop.jpg) | [Carrier](reviews/configuration/carrier_mobile.jpg) |
+| View                                        | Desktop, 1440 × 900                                             | Phone layout, 390 × 844                                        |
+| ------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------- |
+| Atlantic Blue exterior                      | [Exterior](reviews/configuration/exterior_desktop.jpg)          | [Exterior](reviews/configuration/exterior_mobile.jpg)          |
+| Paint editor                                | [Advanced controls](reviews/configuration/advanced_desktop.jpg) | [Advanced controls](reviews/configuration/advanced_mobile.jpg) |
+| Turbine five, Champagne, Corsa calipers     | [Wheels & Brakes](reviews/configuration/wheels_desktop.jpg)     | [Wheels & Brakes](reviews/configuration/wheels_mobile.jpg)     |
+| Club bucket, Chalk, Crimson stitching       | [Interior](reviews/configuration/interior_desktop.jpg)          | [Interior](reviews/configuration/interior_mobile.jpg)          |
+| Circuit wing, splitter and diffuser package | [Aerodynamics](reviews/configuration/aero_desktop.jpg)          | [Aerodynamics](reviews/configuration/aero_mobile.jpg)          |
+| Compact carrier fixture                     | [Carrier](reviews/configuration/carrier_desktop.jpg)            | [Carrier](reviews/configuration/carrier_mobile.jpg)            |
 
 The same configured SR1 also has matched front-quarter views in [Architectural](reviews/configuration/architectural_desktop.jpg), [Gallery](reviews/configuration/gallery_desktop.jpg) and [Blackbox](reviews/configuration/blackbox_desktop.jpg). The phone captures use the same three environments and build. [Architectural mobile](reviews/configuration/architectural_mobile.jpg) · [Gallery mobile](reviews/configuration/gallery_mobile.jpg) · [Blackbox mobile](reviews/configuration/blackbox_mobile.jpg)
 
@@ -30,11 +32,11 @@ Across the three rooms, matte softens the long bonnet reflection, gloss keeps a 
 
 Chromium 159.0.8154.6, ANGLE Metal, Apple M1, over loopback. A fresh browser context selected the standard or compact asset at each size. Each orbit used five seconds of warm-up and 30 seconds of sampled rendered-frame intervals. The build combined pearlescent paint, exposed carbon, Turbine five wheels, Club seats and the Circuit package. Presentation fills the viewport. The studio run leaves the configuration panel open. [Presentation measurements](reviews/configuration/measurements.json) · [Studio measurements](reviews/configuration/panel_measurements.json)
 
-| Environment | Studio p95, desktop / compact | Presentation p95, desktop / compact | Studio triangles / draws, desktop | Studio triangles / draws, compact |
-| --- | --- | --- | ---: | ---: |
-| Architectural | 16.7 / 16.7 ms | 16.8 / 16.8 ms | 393,660 / 78 | 139,475 / 78 |
-| Gallery | 16.7 / 16.7 ms | 16.8 / 16.7 ms | 397,276 / 74 | 143,091 / 74 |
-| Blackbox | 16.7 / 16.8 ms | 16.8 / 16.7 ms | 391,284 / 77 | 137,099 / 77 |
+| Environment   | Studio p95, desktop / compact | Presentation p95, desktop / compact | Studio triangles / draws, desktop | Studio triangles / draws, compact |
+| ------------- | ----------------------------- | ----------------------------------- | --------------------------------: | --------------------------------: |
+| Architectural | 16.7 / 16.7 ms                | 16.8 / 16.8 ms                      |                      393,660 / 78 |                      139,475 / 78 |
+| Gallery       | 16.7 / 16.7 ms                | 16.8 / 16.7 ms                      |                      397,276 / 74 |                      143,091 / 74 |
+| Blackbox      | 16.7 / 16.8 ms                | 16.8 / 16.7 ms                      |                      391,284 / 77 |                      137,099 / 77 |
 
 All twelve samples averaged 60.0 FPS. The studio met the 16.7 ms desktop p95 target at the reported precision. Fullscreen desktop measured 0.1 ms over that target in each room. Phase 3B recorded 16.7–16.8 ms on desktop and compact. All compact studio and presentation orbits met the 33.3 ms target. Desktop DPR ranged from 1.25 to 1.5 and compact remained at 1. The highest studio draw counts stayed within 200 desktop and 100 compact. Visible triangles stayed within 500k and 180k respectively. [Phase 3B comparison](SHOWROOM_REVIEW.md)
 

@@ -229,6 +229,71 @@ export function CameraRig({
     canvas.addEventListener("keydown", keyboard);
     return () => canvas.removeEventListener("keydown", keyboard);
   }, [gl, camera, invalidate, onOrbit]);
+  useLayoutEffect(() => {
+    if (!preset.firstPerson) return;
+    const canvas = gl.domElement,
+      eye = new Vector3(...preset.eye),
+      heading = new Vector3(...preset.target).sub(eye).normalize();
+    const initialYaw = Math.atan2(heading.x, heading.z),
+      initialPitch = Math.asin(heading.y);
+    let yaw = 0,
+      pitch = 0,
+      drag: { id: number; x: number; y: number } | null = null;
+    function look(dx: number, dy: number) {
+      const orbit = controls.current;
+      if (!orbit) return;
+      transition.current = null;
+      yaw = MathUtils.clamp(yaw + dx, -1.38, 1.38);
+      pitch = MathUtils.clamp(pitch + dy, -0.82, 0.7);
+      const h = initialYaw + yaw,
+        v = initialPitch + pitch;
+      camera.position.copy(eye);
+      orbit.target
+        .set(Math.sin(h) * Math.cos(v), Math.sin(v), Math.cos(h) * Math.cos(v))
+        .add(eye);
+      camera.lookAt(orbit.target);
+      invalidate();
+    }
+    function down(e: PointerEvent) {
+      if (!e.isPrimary) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      canvas.setPointerCapture(e.pointerId);
+    }
+    function move(e: PointerEvent) {
+      if (drag?.id !== e.pointerId) return;
+      look((drag.x - e.clientX) * 0.005, (e.clientY - drag.y) * 0.005);
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+    }
+    function up() {
+      drag = null;
+    }
+    function key(e: KeyboardEvent) {
+      const directions: Record<string, [number, number]> = {
+        ArrowLeft: [0.1, 0],
+        ArrowRight: [-0.1, 0],
+        ArrowUp: [0, 0.08],
+        ArrowDown: [0, -0.08],
+      };
+      const d = directions[e.key];
+      if (d) {
+        e.preventDefault();
+        look(...d);
+      }
+    }
+    canvas.addEventListener("pointerdown", down);
+    canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("pointerup", up);
+    canvas.addEventListener("pointercancel", up);
+    canvas.addEventListener("keydown", key);
+    return () => {
+      canvas.removeEventListener("pointerdown", down);
+      canvas.removeEventListener("pointermove", move);
+      canvas.removeEventListener("pointerup", up);
+      canvas.removeEventListener("pointercancel", up);
+      canvas.removeEventListener("keydown", key);
+    };
+  }, [preset, gl, camera, invalidate]);
   useFrame((_, delta) => {
     if (reveal) {
       introTime.current += Math.min(delta, 0.1);
@@ -260,7 +325,7 @@ export function CameraRig({
       ref={controls}
       domElement={gl.domElement}
       enablePan={false}
-      enabled={!reveal}
+      enabled={!reveal && !preset.firstPerson}
       enableDamping={showroom && !reduced}
       dampingFactor={0.14}
       maxPolarAngle={environment?.camera.polarLimit ?? Math.PI * 0.494}

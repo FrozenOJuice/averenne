@@ -1,0 +1,102 @@
+.inspect-panel h2,
+.inspect-detail h3 {
+  font: 400 36px / 1.1 var(--font-display);
+  margin: 4px 0;
+}
+.inspect-panel .inspect-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 0 0 20px;
+  border-block: 1px solid var(--line);
+}
+.salon .inspect-tabs button,
+.salon .inspect-index button {
+  color: #304037;
+  text-align: left;
+  padding: 0 8px;
+  font-size: 14px;
+}
+.salon .inspect-tabs button[aria-pressed="true"] {
+  color: #fff;
+  background: #233c30;
+}
+.inspect-index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px 8px;
+}
+.salon .inspect-index button {
+  border-bottom: 1px solid #b3b9ad;
+  padding: 5px 3px;
+}
+.salon .inspect-index button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px #244f39;
+  font-weight: 650;
+}
+.inspect-detail {
+  border-top: 1px solid var(--line);
+  padding-block: 14px;
+}
+.inspect-detail h3 {
+  font-size: 26px;
+}
+.inspect-detail p,
+.inspect-note {
+  font: 14px / 1.45 system-ui;
+  color: #404a40;
+  margin: 7px 0 12px;
+}
+.separation {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.separation output {
+  font: 30px var(--font-display);
+  min-width: 65px;
+}
+.separation input {
+  width: 100%;
+  height: 44px;
+  accent-color: #214331;
+}
+.salon .config-panel legend,
+.studio-caption {
+  font-size: 11px;
+}
+.salon .history-actions button {
+  font-size: 14px;
+}
+.assembly-tag {
+  white-space: nowrap;
+  pointer-events: none;
+  color: #eff1e7;
+  background: #15261eed;
+  border-left: 2px solid #cab67b;
+  padding: 4px 8px;
+  font: 12px system-ui;
+}
+@media (max-width: 760px) {
+  .inspect-panel h2 {
+    font-size: 29px;
+  }
+  .inspect-panel .inspect-tabs {
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 12px;
+  }
+  .salon .inspect-tabs button {
+    padding: 0 2px;
+    text-align: center;
+    font-size: 13px;
+  }
+}
+.inspect-panel .inspect-tabs {
+  position: sticky;
+  top: -1px;
+  z-index: 1;
+  background: var(--paper);
+}
+.salon .inspect-tabs button {
+  min-height: 44px;
+}

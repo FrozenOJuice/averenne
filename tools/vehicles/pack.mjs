@@ -19,7 +19,10 @@ import {
   MeshoptEncoder,
   MeshoptSimplifier,
 } from "meshoptimizer";
-import { parseVehicle } from "../../src/vehicles/contract.ts";
+import {
+  parseVehicle,
+  inspectionMaterials,
+} from "../../src/vehicles/contract.ts";
 import catalog from "../../src/vehicles/catalog.json" with { type: "json" };
 
 const stage = "assets/generated/runtime";
@@ -90,9 +93,13 @@ for (const { definition } of catalog) {
       throw new Error("Missing or duplicate component IDs");
     for (const c of Object.values(vehicle.components))
       if (!lookup.has(c.node)) throw new Error(c.node);
-    for (const m of vehicle.materials)
-      if (!root.listMaterials().some((x) => x.getName() === m.material))
-        throw new Error(m.material);
+    const materialNames = new Set(root.listMaterials().map((m) => m.getName()));
+    for (const name of [
+      ...vehicle.materials.map((s) => s.material),
+      ...inspectionMaterials(vehicle),
+    ])
+      if (!materialNames.has(name))
+        throw new Error(`Missing prepared material: ${name}`);
     for (const m of vehicle.motions) {
       const node = lookup.get(vehicle.components[m.pivot].node);
       const clip = root.listAnimations().find((a) => a.getName() === m.clip);

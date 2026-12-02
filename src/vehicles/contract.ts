@@ -31,6 +31,7 @@ const pose = identified.extend({
   target: vector,
   focalLength: z.number().min(12).max(200),
   detail: z.boolean().optional(),
+  firstPerson: z.boolean().optional(),
 });
 const category = identified.extend({
   view: id,
@@ -92,10 +93,48 @@ const definition = z.strictObject({
     }),
   ),
   motions: z.array(
-    identified.extend({ clip: label, pivot: id, origin: vector, axis: vector }),
+    identified.extend({
+      clip: label,
+      pivot: id,
+      origin: vector,
+      axis: vector,
+      operation: z.enum(["door", "actuator"]).optional(),
+    }),
   ),
   cameras: z.array(pose).min(1),
-  inspection: z.array(identified.extend({ component: id })),
+  detailViews: z.array(pose).optional(),
+  inspection: z.array(
+    identified.extend({
+      component: id,
+      note: label.optional(),
+      assembly: z.boolean().optional(),
+      parent: id.optional(),
+      direction: vector.optional(),
+      interior: z.boolean().optional(),
+      view: id.optional(),
+    }),
+  ),
+  guide: z
+    .object({
+      views: z.array(pose),
+      overview: id,
+      glazing: z.array(label).optional(),
+      xray: z.array(id),
+      flow: z.array(z.array(vector).min(2)),
+      actions: z.array(
+        z.discriminatedUnion("kind", [
+          z.object({ kind: z.literal("light"), target: id, material: label }),
+          z.object({
+            kind: z.enum(["turn", "lift"]),
+            target: id,
+            parts: z.array(id).min(1),
+            axis: vector,
+            amount: z.number(),
+          }),
+        ]),
+      ),
+    })
+    .optional(),
   assemblies: z.array(z.object({ component: id, translation: vector })),
   variants: z.array(
     identified.extend({
@@ -130,6 +169,15 @@ export type Configuration = Vehicle["defaults"];
 export type View = Vehicle["cameras"][number];
 export type Vec3 = z.infer<typeof vector>;
 export type Tier = "compact" | "standard";
+
+export function inspectionMaterials(v: Vehicle): string[] {
+  return [
+    ...(v.guide?.glazing ?? []),
+    ...(v.guide?.actions ?? []).flatMap((action) =>
+      action.kind === "light" ? [action.material] : [],
+    ),
+  ];
+}
 
 function requireValue(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(`Invalid vehicle definition: ${message}`);
@@ -211,7 +259,7 @@ export function parseVehicle(input: unknown): Vehicle {
     "unknown defaults",
   );
   if (v.studio) {
-    const views = [...v.cameras, ...v.studio.views];
+    const views = [...v.cameras, ...(v.detailViews ?? []), ...v.studio.views];
     unique(views.map((x) => x.id));
     unique(v.studio.categories.map((c) => c.id));
     unique(v.studio.categories.flatMap((c) => c.materials));
@@ -266,6 +314,50 @@ export function parseVehicle(input: unknown): Vehicle {
           "invalid component package",
         );
     }
+  }
+  if (v.guide) {
+    const views = [...v.cameras, ...(v.detailViews ?? []), ...v.guide.views];
+    unique(views.map((c) => c.id));
+    const view = (id: string) =>
+      requireValue(
+        views.some((c) => c.id === id),
+        "unknown inspection camera",
+      );
+    view(v.guide.overview);
+    for (const p of v.guide.views)
+      requireValue(
+        p.eye.some((n, i) => n !== p.target[i]),
+        "degenerate inspection camera",
+      );
+    for (const t of v.inspection)
+      if (t.direction)
+        requireValue(
+          Math.hypot(...t.direction) > 0,
+          "degenerate focus direction",
+        );
+    for (const target of v.inspection)
+      if (target.parent)
+        requireValue(
+          v.inspection.some(
+            (p) => p.id === target.parent && p.assembly && !p.parent,
+          ),
+          "unknown assembly parent",
+        );
+    for (const t of v.inspection) if (t.view) view(t.view);
+    for (const a of v.guide.actions) {
+      requireValue(
+        v.inspection.some((t) => t.id === a.target),
+        "unknown action target",
+      );
+      if (a.kind !== "light") {
+        a.parts.forEach(ref);
+        requireValue(
+          Math.abs(Math.hypot(...a.axis) - 1) < 0.001,
+          "invalid action axis",
+        );
+      }
+    }
+    v.guide.xray.forEach(ref);
   }
   const features = {
     materials: v.materials.length > 0,

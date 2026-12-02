@@ -1,6 +1,6 @@
 # Roadmap and acceptance gates
 
-Phase 3B is accepted. Phase 4 Configuration Studio is ready for manual review. The prototype is provisionally accepted for application work. Final vehicle surfacing is scheduled for Phase 7. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
+Phase 4 is accepted. Phase 5 inspection and exploded views are ready for manual review. The prototype is provisionally accepted for application work. Final vehicle surfacing is scheduled for Phase 7. Each phase ends with a review on a specific revision. Save the evidence with its toolchain, dimensions and test environment. A later phase that depends on a failed gate stays pending while the responsible phase is revised.
 
 ## Phase 0 — Project foundation
 
@@ -53,6 +53,8 @@ Phase 3B is accepted. Phase 4 Configuration Studio is ready for manual review. T
 **Deliver.** Direct component selection plus semantic alternatives, doors, lighting and active aero controls, cockpit access, material closeups, engineering/aero overlays and exploded separation with selection and isolation.  
 **Technical gate.** Test separation at zero, midpoint and maximum, repeat isolation and reassembly, and switch modes mid-animation. Ensure exact rest-pose recovery, accessible labels and continuity of the current build.  
 **Visual gate.** Review clear paths of separation, comprehensible labels and believable part thickness. Inspect sockets and concealed surfaces revealed by opening, isolation and explosion.
+
+The [inspection review](INSPECTION_REVIEW.md) records the SR1 and carrier coverage, reproducible visual evidence, measurements and readiness decision.
 
 ## Phase 6 — Photography and build management
 

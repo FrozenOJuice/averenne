@@ -18,3 +18,5 @@ The three showroom structures, lighting rigs, contact masks, browser screenshots
 | [Smooth Concrete Floor](https://polyhaven.com/a/smooth_concrete_floor)   | Dimitrios Savva | 1k diffuse map desaturated, lightened and resized to 768 px. Two saw-cut edges tile into a honed slab floor.                      |
 
 The SR1 1.1.0 wheel, seat and aero options, filtered material patterns, configuration screenshots and fitted component thumbnails are project-authored. The carrier 1.1.0 definition references the original carrier meshes. Component images come from the active vehicle in the showroom Gallery. [Blender preparation](../tools/blender/sr1/configuration.py) · [Preview generator](../tools/vehicles/component-previews.mjs)
+
+The SR1 mechanical assemblies, moving wing sleeves, cockpit instruments and illustrative airflow paths in revision 1.2.0 are authored for Averenne. The SR1 and carrier screenshots and recordings come from the local production preview. [Inspection review](../docs/INSPECTION_REVIEW.md)

@@ -20,6 +20,9 @@ import { CameraRig } from "./CameraRig";
 import { ShowroomRoom } from "./ShowroomRoom";
 import { Studio } from "./Studio";
 
+import { InspectionScene } from "../inspection/Scene";
+import type { InspectionControls } from "../inspection/state";
+
 export interface Subject {
   definition: Vehicle;
   asset: LoadedVehicle;
@@ -39,6 +42,7 @@ export interface Reading {
   geometryBytes: number;
   dpr: number;
   position: number[];
+  centers: Record<string, number[]>;
   downloadMs: number;
   decodeMs: number;
   firstFrameMs: number;
@@ -54,6 +58,7 @@ declare global {
   }
 }
 type ShowroomOptions = {
+  inspection?: InspectionControls | undefined;
   room?: Environment;
   reveal?: boolean;
   onArrival?: () => void;
@@ -74,6 +79,7 @@ function Car({
   reveal,
   onArrival,
   onOrbit,
+  inspection,
 }: SceneProps) {
   const { asset, definition, configuration, open, view } = subject;
   const { gl, scene, camera, invalidate, setDpr } = useThree();
@@ -153,6 +159,12 @@ function Car({
       geometryBytes: asset.geometryBytes,
       dpr: gl.getPixelRatio(),
       position: camera.position.toArray(),
+      centers: Object.fromEntries(
+        [...asset.nodes].map(([id, n]) => [
+          id,
+          n.matrixWorld.elements.slice(12, 15),
+        ]),
+      ),
       assetBytes: asset.bytes,
       downloadMs: asset.download,
       decodeMs: asset.decode,
@@ -205,13 +217,30 @@ function Car({
       ) : (
         <Studio vehicle={definition} tier={tier} />
       )}
-      <ContactPatch
-        variants={variants}
-        vehicle={definition}
-        asset={asset}
-        tier={tier}
-      />
-      <primitive object={asset.scene} dispose={null} />
+      {inspection ? (
+        <InspectionScene
+          asset={asset}
+          v={definition}
+          config={configuration}
+          controls={inspection}
+          reduced={reduced}
+        />
+      ) : (
+        <primitive object={asset.scene} dispose={null} />
+      )}
+      {(!inspection ||
+        !(
+          inspection.state.amount ||
+          inspection.state.isolated ||
+          inspection.state.hidden.length
+        )) && (
+        <ContactPatch
+          variants={variants}
+          vehicle={definition}
+          asset={asset}
+          tier={tier}
+        />
+      )}
       <CameraRig
         model={asset.scene}
         vehicle={definition}

@@ -66,3 +66,7 @@ Record every distributed external font, texture, HDR environment and reference-d
 The SR1 export opens the Phase 1 source in a disposable Blender session. Before batching, `tools/blender/sr1/configuration.py` separates the fork spokes, seats, wheel detailing and dashboard trim, then constructs the alternative blades, seat structures and aero components in vehicle coordinates. The normal export, pack and Blender round-trip commands build both tiers. Slots, sockets and stable IDs are declared in the 1.1.0 manifest.
 
 Serve the packed build on port 4183 and run `npm run assets:previews`. The tool selects every registered option in Gallery, frames it with its vehicle-authored camera and writes a 280 × 168 JPEG to the manifest path. Rebuild for the updated images. To inspect the studio and measure six configured orbits, use `npm run configuration:review`. Both review scripts accept `STUDY_URL`. The studio review also accepts `REVIEW_DIR` and `QUICK=1`.
+
+## Inspection assets
+
+The 1.2.0 SR1 preparation adds procedural mechanical modules and operating pivots before the existing batching stage. Run the same Blender export, packing and decoded reimport commands. Suspension hardware carries vertex colours so each corner can share one material draw while retaining separate metal and spring colours. Both tiers include the small mechanical assemblies for immediate inspection. The optional flow overlay allocates its geometry only while visible. [Mechanical authoring source](../tools/blender/sr1/mechanics.py)

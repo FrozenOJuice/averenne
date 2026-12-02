@@ -1,14 +1,14 @@
 [
   {
     "vehicle": "sr1",
-    "assetVersion": "1.1.0",
+    "assetVersion": "1.2.0",
     "tier": "standard",
-    "bytes": 4774976,
-    "sha256": "71f3e94287a1c4ba36bc43fb9eb730cfc67404cee3b6d3acc51988e2660d47c4",
-    "triangles": 416156,
-    "primitives": 74,
-    "nodes": 63,
-    "materials": 20,
+    "bytes": 5205028,
+    "sha256": "1f8bf4a3c1d0542c87e2bd37fba71c6baa675d196ca2cb7e9d18c5518c36908c",
+    "triangles": 437128,
+    "primitives": 90,
+    "nodes": 84,
+    "materials": 24,
     "textures": 0,
     "clips": [
       "door_left_open",
@@ -28,20 +28,22 @@
         "label": "decoded",
         "errors": 0,
         "warnings": 0,
-        "messages": []
+        "messages": [
+          "ACCESSOR_INDEX_TRIANGLE_DEGENERATE"
+        ]
       }
     ]
   },
   {
     "vehicle": "sr1",
-    "assetVersion": "1.1.0",
+    "assetVersion": "1.2.0",
     "tier": "compact",
-    "bytes": 2165316,
-    "sha256": "41a06c6903c17f3b44abf356c4b5910faac474116c3dee8138df4a8f80ae4a03",
-    "triangles": 150285,
-    "primitives": 74,
-    "nodes": 63,
-    "materials": 20,
+    "bytes": 2562548,
+    "sha256": "9a7306aefe9486b5fdaaff20f1d0084fc10fc92749bf84dcf78015f080ff728b",
+    "triangles": 169159,
+    "primitives": 90,
+    "nodes": 84,
+    "materials": 24,
     "textures": 0,
     "clips": [
       "door_left_open",
@@ -67,7 +69,7 @@
   },
   {
     "vehicle": "carrier",
-    "assetVersion": "1.1.0",
+    "assetVersion": "1.2.0",
     "tier": "standard",
     "bytes": 40232,
     "sha256": "95351b0990db176a99660e0a0f46aa97cdfd207b5353c1725e98e03239fe180b",
@@ -97,7 +99,7 @@
   },
   {
     "vehicle": "carrier",
-    "assetVersion": "1.1.0",
+    "assetVersion": "1.2.0",
     "tier": "compact",
     "bytes": 40232,
     "sha256": "95351b0990db176a99660e0a0f46aa97cdfd207b5353c1725e98e03239fe180b",
