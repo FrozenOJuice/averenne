@@ -1,0 +1,8562 @@
+{
+  "machine": "Apple M1 MacBook Air, 7-core GPU, 16 GB RAM, macOS 27.2.1",
+  "baseline": "3936397, Phase 8B static distribution",
+  "candidate": "Phase 8B.1 static distribution",
+  "units": "Navigation-relative milliseconds. glCalls arrays contain count, cumulative wall time, longest call. resources contain filename, start, end, transfer bytes. Images contain filename, assigned time, load-event time.",
+  "conditions": "Foreground loopback. Each Firefox timing uses a new process and profile. Chromium uses a new browser profile. Native Safari uses a new origin within its existing browser profile. OS graphics caches and host load were not reset. Candidate traces and untraced runs are individually identified.",
+  "cohorts": {
+    "firefoxPairedBaseline": {
+      "paired_ff1": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 3542,
+        "sampleMs": 3563,
+        "glbMs": 131,
+        "decodeMs": 166,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 30,
+        "events": [
+          [
+            369,
+            "observer installed"
+          ],
+          [
+            435,
+            "DOMContentLoaded"
+          ],
+          [
+            804,
+            "RAF gap 337 ms"
+          ],
+          [
+            2576,
+            "RAF gap 793 ms"
+          ],
+          [
+            3563,
+            "RAF gap 987 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "index-BlaN5Fr_.js",
+            315,
+            347,
+            223488
+          ],
+          [
+            "startup.js",
+            315,
+            350,
+            5478
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            315,
+            351,
+            8638
+          ],
+          [
+            "Showroom-ClRYK2Gk.js",
+            460,
+            510,
+            58487
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            461,
+            525,
+            16594
+          ],
+          [
+            "useMedia-DvKJPP6f.js",
+            461,
+            550,
+            1153203
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            790,
+            1096,
+            21332
+          ],
+          [
+            "definition.json",
+            1351,
+            1430,
+            29922
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            1351,
+            1431,
+            36314
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            1351,
+            1433,
+            515942
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            1351,
+            1433,
+            64496
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            1366,
+            1421,
+            22428
+          ],
+          [
+            "standard.glb",
+            1486,
+            1613,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "paired_ff2": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 2946,
+        "sampleMs": 2952,
+        "glbMs": 52,
+        "decodeMs": 108,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 30,
+        "events": [
+          [
+            752,
+            "observer installed"
+          ],
+          [
+            786,
+            "DOMContentLoaded"
+          ],
+          [
+            2131,
+            "RAF gap 507 ms"
+          ],
+          [
+            2952,
+            "RAF gap 821 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            648,
+            744,
+            5478
+          ],
+          [
+            "index-BlaN5Fr_.js",
+            649,
+            744,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            649,
+            747,
+            8638
+          ],
+          [
+            "Showroom-ClRYK2Gk.js",
+            791,
+            798,
+            58487
+          ],
+          [
+            "useMedia-DvKJPP6f.js",
+            791,
+            839,
+            1153203
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            792,
+            815,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            884,
+            1097,
+            21332
+          ],
+          [
+            "definition.json",
+            1319,
+            1398,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            1319,
+            1400,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            1320,
+            1407,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            1320,
+            1412,
+            64496
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            1347,
+            1390,
+            22428
+          ],
+          [
+            "standard.glb",
+            1464,
+            1513,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "paired_ff3": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 4174,
+        "sampleMs": 4181,
+        "glbMs": 36,
+        "decodeMs": 136,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 30,
+        "events": [
+          [
+            554,
+            "observer installed"
+          ],
+          [
+            741,
+            "DOMContentLoaded"
+          ],
+          [
+            985,
+            "RAF gap 220 ms"
+          ],
+          [
+            3185,
+            "RAF gap 1215 ms"
+          ],
+          [
+            4181,
+            "RAF gap 996 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            414,
+            546,
+            5478
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            414,
+            546,
+            8638
+          ],
+          [
+            "index-BlaN5Fr_.js",
+            414,
+            548,
+            223488
+          ],
+          [
+            "Showroom-ClRYK2Gk.js",
+            759,
+            911,
+            58487
+          ],
+          [
+            "useMedia-DvKJPP6f.js",
+            759,
+            1098,
+            1153203
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            760,
+            897,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            963,
+            1119,
+            21332
+          ],
+          [
+            "definition.json",
+            1566,
+            1570,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            1567,
+            1586,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            1567,
+            1587,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            1567,
+            1588,
+            64496
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            1592,
+            1607,
+            22428
+          ],
+          [
+            "standard.glb",
+            1798,
+            1824,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      }
+    },
+    "firefoxPairedCandidate": {
+      "baked_ff1": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 3158,
+        "sampleMs": 3161,
+        "glbMs": 124,
+        "decodeMs": 134,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            396,
+            "observer installed"
+          ],
+          [
+            423,
+            "DOMContentLoaded"
+          ],
+          [
+            665,
+            "RAF gap 230 ms"
+          ],
+          [
+            3161,
+            "RAF gap 1093 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            268,
+            336,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            268,
+            345,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            268,
+            331,
+            8638
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            433,
+            497,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            433,
+            507,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            434,
+            497,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            654,
+            723,
+            21332
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            929,
+            1324,
+            1537241
+          ],
+          [
+            "definition.json",
+            930,
+            1320,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            930,
+            1324,
+            515942
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            930,
+            1326,
+            64496
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            930,
+            1327,
+            36314
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            941,
+            1320,
+            22428
+          ],
+          [
+            "standard.glb",
+            1403,
+            1495,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "baked_ff2": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 3709,
+        "sampleMs": 3710,
+        "glbMs": 82,
+        "decodeMs": 535,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            436,
+            "observer installed"
+          ],
+          [
+            561,
+            "DOMContentLoaded"
+          ],
+          [
+            1457,
+            "RAF gap 282 ms"
+          ],
+          [
+            2226,
+            "RAF gap 538 ms"
+          ],
+          [
+            2734,
+            "RAF gap 201 ms"
+          ],
+          [
+            3710,
+            "RAF gap 976 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            396,
+            428,
+            5478
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            396,
+            435,
+            8638
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            396,
+            435,
+            223488
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            567,
+            609,
+            59144
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            567,
+            600,
+            16594
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            567,
+            626,
+            1159128
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            710,
+            795,
+            21332
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            1159,
+            1206,
+            1537241
+          ],
+          [
+            "definition.json",
+            1160,
+            1207,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            1164,
+            1210,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            1164,
+            1210,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            1164,
+            1216,
+            64496
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            1303,
+            1308,
+            22428
+          ],
+          [
+            "standard.glb",
+            1609,
+            1689,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "baked_ff3": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 3324,
+        "sampleMs": 3328,
+        "glbMs": 65,
+        "decodeMs": 167,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            400,
+            "observer installed"
+          ],
+          [
+            462,
+            "DOMContentLoaded"
+          ],
+          [
+            1416,
+            "RAF gap 231 ms"
+          ],
+          [
+            3328,
+            "RAF gap 1482 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "index-C7IJB0Mz.css",
+            330,
+            370,
+            8638
+          ],
+          [
+            "startup.js",
+            330,
+            381,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            330,
+            384,
+            223488
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            465,
+            541,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            466,
+            546,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            466,
+            541,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            603,
+            611,
+            21332
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            861,
+            1023,
+            1537241
+          ],
+          [
+            "definition.json",
+            862,
+            1016,
+            29922
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            862,
+            1019,
+            36314
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            862,
+            1022,
+            515942
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            862,
+            1025,
+            64496
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            881,
+            1010,
+            22428
+          ],
+          [
+            "standard.glb",
+            1185,
+            1244,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "baked_ff4": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 4199,
+        "sampleMs": 4201,
+        "glbMs": 64,
+        "decodeMs": 135,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            608,
+            "observer installed"
+          ],
+          [
+            685,
+            "DOMContentLoaded"
+          ],
+          [
+            2258,
+            "RAF gap 205 ms"
+          ],
+          [
+            4201,
+            "RAF gap 1943 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            451,
+            570,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            451,
+            583,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            451,
+            594,
+            8638
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            690,
+            698,
+            59144
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            691,
+            703,
+            16594
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            691,
+            764,
+            1159128
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            880,
+            1112,
+            21332
+          ],
+          [
+            "definition.json",
+            1338,
+            1432,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            1338,
+            1440,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            1338,
+            1442,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            1338,
+            1443,
+            64496
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            1338,
+            1439,
+            1537241
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            1348,
+            1424,
+            22428
+          ],
+          [
+            "standard.glb",
+            1547,
+            1600,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      }
+    },
+    "firefoxTracesBaseline": {
+      "base_trace": {
+        "ok": true,
+        "traced": true,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 30830,
+        "sampleMs": 30838,
+        "glbMs": 35,
+        "decodeMs": 80,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 30,
+        "events": [
+          [
+            1823,
+            "observer installed"
+          ],
+          [
+            2035,
+            "RAF gap 204 ms"
+          ],
+          [
+            2074,
+            "DOMContentLoaded"
+          ],
+          [
+            2824,
+            "RAF gap 726 ms"
+          ],
+          [
+            3144,
+            "getContext(webgl2), 8362 ms"
+          ],
+          [
+            11516,
+            "RAF gap 8437 ms"
+          ],
+          [
+            11697,
+            "getContext(2d), 0 ms"
+          ],
+          [
+            11712,
+            "getProgramInfoLog shader 175 ms"
+          ],
+          [
+            11888,
+            "texSubImage2D shader 76 ms"
+          ],
+          [
+            11967,
+            "getProgramInfoLog shader 299 ms"
+          ],
+          [
+            12276,
+            "getProgramInfoLog shader 224 ms"
+          ],
+          [
+            12511,
+            "getProgramInfoLog shader 232 ms"
+          ],
+          [
+            12746,
+            "getProgramInfoLog shader 168 ms"
+          ],
+          [
+            12916,
+            "getProgramInfoLog shader 126 ms"
+          ],
+          [
+            13048,
+            "getProgramInfoLog shader 129 ms"
+          ],
+          [
+            13178,
+            "getProgramInfoLog shader 96 ms"
+          ],
+          [
+            13277,
+            "getProgramInfoLog shader 239 ms"
+          ],
+          [
+            13535,
+            "getProgramInfoLog PMREMSphericalGaussianBlur 201 ms"
+          ],
+          [
+            13738,
+            "getProgramInfoLog PMREMGGXConvolution 199 ms"
+          ],
+          [
+            13939,
+            "getProgramInfoLog PMREMGGXIntegration 195 ms"
+          ],
+          [
+            14148,
+            "getProgramInfoLog shader 98 ms"
+          ],
+          [
+            14254,
+            "RAF gap 2592 ms"
+          ],
+          [
+            14256,
+            "getProgramInfoLog shader 81 ms"
+          ],
+          [
+            14352,
+            "getProgramInfoLog shader 135 ms"
+          ],
+          [
+            14496,
+            "getProgramInfoLog shader 302 ms"
+          ],
+          [
+            14800,
+            "getProgramInfoLog mat_diffuser_composite 720 ms"
+          ],
+          [
+            15523,
+            "getProgramInfoLog mat_carbon_satin 571 ms"
+          ],
+          [
+            16096,
+            "getProgramInfoLog mat_trim_metal 506 ms"
+          ],
+          [
+            16605,
+            "getProgramInfoLog mat_seat_upholstery 595 ms"
+          ],
+          [
+            17203,
+            "getProgramInfoLog mat_body_paint 506 ms"
+          ],
+          [
+            17711,
+            "getProgramInfoLog mat_carbon_satin 759 ms"
+          ],
+          [
+            18474,
+            "getProgramInfoLog mat_suspension_alloy 811 ms"
+          ],
+          [
+            19289,
+            "getProgramInfoLog mat_dash_trim 1420 ms"
+          ],
+          [
+            20715,
+            "getProgramInfoLog shader 1105 ms"
+          ],
+          [
+            21824,
+            "getProgramInfoLog shader 839 ms"
+          ],
+          [
+            22666,
+            "getProgramInfoLog shader 875 ms"
+          ],
+          [
+            23580,
+            "getProgramInfoLog shader 1466 ms"
+          ],
+          [
+            25049,
+            "getProgramInfoLog shader 201 ms"
+          ],
+          [
+            25251,
+            "getProgramInfoLog shader 154 ms"
+          ],
+          [
+            25406,
+            "getProgramInfoLog shader 209 ms"
+          ],
+          [
+            25622,
+            "getProgramInfoLog mat_glass 2588 ms"
+          ],
+          [
+            28224,
+            "getProgramInfoLog mat_glass 56 ms"
+          ],
+          [
+            28288,
+            "getProgramInfoLog mat_glass 2501 ms"
+          ],
+          [
+            30838,
+            "RAF gap 16584 ms"
+          ]
+        ],
+        "images": [
+          [
+            "cape-hill-CtBpc0sf.webp",
+            3070,
+            11525
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            3070,
+            11525
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            3070,
+            11525
+          ]
+        ],
+        "resources": [
+          [
+            "startup.js",
+            1395,
+            1711,
+            4095
+          ],
+          [
+            "index-BlaN5Fr_.js",
+            1396,
+            1725,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            1396,
+            1727,
+            8638
+          ],
+          [
+            "Showroom-ClRYK2Gk.js",
+            2083,
+            2341,
+            58487
+          ],
+          [
+            "useMedia-DvKJPP6f.js",
+            2084,
+            2699,
+            1153203
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            2086,
+            2334,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            2801,
+            2812,
+            21332
+          ],
+          [
+            "definition.json",
+            3071,
+            3099,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            3071,
+            3090,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            3071,
+            3087,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            3071,
+            3097,
+            64496
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            3101,
+            3123,
+            22428
+          ],
+          [
+            "standard.glb",
+            11541,
+            11568,
+            5076856
+          ]
+        ],
+        "glCalls": {
+          "getProgramInfoLog": [
+            36,
+            18821,
+            2588
+          ],
+          "texSubImage2D": [
+            5,
+            93,
+            76
+          ],
+          "getShaderInfoLog": [
+            72,
+            61,
+            24
+          ],
+          "bufferData": [
+            316,
+            10,
+            3
+          ],
+          "shaderSource": [
+            72,
+            6,
+            1
+          ],
+          "getExtension": [
+            8,
+            2,
+            2
+          ],
+          "getShaderPrecisionFormat": [
+            2,
+            1,
+            1
+          ],
+          "getParameter": [
+            16,
+            1,
+            1
+          ],
+          "bindTexture": [
+            80,
+            1,
+            1
+          ],
+          "texImage3D": [
+            2,
+            1,
+            1
+          ],
+          "uniformMatrix4fv": [
+            439,
+            1,
+            1
+          ],
+          "bindVertexArray": [
+            335,
+            1,
+            1
+          ],
+          "createTexture": [
+            14,
+            0,
+            0
+          ],
+          "texParameteri": [
+            51,
+            0,
+            0
+          ],
+          "texImage2D": [
+            51,
+            0,
+            0
+          ],
+          "clearColor": [
+            5,
+            0,
+            0
+          ],
+          "clearDepth": [
+            1,
+            0,
+            0
+          ],
+          "clearStencil": [
+            1,
+            0,
+            0
+          ],
+          "enable": [
+            65,
+            0,
+            0
+          ],
+          "depthFunc": [
+            1,
+            0,
+            0
+          ],
+          "frontFace": [
+            11,
+            0,
+            0
+          ],
+          "cullFace": [
+            1,
+            0,
+            0
+          ],
+          "createFramebuffer": [
+            47,
+            0,
+            0
+          ],
+          "getContextAttributes": [
+            1,
+            0,
+            0
+          ],
+          "viewport": [
+            24,
+            0,
+            0
+          ],
+          "depthMask": [
+            125,
+            0,
+            0
+          ],
+          "colorMask": [
+            1,
+            0,
+            0
+          ],
+          "stencilMask": [
+            1,
+            0,
+            0
+          ],
+          "clear": [
+            58,
+            0,
+            0
+          ],
+          "disable": [
+            66,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_trace": {
+        "ok": true,
+        "traced": true,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 4580,
+        "sampleMs": 4584,
+        "glbMs": 44,
+        "decodeMs": 318,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 30,
+        "driver": {
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+          "version": "WebGL 2.0",
+          "parallelCompile": false
+        },
+        "events": [
+          [
+            561,
+            "observer installed"
+          ],
+          [
+            636,
+            "DOMContentLoaded"
+          ],
+          [
+            648,
+            "application mounted"
+          ],
+          [
+            983,
+            "RAF gap 335 ms"
+          ],
+          [
+            1471,
+            "scene canvas mounted"
+          ],
+          [
+            1502,
+            "getContext(webgl2), 13 ms"
+          ],
+          [
+            2116,
+            "RAF gap 324 ms"
+          ],
+          [
+            2186,
+            "getContext(2d), 0 ms"
+          ],
+          [
+            2239,
+            "texSubImage2D shader 254 ms"
+          ],
+          [
+            2499,
+            "getProgramInfoLog shader 187 ms"
+          ],
+          [
+            2703,
+            "getProgramInfoLog shader 88 ms"
+          ],
+          [
+            2814,
+            "getProgramInfoLog shader 54 ms"
+          ],
+          [
+            2988,
+            "environment filter shader"
+          ],
+          [
+            3182,
+            "RAF gap 1057 ms"
+          ],
+          [
+            3190,
+            "getProgramInfoLog shader 88 ms"
+          ],
+          [
+            3322,
+            "getProgramInfoLog shader 118 ms"
+          ],
+          [
+            3466,
+            "vehicle material shader"
+          ],
+          [
+            3466,
+            "getProgramInfoLog mat_diffuser_composite 166 ms"
+          ],
+          [
+            3636,
+            "getProgramInfoLog mat_carbon_satin 64 ms"
+          ],
+          [
+            3765,
+            "getProgramInfoLog mat_seat_upholstery 89 ms"
+          ],
+          [
+            3857,
+            "getProgramInfoLog mat_body_paint 72 ms"
+          ],
+          [
+            4190,
+            "getProgramInfoLog shader 80 ms"
+          ],
+          [
+            4300,
+            "getProgramInfoLog shader 75 ms"
+          ],
+          [
+            4398,
+            "getProgramInfoLog mat_glass 55 ms"
+          ],
+          [
+            4584,
+            "RAF gap 1402 ms"
+          ]
+        ],
+        "images": [
+          [
+            "cape-hill-CtBpc0sf.webp",
+            1472,
+            1633
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            1472,
+            1633
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            1472,
+            1633
+          ]
+        ],
+        "resources": [
+          [
+            "startup.js",
+            473,
+            549,
+            5478
+          ],
+          [
+            "index-BlaN5Fr_.js",
+            473,
+            559,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            473,
+            557,
+            8638
+          ],
+          [
+            "Showroom-ClRYK2Gk.js",
+            645,
+            704,
+            58487
+          ],
+          [
+            "useMedia-DvKJPP6f.js",
+            646,
+            780,
+            1153203
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            647,
+            713,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            954,
+            1254,
+            21332
+          ],
+          [
+            "definition.json",
+            1472,
+            1612,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            1472,
+            1623,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            1472,
+            1620,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            1472,
+            1623,
+            64496
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            1482,
+            1608,
+            22428
+          ],
+          [
+            "standard.glb",
+            1754,
+            1793,
+            5076856
+          ]
+        ],
+        "glCalls": {
+          "getProgramInfoLog": [
+            36,
+            1808,
+            187
+          ],
+          "texSubImage2D": [
+            5,
+            277,
+            254
+          ],
+          "getShaderInfoLog": [
+            72,
+            48,
+            25
+          ],
+          "bufferData": [
+            316,
+            45,
+            30
+          ],
+          "shaderSource": [
+            72,
+            7,
+            1
+          ],
+          "getUniformLocation": [
+            863,
+            6,
+            1
+          ],
+          "getParameter": [
+            18,
+            2,
+            1
+          ],
+          "createBuffer": [
+            316,
+            2,
+            1
+          ],
+          "createProgram": [
+            36,
+            2,
+            1
+          ],
+          "getShaderPrecisionFormat": [
+            2,
+            1,
+            1
+          ],
+          "generateMipmap": [
+            8,
+            1,
+            1
+          ],
+          "bindBuffer": [
+            994,
+            1,
+            1
+          ],
+          "createShader": [
+            72,
+            1,
+            1
+          ],
+          "getActiveUniform": [
+            863,
+            1,
+            1
+          ],
+          "useProgram": [
+            97,
+            1,
+            1
+          ],
+          "createVertexArray": [
+            268,
+            1,
+            1
+          ],
+          "enableVertexAttribArray": [
+            430,
+            1,
+            1
+          ],
+          "getSupportedExtensions": [
+            1,
+            0,
+            0
+          ],
+          "getExtension": [
+            8,
+            0,
+            0
+          ],
+          "createTexture": [
+            14,
+            0,
+            0
+          ],
+          "bindTexture": [
+            80,
+            0,
+            0
+          ],
+          "texParameteri": [
+            51,
+            0,
+            0
+          ],
+          "texImage2D": [
+            51,
+            0,
+            0
+          ],
+          "texImage3D": [
+            2,
+            0,
+            0
+          ],
+          "clearColor": [
+            5,
+            0,
+            0
+          ],
+          "clearDepth": [
+            1,
+            0,
+            0
+          ],
+          "clearStencil": [
+            1,
+            0,
+            0
+          ],
+          "enable": [
+            65,
+            0,
+            0
+          ],
+          "depthFunc": [
+            1,
+            0,
+            0
+          ],
+          "frontFace": [
+            11,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "firefoxTracePairedCandidate": {
+      "baked_trace": {
+        "ok": true,
+        "traced": true,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 4444,
+        "sampleMs": 4448,
+        "glbMs": 64,
+        "decodeMs": 109,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "driver": {
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+          "version": "WebGL 2.0",
+          "parallelCompile": false
+        },
+        "events": [
+          [
+            1366,
+            "observer installed"
+          ],
+          [
+            1489,
+            "DOMContentLoaded"
+          ],
+          [
+            1495,
+            "application mounted"
+          ],
+          [
+            1894,
+            "RAF gap 399 ms"
+          ],
+          [
+            2273,
+            "scene canvas mounted"
+          ],
+          [
+            2388,
+            "getContext(webgl2), 18 ms"
+          ],
+          [
+            2977,
+            "getContext(2d), 0 ms"
+          ],
+          [
+            3052,
+            "vehicle material shader"
+          ],
+          [
+            3150,
+            "RAF gap 202 ms"
+          ],
+          [
+            3173,
+            "getProgramInfoLog shader 871 ms"
+          ],
+          [
+            4079,
+            "texSubImage2D shader 160 ms"
+          ],
+          [
+            4240,
+            "getProgramInfoLog mat_diffuser_composite 101 ms"
+          ],
+          [
+            4448,
+            "RAF gap 1298 ms"
+          ]
+        ],
+        "images": [
+          [
+            "cape-hill-CtBpc0sf.webp",
+            2275,
+            2433
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            2275,
+            2433
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            2275,
+            2433
+          ]
+        ],
+        "resources": [
+          [
+            "startup.js",
+            1257,
+            1331,
+            5478
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            1257,
+            1331,
+            8638
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            1257,
+            1332,
+            223488
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            1493,
+            1753,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            1493,
+            1777,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            1493,
+            1753,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            1865,
+            1875,
+            21332
+          ],
+          [
+            "definition.json",
+            2275,
+            2300,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            2275,
+            2352,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            2275,
+            2361,
+            36314
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            2275,
+            2314,
+            1537241
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            2276,
+            2345,
+            64496
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            2308,
+            2353,
+            22428
+          ],
+          [
+            "standard.glb",
+            2471,
+            2530,
+            5076856
+          ]
+        ],
+        "glCalls": {
+          "getProgramInfoLog": [
+            24,
+            1056,
+            871
+          ],
+          "texSubImage2D": [
+            41,
+            185,
+            160
+          ],
+          "bufferData": [
+            292,
+            17,
+            3
+          ],
+          "getShaderInfoLog": [
+            48,
+            17,
+            6
+          ],
+          "shaderSource": [
+            48,
+            9,
+            2
+          ],
+          "getParameter": [
+            18,
+            6,
+            5
+          ],
+          "bindBuffer": [
+            920,
+            2,
+            1
+          ],
+          "getUniformLocation": [
+            728,
+            2,
+            1
+          ],
+          "getExtension": [
+            8,
+            1,
+            1
+          ],
+          "texImage3D": [
+            2,
+            1,
+            1
+          ],
+          "generateMipmap": [
+            6,
+            1,
+            1
+          ],
+          "createBuffer": [
+            292,
+            1,
+            1
+          ],
+          "getActiveUniform": [
+            728,
+            1,
+            1
+          ],
+          "drawElements": [
+            249,
+            1,
+            1
+          ],
+          "getSupportedExtensions": [
+            1,
+            0,
+            0
+          ],
+          "getShaderPrecisionFormat": [
+            2,
+            0,
+            0
+          ],
+          "createTexture": [
+            13,
+            0,
+            0
+          ],
+          "bindTexture": [
+            27,
+            0,
+            0
+          ],
+          "texParameteri": [
+            46,
+            0,
+            0
+          ],
+          "texImage2D": [
+            9,
+            0,
+            0
+          ],
+          "clearColor": [
+            3,
+            0,
+            0
+          ],
+          "clearDepth": [
+            1,
+            0,
+            0
+          ],
+          "clearStencil": [
+            1,
+            0,
+            0
+          ],
+          "enable": [
+            5,
+            0,
+            0
+          ],
+          "depthFunc": [
+            1,
+            0,
+            0
+          ],
+          "frontFace": [
+            9,
+            0,
+            0
+          ],
+          "cullFace": [
+            1,
+            0,
+            0
+          ],
+          "createFramebuffer": [
+            5,
+            0,
+            0
+          ],
+          "getContextAttributes": [
+            1,
+            0,
+            0
+          ],
+          "viewport": [
+            6,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "firefoxCandidateFreshCopy": {
+      "newcopy_trace": {
+        "ok": true,
+        "traced": true,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 33183,
+        "sampleMs": 33190,
+        "glbMs": 102,
+        "decodeMs": 92,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "driver": {
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+          "version": "WebGL 2.0",
+          "parallelCompile": false
+        },
+        "events": [
+          [
+            681,
+            "observer installed"
+          ],
+          [
+            739,
+            "DOMContentLoaded"
+          ],
+          [
+            748,
+            "application mounted"
+          ],
+          [
+            1052,
+            "RAF gap 309 ms"
+          ],
+          [
+            3324,
+            "RAF gap 2272 ms"
+          ],
+          [
+            4002,
+            "scene canvas mounted"
+          ],
+          [
+            4050,
+            "getContext(webgl2), 10589 ms"
+          ],
+          [
+            14662,
+            "RAF gap 10654 ms"
+          ],
+          [
+            15261,
+            "getContext(2d), 0 ms"
+          ],
+          [
+            15286,
+            "getProgramInfoLog shader 276 ms"
+          ],
+          [
+            15587,
+            "vehicle material shader"
+          ],
+          [
+            15653,
+            "RAF gap 412 ms"
+          ],
+          [
+            15661,
+            "getProgramInfoLog shader 16675 ms"
+          ],
+          [
+            32368,
+            "getProgramInfoLog shader 530 ms"
+          ],
+          [
+            32913,
+            "texSubImage2D shader 100 ms"
+          ],
+          [
+            33014,
+            "getProgramInfoLog mat_diffuser_composite 76 ms"
+          ],
+          [
+            33190,
+            "RAF gap 17537 ms"
+          ]
+        ],
+        "images": [
+          [
+            "cape-hill-CtBpc0sf.webp",
+            4003,
+            14678
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            4003,
+            14678
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            4003,
+            14678
+          ]
+        ],
+        "resources": [
+          [
+            "startup.js",
+            505,
+            576,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            505,
+            583,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            506,
+            574,
+            8638
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            745,
+            757,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            746,
+            833,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            746,
+            790,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            3312,
+            3318,
+            21332
+          ],
+          [
+            "definition.json",
+            4003,
+            4064,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            4003,
+            4087,
+            515942
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            4003,
+            4085,
+            1537241
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            4004,
+            4085,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            4004,
+            4088,
+            64496
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            4028,
+            4058,
+            22428
+          ],
+          [
+            "standard.glb",
+            14744,
+            14839,
+            5076856
+          ]
+        ],
+        "glCalls": {
+          "getProgramInfoLog": [
+            24,
+            17617,
+            16675
+          ],
+          "texSubImage2D": [
+            41,
+            121,
+            100
+          ],
+          "bufferData": [
+            292,
+            11,
+            4
+          ],
+          "getShaderInfoLog": [
+            48,
+            8,
+            2
+          ],
+          "shaderSource": [
+            48,
+            7,
+            2
+          ],
+          "getParameter": [
+            18,
+            6,
+            3
+          ],
+          "getExtension": [
+            8,
+            3,
+            2
+          ],
+          "getShaderPrecisionFormat": [
+            2,
+            2,
+            1
+          ],
+          "getUniformLocation": [
+            728,
+            2,
+            1
+          ],
+          "getSupportedExtensions": [
+            1,
+            1,
+            1
+          ],
+          "texParameteri": [
+            46,
+            1,
+            1
+          ],
+          "texImage2D": [
+            9,
+            1,
+            1
+          ],
+          "viewport": [
+            6,
+            1,
+            1
+          ],
+          "framebufferTexture2D": [
+            3,
+            1,
+            1
+          ],
+          "generateMipmap": [
+            6,
+            1,
+            1
+          ],
+          "createBuffer": [
+            292,
+            1,
+            1
+          ],
+          "vertexAttribPointer": [
+            389,
+            1,
+            1
+          ],
+          "uniformMatrix3fv": [
+            48,
+            1,
+            1
+          ],
+          "createTexture": [
+            13,
+            0,
+            0
+          ],
+          "bindTexture": [
+            27,
+            0,
+            0
+          ],
+          "texImage3D": [
+            2,
+            0,
+            0
+          ],
+          "clearColor": [
+            3,
+            0,
+            0
+          ],
+          "clearDepth": [
+            1,
+            0,
+            0
+          ],
+          "clearStencil": [
+            1,
+            0,
+            0
+          ],
+          "enable": [
+            5,
+            0,
+            0
+          ],
+          "depthFunc": [
+            1,
+            0,
+            0
+          ],
+          "frontFace": [
+            9,
+            0,
+            0
+          ],
+          "cullFace": [
+            1,
+            0,
+            0
+          ],
+          "createFramebuffer": [
+            5,
+            0,
+            0
+          ],
+          "getContextAttributes": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "newcopy_ff2": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 7544,
+        "sampleMs": 7655,
+        "glbMs": 89,
+        "decodeMs": 367,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            469,
+            "observer installed"
+          ],
+          [
+            534,
+            "DOMContentLoaded"
+          ],
+          [
+            909,
+            "RAF gap 336 ms"
+          ],
+          [
+            1114,
+            "RAF gap 205 ms"
+          ],
+          [
+            2189,
+            "RAF gap 378 ms"
+          ],
+          [
+            3362,
+            "RAF gap 774 ms"
+          ],
+          [
+            7655,
+            "RAF gap 4293 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            336,
+            442,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            336,
+            443,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            336,
+            460,
+            8638
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            542,
+            573,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            542,
+            650,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            543,
+            604,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            873,
+            888,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            1383,
+            1630,
+            22428
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            1392,
+            1656,
+            1537241
+          ],
+          [
+            "definition.json",
+            1393,
+            1640,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            1393,
+            1652,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            1393,
+            1655,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            1393,
+            1658,
+            64496
+          ],
+          [
+            "standard.glb",
+            1732,
+            1817,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "newcopy_ff3": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 6178,
+        "sampleMs": 6183,
+        "glbMs": 174,
+        "decodeMs": 227,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            791,
+            "observer installed"
+          ],
+          [
+            846,
+            "DOMContentLoaded"
+          ],
+          [
+            1625,
+            "RAF gap 770 ms"
+          ],
+          [
+            1921,
+            "RAF gap 259 ms"
+          ],
+          [
+            3335,
+            "RAF gap 231 ms"
+          ],
+          [
+            3837,
+            "RAF gap 201 ms"
+          ],
+          [
+            6183,
+            "RAF gap 2346 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            298,
+            554,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            314,
+            546,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            314,
+            556,
+            8638
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            850,
+            1229,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            850,
+            1481,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            850,
+            1231,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            1593,
+            1603,
+            21332
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            2714,
+            2796,
+            1537241
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            2715,
+            2784,
+            515942
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            2715,
+            2789,
+            64496
+          ],
+          [
+            "definition.json",
+            2715,
+            2785,
+            29922
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            2715,
+            2789,
+            36314
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            2729,
+            2793,
+            22428
+          ],
+          [
+            "standard.glb",
+            2935,
+            3064,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      }
+    },
+    "firefoxCandidateNormalInstallation": {
+      "installed_trace": {
+        "ok": true,
+        "traced": true,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 33499,
+        "sampleMs": 33509,
+        "glbMs": 98,
+        "decodeMs": 162,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "driver": {
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+          "version": "WebGL 2.0",
+          "parallelCompile": false
+        },
+        "events": [
+          [
+            754,
+            "observer installed"
+          ],
+          [
+            1021,
+            "DOMContentLoaded"
+          ],
+          [
+            1084,
+            "application mounted"
+          ],
+          [
+            2140,
+            "RAF gap 1056 ms"
+          ],
+          [
+            2347,
+            "scene canvas mounted"
+          ],
+          [
+            2400,
+            "getContext(webgl2), 11218 ms"
+          ],
+          [
+            13640,
+            "RAF gap 11286 ms"
+          ],
+          [
+            14031,
+            "getContext(2d), 0 ms"
+          ],
+          [
+            14078,
+            "getProgramInfoLog shader 200 ms"
+          ],
+          [
+            14325,
+            "vehicle material shader"
+          ],
+          [
+            14401,
+            "RAF gap 399 ms"
+          ],
+          [
+            14414,
+            "getProgramInfoLog shader 18273 ms"
+          ],
+          [
+            32702,
+            "getProgramInfoLog shader 181 ms"
+          ],
+          [
+            32916,
+            "texSubImage2D shader 185 ms"
+          ],
+          [
+            33104,
+            "getProgramInfoLog mat_diffuser_composite 144 ms"
+          ],
+          [
+            33509,
+            "RAF gap 19108 ms"
+          ]
+        ],
+        "images": [
+          [
+            "cape-hill-CtBpc0sf.webp",
+            2351,
+            13655
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            2351,
+            13655
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            2351,
+            13655
+          ]
+        ],
+        "resources": [
+          [
+            "startup.js",
+            638,
+            751,
+            5478
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            639,
+            754,
+            8638
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            639,
+            764,
+            223488
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            1077,
+            1574,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            1078,
+            1586,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            1078,
+            1527,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            2118,
+            2124,
+            21332
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            2350,
+            2361,
+            1537241
+          ],
+          [
+            "definition.json",
+            2351,
+            2358,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            2352,
+            2365,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            2352,
+            2369,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            2352,
+            2371,
+            64496
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            2373,
+            2377,
+            22428
+          ],
+          [
+            "standard.glb",
+            13731,
+            13825,
+            5076856
+          ]
+        ],
+        "glCalls": {
+          "getProgramInfoLog": [
+            24,
+            18919,
+            18273
+          ],
+          "texSubImage2D": [
+            41,
+            241,
+            185
+          ],
+          "getShaderInfoLog": [
+            48,
+            66,
+            27
+          ],
+          "bufferData": [
+            292,
+            21,
+            5
+          ],
+          "shaderSource": [
+            48,
+            11,
+            1
+          ],
+          "getParameter": [
+            18,
+            6,
+            3
+          ],
+          "getExtension": [
+            8,
+            3,
+            2
+          ],
+          "generateMipmap": [
+            6,
+            2,
+            2
+          ],
+          "drawBuffers": [
+            3,
+            2,
+            2
+          ],
+          "getSupportedExtensions": [
+            1,
+            1,
+            1
+          ],
+          "createBuffer": [
+            292,
+            1,
+            1
+          ],
+          "linkProgram": [
+            24,
+            1,
+            1
+          ],
+          "getAttribLocation": [
+            55,
+            1,
+            1
+          ],
+          "useProgram": [
+            41,
+            1,
+            1
+          ],
+          "uniformMatrix4fv": [
+            275,
+            1,
+            1
+          ],
+          "vertexAttribPointer": [
+            389,
+            1,
+            1
+          ],
+          "uniform1iv": [
+            17,
+            1,
+            1
+          ],
+          "getShaderPrecisionFormat": [
+            2,
+            0,
+            0
+          ],
+          "createTexture": [
+            13,
+            0,
+            0
+          ],
+          "bindTexture": [
+            27,
+            0,
+            0
+          ],
+          "texParameteri": [
+            46,
+            0,
+            0
+          ],
+          "texImage2D": [
+            9,
+            0,
+            0
+          ],
+          "texImage3D": [
+            2,
+            0,
+            0
+          ],
+          "clearColor": [
+            3,
+            0,
+            0
+          ],
+          "clearDepth": [
+            1,
+            0,
+            0
+          ],
+          "clearStencil": [
+            1,
+            0,
+            0
+          ],
+          "enable": [
+            5,
+            0,
+            0
+          ],
+          "depthFunc": [
+            1,
+            0,
+            0
+          ],
+          "frontFace": [
+            9,
+            0,
+            0
+          ],
+          "cullFace": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "installed_ff2": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 7027,
+        "sampleMs": 7038,
+        "glbMs": 375,
+        "decodeMs": 682,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            2114,
+            "observer installed"
+          ],
+          [
+            2385,
+            "DOMContentLoaded"
+          ],
+          [
+            3075,
+            "RAF gap 206 ms"
+          ],
+          [
+            4237,
+            "RAF gap 684 ms"
+          ],
+          [
+            4616,
+            "RAF gap 362 ms"
+          ],
+          [
+            7038,
+            "RAF gap 2422 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            2003,
+            2100,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            2006,
+            2188,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            2009,
+            2124,
+            8638
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            2397,
+            2402,
+            59144
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            2398,
+            2405,
+            16594
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            2398,
+            2414,
+            1159128
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            2510,
+            2540,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            2849,
+            2855,
+            22428
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            2866,
+            2895,
+            1537241
+          ],
+          [
+            "definition.json",
+            2867,
+            2881,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            2868,
+            2893,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            2868,
+            2886,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            2868,
+            2890,
+            64496
+          ],
+          [
+            "standard.glb",
+            3178,
+            3369,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "installed_ff3": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 7340,
+        "sampleMs": 7350,
+        "glbMs": 293,
+        "decodeMs": 240,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            934,
+            "observer installed"
+          ],
+          [
+            1102,
+            "DOMContentLoaded"
+          ],
+          [
+            1651,
+            "RAF gap 533 ms"
+          ],
+          [
+            3468,
+            "RAF gap 248 ms"
+          ],
+          [
+            4063,
+            "RAF gap 280 ms"
+          ],
+          [
+            7350,
+            "RAF gap 3287 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            602,
+            868,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            603,
+            857,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            603,
+            867,
+            8638
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            1110,
+            1495,
+            59144
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            1110,
+            1484,
+            16594
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            1110,
+            1509,
+            1159128
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            1633,
+            1646,
+            21332
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            2573,
+            2809,
+            1537241
+          ],
+          [
+            "definition.json",
+            2577,
+            2750,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            2577,
+            2767,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            2577,
+            2789,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            2580,
+            2821,
+            64496
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            2608,
+            2737,
+            22428
+          ],
+          [
+            "standard.glb",
+            2935,
+            3186,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      }
+    },
+    "firefoxBlankContext": {
+      "empty_context": {
+        "ok": true,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "startMs": 429,
+        "getContextMs": 11255,
+        "clearSubmittedMs": 11684,
+        "displayOpportunityMs": 11699,
+        "visibility": "visible",
+        "images": [
+          {
+            "file": "cape-hill-CtBpc0sf.webp",
+            "ms": 125,
+            "width": 3072,
+            "height": 1536
+          },
+          {
+            "file": "board-cast-DSt1Muds.webp",
+            "ms": 12,
+            "width": 768,
+            "height": 768
+          },
+          {
+            "file": "honed-slab-DeRu_7-c.webp",
+            "ms": 13,
+            "width": 768,
+            "height": 768
+          }
+        ]
+      }
+    },
+    "chromiumBaseline": {
+      "paired_chromium1": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 1884.699999988079,
+        "sampleMs": 1939,
+        "glbMs": 50.900000005960464,
+        "decodeMs": 67.5,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 30,
+        "events": [
+          [
+            102,
+            "observer installed"
+          ],
+          [
+            148,
+            "DOMContentLoaded"
+          ],
+          [
+            1362,
+            "RAF gap 572 ms"
+          ],
+          [
+            1939,
+            "RAF gap 577 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            64,
+            99,
+            5478
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            64,
+            89,
+            8638
+          ],
+          [
+            "index-BlaN5Fr_.js",
+            64,
+            115,
+            223488
+          ],
+          [
+            "Showroom-ClRYK2Gk.js",
+            166,
+            199,
+            58487
+          ],
+          [
+            "useMedia-DvKJPP6f.js",
+            167,
+            220,
+            1153203
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            167,
+            197,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            175,
+            214,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            484,
+            492,
+            22428
+          ],
+          [
+            "definition.json",
+            492,
+            498,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            493,
+            503,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            493,
+            501,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            493,
+            504,
+            64496
+          ],
+          [
+            "standard.glb",
+            669,
+            707,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "paired_chromium2": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 1816.2999999821186,
+        "sampleMs": 1879,
+        "glbMs": 31.599999994039536,
+        "decodeMs": 78.2999999821186,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 30,
+        "events": [
+          [
+            194,
+            "observer installed"
+          ],
+          [
+            242,
+            "DOMContentLoaded"
+          ],
+          [
+            1313,
+            "RAF gap 532 ms"
+          ],
+          [
+            1879,
+            "RAF gap 566 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            74,
+            192,
+            5478
+          ],
+          [
+            "index-BlaN5Fr_.js",
+            74,
+            200,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            75,
+            218,
+            8638
+          ],
+          [
+            "Showroom-ClRYK2Gk.js",
+            250,
+            259,
+            58487
+          ],
+          [
+            "useMedia-DvKJPP6f.js",
+            250,
+            272,
+            1153203
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            250,
+            257,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            256,
+            277,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            561,
+            565,
+            22428
+          ],
+          [
+            "definition.json",
+            565,
+            570,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            565,
+            580,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            565,
+            587,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            566,
+            586,
+            64496
+          ],
+          [
+            "standard.glb",
+            668,
+            689,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "paired_chromium3": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 1574.5999999940395,
+        "sampleMs": 1599,
+        "glbMs": 27,
+        "decodeMs": 63.30000001192093,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 30,
+        "events": [
+          [
+            44,
+            "observer installed"
+          ],
+          [
+            80,
+            "DOMContentLoaded"
+          ],
+          [
+            1085,
+            "RAF gap 481 ms"
+          ],
+          [
+            1599,
+            "RAF gap 514 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            25,
+            43,
+            5478
+          ],
+          [
+            "index-BlaN5Fr_.js",
+            26,
+            44,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            26,
+            45,
+            8638
+          ],
+          [
+            "Showroom-ClRYK2Gk.js",
+            94,
+            98,
+            58487
+          ],
+          [
+            "useMedia-DvKJPP6f.js",
+            94,
+            119,
+            1153203
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            94,
+            101,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            99,
+            121,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            405,
+            411,
+            22428
+          ],
+          [
+            "definition.json",
+            409,
+            421,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            409,
+            419,
+            515942
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            410,
+            420,
+            64496
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            410,
+            422,
+            36314
+          ],
+          [
+            "standard.glb",
+            511,
+            527,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      }
+    },
+    "chromiumCandidate": {
+      "baked_chromium1": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 1830.699999988079,
+        "sampleMs": 1837,
+        "glbMs": 74.5,
+        "decodeMs": 87.69999998807907,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            100,
+            "observer installed"
+          ],
+          [
+            156,
+            "DOMContentLoaded"
+          ],
+          [
+            1837,
+            "RAF gap 922 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            32,
+            98,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            33,
+            119,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            33,
+            87,
+            8638
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            169,
+            198,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            169,
+            212,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            169,
+            190,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            174,
+            214,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            482,
+            530,
+            22428
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            487,
+            539,
+            1537241
+          ],
+          [
+            "definition.json",
+            488,
+            510,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            489,
+            557,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            489,
+            532,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            489,
+            532,
+            64496
+          ],
+          [
+            "standard.glb",
+            610,
+            669,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "baked_chromium2": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 1224.9000000059605,
+        "sampleMs": 1231,
+        "glbMs": 65.69999998807907,
+        "decodeMs": 71.80000001192093,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            41,
+            "observer installed"
+          ],
+          [
+            82,
+            "DOMContentLoaded"
+          ],
+          [
+            1231,
+            "RAF gap 437 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            11,
+            40,
+            5478
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            12,
+            32,
+            8638
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            12,
+            50,
+            223488
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            106,
+            113,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            106,
+            122,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            106,
+            115,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            112,
+            126,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            416,
+            424,
+            22428
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            420,
+            519,
+            1537241
+          ],
+          [
+            "definition.json",
+            422,
+            510,
+            29922
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            422,
+            540,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            422,
+            532,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            423,
+            543,
+            64496
+          ],
+          [
+            "standard.glb",
+            529,
+            583,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "baked_chromium3": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "visible": "visible",
+        "viewport": [
+          1280,
+          715,
+          2
+        ],
+        "firstFrameMs": 1530.6000000238419,
+        "sampleMs": 1575,
+        "glbMs": 49.400000005960464,
+        "decodeMs": 81.40000000596046,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            69,
+            "observer installed"
+          ],
+          [
+            112,
+            "DOMContentLoaded"
+          ],
+          [
+            1575,
+            "RAF gap 532 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            14,
+            67,
+            5478
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            14,
+            52,
+            8638
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            14,
+            72,
+            223488
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            125,
+            184,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            125,
+            203,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            126,
+            161,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            131,
+            195,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            437,
+            666,
+            22428
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            453,
+            771,
+            1537241
+          ],
+          [
+            "definition.json",
+            455,
+            766,
+            29922
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            455,
+            743,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            455,
+            769,
+            64496
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            455,
+            767,
+            515942
+          ],
+          [
+            "standard.glb",
+            787,
+            824,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      }
+    },
+    "safariBaseline": {
+      "paired_safari1": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+        "visible": "visible",
+        "viewport": [
+          1264,
+          696,
+          2
+        ],
+        "firstFrameMs": 2980,
+        "sampleMs": 2994,
+        "glbMs": 80,
+        "decodeMs": 124,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 30,
+        "events": [
+          [
+            1006,
+            "observer installed"
+          ],
+          [
+            1068,
+            "DOMContentLoaded"
+          ],
+          [
+            1715,
+            "RAF gap 204 ms"
+          ],
+          [
+            2239,
+            "RAF gap 524 ms"
+          ],
+          [
+            2994,
+            "RAF gap 755 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "index-BlaN5Fr_.js",
+            980,
+            999,
+            223488
+          ],
+          [
+            "startup.js",
+            980,
+            1000,
+            5478
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            981,
+            1003,
+            8638
+          ],
+          [
+            "Showroom-ClRYK2Gk.js",
+            1083,
+            1089,
+            58487
+          ],
+          [
+            "useMedia-DvKJPP6f.js",
+            1083,
+            1099,
+            1153203
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            1084,
+            1092,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            1110,
+            1117,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            1430,
+            1435,
+            22428
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            1439,
+            1456,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            1439,
+            1456,
+            36314
+          ],
+          [
+            "definition.json",
+            1440,
+            1460,
+            29922
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            1440,
+            1461,
+            64496
+          ],
+          [
+            "standard.glb",
+            1511,
+            1527,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "paired_safari2": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+        "visible": "visible",
+        "viewport": [
+          1264,
+          696,
+          2
+        ],
+        "firstFrameMs": 2086,
+        "sampleMs": 2134,
+        "glbMs": 20,
+        "decodeMs": 108,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 30,
+        "events": [
+          [
+            262,
+            "observer installed"
+          ],
+          [
+            288,
+            "DOMContentLoaded"
+          ],
+          [
+            1436,
+            "RAF gap 554 ms"
+          ],
+          [
+            2134,
+            "RAF gap 698 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            251,
+            259,
+            5478
+          ],
+          [
+            "index-BlaN5Fr_.js",
+            251,
+            265,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            252,
+            267,
+            8638
+          ],
+          [
+            "Showroom-ClRYK2Gk.js",
+            304,
+            326,
+            58487
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            305,
+            330,
+            16594
+          ],
+          [
+            "useMedia-DvKJPP6f.js",
+            305,
+            331,
+            1153203
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            345,
+            351,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            645,
+            673,
+            22428
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            656,
+            679,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            657,
+            701,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            657,
+            703,
+            64496
+          ],
+          [
+            "definition.json",
+            657,
+            706,
+            29922
+          ],
+          [
+            "standard.glb",
+            748,
+            760,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "paired_safari3": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+        "visible": "visible",
+        "viewport": [
+          1264,
+          696,
+          2
+        ],
+        "firstFrameMs": 2063,
+        "sampleMs": 2082,
+        "glbMs": 39,
+        "decodeMs": 108,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 30,
+        "events": [
+          [
+            100,
+            "observer installed"
+          ],
+          [
+            124,
+            "DOMContentLoaded"
+          ],
+          [
+            405,
+            "RAF gap 228 ms"
+          ],
+          [
+            1328,
+            "RAF gap 564 ms"
+          ],
+          [
+            2082,
+            "RAF gap 754 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            81,
+            98,
+            5478
+          ],
+          [
+            "index-BlaN5Fr_.js",
+            82,
+            101,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            83,
+            101,
+            8638
+          ],
+          [
+            "Showroom-ClRYK2Gk.js",
+            178,
+            200,
+            58487
+          ],
+          [
+            "useMedia-DvKJPP6f.js",
+            178,
+            293,
+            1153203
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            179,
+            214,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            240,
+            325,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            488,
+            509,
+            22428
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            496,
+            537,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            497,
+            519,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            498,
+            517,
+            64496
+          ],
+          [
+            "definition.json",
+            498,
+            523,
+            29922
+          ],
+          [
+            "standard.glb",
+            610,
+            643,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      }
+    },
+    "safariCandidate": {
+      "baked_safari1": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+        "visible": "visible",
+        "viewport": [
+          1264,
+          696,
+          2
+        ],
+        "firstFrameMs": 1312,
+        "sampleMs": 1362,
+        "glbMs": 23,
+        "decodeMs": 128,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            115,
+            "observer installed"
+          ],
+          [
+            137,
+            "DOMContentLoaded"
+          ],
+          [
+            1362,
+            "RAF gap 465 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            103,
+            114,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            103,
+            115,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            103,
+            119,
+            8638
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            154,
+            163,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            156,
+            169,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            157,
+            167,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            180,
+            185,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            484,
+            500,
+            22428
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            491,
+            525,
+            1537241
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            492,
+            509,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            492,
+            530,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            492,
+            533,
+            64496
+          ],
+          [
+            "definition.json",
+            492,
+            547,
+            29922
+          ],
+          [
+            "standard.glb",
+            609,
+            626,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "baked_safari2": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+        "visible": "visible",
+        "viewport": [
+          1264,
+          696,
+          2
+        ],
+        "firstFrameMs": 1317,
+        "sampleMs": 1342,
+        "glbMs": 27,
+        "decodeMs": 91,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            107,
+            "observer installed"
+          ],
+          [
+            138,
+            "DOMContentLoaded"
+          ],
+          [
+            1342,
+            "RAF gap 491 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "startup.js",
+            85,
+            106,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            85,
+            117,
+            223488
+          ],
+          [
+            "index-C7IJB0Mz.css",
+            85,
+            130,
+            8638
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            157,
+            174,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            158,
+            188,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            159,
+            186,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            200,
+            212,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            493,
+            499,
+            22428
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            500,
+            527,
+            1537241
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            500,
+            532,
+            515942
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            500,
+            537,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            501,
+            535,
+            64496
+          ],
+          [
+            "definition.json",
+            501,
+            540,
+            29922
+          ],
+          [
+            "standard.glb",
+            598,
+            608,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      },
+      "baked_safari3": {
+        "ok": true,
+        "traced": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+        "visible": "visible",
+        "viewport": [
+          1264,
+          696,
+          2
+        ],
+        "firstFrameMs": 1554,
+        "sampleMs": 1599,
+        "glbMs": 59,
+        "decodeMs": 162,
+        "triangles": 812674,
+        "draws": 181,
+        "tier": "standard",
+        "programs": 23,
+        "events": [
+          [
+            136,
+            "observer installed"
+          ],
+          [
+            171,
+            "DOMContentLoaded"
+          ],
+          [
+            1599,
+            "RAF gap 543 ms"
+          ]
+        ],
+        "images": [],
+        "resources": [
+          [
+            "index-C7IJB0Mz.css",
+            75,
+            131,
+            8638
+          ],
+          [
+            "startup.js",
+            75,
+            132,
+            5478
+          ],
+          [
+            "index-Cv-W_pKe.js",
+            75,
+            142,
+            223488
+          ],
+          [
+            "Showroom-Gfq6kNAQ.js",
+            178,
+            212,
+            59144
+          ],
+          [
+            "useMedia-D45fM3Mt.js",
+            179,
+            220,
+            1159128
+          ],
+          [
+            "Showroom-CGIHbQQv.css",
+            180,
+            215,
+            16594
+          ],
+          [
+            "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+            232,
+            244,
+            21332
+          ],
+          [
+            "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+            521,
+            544,
+            22428
+          ],
+          [
+            "pavilion-standard-Cqawhda1.ktx2",
+            529,
+            611,
+            1537241
+          ],
+          [
+            "board-cast-DSt1Muds.webp",
+            531,
+            591,
+            36314
+          ],
+          [
+            "honed-slab-DeRu_7-c.webp",
+            531,
+            604,
+            64496
+          ],
+          [
+            "cape-hill-CtBpc0sf.webp",
+            531,
+            607,
+            515942
+          ],
+          [
+            "definition.json",
+            532,
+            609,
+            29922
+          ],
+          [
+            "standard.glb",
+            675,
+            724,
+            5076856
+          ]
+        ],
+        "glCalls": {}
+      }
+    }
+  },
+  "releaseConfirmation": {
+    "artifact": "44 files from the clean-build-verified dist. SHA-256 manifest in verification_8b1.json. Earlier cohorts used the profiling build.",
+    "sessions": {
+      "accepted_ff": {
+        "accepted_ff1": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 11364,
+          "sampleMs": 11432,
+          "glbMs": 329,
+          "decodeMs": 204,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 30,
+          "events": [
+            [
+              1825,
+              "observer installed"
+            ],
+            [
+              1974,
+              "DOMContentLoaded"
+            ],
+            [
+              3506,
+              "RAF gap 1518 ms"
+            ],
+            [
+              3962,
+              "RAF gap 268 ms"
+            ],
+            [
+              4453,
+              "RAF gap 335 ms"
+            ],
+            [
+              4697,
+              "RAF gap 244 ms"
+            ],
+            [
+              5151,
+              "RAF gap 217 ms"
+            ],
+            [
+              7237,
+              "RAF gap 2044 ms"
+            ],
+            [
+              11432,
+              "RAF gap 4195 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              1366,
+              1610,
+              5478
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              1367,
+              1578,
+              8638
+            ],
+            [
+              "index-BlaN5Fr_.js",
+              1367,
+              1726,
+              223488
+            ],
+            [
+              "Showroom-ClRYK2Gk.js",
+              1984,
+              3272,
+              58487
+            ],
+            [
+              "useMedia-DvKJPP6f.js",
+              1984,
+              3297,
+              1153203
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              1985,
+              3274,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              3462,
+              3515,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              4404,
+              4436,
+              22428
+            ],
+            [
+              "definition.json",
+              4453,
+              4470,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              4453,
+              4470,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              4453,
+              4484,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              4453,
+              4483,
+              64496
+            ],
+            [
+              "standard.glb",
+              4618,
+              4912,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "accepted_ff2": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 21408,
+          "sampleMs": 21420,
+          "glbMs": 83,
+          "decodeMs": 1267,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 30,
+          "events": [
+            [
+              7806,
+              "observer installed"
+            ],
+            [
+              8451,
+              "RAF gap 278 ms"
+            ],
+            [
+              8668,
+              "DOMContentLoaded"
+            ],
+            [
+              9427,
+              "RAF gap 704 ms"
+            ],
+            [
+              10001,
+              "RAF gap 574 ms"
+            ],
+            [
+              12183,
+              "RAF gap 509 ms"
+            ],
+            [
+              12533,
+              "RAF gap 317 ms"
+            ],
+            [
+              13035,
+              "RAF gap 502 ms"
+            ],
+            [
+              14578,
+              "RAF gap 1270 ms"
+            ],
+            [
+              18866,
+              "RAF gap 4273 ms"
+            ],
+            [
+              21420,
+              "RAF gap 2554 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              7495,
+              7694,
+              5478
+            ],
+            [
+              "index-BlaN5Fr_.js",
+              7496,
+              7731,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              7497,
+              7679,
+              8638
+            ],
+            [
+              "Showroom-ClRYK2Gk.js",
+              8721,
+              8843,
+              58487
+            ],
+            [
+              "useMedia-DvKJPP6f.js",
+              8721,
+              8872,
+              1153203
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              8721,
+              8826,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              9339,
+              9344,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              12240,
+              12246,
+              22428
+            ],
+            [
+              "definition.json",
+              12494,
+              12527,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              12533,
+              12545,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              12533,
+              12543,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              12533,
+              12552,
+              64496
+            ],
+            [
+              "standard.glb",
+              13226,
+              13262,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "accepted_ff3": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 16422,
+          "sampleMs": 16429,
+          "glbMs": 465,
+          "decodeMs": 2419,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 30,
+          "events": [
+            [
+              2573,
+              "observer installed"
+            ],
+            [
+              2631,
+              "DOMContentLoaded"
+            ],
+            [
+              3446,
+              "RAF gap 795 ms"
+            ],
+            [
+              4046,
+              "RAF gap 580 ms"
+            ],
+            [
+              6448,
+              "RAF gap 540 ms"
+            ],
+            [
+              6990,
+              "RAF gap 338 ms"
+            ],
+            [
+              7258,
+              "RAF gap 261 ms"
+            ],
+            [
+              10169,
+              "RAF gap 2461 ms"
+            ],
+            [
+              15067,
+              "RAF gap 4733 ms"
+            ],
+            [
+              16429,
+              "RAF gap 1362 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              2245,
+              2340,
+              5478
+            ],
+            [
+              "index-BlaN5Fr_.js",
+              2246,
+              2323,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              2258,
+              2332,
+              8638
+            ],
+            [
+              "Showroom-ClRYK2Gk.js",
+              2640,
+              2949,
+              58487
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              2641,
+              2956,
+              16594
+            ],
+            [
+              "useMedia-DvKJPP6f.js",
+              2641,
+              2959,
+              1153203
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              3050,
+              3059,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              6592,
+              6642,
+              22428
+            ],
+            [
+              "definition.json",
+              6644,
+              6702,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              6645,
+              6712,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              6645,
+              6717,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              6645,
+              6729,
+              64496
+            ],
+            [
+              "standard.glb",
+              7258,
+              7696,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        }
+      },
+      "shipped_ff": {
+        "shipped_ff1": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 18489,
+          "sampleMs": 18498,
+          "glbMs": 514,
+          "decodeMs": 840,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "events": [
+            [
+              4250,
+              "observer installed"
+            ],
+            [
+              4807,
+              "RAF gap 469 ms"
+            ],
+            [
+              5731,
+              "DOMContentLoaded"
+            ],
+            [
+              5913,
+              "RAF gap 564 ms"
+            ],
+            [
+              7048,
+              "RAF gap 1126 ms"
+            ],
+            [
+              7809,
+              "RAF gap 243 ms"
+            ],
+            [
+              8139,
+              "RAF gap 330 ms"
+            ],
+            [
+              8590,
+              "RAF gap 221 ms"
+            ],
+            [
+              8868,
+              "RAF gap 278 ms"
+            ],
+            [
+              9974,
+              "RAF gap 201 ms"
+            ],
+            [
+              11238,
+              "RAF gap 316 ms"
+            ],
+            [
+              12267,
+              "RAF gap 741 ms"
+            ],
+            [
+              12885,
+              "RAF gap 618 ms"
+            ],
+            [
+              14238,
+              "RAF gap 848 ms"
+            ],
+            [
+              15273,
+              "RAF gap 597 ms"
+            ],
+            [
+              18498,
+              "RAF gap 3225 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              1197,
+              4080,
+              5478
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              1198,
+              4066,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              1198,
+              4058,
+              8638
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              5917,
+              5955,
+              59315
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              5917,
+              5975,
+              1159340
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              5918,
+              5957,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              6429,
+              6466,
+              21332
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              11507,
+              11563,
+              1537241
+            ],
+            [
+              "definition.json",
+              11520,
+              11566,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              11521,
+              11580,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              11521,
+              11586,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              11522,
+              11586,
+              64496
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              11568,
+              11588,
+              22428
+            ],
+            [
+              "standard.glb",
+              12884,
+              13166,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "shipped_ff2": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 10409,
+          "sampleMs": 10418,
+          "glbMs": 260,
+          "decodeMs": 1780,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "events": [
+            [
+              625,
+              "observer installed"
+            ],
+            [
+              769,
+              "DOMContentLoaded"
+            ],
+            [
+              1241,
+              "RAF gap 451 ms"
+            ],
+            [
+              1542,
+              "RAF gap 301 ms"
+            ],
+            [
+              4765,
+              "RAF gap 1789 ms"
+            ],
+            [
+              5386,
+              "RAF gap 365 ms"
+            ],
+            [
+              10418,
+              "RAF gap 5032 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              487,
+              576,
+              5478
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              488,
+              602,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              488,
+              593,
+              8638
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              787,
+              816,
+              59315
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              787,
+              813,
+              16594
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              787,
+              819,
+              1159340
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              955,
+              983,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              2041,
+              2387,
+              22428
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              2064,
+              2435,
+              1537241
+            ],
+            [
+              "definition.json",
+              2065,
+              2417,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              2065,
+              2466,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              2065,
+              2445,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              2065,
+              2456,
+              64496
+            ],
+            [
+              "standard.glb",
+              2725,
+              2973,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "shipped_ff3": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 4630,
+          "sampleMs": 4635,
+          "glbMs": 219,
+          "decodeMs": 194,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "events": [
+            [
+              616,
+              "observer installed"
+            ],
+            [
+              691,
+              "DOMContentLoaded"
+            ],
+            [
+              991,
+              "RAF gap 278 ms"
+            ],
+            [
+              2925,
+              "RAF gap 208 ms"
+            ],
+            [
+              4635,
+              "RAF gap 1519 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              438,
+              518,
+              5478
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              438,
+              536,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              445,
+              531,
+              8638
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              696,
+              759,
+              59315
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              696,
+              826,
+              1159340
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              697,
+              748,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              954,
+              1346,
+              21332
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              1960,
+              2182,
+              1537241
+            ],
+            [
+              "definition.json",
+              1960,
+              2210,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              1962,
+              2211,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              1965,
+              2217,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              1967,
+              2224,
+              64496
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              1984,
+              2188,
+              22428
+            ],
+            [
+              "standard.glb",
+              2510,
+              2703,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        }
+      },
+      "accepted_chromium": {
+        "accepted_chromium1": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 3251.2000000178814,
+          "sampleMs": 3255,
+          "glbMs": 59,
+          "decodeMs": 71.5,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 30,
+          "events": [
+            [
+              36,
+              "observer installed"
+            ],
+            [
+              209,
+              "DOMContentLoaded"
+            ],
+            [
+              2032,
+              "RAF gap 1741 ms"
+            ],
+            [
+              2650,
+              "RAF gap 618 ms"
+            ],
+            [
+              3255,
+              "RAF gap 605 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              19,
+              34,
+              5478
+            ],
+            [
+              "index-BlaN5Fr_.js",
+              19,
+              36,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              19,
+              33,
+              8638
+            ],
+            [
+              "Showroom-ClRYK2Gk.js",
+              234,
+              271,
+              58487
+            ],
+            [
+              "useMedia-DvKJPP6f.js",
+              234,
+              297,
+              1153203
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              234,
+              252,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              240,
+              291,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              547,
+              589,
+              22428
+            ],
+            [
+              "definition.json",
+              551,
+              590,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              552,
+              614,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              552,
+              609,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              552,
+              613,
+              64496
+            ],
+            [
+              "standard.glb",
+              615,
+              662,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "accepted_chromium2": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 2895.9000000059605,
+          "sampleMs": 2901,
+          "glbMs": 36.19999998807907,
+          "decodeMs": 67.59999999403954,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 30,
+          "events": [
+            [
+              69,
+              "observer installed"
+            ],
+            [
+              389,
+              "RAF gap 318 ms"
+            ],
+            [
+              414,
+              "DOMContentLoaded"
+            ],
+            [
+              1671,
+              "RAF gap 1178 ms"
+            ],
+            [
+              2308,
+              "RAF gap 637 ms"
+            ],
+            [
+              2901,
+              "RAF gap 593 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              50,
+              67,
+              5478
+            ],
+            [
+              "index-BlaN5Fr_.js",
+              50,
+              69,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              50,
+              65,
+              8638
+            ],
+            [
+              "Showroom-ClRYK2Gk.js",
+              430,
+              439,
+              58487
+            ],
+            [
+              "useMedia-DvKJPP6f.js",
+              431,
+              460,
+              1153203
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              431,
+              440,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              435,
+              461,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              742,
+              778,
+              22428
+            ],
+            [
+              "definition.json",
+              747,
+              766,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              748,
+              786,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              748,
+              783,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              748,
+              785,
+              64496
+            ],
+            [
+              "standard.glb",
+              806,
+              832,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "accepted_chromium3": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 2003.5,
+          "sampleMs": 2018,
+          "glbMs": 28.69999998807907,
+          "decodeMs": 61.900000005960464,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 30,
+          "events": [
+            [
+              53,
+              "observer installed"
+            ],
+            [
+              90,
+              "DOMContentLoaded"
+            ],
+            [
+              279,
+              "RAF gap 225 ms"
+            ],
+            [
+              855,
+              "RAF gap 224 ms"
+            ],
+            [
+              1452,
+              "RAF gap 478 ms"
+            ],
+            [
+              2018,
+              "RAF gap 566 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              24,
+              51,
+              5478
+            ],
+            [
+              "index-BlaN5Fr_.js",
+              24,
+              53,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              24,
+              52,
+              8638
+            ],
+            [
+              "Showroom-ClRYK2Gk.js",
+              303,
+              329,
+              58487
+            ],
+            [
+              "useMedia-DvKJPP6f.js",
+              303,
+              362,
+              1153203
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              303,
+              321,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              320,
+              374,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              615,
+              625,
+              22428
+            ],
+            [
+              "definition.json",
+              619,
+              628,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              619,
+              653,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              619,
+              656,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              619,
+              661,
+              64496
+            ],
+            [
+              "standard.glb",
+              881,
+              900,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        }
+      },
+      "shipped_chromium": {
+        "shipped_chromium1": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 1597.2999999821186,
+          "sampleMs": 1622,
+          "glbMs": 60.099999994039536,
+          "decodeMs": 76.69999998807907,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "events": [
+            [
+              55,
+              "observer installed"
+            ],
+            [
+              247,
+              "DOMContentLoaded"
+            ],
+            [
+              817,
+              "RAF gap 226 ms"
+            ],
+            [
+              1622,
+              "RAF gap 496 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              15,
+              53,
+              5478
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              15,
+              54,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              15,
+              44,
+              8638
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              271,
+              304,
+              59315
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              272,
+              319,
+              1159340
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              272,
+              291,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              278,
+              317,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              584,
+              643,
+              22428
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              589,
+              635,
+              1537241
+            ],
+            [
+              "definition.json",
+              590,
+              627,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              591,
+              640,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              591,
+              647,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              591,
+              652,
+              64496
+            ],
+            [
+              "standard.glb",
+              858,
+              909,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "shipped_chromium2": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 1281.2999999821186,
+          "sampleMs": 1287,
+          "glbMs": 38.30000001192093,
+          "decodeMs": 69.09999999403954,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "events": [
+            [
+              49,
+              "observer installed"
+            ],
+            [
+              87,
+              "DOMContentLoaded"
+            ],
+            [
+              410,
+              "RAF gap 361 ms"
+            ],
+            [
+              1287,
+              "RAF gap 401 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              16,
+              48,
+              5478
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              17,
+              35,
+              8638
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              17,
+              52,
+              223488
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              94,
+              103,
+              59315
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              94,
+              115,
+              1159340
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              94,
+              105,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              194,
+              422,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              501,
+              506,
+              22428
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              518,
+              545,
+              1537241
+            ],
+            [
+              "definition.json",
+              519,
+              539,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              520,
+              544,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              520,
+              548,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              520,
+              552,
+              64496
+            ],
+            [
+              "standard.glb",
+              656,
+              684,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "shipped_chromium3": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 1455.3999999761581,
+          "sampleMs": 1461,
+          "glbMs": 59.69999998807907,
+          "decodeMs": 76.90000000596046,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "events": [
+            [
+              44,
+              "observer installed"
+            ],
+            [
+              88,
+              "DOMContentLoaded"
+            ],
+            [
+              1461,
+              "RAF gap 460 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              18,
+              43,
+              5478
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              18,
+              48,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              18,
+              47,
+              8638
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              261,
+              282,
+              59315
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              261,
+              317,
+              1159340
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              262,
+              273,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              278,
+              305,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              573,
+              621,
+              22428
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              577,
+              638,
+              1537241
+            ],
+            [
+              "definition.json",
+              578,
+              644,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              579,
+              667,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              579,
+              662,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              579,
+              678,
+              64496
+            ],
+            [
+              "standard.glb",
+              725,
+              772,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        }
+      },
+      "accepted_safari": {
+        "accepted_safari1": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "visible": "visible",
+          "viewport": [
+            1264,
+            696,
+            2
+          ],
+          "firstFrameMs": 2823,
+          "sampleMs": 2852,
+          "glbMs": 72,
+          "decodeMs": 117,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 30,
+          "events": [
+            [
+              493,
+              "observer installed"
+            ],
+            [
+              549,
+              "DOMContentLoaded"
+            ],
+            [
+              813,
+              "RAF gap 237 ms"
+            ],
+            [
+              2101,
+              "RAF gap 538 ms"
+            ],
+            [
+              2852,
+              "RAF gap 751 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              458,
+              485,
+              5478
+            ],
+            [
+              "index-BlaN5Fr_.js",
+              459,
+              511,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              463,
+              539,
+              8638
+            ],
+            [
+              "Showroom-ClRYK2Gk.js",
+              595,
+              617,
+              58487
+            ],
+            [
+              "useMedia-DvKJPP6f.js",
+              595,
+              624,
+              1153203
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              596,
+              620,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              645,
+              653,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              1031,
+              1306,
+              22428
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              1032,
+              1416,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              1034,
+              1383,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              1034,
+              1398,
+              64496
+            ],
+            [
+              "definition.json",
+              1060,
+              1335,
+              29922
+            ],
+            [
+              "standard.glb",
+              1365,
+              1433,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "accepted_safari2": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "visible": "visible",
+          "viewport": [
+            1264,
+            696,
+            2
+          ],
+          "firstFrameMs": 2059,
+          "sampleMs": 2080,
+          "glbMs": 29,
+          "decodeMs": 108,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 30,
+          "events": [
+            [
+              90,
+              "observer installed"
+            ],
+            [
+              116,
+              "DOMContentLoaded"
+            ],
+            [
+              1299,
+              "RAF gap 578 ms"
+            ],
+            [
+              2080,
+              "RAF gap 781 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              73,
+              87,
+              5478
+            ],
+            [
+              "index-BlaN5Fr_.js",
+              74,
+              93,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              74,
+              100,
+              8638
+            ],
+            [
+              "Showroom-ClRYK2Gk.js",
+              139,
+              154,
+              58487
+            ],
+            [
+              "useMedia-DvKJPP6f.js",
+              139,
+              162,
+              1153203
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              140,
+              158,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              174,
+              182,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              477,
+              497,
+              22428
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              485,
+              508,
+              515942
+            ],
+            [
+              "definition.json",
+              486,
+              504,
+              29922
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              486,
+              512,
+              64496
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              486,
+              513,
+              36314
+            ],
+            [
+              "standard.glb",
+              577,
+              596,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "accepted_safari3": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "visible": "visible",
+          "viewport": [
+            1264,
+            696,
+            2
+          ],
+          "firstFrameMs": 2383,
+          "sampleMs": 2404,
+          "glbMs": 24,
+          "decodeMs": 165,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 30,
+          "events": [
+            [
+              96,
+              "observer installed"
+            ],
+            [
+              129,
+              "DOMContentLoaded"
+            ],
+            [
+              1382,
+              "RAF gap 603 ms"
+            ],
+            [
+              2404,
+              "RAF gap 1022 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              82,
+              93,
+              5478
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              82,
+              95,
+              8638
+            ],
+            [
+              "index-BlaN5Fr_.js",
+              82,
+              101,
+              223488
+            ],
+            [
+              "Showroom-ClRYK2Gk.js",
+              137,
+              152,
+              58487
+            ],
+            [
+              "useMedia-DvKJPP6f.js",
+              138,
+              159,
+              1153203
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              139,
+              155,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              174,
+              182,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              475,
+              496,
+              22428
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              481,
+              508,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              482,
+              529,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              482,
+              537,
+              64496
+            ],
+            [
+              "definition.json",
+              482,
+              543,
+              29922
+            ],
+            [
+              "standard.glb",
+              583,
+              602,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        }
+      },
+      "shipped_safari": {
+        "shipped_safari1": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "visible": "visible",
+          "viewport": [
+            1264,
+            696,
+            2
+          ],
+          "firstFrameMs": 1595,
+          "sampleMs": 1650,
+          "glbMs": 45,
+          "decodeMs": 97,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "events": [
+            [
+              62,
+              "observer installed"
+            ],
+            [
+              86,
+              "DOMContentLoaded"
+            ],
+            [
+              1650,
+              "RAF gap 519 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              43,
+              58,
+              5478
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              44,
+              61,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              44,
+              68,
+              8638
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              109,
+              159,
+              59315
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              110,
+              173,
+              16594
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              110,
+              179,
+              1159340
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              188,
+              200,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              510,
+              719,
+              22428
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              510,
+              812,
+              1537241
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              511,
+              791,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              538,
+              810,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              540,
+              802,
+              64496
+            ],
+            [
+              "definition.json",
+              541,
+              813,
+              29922
+            ],
+            [
+              "standard.glb",
+              873,
+              913,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "shipped_safari2": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "visible": "visible",
+          "viewport": [
+            1264,
+            696,
+            2
+          ],
+          "firstFrameMs": 1410,
+          "sampleMs": 1446,
+          "glbMs": 29,
+          "decodeMs": 106,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "events": [
+            [
+              87,
+              "observer installed"
+            ],
+            [
+              111,
+              "DOMContentLoaded"
+            ],
+            [
+              1446,
+              "RAF gap 498 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              59,
+              85,
+              5478
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              59,
+              87,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              59,
+              91,
+              8638
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              129,
+              152,
+              59315
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              130,
+              155,
+              1159340
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              130,
+              162,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              185,
+              193,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              483,
+              520,
+              22428
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              488,
+              586,
+              1537241
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              489,
+              607,
+              36314
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              489,
+              616,
+              515942
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              489,
+              622,
+              64496
+            ],
+            [
+              "definition.json",
+              489,
+              643,
+              29922
+            ],
+            [
+              "standard.glb",
+              675,
+              697,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        },
+        "shipped_safari3": {
+          "ok": true,
+          "traced": false,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "visible": "visible",
+          "viewport": [
+            1264,
+            696,
+            2
+          ],
+          "firstFrameMs": 1454,
+          "sampleMs": 1490,
+          "glbMs": 96,
+          "decodeMs": 120,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "events": [
+            [
+              75,
+              "observer installed"
+            ],
+            [
+              110,
+              "DOMContentLoaded"
+            ],
+            [
+              1490,
+              "RAF gap 519 ms"
+            ]
+          ],
+          "images": [],
+          "resources": [
+            [
+              "startup.js",
+              51,
+              72,
+              5478
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              52,
+              76,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              52,
+              77,
+              8638
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              118,
+              130,
+              59315
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              118,
+              134,
+              1159340
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              119,
+              134,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              152,
+              166,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              452,
+              500,
+              22428
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              460,
+              549,
+              1537241
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              464,
+              523,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              465,
+              518,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              465,
+              546,
+              64496
+            ],
+            [
+              "definition.json",
+              466,
+              540,
+              29922
+            ],
+            [
+              "standard.glb",
+              599,
+              689,
+              5076856
+            ]
+          ],
+          "glCalls": {}
+        }
+      },
+      "shippedFirstLaunch": {
+        "shipped_cold_trace": {
+          "ok": true,
+          "traced": true,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 36433,
+          "sampleMs": 36458,
+          "glbMs": 37,
+          "decodeMs": 88,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "driver": {
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+            "version": "WebGL 2.0",
+            "parallelCompile": false
+          },
+          "events": [
+            [
+              1036,
+              "observer installed"
+            ],
+            [
+              1236,
+              "DOMContentLoaded"
+            ],
+            [
+              1263,
+              "application mounted"
+            ],
+            [
+              2072,
+              "RAF gap 803 ms"
+            ],
+            [
+              2445,
+              "RAF gap 211 ms"
+            ],
+            [
+              2480,
+              "scene canvas mounted"
+            ],
+            [
+              2532,
+              "getContext(webgl2), 11601 ms"
+            ],
+            [
+              14146,
+              "RAF gap 11664 ms"
+            ],
+            [
+              14640,
+              "getContext(2d), 0 ms"
+            ],
+            [
+              14659,
+              "getProgramInfoLog shader 94 ms"
+            ],
+            [
+              14765,
+              "vehicle material shader"
+            ],
+            [
+              14856,
+              "RAF gap 239 ms"
+            ],
+            [
+              14863,
+              "getProgramInfoLog shader 20320 ms"
+            ],
+            [
+              35199,
+              "getProgramInfoLog shader 194 ms"
+            ],
+            [
+              35418,
+              "texSubImage2D shader 176 ms"
+            ],
+            [
+              35595,
+              "getProgramInfoLog mat_diffuser_composite 182 ms"
+            ],
+            [
+              35793,
+              "getProgramInfoLog mat_carbon_satin 149 ms"
+            ],
+            [
+              35943,
+              "getShaderInfoLog mat_carbon_satin 76 ms"
+            ],
+            [
+              36050,
+              "getShaderInfoLog mat_carbon_satin 175 ms"
+            ],
+            [
+              36458,
+              "RAF gap 21602 ms"
+            ]
+          ],
+          "images": [
+            [
+              "cape-hill-CtBpc0sf.webp",
+              2481,
+              14159
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              2481,
+              14159
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              2481,
+              14159
+            ]
+          ],
+          "resources": [
+            [
+              "startup.js",
+              721,
+              961,
+              5478
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              721,
+              979,
+              8638
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              721,
+              1047,
+              223488
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              1261,
+              1561,
+              59315
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              1262,
+              1513,
+              16594
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              1262,
+              1904,
+              1159340
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              2038,
+              2078,
+              21332
+            ],
+            [
+              "definition.json",
+              2481,
+              2504,
+              29922
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              2481,
+              2521,
+              1537241
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              2482,
+              2504,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              2482,
+              2521,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              2482,
+              2519,
+              64496
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              2504,
+              2529,
+              22428
+            ],
+            [
+              "standard.glb",
+              14192,
+              14227,
+              5076856
+            ]
+          ],
+          "glCalls": {
+            "getProgramInfoLog": [
+              24,
+              21086,
+              20320
+            ],
+            "getShaderInfoLog": [
+              48,
+              278,
+              175
+            ],
+            "texSubImage2D": [
+              41,
+              235,
+              176
+            ],
+            "bufferData": [
+              292,
+              8,
+              2
+            ],
+            "getUniformLocation": [
+              728,
+              6,
+              1
+            ],
+            "shaderSource": [
+              48,
+              3,
+              1
+            ],
+            "getParameter": [
+              18,
+              2,
+              1
+            ],
+            "getShaderPrecisionFormat": [
+              2,
+              1,
+              1
+            ],
+            "createTexture": [
+              13,
+              1,
+              1
+            ],
+            "activeTexture": [
+              14,
+              1,
+              1
+            ],
+            "getActiveUniform": [
+              728,
+              1,
+              1
+            ],
+            "uniformMatrix4fv": [
+              275,
+              1,
+              1
+            ],
+            "createVertexArray": [
+              251,
+              1,
+              1
+            ],
+            "getSupportedExtensions": [
+              1,
+              0,
+              0
+            ],
+            "getExtension": [
+              8,
+              0,
+              0
+            ],
+            "bindTexture": [
+              27,
+              0,
+              0
+            ],
+            "texParameteri": [
+              46,
+              0,
+              0
+            ],
+            "texImage2D": [
+              9,
+              0,
+              0
+            ],
+            "texImage3D": [
+              2,
+              0,
+              0
+            ],
+            "clearColor": [
+              3,
+              0,
+              0
+            ],
+            "clearDepth": [
+              1,
+              0,
+              0
+            ],
+            "clearStencil": [
+              1,
+              0,
+              0
+            ],
+            "enable": [
+              5,
+              0,
+              0
+            ],
+            "depthFunc": [
+              1,
+              0,
+              0
+            ],
+            "frontFace": [
+              9,
+              0,
+              0
+            ],
+            "cullFace": [
+              1,
+              0,
+              0
+            ],
+            "createFramebuffer": [
+              5,
+              0,
+              0
+            ],
+            "getContextAttributes": [
+              1,
+              0,
+              0
+            ],
+            "viewport": [
+              6,
+              0,
+              0
+            ],
+            "depthMask": [
+              5,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "defaultPowerBlankCanvas": {
+        "empty_default": {
+          "ok": true,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "startMs": 662,
+          "getContextMs": 657,
+          "clearSubmittedMs": 1319,
+          "displayOpportunityMs": 1368,
+          "visibility": "visible",
+          "images": [
+            {
+              "file": "cape-hill-CtBpc0sf.webp",
+              "ms": 420,
+              "width": 3072,
+              "height": 1536
+            },
+            {
+              "file": "board-cast-DSt1Muds.webp",
+              "ms": 24,
+              "width": 768,
+              "height": 768
+            },
+            {
+              "file": "honed-slab-DeRu_7-c.webp",
+              "ms": 90,
+              "width": 768,
+              "height": 768
+            }
+          ]
+        }
+      },
+      "fullAppPowerPreference": {
+        "power_default1_trace": {
+          "ok": true,
+          "traced": true,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 30466,
+          "sampleMs": 30476,
+          "glbMs": 31,
+          "decodeMs": 64,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "driver": {
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+            "version": "WebGL 2.0",
+            "parallelCompile": false
+          },
+          "events": [
+            [
+              2274,
+              "observer installed"
+            ],
+            [
+              2446,
+              "DOMContentLoaded"
+            ],
+            [
+              2477,
+              "application mounted"
+            ],
+            [
+              2744,
+              "RAF gap 262 ms"
+            ],
+            [
+              3458,
+              "scene canvas mounted"
+            ],
+            [
+              3505,
+              "getContext(webgl2), 10517 ms"
+            ],
+            [
+              14029,
+              "RAF gap 10526 ms"
+            ],
+            [
+              14480,
+              "getContext(2d), 0 ms"
+            ],
+            [
+              14493,
+              "getProgramInfoLog shader 84 ms"
+            ],
+            [
+              14596,
+              "vehicle material shader"
+            ],
+            [
+              14645,
+              "RAF gap 201 ms"
+            ],
+            [
+              14650,
+              "getProgramInfoLog shader 14896 ms"
+            ],
+            [
+              29613,
+              "getProgramInfoLog shader 144 ms"
+            ],
+            [
+              29780,
+              "texSubImage2D shader 271 ms"
+            ],
+            [
+              30052,
+              "getProgramInfoLog mat_diffuser_composite 202 ms"
+            ],
+            [
+              30476,
+              "RAF gap 15831 ms"
+            ]
+          ],
+          "images": [
+            [
+              "cape-hill-CtBpc0sf.webp",
+              3460,
+              14036
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              3460,
+              14036
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              3460,
+              14036
+            ]
+          ],
+          "resources": [
+            [
+              "startup.js",
+              2050,
+              2260,
+              5478
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              2051,
+              2238,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              2053,
+              2256,
+              8638
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              2471,
+              2491,
+              59315
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              2471,
+              2531,
+              1159331
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              2471,
+              2498,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              2582,
+              2598,
+              21332
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              3459,
+              3536,
+              1537241
+            ],
+            [
+              "definition.json",
+              3461,
+              3508,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              3461,
+              3508,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              3461,
+              3507,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              3462,
+              3507,
+              64496
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              3485,
+              3556,
+              22428
+            ],
+            [
+              "standard.glb",
+              14055,
+              14084,
+              5076856
+            ]
+          ],
+          "glCalls": {
+            "getProgramInfoLog": [
+              24,
+              15434,
+              14896
+            ],
+            "texSubImage2D": [
+              41,
+              315,
+              271
+            ],
+            "getShaderInfoLog": [
+              48,
+              28,
+              7
+            ],
+            "uniformMatrix4fv": [
+              275,
+              9,
+              8
+            ],
+            "bufferData": [
+              292,
+              5,
+              2
+            ],
+            "shaderSource": [
+              48,
+              5,
+              1
+            ],
+            "getUniformLocation": [
+              728,
+              5,
+              1
+            ],
+            "getActiveUniform": [
+              728,
+              4,
+              3
+            ],
+            "useProgram": [
+              41,
+              3,
+              1
+            ],
+            "getParameter": [
+              18,
+              2,
+              2
+            ],
+            "createTexture": [
+              13,
+              1,
+              1
+            ],
+            "generateMipmap": [
+              6,
+              1,
+              1
+            ],
+            "uniform1f": [
+              335,
+              1,
+              1
+            ],
+            "enableVertexAttribArray": [
+              389,
+              1,
+              1
+            ],
+            "getSupportedExtensions": [
+              1,
+              0,
+              0
+            ],
+            "getExtension": [
+              8,
+              0,
+              0
+            ],
+            "getShaderPrecisionFormat": [
+              2,
+              0,
+              0
+            ],
+            "bindTexture": [
+              27,
+              0,
+              0
+            ],
+            "texParameteri": [
+              46,
+              0,
+              0
+            ],
+            "texImage2D": [
+              9,
+              0,
+              0
+            ],
+            "texImage3D": [
+              2,
+              0,
+              0
+            ],
+            "clearColor": [
+              3,
+              0,
+              0
+            ],
+            "clearDepth": [
+              1,
+              0,
+              0
+            ],
+            "clearStencil": [
+              1,
+              0,
+              0
+            ],
+            "enable": [
+              5,
+              0,
+              0
+            ],
+            "depthFunc": [
+              1,
+              0,
+              0
+            ],
+            "frontFace": [
+              9,
+              0,
+              0
+            ],
+            "cullFace": [
+              1,
+              0,
+              0
+            ],
+            "createFramebuffer": [
+              5,
+              0,
+              0
+            ],
+            "getContextAttributes": [
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        "power_high_trace": {
+          "ok": true,
+          "traced": true,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 5019,
+          "sampleMs": 5020,
+          "glbMs": 96,
+          "decodeMs": 141,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "driver": {
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+            "version": "WebGL 2.0",
+            "parallelCompile": false
+          },
+          "events": [
+            [
+              426,
+              "observer installed"
+            ],
+            [
+              505,
+              "DOMContentLoaded"
+            ],
+            [
+              521,
+              "application mounted"
+            ],
+            [
+              778,
+              "RAF gap 247 ms"
+            ],
+            [
+              997,
+              "RAF gap 219 ms"
+            ],
+            [
+              1202,
+              "scene canvas mounted"
+            ],
+            [
+              1247,
+              "getContext(webgl2), 443 ms"
+            ],
+            [
+              1728,
+              "RAF gap 487 ms"
+            ],
+            [
+              2412,
+              "getContext(2d), 0 ms"
+            ],
+            [
+              2578,
+              "vehicle material shader"
+            ],
+            [
+              2719,
+              "RAF gap 370 ms"
+            ],
+            [
+              2734,
+              "getProgramInfoLog shader 1443 ms"
+            ],
+            [
+              4215,
+              "texSubImage2D shader 167 ms"
+            ],
+            [
+              4387,
+              "getProgramInfoLog mat_diffuser_composite 128 ms"
+            ],
+            [
+              4678,
+              "getProgramInfoLog shader 89 ms"
+            ],
+            [
+              5020,
+              "RAF gap 2301 ms"
+            ]
+          ],
+          "images": [
+            [
+              "cape-hill-CtBpc0sf.webp",
+              1240,
+              1747
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              1240,
+              1747
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              1240,
+              1748
+            ]
+          ],
+          "resources": [
+            [
+              "startup.js",
+              351,
+              393,
+              5478
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              353,
+              396,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              353,
+              399,
+              8638
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              515,
+              651,
+              59315
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              519,
+              717,
+              1159340
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              520,
+              588,
+              16594
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              759,
+              831,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              1220,
+              1624,
+              22428
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              1239,
+              1727,
+              1537241
+            ],
+            [
+              "definition.json",
+              1240,
+              1699,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              1240,
+              1707,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              1240,
+              1725,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              1241,
+              1724,
+              64496
+            ],
+            [
+              "standard.glb",
+              1814,
+              1905,
+              5076856
+            ]
+          ],
+          "glCalls": {
+            "getProgramInfoLog": [
+              24,
+              1905,
+              1443
+            ],
+            "texSubImage2D": [
+              41,
+              229,
+              167
+            ],
+            "getShaderInfoLog": [
+              48,
+              47,
+              11
+            ],
+            "bufferData": [
+              292,
+              43,
+              9
+            ],
+            "useProgram": [
+              41,
+              34,
+              34
+            ],
+            "getParameter": [
+              18,
+              27,
+              19
+            ],
+            "shaderSource": [
+              48,
+              10,
+              4
+            ],
+            "createBuffer": [
+              292,
+              6,
+              4
+            ],
+            "generateMipmap": [
+              6,
+              5,
+              5
+            ],
+            "getUniformLocation": [
+              728,
+              4,
+              1
+            ],
+            "createVertexArray": [
+              251,
+              3,
+              1
+            ],
+            "getActiveUniform": [
+              728,
+              2,
+              1
+            ],
+            "bindVertexArray": [
+              253,
+              2,
+              1
+            ],
+            "getShaderPrecisionFormat": [
+              2,
+              1,
+              1
+            ],
+            "texImage3D": [
+              2,
+              1,
+              1
+            ],
+            "attachShader": [
+              48,
+              1,
+              1
+            ],
+            "uniform1f": [
+              335,
+              1,
+              1
+            ],
+            "enableVertexAttribArray": [
+              389,
+              1,
+              1
+            ],
+            "vertexAttribPointer": [
+              389,
+              1,
+              1
+            ],
+            "uniform1i": [
+              80,
+              1,
+              1
+            ],
+            "getSupportedExtensions": [
+              1,
+              0,
+              0
+            ],
+            "getExtension": [
+              8,
+              0,
+              0
+            ],
+            "createTexture": [
+              13,
+              0,
+              0
+            ],
+            "bindTexture": [
+              27,
+              0,
+              0
+            ],
+            "texParameteri": [
+              46,
+              0,
+              0
+            ],
+            "texImage2D": [
+              9,
+              0,
+              0
+            ],
+            "clearColor": [
+              3,
+              0,
+              0
+            ],
+            "clearDepth": [
+              1,
+              0,
+              0
+            ],
+            "clearStencil": [
+              1,
+              0,
+              0
+            ],
+            "enable": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        "power_default2_trace": {
+          "ok": true,
+          "traced": true,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+          "visible": "visible",
+          "viewport": [
+            1280,
+            715,
+            2
+          ],
+          "firstFrameMs": 5317,
+          "sampleMs": 5322,
+          "glbMs": 153,
+          "decodeMs": 188,
+          "triangles": 812674,
+          "draws": 181,
+          "tier": "standard",
+          "programs": 23,
+          "driver": {
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or similar",
+            "version": "WebGL 2.0",
+            "parallelCompile": false
+          },
+          "events": [
+            [
+              492,
+              "observer installed"
+            ],
+            [
+              576,
+              "DOMContentLoaded"
+            ],
+            [
+              589,
+              "application mounted"
+            ],
+            [
+              792,
+              "RAF gap 203 ms"
+            ],
+            [
+              1248,
+              "scene canvas mounted"
+            ],
+            [
+              1416,
+              "getContext(webgl2), 312 ms"
+            ],
+            [
+              1742,
+              "RAF gap 351 ms"
+            ],
+            [
+              2624,
+              "getContext(2d), 0 ms"
+            ],
+            [
+              2754,
+              "getProgramInfoLog shader 129 ms"
+            ],
+            [
+              2935,
+              "vehicle material shader"
+            ],
+            [
+              3263,
+              "RAF gap 739 ms"
+            ],
+            [
+              3277,
+              "getProgramInfoLog shader 1282 ms"
+            ],
+            [
+              4602,
+              "texSubImage2D shader 177 ms"
+            ],
+            [
+              4780,
+              "getProgramInfoLog mat_diffuser_composite 171 ms"
+            ],
+            [
+              5190,
+              "getProgramInfoLog mat_glass 53 ms"
+            ],
+            [
+              5253,
+              "getProgramInfoLog mat_glass 61 ms"
+            ],
+            [
+              5322,
+              "RAF gap 2059 ms"
+            ]
+          ],
+          "images": [
+            [
+              "cape-hill-CtBpc0sf.webp",
+              1389,
+              1883
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              1390,
+              1884
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              1390,
+              1884
+            ]
+          ],
+          "resources": [
+            [
+              "startup.js",
+              423,
+              485,
+              5478
+            ],
+            [
+              "index-DZ6ZWeQE.js",
+              423,
+              498,
+              223488
+            ],
+            [
+              "index-C7IJB0Mz.css",
+              423,
+              525,
+              8638
+            ],
+            [
+              "Showroom-DyTZv711.js",
+              586,
+              745,
+              59315
+            ],
+            [
+              "Showroom-CGIHbQQv.css",
+              586,
+              720,
+              16594
+            ],
+            [
+              "useMedia-CECRBWuI.js",
+              586,
+              753,
+              1159331
+            ],
+            [
+              "instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+              779,
+              815,
+              21332
+            ],
+            [
+              "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+              1284,
+              1638,
+              22428
+            ],
+            [
+              "pavilion-standard-Cqawhda1.ktx2",
+              1388,
+              1671,
+              1537241
+            ],
+            [
+              "definition.json",
+              1390,
+              1654,
+              29922
+            ],
+            [
+              "cape-hill-CtBpc0sf.webp",
+              1391,
+              1664,
+              515942
+            ],
+            [
+              "board-cast-DSt1Muds.webp",
+              1391,
+              1668,
+              36314
+            ],
+            [
+              "honed-slab-DeRu_7-c.webp",
+              1391,
+              1667,
+              64496
+            ],
+            [
+              "standard.glb",
+              1882,
+              2006,
+              5076856
+            ]
+          ],
+          "glCalls": {
+            "getProgramInfoLog": [
+              24,
+              1835,
+              1282
+            ],
+            "texSubImage2D": [
+              41,
+              224,
+              177
+            ],
+            "getShaderInfoLog": [
+              48,
+              53,
+              6
+            ],
+            "bufferData": [
+              292,
+              32,
+              13
+            ],
+            "shaderSource": [
+              48,
+              13,
+              3
+            ],
+            "getParameter": [
+              18,
+              6,
+              4
+            ],
+            "getUniformLocation": [
+              728,
+              5,
+              1
+            ],
+            "drawBuffers": [
+              3,
+              4,
+              4
+            ],
+            "compileShader": [
+              48,
+              3,
+              3
+            ],
+            "bindBuffer": [
+              920,
+              2,
+              1
+            ],
+            "useProgram": [
+              41,
+              2,
+              1
+            ],
+            "createBuffer": [
+              292,
+              1,
+              1
+            ],
+            "linkProgram": [
+              24,
+              1,
+              1
+            ],
+            "getProgramParameter": [
+              72,
+              1,
+              1
+            ],
+            "getActiveUniform": [
+              728,
+              1,
+              1
+            ],
+            "createVertexArray": [
+              251,
+              1,
+              1
+            ],
+            "enableVertexAttribArray": [
+              389,
+              1,
+              1
+            ],
+            "vertexAttribPointer": [
+              389,
+              1,
+              1
+            ],
+            "uniform3fv": [
+              17,
+              1,
+              1
+            ],
+            "getSupportedExtensions": [
+              1,
+              0,
+              0
+            ],
+            "getExtension": [
+              8,
+              0,
+              0
+            ],
+            "getShaderPrecisionFormat": [
+              2,
+              0,
+              0
+            ],
+            "createTexture": [
+              13,
+              0,
+              0
+            ],
+            "bindTexture": [
+              27,
+              0,
+              0
+            ],
+            "texParameteri": [
+              46,
+              0,
+              0
+            ],
+            "texImage2D": [
+              9,
+              0,
+              0
+            ],
+            "texImage3D": [
+              2,
+              0,
+              0
+            ],
+            "clearColor": [
+              3,
+              0,
+              0
+            ],
+            "clearDepth": [
+              1,
+              0,
+              0
+            ],
+            "clearStencil": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "powerPreferenceControl": "Separate temporary copies of the static artifact. For the two default-preference runs only, the Stage WebGL power hint was changed from high-performance to default. Launch order was default, unchanged high-performance, default, each with a fresh signed browser copy and profile. Asset filenames were retained for the one-variable comparison. The studied default variant is not the shipped artifact."
+  }
+}

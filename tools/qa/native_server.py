@@ -21,9 +21,23 @@ class Handler(SimpleHTTPRequestHandler):
 
     def translate_path(self, path):
         route = urlsplit(path).path
-        if route in ("/__qa/native.html", "/__qa/journey.mjs"):
+        if route in ("/__qa/native.html", "/__qa/journey.mjs", "/__qa/startup.js", "/__qa/context.html"):
             return str(tools / Path(route).name)
         return super().translate_path(path)
+
+    def do_GET(self):
+        route = urlsplit(self.path)
+        if route.path == "/" and "startup" in parse_qs(route.query):
+            # Install observers before the release entry module, only on this QA origin.
+            data = (args.dist / "index.html").read_bytes().replace(
+                b"<head>", b'<head><script src="/__qa/startup.js"></script>', 1)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        super().do_GET()
 
     def do_POST(self):
         route = urlsplit(self.path)

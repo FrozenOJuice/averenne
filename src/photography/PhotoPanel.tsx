@@ -112,7 +112,7 @@ export function PhotoPanel({
       ).map((r) => (
         <label className="parameter" key={r.k}>
           {r.label}
-          <output>
+          <output aria-hidden="true">
             {photo[r.k] ?? fittedLens}
             {r.unit}
           </output>

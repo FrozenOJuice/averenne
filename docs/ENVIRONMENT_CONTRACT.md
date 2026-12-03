@@ -21,3 +21,9 @@ The requested cube face sizes are 256 and 128 pixels. The pinned Three.js PMREM 
 Cape Road uses the stable ID `high_pass`. Its revision 2 replaces the validation mountain bowl while preserving saved room selections. [Outdoor provider and replacement evidence](ASSET_REPLACEMENT.md)
 
 An optional `fixture: true` registration limits a room to the development and measurement selectors. A restored build can still select that room by stable ID. Cape Road exercises this path.
+
+## Prepared reflections
+
+A tier can register a fingerprinted `reflectionMap` alongside its image list. The showroom starts both loads together. The loader decodes the six linear RGBA16F faces and their roughness levels from a DEFLATE-compressed KTX 2 file. Each mounted room receives a factory for its own GPU texture. Disposing a room releases that texture. The loader keeps the decoded pixels for revisits. A failed request or a damaged mip chain follows the showroom’s Retry path.
+
+Architectural bakes its fixed light rig before shipping. Run `node tools/environments/bake-reflection.mjs` from the repository root after changing its lights, textures, capture geometry or Three version. The command uses local Vite and Playwright Chromium, reads every actual mip from the authored rig, and writes the two tier files. The pinned Three generator rounds the compact request up to a 256 px face. Both files preserve that resolution and the six roughness levels through 8 px. Their panorama inputs still differ by tier. Other rooms can continue generating reflections from their own scenes. Changes to the file contents change the URL during the next Vite build.

@@ -4,6 +4,7 @@ import type { History, Edit } from "../configuration/history";
 import { useState, useEffect, useMemo, useRef } from "react";
 import type { Configuration, Vehicle, Finish } from "../vehicles/contract";
 import {
+  buildId,
   readShelf,
   writeRecord,
   renameRecord,
@@ -139,9 +140,9 @@ export function BuildPanel({
   async function save() {
     if (saving || !clean) return;
     setSaving(true);
-    const id = crypto.randomUUID(),
-      build = make();
     await store(async () => {
+      const id = buildId(),
+        build = make();
       let image: string | undefined;
       try {
         const blob = await thumbnail();
@@ -396,7 +397,7 @@ export function BuildPanel({
                   type="button"
                   onClick={() =>
                     store(async () => {
-                      const id = crypto.randomUUID();
+                      const id = buildId();
                       await writeRecord({
                         ...a,
                         id,

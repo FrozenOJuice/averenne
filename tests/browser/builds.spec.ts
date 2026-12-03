@@ -16,6 +16,11 @@ test("saves, compares, manages and shares vehicle builds", async ({
   page: p,
   context,
 }) => {
+  if (test.info().project.name === "mobile")
+    await p.addInitScript(() => {
+      // Browsers omit this secure-context API on a phone's LAN HTTP origin.
+      Object.defineProperty(crypto, "randomUUID", { value: undefined });
+    });
   await p.goto("/?measure");
   await click(p, "Gallery");
   await click(p, "Builds");

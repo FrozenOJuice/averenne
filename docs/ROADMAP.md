@@ -86,7 +86,7 @@ The [inspection review](INSPECTION_REVIEW.md) records the SR1 and carrier covera
 **Technical gate.** Exercise the complete visitor flow on named real devices, reduced motion, cold cache, graphics failure and low-memory conditions. Recheck performance and storage budgets, emitted asset bytes, cache headers, URLs and source provenance. Obtain approval before any deployment.  
 **Visual gate.** Review final captures across environments and input sizes. Check lighting continuity, cockpit closeups, machining detail, transitions, focus indicators and exported photographs. Record release approval against the exact build.
 
-**8B audit.** The accepted 8A interface has passed through the [production-readiness audit](PRODUCTION_READINESS.md). The report identifies the physical-device, assistive-technology and hosting checks still required for a public release.
+**8B and 8B.1.** The local release gate passed. The [production-readiness audit](PRODUCTION_READINESS.md) tracks Firefox first-launch performance, spoken assistive-technology verification, physical handsets and hosted delivery before public sign-off.
 
 ## Open risks at handoff
 

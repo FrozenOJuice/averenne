@@ -560,11 +560,9 @@ export default function Showroom() {
               />
             </div>
           )}
-          {message && !present && (
-            <p role="status" className="build-notice">
-              {message}
-            </p>
-          )}
+          <div role="status">
+            {message && !present && <p className="build-notice">{message}</p>}
+          </div>
           {(!ready || intro) && (
             <div className={ready ? "reveal-state" : "load-state"}>
               {!ready && (

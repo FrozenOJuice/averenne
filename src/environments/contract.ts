@@ -1,4 +1,5 @@
 import type { Camera, Scene, WebGLRenderer } from "three";
+import type { PreparedReflection } from "./reflection";
 import type { Tier, Vehicle } from "../vehicles/contract";
 
 export interface RoomInstance {
@@ -24,7 +25,12 @@ export interface Environment {
   camera: { minDistance: number; maxDistance: number; polarLimit: number };
   tiers: Record<
     Tier,
-    { images: string[]; reflectionSize: number; shadowSize: number }
+    {
+      images: string[];
+      reflectionMap?: string;
+      reflectionSize: number;
+      shadowSize: number;
+    }
   >;
   build(context: RoomContext): RoomInstance;
 }
@@ -35,6 +41,7 @@ export interface RoomContext {
   vehicle: Vehicle;
   tier: Tier;
   images: HTMLImageElement[];
+  reflection?: PreparedReflection | undefined;
 }
 export function registerEnvironments(
   first: Environment,
@@ -76,6 +83,14 @@ export function registerEnvironments(
       )
         throw new Error(
           `Invalid environment ${e.id}: ${tier} needs an image list and positive integer resolutions`,
+        );
+      if (
+        quality.reflectionMap !== undefined &&
+        (typeof quality.reflectionMap !== "string" ||
+          !quality.reflectionMap.trim())
+      )
+        throw Error(
+          `Invalid environment ${e.id}: ${tier} reflectionMap needs an asset URL`,
         );
     }
   }

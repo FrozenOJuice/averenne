@@ -116,7 +116,7 @@ function arcade() {
 export function prepareRoom(
   form: "arcade" | "rotunda" | "sweep",
 ): Environment["build"] {
-  return ({ room, vehicle, tier, gl, scene, images }) => {
+  return ({ room, vehicle, tier, gl, scene, images, reflection }) => {
     const arch = form === "arcade",
       gallery = form === "rotunda";
     const scale = Math.max(
@@ -514,86 +514,94 @@ export function prepareRoom(
       arch ? "#716659" : "#44434a",
       arch ? 0.42 : gallery ? 0.42 : 0.15,
     );
-    const capture = new Scene();
-    capture.background = sky;
-    capture.add(world, sunlight, ambient);
-    const cards = new Group();
-    capture.add(cards);
-    const flag = emitter(0.016, 0.019, 0.023);
-    box(flag, 0, 0.032, 0, 48, 0.026, 48, 0, cards);
-    // Grade the fabric in linear light. The long edge describes a shoulder line;
-    // the feathered end fades across curved panels as the observer moves.
-    function bank(
-      position: [number, number, number],
-      width: number,
-      height: number,
-      roll: number,
-      tint: [number, number, number],
-      spread: number,
-    ) {
-      const g = new PlaneGeometry(width, height, 12, 8);
-      const uv = g.getAttribute("uv"),
-        radiance = [];
-      for (let i = 0; i < uv.count; i++) {
-        const u = uv.getX(i),
-          v = uv.getY(i);
-        const edge = Math.min(1, Math.min(u, 1 - u) * 8);
-        const diffusion =
-          edge * (0.06 + 0.94 * Math.sin(Math.PI * v) ** spread);
-        radiance.push(
-          tint[0] * diffusion,
-          tint[1] * diffusion,
-          tint[2] * diffusion,
-        );
+    function prepareReflection() {
+      if (reflection) {
+        const texture = reflection();
+        return { texture, dispose: () => texture.dispose() };
       }
-      g.setAttribute("color", new Float32BufferAttribute(radiance, 3));
-      const card = mesh(
-        g,
-        new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }),
-        cards,
-      );
-      card.position.set(...position);
-      card.lookAt(0, 0.7, 0);
-      card.rotateZ(roll);
+      const capture = new Scene();
+      capture.background = sky;
+      capture.add(world, sunlight, ambient);
+      const cards = new Group();
+      capture.add(cards);
+      const flag = emitter(0.016, 0.019, 0.023);
+      box(flag, 0, 0.032, 0, 48, 0.026, 48, 0, cards);
+      // Grade the fabric in linear light. The long edge describes a shoulder line;
+      // the feathered end fades across curved panels as the observer moves.
+      function bank(
+        position: [number, number, number],
+        width: number,
+        height: number,
+        roll: number,
+        tint: [number, number, number],
+        spread: number,
+      ) {
+        const g = new PlaneGeometry(width, height, 12, 8);
+        const uv = g.getAttribute("uv"),
+          radiance = [];
+        for (let i = 0; i < uv.count; i++) {
+          const u = uv.getX(i),
+            v = uv.getY(i);
+          const edge = Math.min(1, Math.min(u, 1 - u) * 8);
+          const diffusion =
+            edge * (0.06 + 0.94 * Math.sin(Math.PI * v) ** spread);
+          radiance.push(
+            tint[0] * diffusion,
+            tint[1] * diffusion,
+            tint[2] * diffusion,
+          );
+        }
+        g.setAttribute("color", new Float32BufferAttribute(radiance, 3));
+        const card = mesh(
+          g,
+          new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }),
+          cards,
+        );
+        card.position.set(...position);
+        card.lookAt(0, 0.7, 0);
+        card.rotateZ(roll);
+      }
+      if (arch) {
+        bank([-4, 2.7, 1.3], 7.6, 1.3, -0.08, [3.8, 4.35, 4.8], 0.65);
+        bank([3.7, 2.45, -2.2], 6.8, 1.05, 0.16, [2.95, 2.64, 2.15], 0.65);
+        bank([0, 1.0, 6.2], 4.8, 0.58, -0.1, [0.96, 1.1, 1.23], 0.8);
+      } else if (gallery) {
+        bank([-3.8, 3.6, 1.4], 8.8, 2.0, -0.13, [5.2, 5.0, 4.65], 0.7);
+        bank([3.8, 2.1, -1.6], 7.4, 0.95, 0.08, [3.15, 3.43, 3.7], 0.7);
+        bank([0.6, 1.5, 6.2], 3.7, 1.05, 0.14, [1.65, 1.62, 1.51], 1);
+        bank([4.4, 1.2, 2.0], 4.4, 0.48, -0.13, [2.4, 2.45, 2.5], 0.9);
+        box(flag, 2.9, 0.63, -1, 0.16, 1.0, 6.8, 0.23, cards);
+      } else {
+        bank([-3.6, 3.2, 0.6], 8.3, 1.45, -0.19, [6.4, 7.1, 7.8], 1.35);
+        bank([-3.3, 1.85, -5.0], 7.6, 0.67, 0.17, [6.0, 6.5, 7.2], 0.78);
+        bank([3.6, 2.3, -2.5], 6.5, 0.72, 0.26, [6.4, 5.35, 4.2], 0.85);
+        bank([1.2, 1.9, 5.5], 4.3, 0.8, -0.12, [2.2, 2.6, 3.1], 1.7);
+        bank([0.6, 2.2, -5.8], 3.3, 0.54, -0.08, [2.8, 3.4, 3.9], 1.2);
+      }
+      if (arch) bank([1.8, 5.2, 0.4], 6.2, 1.05, 0.37, [3.1, 3.2, 3.2], 0.8);
+      if (gallery)
+        bank([-0.8, 5.6, -0.8], 6.3, 1.6, -0.38, [3.4, 3.5, 3.55], 0.8);
+      if (!arch && !gallery)
+        bank([2.8, 4.8, 1.4], 6.8, 0.48, -0.4, [4.9, 4.7, 4.4], 0.8);
+      const generator = new PMREMGenerator(gl);
+      const env = generator.fromScene(capture, 0.009, 0.05, 60, {
+        size: room.tiers[tier].reflectionSize,
+        position: new Vector3(0, 0.88, 0),
+      });
+      generator.dispose();
+      // The probe now owns the lighting result. Retire its private flags and
+      // fabric panels immediately; the box geometry still serves the visible room.
+      cards.traverse((card) => {
+        if (!(card instanceof Mesh)) return;
+        if (card.geometry !== cubes && geometries.delete(card.geometry))
+          card.geometry.dispose();
+        if (materials.delete(card.material)) card.material.dispose();
+      });
+      cards.clear();
+      return env;
     }
-    if (arch) {
-      bank([-4, 2.7, 1.3], 7.6, 1.3, -0.08, [3.8, 4.35, 4.8], 0.65);
-      bank([3.7, 2.45, -2.2], 6.8, 1.05, 0.16, [2.95, 2.64, 2.15], 0.65);
-      bank([0, 1.0, 6.2], 4.8, 0.58, -0.1, [0.96, 1.1, 1.23], 0.8);
-    } else if (gallery) {
-      bank([-3.8, 3.6, 1.4], 8.8, 2.0, -0.13, [5.2, 5.0, 4.65], 0.7);
-      bank([3.8, 2.1, -1.6], 7.4, 0.95, 0.08, [3.15, 3.43, 3.7], 0.7);
-      bank([0.6, 1.5, 6.2], 3.7, 1.05, 0.14, [1.65, 1.62, 1.51], 1);
-      bank([4.4, 1.2, 2.0], 4.4, 0.48, -0.13, [2.4, 2.45, 2.5], 0.9);
-      box(flag, 2.9, 0.63, -1, 0.16, 1.0, 6.8, 0.23, cards);
-    } else {
-      bank([-3.6, 3.2, 0.6], 8.3, 1.45, -0.19, [6.4, 7.1, 7.8], 1.35);
-      bank([-3.3, 1.85, -5.0], 7.6, 0.67, 0.17, [6.0, 6.5, 7.2], 0.78);
-      bank([3.6, 2.3, -2.5], 6.5, 0.72, 0.26, [6.4, 5.35, 4.2], 0.85);
-      bank([1.2, 1.9, 5.5], 4.3, 0.8, -0.12, [2.2, 2.6, 3.1], 1.7);
-      bank([0.6, 2.2, -5.8], 3.3, 0.54, -0.08, [2.8, 3.4, 3.9], 1.2);
-    }
-    if (arch) bank([1.8, 5.2, 0.4], 6.2, 1.05, 0.37, [3.1, 3.2, 3.2], 0.8);
-    if (gallery)
-      bank([-0.8, 5.6, -0.8], 6.3, 1.6, -0.38, [3.4, 3.5, 3.55], 0.8);
-    if (!arch && !gallery)
-      bank([2.8, 4.8, 1.4], 6.8, 0.48, -0.4, [4.9, 4.7, 4.4], 0.8);
-    const generator = new PMREMGenerator(gl);
-    const env = generator.fromScene(capture, 0.009, 0.05, 60, {
-      size: room.tiers[tier].reflectionSize,
-      position: new Vector3(0, 0.88, 0),
-    });
-    generator.dispose();
-    // The probe now owns the lighting result. Retire its private flags and
-    // fabric panels immediately; the box geometry still serves the visible room.
-    cards.traverse((card) => {
-      if (!(card instanceof Mesh)) return;
-      if (card.geometry !== cubes && geometries.delete(card.geometry))
-        card.geometry.dispose();
-      if (materials.delete(card.material)) card.material.dispose();
-    });
-    cards.clear();
-    scene.background = capture.background;
+    const env = prepareReflection();
+    scene.background = sky;
 
     scene.environment = env.texture;
     scene.environmentIntensity = room.lighting.reflection;

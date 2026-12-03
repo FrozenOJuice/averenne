@@ -1,0 +1,591 @@
+{
+  "engine": "159.0.8154.6",
+  "cycles": 260,
+  "samples": [
+    {
+      "cycle": 1,
+      "liveHeapBytes": 12189132,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 6,
+      "liveHeapBytes": 13399564,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 12,
+      "liveHeapBytes": 13831784,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 18,
+      "liveHeapBytes": 14271644,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 24,
+      "liveHeapBytes": 14375788,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 30,
+      "liveHeapBytes": 14576976,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 36,
+      "liveHeapBytes": 14852276,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 42,
+      "liveHeapBytes": 15234872,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 48,
+      "liveHeapBytes": 15281092,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 54,
+      "liveHeapBytes": 15330864,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 60,
+      "liveHeapBytes": 15396860,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 66,
+      "liveHeapBytes": 15479904,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 72,
+      "liveHeapBytes": 15511924,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 78,
+      "liveHeapBytes": 15627972,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 84,
+      "liveHeapBytes": 15655604,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 90,
+      "liveHeapBytes": 15748748,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 96,
+      "liveHeapBytes": 15791752,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 102,
+      "liveHeapBytes": 15851524,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 108,
+      "liveHeapBytes": 15872376,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 114,
+      "liveHeapBytes": 15923284,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 120,
+      "liveHeapBytes": 15893048,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 126,
+      "liveHeapBytes": 15919780,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 132,
+      "liveHeapBytes": 15954568,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 138,
+      "liveHeapBytes": 15977544,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 144,
+      "liveHeapBytes": 16015992,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 150,
+      "liveHeapBytes": 16037808,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 156,
+      "liveHeapBytes": 16168536,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 162,
+      "liveHeapBytes": 16207236,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 168,
+      "liveHeapBytes": 16231872,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 174,
+      "liveHeapBytes": 16354172,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 180,
+      "liveHeapBytes": 16377804,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 186,
+      "liveHeapBytes": 16409008,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 192,
+      "liveHeapBytes": 16411052,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 198,
+      "liveHeapBytes": 16436656,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 204,
+      "liveHeapBytes": 16444316,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 210,
+      "liveHeapBytes": 16471116,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 216,
+      "liveHeapBytes": 16484068,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 222,
+      "liveHeapBytes": 16522764,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 228,
+      "liveHeapBytes": 16554416,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 234,
+      "liveHeapBytes": 16483788,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 240,
+      "liveHeapBytes": 16493640,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 246,
+      "liveHeapBytes": 16522740,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 252,
+      "liveHeapBytes": 16530036,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 258,
+      "liveHeapBytes": 16581772,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    },
+    {
+      "cycle": 260,
+      "liveHeapBytes": 16579316,
+      "geometries": 85,
+      "textures": 9,
+      "programs": 23,
+      "geometryBytes": 11155788
+    }
+  ],
+  "exports": [
+    {
+      "cycle": 0,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 6,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 12,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 18,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 24,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 30,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 36,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 42,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 48,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 54,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 60,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 66,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 72,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 78,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 84,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 90,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 96,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 102,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 108,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 114,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 120,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 126,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 132,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 138,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 144,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 150,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 156,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 162,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 168,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 174,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 180,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 186,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 192,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 198,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 204,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 210,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 216,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 222,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 228,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 234,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 240,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 246,
+      "edge": 2048,
+      "bytes": 557833
+    },
+    {
+      "cycle": 252,
+      "edge": 3840,
+      "bytes": 2014082
+    },
+    {
+      "cycle": 258,
+      "edge": 2048,
+      "bytes": 557833
+    }
+  ],
+  "errors": [],
+  "firstFrameMs": 745,
+  "elapsedSeconds": 301
+}

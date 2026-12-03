@@ -106,11 +106,12 @@ function MaterialControl({
             .map((p) => (
               <label className="parameter" key={p}>
                 <span>{propertyNames[p]}</span>
-                <output>{value[p]?.toFixed(2)}</output>
+                <output aria-hidden="true">{value[p]?.toFixed(2)}</output>
                 <input
                   type="range"
                   disabled={p === "clearcoatRoughness" && value.clearcoat === 0}
                   aria-label={propertyNames[p]}
+                  aria-valuetext={value[p]?.toFixed(2)}
                   min={
                     p === "roughness"
                       ? 0.04

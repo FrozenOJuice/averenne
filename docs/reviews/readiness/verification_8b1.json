@@ -1,0 +1,850 @@
+{
+  "suite": {
+    "command": "TEST_PORT=4398 npm run check",
+    "unitTests": 18,
+    "desktopBrowserTests": 27,
+    "mobileBrowserTests": 27,
+    "desktopScenarios": [
+      "tests/browser/builds.spec.ts:15:1 \u203a saves, compares, manages and shares vehicle builds",
+      "tests/browser/builds.spec.ts:135:1 \u203a exports composed stills and restores the live viewport",
+      "tests/browser/builds.spec.ts:199:1 \u203a keeps the live build usable after local write and image encoding failures",
+      "tests/browser/configuration.spec.ts:24:1 \u203a every advertised swatch, finish, component and package updates its renderer binding",
+      "tests/browser/configuration.spec.ts:95:1 \u203a groups slider drags and retains each build through rooms, modes and replacement",
+      "tests/browser/configuration.spec.ts:168:1 \u203a manual orbit interrupts a component camera move",
+      "tests/browser/configuration.spec.ts:182:1 \u203a keeps an edited build and its category camera during a responsive resize",
+      "tests/browser/configuration.spec.ts:205:1 \u203a keeps Showroom usable with a replacement definition without studio controls",
+      "tests/browser/configuration.spec.ts:223:1 \u203a navigates the touch studio by keyboard and returns focus from its sheets",
+      "tests/browser/foundation.spec.ts:2:1 \u203a showroom retains its vehicle, camera and resources across rooms",
+      "tests/browser/foundation.spec.ts:85:1 \u203a first arrival is skippable during load and remembered",
+      "tests/browser/foundation.spec.ts:108:1 \u203a hands camera ownership to the visitor after a mid-reveal skip",
+      "tests/browser/foundation.spec.ts:131:1 \u203a fits the full perspective name and touch controls at the narrowest layout",
+      "tests/browser/foundation.spec.ts:179:3 \u203a recovers from missing pavilion image on the selected vehicle tier",
+      "tests/browser/foundation.spec.ts:179:3 \u203a recovers from invalid reflection cube on the selected vehicle tier",
+      "tests/browser/foundation.spec.ts:200:1 \u203a offers a keyboard recovery when the studio module cannot load",
+      "tests/browser/inspection.spec.ts:10:1 \u203a operates the fitted vehicle then restores its exact assembly poses and configuration",
+      "tests/browser/inspection.spec.ts:85:1 \u203a interrupts and reverses separation without drifting after reassembly",
+      "tests/browser/inspection.spec.ts:106:1 \u203a picks the rendered car and releases temporary inspection resources on repeated visits",
+      "tests/browser/replacement.spec.ts:6:1 \u203a opens a retired asset revision and its local build with the current car and room",
+      "tests/browser/replacement.spec.ts:57:1 \u203a keeps the public lineup separate and handles retired bindings and incompatible shares",
+      "tests/browser/replacement.spec.ts:100:1 \u203a reports a broken prepared binding and recovers by selecting a different asset",
+      "tests/browser/replacement.spec.ts:119:1 \u203a manual vehicle selection cancels a delayed shared restore",
+      "tests/browser/study.spec.ts:12:1 \u203a drives two different contracts through the same live canvas",
+      "tests/browser/study.spec.ts:85:1 \u203a recovers from a failed download and discards a late replacement",
+      "tests/browser/study.spec.ts:121:1 \u203a keeps the document usable when WebGL is unavailable",
+      "tests/browser/study.spec.ts:145:1 \u203a allows orbit input to interrupt a moving preset and restores a lost context"
+    ],
+    "screenshotBaselinesUpdated": false,
+    "browserDuration": "2.9m"
+  },
+  "artifact": {
+    "files": 44,
+    "bytes": 14412237,
+    "study": 200,
+    "home": 200,
+    "absent": {
+      "/__qa/native.html": 404,
+      "/__qa/startup.js": 404,
+      "/__qa/context.html": 404,
+      "/src/main.tsx": 404,
+      "/models/sr1/1.3.0/standard.glb": 404
+    },
+    "sha256": {
+      "assets/Showroom-CGIHbQQv.css": "1382a011e6b1c12be29e7dd9f8d3257b577d116b7538fd0475e42a7dcdd4e7c4",
+      "assets/Showroom-DyTZv711.js": "d44a7e5d36047cc8f308c1b1920be0766d9605c842626f5e1e743e84facf61ca",
+      "assets/Study-C-fasPrH.js": "94f8b2719356ec544449f06c94d2e7a443269a7a607c7ee068286e392a3c0397",
+      "assets/Study-DjAkzE_5.css": "c218afa59d00df93cce731c14ce8996272c9d7b47155e2004716e533a7a76613",
+      "assets/board-cast-DSt1Muds.webp": "d9e0e0a320d812a3cd40aeaebecc49ee45c4d6dcde8a408bfd41986aebcc4512",
+      "assets/cape-hill-CtBpc0sf.webp": "3762f0e71bf8635f1c0a521e46ce06185e893fe772face25f3c2b1a1803cf8da",
+      "assets/cape-hill-compact-BLppzfFc.webp": "db47f06c0e62768fd1905953f0fbc5da1291970e8809bed51dfe34613388121f",
+      "assets/honed-slab-DeRu_7-c.webp": "2ea34dd7f9e8e695c255ca77277a424e7e29c1a382af951e39090d81da1703dc",
+      "assets/index-C7IJB0Mz.css": "1d16578b83c4b450f3541922ee4c3f73b44fec98177f39bb357003e6ac5f45dd",
+      "assets/index-DZ6ZWeQE.js": "f2aeef4cf6cb36e63a39d08ae418294414cd2913e34f0a32225e35726e3cd548",
+      "assets/instrument-serif-latin-400-italic-DKMiL14s.woff2": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7",
+      "assets/instrument-serif-latin-400-italic-u__WvvIK.woff": "9bc25f743ba6bf9091d37de465dedb2d2cb0c0614738bec1c551922fb2794d1d",
+      "assets/instrument-serif-latin-400-normal-BVbkICAY.woff": "6d0b022af858becb27f1a033de5d3c0604fc6f2191a7f3ff4dba5d3515e95051",
+      "assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31",
+      "assets/pavilion-compact-pxwbgdVa.ktx2": "869b2b744bf204175e35e1c5f7167c77120ddcf030f1aec5bd27e9baedf2405f",
+      "assets/pavilion-standard-Cqawhda1.ktx2": "1f28383e20abdadc1c2819f47e10ae3f2aa96e0de3709c3e7aa825f3b9cd79ec",
+      "assets/useMedia-CECRBWuI.js": "93d0b2771ed3ee051a5354c54580f9d84dcdb7e6d542d14b30e380780d78550f",
+      "index.html": "58825353d5045d1fa0d8add959b74faba5dec0e47327bebeb7637e86cce261dd",
+      "licenses/dependencies.md": "bb670c8599e08164f36c549fcd16f3c6b743d11930db64aac3ecc12aaaa9720a",
+      "licenses/instrument-serif.txt": "b6106a757902d2d412e09d94dc4a226fe3da80485208a98003969f1b8b6b1d74",
+      "licenses/showroom.txt": "9d9f3c2e059b7b1b466b63955b58210b224c6a315ebcdffdfd6357b183addf1d",
+      "models/carrier/1.0.0/compact.glb": "95351b0990db176a99660e0a0f46aa97cdfd207b5353c1725e98e03239fe180b",
+      "models/carrier/1.0.0/standard.glb": "95351b0990db176a99660e0a0f46aa97cdfd207b5353c1725e98e03239fe180b",
+      "models/carrier/1.1.0/previews/module-capsule.jpg": "af0c1d390cb0d6d28a0c68f9a8547602281f980d03453f1fc1b3fde136ddb8ff",
+      "models/carrier/1.1.0/previews/module-cargo_lid.jpg": "3df68c365f3769d2d4d5c190fe2e197ea960802570ecff1b2bc537a550115eaf",
+      "models/carrier/1.2.0/definition.json": "c799021e7cabe3c54f575245671b34c5d40ee643731a3c6b16eeab0f007af930",
+      "models/rill/1.0.1/compact.glb": "fc602505b7f5db606e66e14dbab0e503b7bdae5e3d93d1f3350df54373456d56",
+      "models/rill/1.0.1/definition.json": "2b6ec6eda92188cff95a09a6dcd29c48d5a31a9d6f46b1fbe935bde4a5950066",
+      "models/rill/1.0.1/standard.glb": "b269026763181585aa7084beafc15425104b0cb1b89869f9aafb10a08147701c",
+      "models/sr1/1.4.0/compact.glb": "a4da8a74eff14a3975f192797c486531a1752b6fa97cad309d3556d756d130cd",
+      "models/sr1/1.4.0/definition.json": "e3aefab37964bd1fd34debf5049649adbd4828319a1232003934fb4fc0848cf8",
+      "models/sr1/1.4.0/previews/diffuser-club.jpg": "debfea85d9e50eb7d306d0738a456e13862f1c58483533f0a63a9f10e73c9a73",
+      "models/sr1/1.4.0/previews/diffuser-road.jpg": "51c7b71f7f7db16a4cb68f2f8458eb9f42c4325ebb52760dab13abff56b41174",
+      "models/sr1/1.4.0/previews/rear_aero-clean.jpg": "89adbe868d46e802fd5451abcc8e0b7a7bcced544945f1c14bd1cdb866bf02c5",
+      "models/sr1/1.4.0/previews/rear_aero-lip.jpg": "6658ee312bf6bd12c6af6a7963088b1d85b186dbc6efdb6f8131083c9f047169",
+      "models/sr1/1.4.0/previews/rear_aero-wing.jpg": "f8ccbee614e74b778c50485799e35f09ed68eedb858708d40310c496e738a181",
+      "models/sr1/1.4.0/previews/seats-club.jpg": "65faab50b5177d0e9d1d977bc197521305863565271d6383a2d954f32343d8e0",
+      "models/sr1/1.4.0/previews/seats-touring.jpg": "0f505885ae320e14451c8b3befd42621e7e0bb440a7317ea0a6e1fe0a5e97811",
+      "models/sr1/1.4.0/previews/splitter-club.jpg": "330df492dd18b5b06126512a23d4d6fb7080de0e7869c6acb112773aa01f872a",
+      "models/sr1/1.4.0/previews/splitter-road.jpg": "55d252283b7fd824d216564626a87c943cf4d3f40ae972c03f04d037c24d1045",
+      "models/sr1/1.4.0/previews/wheels-blade.jpg": "761685dab5c505146d98e79dbed6b44273ef7fe0ce30769ea35f5971030b1378",
+      "models/sr1/1.4.0/previews/wheels-fork.jpg": "090413d8ae24ea1aa9c867869eb200c0b8f62312d5f3648ef27d185263c943c5",
+      "models/sr1/1.4.0/standard.glb": "a8dc954f055797ac7dfc9e6678d71d46b296043e093b4e389e62b1864e0b5aec",
+      "study/index.html": "58825353d5045d1fa0d8add959b74faba5dec0e47327bebeb7637e86cce261dd"
+    },
+    "cleanFiles": 44,
+    "identical": true,
+    "different": [],
+    "filesWithLocalAccountPathLoopbackURLOrPrivateKeyMarkers": []
+  },
+  "dependencies": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 71,
+        "dev": 175,
+        "optional": 105,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 245
+      }
+    }
+  },
+  "reflectionAssetValidation": {
+    "sha256": {
+      "src/engine/room-assets/pavilion-compact.ktx2": "869b2b744bf204175e35e1c5f7167c77120ddcf030f1aec5bd27e9baedf2405f",
+      "src/engine/room-assets/pavilion-standard.ktx2": "1f28383e20abdadc1c2819f47e10ae3f2aa96e0de3709c3e7aa825f3b9cd79ec"
+    },
+    "regenerationResults": [
+      "src/engine/room-assets/pavilion-compact.ktx2: OK",
+      "src/engine/room-assets/pavilion-standard.ktx2: OK"
+    ],
+    "visual": [
+      {
+        "view": "desktop_front",
+        "meanAbsoluteRGB": 0,
+        "maxChannelDifference": 0,
+        "pctPixelsOver3": 0
+      },
+      {
+        "view": "desktop_rear",
+        "meanAbsoluteRGB": 0,
+        "maxChannelDifference": 0,
+        "pctPixelsOver3": 0
+      },
+      {
+        "view": "mobile_front",
+        "meanAbsoluteRGB": 0,
+        "maxChannelDifference": 0,
+        "pctPixelsOver3": 0
+      },
+      {
+        "view": "mobile_rear",
+        "meanAbsoluteRGB": 0,
+        "maxChannelDifference": 0,
+        "pctPixelsOver3": 0
+      }
+    ]
+  },
+  "insecureHttp": {
+    "engine": "159.0.8154.6",
+    "capability": {
+      "secure": false,
+      "uuid": "undefined",
+      "clipboard": "undefined"
+    },
+    "checks": [
+      "save",
+      "duplicate",
+      "manual share",
+      "reload persistence",
+      "link restore"
+    ],
+    "errors": []
+  },
+  "automatedChromium": {
+    "engine": "chromium",
+    "version": "159.0.8154.6",
+    "checks": [
+      "Room change, material edits and history",
+      "Assembly playback, isolation and restoration",
+      "Saved build, duplicate, compare, share and restart",
+      "Native JPEG download and decoded image",
+      "Portrait tablet, short landscape and narrow phone reflow",
+      "Invalid link and development vehicle recovery"
+    ],
+    "accessibility": [
+      {
+        "mode": "Showroom",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "mode": "Configure",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "targets": [
+              [
+                "button[aria-label=\"Undo\"]"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "Inspect",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "targets": [
+              [
+                "fieldset:nth-child(1) > legend"
+              ],
+              [
+                ".room-choice:nth-child(1)"
+              ],
+              [
+                ".room-choice:nth-child(2)"
+              ],
+              [
+                ".room-choice:nth-child(3)"
+              ],
+              [
+                ".room-choice:nth-child(4)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "Builds",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "targets": [
+              [
+                "button[aria-label=\"Undo\"]"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "Photography",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "mode": "Phone configuration",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "targets": [
+              [
+                "h2"
+              ],
+              [
+                ".panel-toggle"
+              ],
+              [
+                "section[aria-label=\"Wheel finish\"] > fieldset:nth-child(1) > legend"
+              ],
+              [
+                "section[aria-label=\"Wheel finish\"] > fieldset:nth-child(1) > .finish-name"
+              ],
+              [
+                ".finish-options > legend"
+              ],
+              [
+                "section[aria-label=\"Brake calipers\"] > fieldset > legend"
+              ],
+              [
+                "section[aria-label=\"Brake calipers\"] > fieldset > .finish-name"
+              ],
+              [
+                "section[aria-label=\"Wheel accents\"] > fieldset > legend"
+              ],
+              [
+                "section[aria-label=\"Wheel accents\"] > fieldset > .finish-name"
+              ],
+              [
+                "button[aria-label=\"Undo\"]"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "first": {
+      "ms": 702.9000000059605,
+      "glbBytes": 5076556,
+      "decodeMs": 26.900000005960464,
+      "geometryBytes": 11155788,
+      "triangles": 812674,
+      "draws": 181
+    },
+    "export": {
+      "dimensions": [
+        3840,
+        3610
+      ],
+      "bytes": 1407182,
+      "ms": 418,
+      "textures": 6,
+      "geometries": 88
+    },
+    "categoryFocus": {
+      "category": "interior",
+      "outline": "2px solid rgb(56, 95, 64)"
+    }
+  },
+  "automatedWebKit": {
+    "engine": "webkit",
+    "version": "27.2",
+    "checks": [
+      "Room change, material edits and history",
+      "Assembly playback, isolation and restoration",
+      "Saved build, duplicate, compare, share and restart",
+      "Native JPEG download and decoded image",
+      "Portrait tablet, short landscape and narrow phone reflow",
+      "Invalid link and development vehicle recovery"
+    ],
+    "accessibility": [],
+    "errors": [],
+    "first": {
+      "ms": 764,
+      "glbBytes": 5076556,
+      "decodeMs": 35,
+      "geometryBytes": 11155788,
+      "triangles": 812674,
+      "draws": 181
+    },
+    "export": {
+      "dimensions": [
+        3840,
+        3612
+      ],
+      "bytes": 1380794,
+      "ms": 483,
+      "textures": 6,
+      "geometries": 88
+    },
+    "categoryFocus": {
+      "category": "interior",
+      "outline": "2px solid rgb(56, 95, 64)"
+    }
+  },
+  "manualSafariAccessibility": {
+    "method": "Operated native Safari with VoiceOver running and inspected native accessibility states. Audio and caption text unavailable.",
+    "modes": [
+      "Showroom",
+      "Configure",
+      "Inspect",
+      "Photography",
+      "Builds"
+    ],
+    "observations": [
+      "Atlantic Blue changed from off to on.",
+      "Assembly separation exposed 0% and 50%.",
+      "Photography exposed lens 57 mm, exposure 0 EV and reflected light 1\u00d7.",
+      "Saving a test build exposed the new selected row and the status Build saved.",
+      "Manually exited presentation with Escape, then immediately re-entered with Space, confirming return focus to the Present control."
+    ],
+    "spokenPhrasesCaptured": 0,
+    "speechSignoff": "pending"
+  },
+  "physicalIOS": "untested",
+  "physicalAndroid": "untested",
+  "hostedHTTPS": "untested",
+  "nativeFirefox": {
+    "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+    "checks": [
+      "Showroom and configuration history",
+      "Inspection playback and isolation",
+      "Local save, duplicate and share",
+      "Persistent record and portable restore",
+      "Photography JPEG encoding"
+    ],
+    "viewport": [
+      1280,
+      671
+    ],
+    "firstMs": 5008,
+    "load": {
+      "firstFrameMs": 5008,
+      "glbDownloadMs": 92,
+      "decodeMs": 374,
+      "lastResourceMs": 2051,
+      "visibility": "visible",
+      "resources": [
+        {
+          "file": "index-DZ6ZWeQE.js",
+          "startMs": 269,
+          "endMs": 332,
+          "transferBytes": 223488
+        },
+        {
+          "file": "Showroom-DyTZv711.js",
+          "startMs": 554,
+          "endMs": 592,
+          "transferBytes": 59315
+        },
+        {
+          "file": "useMedia-CECRBWuI.js",
+          "startMs": 563,
+          "endMs": 616,
+          "transferBytes": 1159340
+        },
+        {
+          "file": "definition.json",
+          "startMs": 1602,
+          "endMs": 1754,
+          "transferBytes": 29922
+        },
+        {
+          "file": "standard.glb",
+          "startMs": 1972,
+          "endMs": 2051,
+          "transferBytes": 5076856
+        }
+      ]
+    },
+    "tier": "standard",
+    "reload": {
+      "firstFrameMs": 3927,
+      "glbDownloadMs": 50,
+      "decodeMs": 231,
+      "lastResourceMs": 587,
+      "visibility": "visible",
+      "resources": [
+        {
+          "file": "index-DZ6ZWeQE.js",
+          "startMs": 94,
+          "endMs": 99,
+          "transferBytes": 0
+        },
+        {
+          "file": "Showroom-DyTZv711.js",
+          "startMs": 171,
+          "endMs": 182,
+          "transferBytes": 0
+        },
+        {
+          "file": "useMedia-CECRBWuI.js",
+          "startMs": 172,
+          "endMs": 184,
+          "transferBytes": 0
+        },
+        {
+          "file": "definition.json",
+          "startMs": 487,
+          "endMs": 501,
+          "transferBytes": 0
+        },
+        {
+          "file": "standard.glb",
+          "startMs": 560,
+          "endMs": 587,
+          "transferBytes": 0
+        }
+      ]
+    },
+    "export": {
+      "type": "image/jpeg",
+      "bytes": 1654438,
+      "width": 3840,
+      "height": 2903
+    },
+    "ok": true
+  },
+  "nativeSafari": {
+    "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "checks": [
+      "Showroom and configuration history",
+      "Inspection playback and isolation",
+      "Local save, duplicate and share",
+      "Persistent record and portable restore",
+      "Photography JPEG encoding"
+    ],
+    "viewport": [
+      1264,
+      652
+    ],
+    "firstMs": 1575,
+    "load": {
+      "firstFrameMs": 1575,
+      "glbDownloadMs": 124,
+      "decodeMs": 116,
+      "lastResourceMs": 754,
+      "visibility": "visible",
+      "resources": [
+        {
+          "file": "index-DZ6ZWeQE.js",
+          "startMs": 97,
+          "endMs": 172,
+          "transferBytes": 223488
+        },
+        {
+          "file": "Showroom-DyTZv711.js",
+          "startMs": 230,
+          "endMs": 254,
+          "transferBytes": 59315
+        },
+        {
+          "file": "useMedia-CECRBWuI.js",
+          "startMs": 230,
+          "endMs": 286,
+          "transferBytes": 1159340
+        },
+        {
+          "file": "definition.json",
+          "startMs": 605,
+          "endMs": 612,
+          "transferBytes": 29922
+        },
+        {
+          "file": "standard.glb",
+          "startMs": 703,
+          "endMs": 754,
+          "transferBytes": 5076856
+        }
+      ]
+    },
+    "tier": "standard",
+    "reload": {
+      "firstFrameMs": 1145,
+      "glbDownloadMs": 26,
+      "decodeMs": 73,
+      "lastResourceMs": 492,
+      "visibility": "visible",
+      "resources": [
+        {
+          "file": "index-DZ6ZWeQE.js",
+          "startMs": 112,
+          "endMs": 122,
+          "transferBytes": 300
+        },
+        {
+          "file": "Showroom-DyTZv711.js",
+          "startMs": 142,
+          "endMs": 142,
+          "transferBytes": 0
+        },
+        {
+          "file": "useMedia-CECRBWuI.js",
+          "startMs": 142,
+          "endMs": 142,
+          "transferBytes": 0
+        },
+        {
+          "file": "definition.json",
+          "startMs": 457,
+          "endMs": 459,
+          "transferBytes": 0
+        },
+        {
+          "file": "standard.glb",
+          "startMs": 468,
+          "endMs": 492,
+          "transferBytes": 0
+        }
+      ]
+    },
+    "export": {
+      "type": "image/jpeg",
+      "bytes": 982826,
+      "width": 3840,
+      "height": 1953
+    },
+    "ok": true
+  },
+  "responsiveLayout": [
+    {
+      "width": 320,
+      "height": 680,
+      "mode": "Showroom",
+      "stageWidth": 320,
+      "stageHeight": 378,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "mode": "Configure",
+      "stageWidth": 320,
+      "stageHeight": 271,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "mode": "Inspect",
+      "stageWidth": 320,
+      "stageHeight": 271,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "mode": "Photography",
+      "stageWidth": 320,
+      "stageHeight": 271,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "height": 680,
+      "mode": "Builds",
+      "stageWidth": 320,
+      "stageHeight": 271,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "height": 400,
+      "mode": "Showroom",
+      "stageWidth": 640,
+      "stageHeight": 147,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "height": 400,
+      "mode": "Configure",
+      "stageWidth": 384,
+      "stageHeight": 283,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "height": 400,
+      "mode": "Inspect",
+      "stageWidth": 384,
+      "stageHeight": 283,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "height": 400,
+      "mode": "Photography",
+      "stageWidth": 384,
+      "stageHeight": 283,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "height": 400,
+      "mode": "Builds",
+      "stageWidth": 384,
+      "stageHeight": 283,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "mode": "Showroom",
+      "stageWidth": 820,
+      "stageHeight": 973,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "mode": "Configure",
+      "stageWidth": 820,
+      "stageHeight": 583,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "mode": "Inspect",
+      "stageWidth": 820,
+      "stageHeight": 583,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "mode": "Photography",
+      "stageWidth": 820,
+      "stageHeight": 583,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "mode": "Builds",
+      "stageWidth": 820,
+      "stageHeight": 583,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "mode": "Showroom",
+      "stageWidth": 1024,
+      "stageHeight": 561,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "mode": "Configure",
+      "stageWidth": 1024,
+      "stageHeight": 321,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "mode": "Inspect",
+      "stageWidth": 1024,
+      "stageHeight": 321,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "mode": "Photography",
+      "stageWidth": 1024,
+      "stageHeight": 321,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "mode": "Builds",
+      "stageWidth": 1024,
+      "stageHeight": 321,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "height": 780,
+      "mode": "Showroom",
+      "stageWidth": 950,
+      "stageHeight": 683,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "height": 780,
+      "mode": "Configure",
+      "stageWidth": 622,
+      "stageHeight": 606,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "height": 780,
+      "mode": "Inspect",
+      "stageWidth": 622,
+      "stageHeight": 606,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "height": 780,
+      "mode": "Photography",
+      "stageWidth": 622,
+      "stageHeight": 683,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "height": 780,
+      "mode": "Builds",
+      "stageWidth": 622,
+      "stageHeight": 606,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "Showroom",
+      "stageWidth": 1243,
+      "stageHeight": 803,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "Configure",
+      "stageWidth": 854,
+      "stageHeight": 803,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "Inspect",
+      "stageWidth": 854,
+      "stageHeight": 803,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "Photography",
+      "stageWidth": 854,
+      "stageHeight": 803,
+      "clipped": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "Builds",
+      "stageWidth": 854,
+      "stageHeight": 803,
+      "clipped": [],
+      "overflow": false
+    }
+  ]
+}

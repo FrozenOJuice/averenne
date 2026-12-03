@@ -10,6 +10,7 @@ import {
   AgXToneMapping,
   PCFShadowMap,
   Quaternion,
+  Scene,
   SRGBColorSpace,
 } from "three";
 import type { Configuration, Tier, Vehicle, View } from "../vehicles/contract";
@@ -109,6 +110,16 @@ function Car({
     setDpr(ceiling);
     adaptation.current = { slow: 0, fast: 0 };
   }, [ceiling, setDpr]);
+  useLayoutEffect(() => {
+    // Submit the installed materials together before a draw requests the first
+    // program's uniforms. The driver can queue links against the actual room.
+    // Borrow visible renderables only; the live scene retains ownership.
+    const visible = new Scene();
+    scene.traverseVisible((object) => {
+      if ("isMesh" in object) visible.children.push(object);
+    });
+    gl.compile(visible, camera, scene);
+  }, [gl, scene, camera]);
   useFrame((_, dt) => {
     let moved = false;
     for (const m of asset.motions) {

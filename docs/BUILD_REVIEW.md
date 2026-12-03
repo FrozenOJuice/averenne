@@ -50,3 +50,5 @@ The [Phase 7C lighting review](LIGHTING_REVIEW.md) records the revised photograp
 New records can include a bounded 320 px JPEG preview of the saved composition. The preview is optional in IndexedDB and omitted from portable snapshots. Records without it display their saved material colours. Copy link retries clipboard access, and the selectable URL supports manual copying. See the [interface review](INTERFACE_REVIEW.md).
 
 Phase 8B verified restoration in native browsers. Reset photograph restores the 3840 px long edge and clears the previous export result in addition to resetting the lens, exposure, reflections, focus and framing. Export releases the temporary image canvas after encoding and restores the live renderer if rendering or encoding fails. [Cross-browser evidence](PRODUCTION_READINESS.md)
+
+Local HTTP handset tests can save and duplicate builds using UUIDv4 identifiers generated from Web Crypto random bytes. Existing IndexedDB keys and share snapshots keep their original format. Plain HTTP also exercises the manual copy field when clipboard writing is unavailable. [Physical-device walkthrough](PHYSICAL_DEVICE_CHECKLIST.md)

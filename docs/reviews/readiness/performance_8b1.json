@@ -1,0 +1,249 @@
+{
+  "version": "159.0.8154.6",
+  "measurements": [
+    {
+      "layout": "desktop",
+      "publicCold": {
+        "transfer": 8772778,
+        "decoded": 8768578,
+        "models": [
+          "/models/sr1/1.4.0/definition.json",
+          "/models/sr1/1.4.0/standard.glb"
+        ]
+      },
+      "publicReload": {
+        "transfer": 300,
+        "decoded": 8768578,
+        "models": [
+          "/models/sr1/1.4.0/definition.json",
+          "/models/sr1/1.4.0/standard.glb"
+        ]
+      },
+      "orbit": {
+        "fps": 60,
+        "p95": 16.7,
+        "p99": 16.8,
+        "triangles": 413322,
+        "draws": 96,
+        "dpr": [
+          1.25,
+          1.5
+        ]
+      },
+      "idleFrames": 0,
+      "cycles": [
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 1111848,
+          "dpr": 1.5,
+          "frames": 1,
+          "tier": "standard"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 1111848,
+          "dpr": 1.5,
+          "frames": 1,
+          "tier": "standard"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 1111848,
+          "dpr": 1.5,
+          "frames": 1,
+          "tier": "standard"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 1111848,
+          "dpr": 1.5,
+          "frames": 1,
+          "tier": "standard"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 1111848,
+          "dpr": 1.5,
+          "frames": 1,
+          "tier": "standard"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 1111848,
+          "dpr": 1.5,
+          "frames": 1,
+          "tier": "standard"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 1111848,
+          "dpr": 1.5,
+          "frames": 1,
+          "tier": "standard"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 1111848,
+          "dpr": 1.5,
+          "frames": 1,
+          "tier": "standard"
+        }
+      ],
+      "adaptive": {
+        "start": 1,
+        "stressed": 0.75,
+        "recovered": 1
+      }
+    },
+    {
+      "layout": "tablet",
+      "publicCold": {
+        "transfer": 5978226,
+        "decoded": 5974026,
+        "models": [
+          "/models/sr1/1.4.0/definition.json",
+          "/models/sr1/1.4.0/compact.glb"
+        ]
+      },
+      "publicReload": {
+        "transfer": 300,
+        "decoded": 5974026,
+        "models": [
+          "/models/sr1/1.4.0/definition.json",
+          "/models/sr1/1.4.0/compact.glb"
+        ]
+      },
+      "orbit": {
+        "fps": 60,
+        "p95": 16.7,
+        "p99": 16.8,
+        "triangles": 174822,
+        "draws": 96,
+        "dpr": [
+          1
+        ]
+      },
+      "idleFrames": 0
+    },
+    {
+      "layout": "phone",
+      "publicCold": {
+        "transfer": 5978226,
+        "decoded": 5974026,
+        "models": [
+          "/models/sr1/1.4.0/definition.json",
+          "/models/sr1/1.4.0/compact.glb"
+        ]
+      },
+      "publicReload": {
+        "transfer": 300,
+        "decoded": 5974026,
+        "models": [
+          "/models/sr1/1.4.0/definition.json",
+          "/models/sr1/1.4.0/compact.glb"
+        ]
+      },
+      "orbit": {
+        "fps": 60,
+        "p95": 16.7,
+        "p99": 16.8,
+        "triangles": 174822,
+        "draws": 96,
+        "dpr": [
+          1
+        ]
+      },
+      "idleFrames": 0,
+      "cycles": [
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 595968,
+          "dpr": 1,
+          "frames": 1,
+          "tier": "compact"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 595968,
+          "dpr": 1,
+          "frames": 1,
+          "tier": "compact"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 595968,
+          "dpr": 1,
+          "frames": 1,
+          "tier": "compact"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 595968,
+          "dpr": 1,
+          "frames": 1,
+          "tier": "compact"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 595968,
+          "dpr": 1,
+          "frames": 1,
+          "tier": "compact"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 595968,
+          "dpr": 1,
+          "frames": 1,
+          "tier": "compact"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 595968,
+          "dpr": 1,
+          "frames": 1,
+          "tier": "compact"
+        },
+        {
+          "textures": 7,
+          "geometries": 35,
+          "programs": 15,
+          "geometryBytes": 595968,
+          "dpr": 1,
+          "frames": 1,
+          "tier": "compact"
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ Open the [complete SR1 1.4.0 master](assets/source/sr1/1.4.0/averenne_sr1.blend)
 
 [![The Averenne showroom with its model rail and room controls](docs/reviews/interface/after/desktop_showroom.jpg)](docs/INTERFACE_REVIEW.md)
 
-The [interface review](docs/INTERFACE_REVIEW.md) compares the five modes on desktop, tablet and phone. The [production-readiness audit](docs/PRODUCTION_READINESS.md) records the tested browsers, accessibility findings, resource budgets and remaining manual checks.
+The [interface review](docs/INTERFACE_REVIEW.md) compares the five modes on desktop, tablet and phone. The [production-readiness audit](docs/PRODUCTION_READINESS.md) records the tested browsers, accessibility findings, resource budgets and remaining manual checks. Use the [physical phone checklist](docs/PHYSICAL_DEVICE_CHECKLIST.md) to open the production build from iOS or Android on the same Wi-Fi.
 
 Select **Inspect** to operate components, look around from the cockpit, separate and isolate assemblies or explore technical layers. The [inspection review](docs/INSPECTION_REVIEW.md) includes desktop and phone walkthrough recordings. See the [Configuration Studio review](docs/CONFIGURATION_REVIEW.md) for Phase 4 evidence. The [environment contract](docs/ENVIRONMENT_CONTRACT.md) explains how to register or replace a room. See the [Showroom review](docs/SHOWROOM_REVIEW.md) for the Phase 3B environment refinements, revised desktop and mobile screenshots, and measured performance. See the [Phase 2 browser screenshots and measurements](docs/RENDERING_VALIDATION.md) and the [asset replacement guide](docs/VEHICLE_CONTRACT.md). See the [prototype validation report](docs/PROTOTYPE_VALIDATION.md) for the render set, measurements, reproducibility checks and visual assessment.
 

@@ -21,6 +21,28 @@ test("showroom retains its vehicle, camera and resources across rooms", async ({
   });
   await page.locator("canvas").press("ArrowRight");
   const first = await read();
+  if (!first) throw Error("Missing initial showroom reading");
+  const position = first.position.map((value) => expect.closeTo(value, 10));
+  const loadingScreens = await page.evaluateHandle(() => {
+    let count = 0;
+    const observer = new MutationObserver((records) => {
+      for (const record of records)
+        for (const node of record.addedNodes)
+          if (
+            node instanceof Element &&
+            node.matches("main.arrival[role=status]")
+          )
+            count++;
+    });
+    observer.observe(document.getElementById("root") ?? document.body, {
+      childList: true,
+      subtree: true,
+    });
+    return () => {
+      observer.disconnect();
+      return count;
+    };
+  });
   for (const room of [
     "Gallery",
     "Blackbox",
@@ -32,12 +54,14 @@ test("showroom retains its vehicle, camera and resources across rooms", async ({
     await expect(
       page.getByRole("button", { name: room, exact: true }),
     ).toHaveAttribute("aria-pressed", "true");
-    expect((await read())?.position).toEqual(first?.position);
+    expect((await read())?.position).toEqual(position);
   }
-  await expect.poll(async () => (await read())?.textures).toBe(first?.textures);
+  expect(await loadingScreens.evaluate((finish) => finish())).toBe(0);
+  await loadingScreens.dispose();
+  await expect.poll(async () => (await read())?.textures).toBe(first.textures);
   await expect
     .poll(async () => (await read())?.geometries)
-    .toBe(first?.geometries);
+    .toBe(first.geometries);
   await page.getByLabel("Camera perspective").selectOption({ index: 1 });
   await expect.poll(async () => (await read())?.position[2]).toBeLessThan(0);
   await page.getByLabel("Reset camera").click();
@@ -94,7 +118,9 @@ test("hands camera ownership to the visitor after a mid-reveal skip", async ({
   await page.locator("canvas").press("ArrowUp");
   await expect(page.getByLabel("Camera perspective")).toHaveValue("");
   const camera = () => page.evaluate(() => window.vehicleReading?.().position);
-  const stopped = await camera();
+  const position = await camera();
+  if (!position) throw Error("Missing camera reading");
+  const stopped = position.map((value) => expect.closeTo(value, 10));
   await page.waitForTimeout(800);
   expect(await camera()).toEqual(stopped);
   await page.getByRole("button", { name: "Present", exact: true }).click();
@@ -142,25 +168,34 @@ test("fits the full perspective name and touch controls at the narrowest layout"
   ).toBe(true);
 });
 
-test("retries a failed pavilion image on the selected vehicle tier", async ({
-  page,
-}) => {
-  let missing = true;
-  await page.route("**/cape-hill*.webp", (route) =>
-    missing ? route.fulfill({ status: 503 }) : route.continue(),
-  );
-  await page.goto("/?measure");
-  await expect(page.getByText("3D view unavailable")).toBeVisible();
-  missing = false;
-  await page.getByRole("button", { name: "Retry showroom" }).press("Enter");
-  await page.waitForFunction(
-    () =>
-      window.vehicleReading?.().id === "sr1" &&
-      window.vehicleReading().frames > 0,
-  );
-  await expect(page.getByLabel("Camera perspective")).toBeEnabled();
-  await expect(page.locator("canvas")).toBeFocused();
-});
+for (const [label, pattern, response] of [
+  ["missing pavilion image", "**/cape-hill*.webp", { status: 503 }],
+  [
+    "invalid reflection cube",
+    "**/pavilion-*.ktx2",
+    { status: 200, body: "incomplete texture" },
+  ],
+] as const) {
+  test(`recovers from ${label} on the selected vehicle tier`, async ({
+    page,
+  }) => {
+    let broken = true;
+    await page.route(pattern, (route) =>
+      broken ? route.fulfill(response) : route.continue(),
+    );
+    await page.goto("/?measure");
+    await expect(page.getByText("3D view unavailable")).toBeVisible();
+    broken = false;
+    await page.getByRole("button", { name: "Retry showroom" }).press("Enter");
+    await page.waitForFunction(
+      () =>
+        window.vehicleReading?.().id === "sr1" &&
+        window.vehicleReading().frames > 0,
+    );
+    await expect(page.getByLabel("Camera perspective")).toBeEnabled();
+    await expect(page.locator("canvas")).toBeFocused();
+  });
+}
 
 test("offers a keyboard recovery when the studio module cannot load", async ({
   page,

@@ -97,6 +97,23 @@ const recordSchema = z.object({
     .catch(undefined),
 });
 export type Saved = z.infer<typeof recordSchema>;
+export function buildId() {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  // A phone on a local HTTP origin has getRandomValues but no randomUUID.
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = ((bytes[6] ?? 0) & 0x0f) | 0x40;
+  bytes[8] = ((bytes[8] ?? 0) & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(
+    "",
+  );
+  return [
+    hex.slice(0, 8),
+    hex.slice(8, 12),
+    hex.slice(12, 16),
+    hex.slice(16, 20),
+    hex.slice(20),
+  ].join("-");
+}
 async function withStore<T>(
   mode: IDBTransactionMode,
   operation: (store: IDBObjectStore) => IDBRequest<T>,

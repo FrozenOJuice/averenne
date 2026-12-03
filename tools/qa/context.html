@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WebGL context control</title>
+  </head>
+  <body>
+    <canvas width="300" height="150"></canvas>
+    <output></output>
+    <script type="module">
+      const query = new URLSearchParams(location.search);
+      const result = {
+        agent: navigator.userAgent,
+        visibility: document.visibilityState,
+      };
+      try {
+        const powerPreference = query.get("power") || "high-performance";
+        if (!["high-performance", "default", "low-power"].includes(powerPreference))
+          throw Error("Invalid WebGL power preference");
+        result.powerPreference = powerPreference;
+        result.startMs = performance.now();
+        const gl = document.querySelector("canvas").getContext("webgl2", {
+          alpha: false,
+          antialias: true,
+          powerPreference,
+        });
+        result.getContextMs = performance.now() - result.startMs;
+        if (!gl) throw Error("WebGL 2 unavailable");
+        gl.clearColor(0.1, 0.2, 0.1, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        result.clearSubmittedMs = performance.now();
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+        result.displayOpportunityMs = performance.now();
+
+        // Keep optional image fetches and decoding outside the blank-context measurement.
+        result.images = [];
+        for (const name of query.getAll("image")) {
+          if (!/^[\w.-]+\.webp$/.test(name)) throw Error("Expected a local WebP filename");
+          const response = await fetch(`/assets/${name}`);
+          if (!response.ok) throw Error("Texture download failed");
+          const url = URL.createObjectURL(await response.blob());
+          try {
+            const image = new Image();
+            const begin = performance.now();
+            image.src = url;
+            await image.decode();
+            result.images.push({
+              file: name,
+              ms: performance.now() - begin,
+              width: image.naturalWidth,
+              height: image.naturalHeight,
+            });
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        }
+        result.ok = true;
+      } catch (error) {
+        result.error = String(error);
+      }
+      document.querySelector("output").textContent = JSON.stringify(result);
+      const client = encodeURIComponent(query.get("client") || "context");
+      await fetch(`/__qa/result?client=${client}`, {
+        method: "POST",
+        body: JSON.stringify(result),
+      });
+    </script>
+  </body>
+</html>

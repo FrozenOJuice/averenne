@@ -119,9 +119,10 @@ export function InspectionPanel({
         <fieldset>
           <legend>Separation</legend>
           <label className="separation">
-            <output>{Math.round(100 * s.amount)}%</output>
+            <output aria-hidden="true">{Math.round(100 * s.amount)}%</output>
             <input
               aria-label="Assembly separation"
+              aria-valuetext={`${Math.round(100 * s.amount)}%`}
               type="range"
               min={0}
               max={100}

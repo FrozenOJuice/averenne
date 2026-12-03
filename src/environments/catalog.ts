@@ -9,6 +9,8 @@ import concrete from "../engine/room-assets/board-cast.webp";
 import floor from "../engine/room-assets/honed-slab.webp";
 import landscape from "../engine/room-assets/cape-hill.webp";
 import compactLandscape from "../engine/room-assets/cape-hill-compact.webp";
+import compactReflection from "../engine/room-assets/pavilion-compact.ktx2?url";
+import standardReflection from "../engine/room-assets/pavilion-standard.ktx2?url";
 
 const base = {
   version: 2,
@@ -38,10 +40,12 @@ export const rooms = registerEnvironments(
       standard: {
         ...base.tiers.standard,
         images: [landscape, concrete, floor],
+        reflectionMap: standardReflection,
       },
       compact: {
         ...base.tiers.compact,
         images: [compactLandscape, concrete, floor],
+        reflectionMap: compactReflection,
       },
     },
     build: prepareRoom("arcade"),
