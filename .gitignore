@@ -13,3 +13,4 @@ __pycache__/
 *.blend[0-9]*
 /assets/work/
 /assets/generated/
+.ruff_cache/

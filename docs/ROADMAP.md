@@ -88,6 +88,8 @@ The [inspection review](INSPECTION_REVIEW.md) records the SR1 and carrier covera
 
 **8B and 8B.1.** The local release gate passed. The [production-readiness audit](PRODUCTION_READINESS.md) tracks Firefox first-launch performance, spoken assistive-technology verification, physical handsets and hosted delivery before public sign-off.
 
+**8C.** The [portfolio media](portfolio/README.md), [case study](PORTFOLIO_CASE_STUDY.md) and [Vercel release procedure](DEPLOYMENT.md) are ready for review. Public deployment awaits authorization.
+
 ## Open risks at handoff
 
 | Risk                                                                        | Evidence needed to resolve it                                                                                                      |

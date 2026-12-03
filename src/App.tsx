@@ -36,7 +36,7 @@ export function App() {
           <main className="arrival" role="status">
             <p className="marque">Averenne</p>
             <span>{catalog[0]?.label}</span>
-            <i>Performance, refined.</i>
+            <i>Opening the studio…</i>
           </main>
         }
       >

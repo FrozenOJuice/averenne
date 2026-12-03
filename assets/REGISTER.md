@@ -30,3 +30,5 @@ The revision 2 loggia and reflecting channel, curved gallery light bays, seeded 
 Rill 1.0.1, its procedural Blender source, Cape Road roadbed, road markers, grain and selector image are project-authored. Cape Road reuses the tier-specific CC0 Cape Hill panorama credited above. [Native Rill](source/rill/1.0.1/rill.blend) · [Asset replacement evidence](../docs/ASSET_REPLACEMENT.md)
 
 The two Architectural KTX 2 reflection cubemaps in `src/engine/room-assets` are generated from Averenne’s existing pavilion rig and previously credited panorama and concrete inputs. The files store the renderer’s filtered half-float samples for both tiers. [Rebuild procedure](../docs/ENVIRONMENT_CONTRACT.md#prepared-reflections)
+
+Phase 8C portfolio media consists of screenshots and silent recordings from the local showroom. The social card is a crop of its Architectural hero view. The favicon is project-authored. [Media index](../docs/portfolio/README.md)

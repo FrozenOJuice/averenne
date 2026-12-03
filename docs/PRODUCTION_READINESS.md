@@ -1,6 +1,10 @@
 # Averenne production readiness
 
-## Phase 8B.1 release decision
+## Current portfolio decision
+
+Phase 8C accepts the measured Firefox startup variation and outstanding spoken VoiceOver check as documented limitations. The candidate is ready for an authorized portfolio preview. The earlier gate decisions below preserve their original test context. [Current release record and hosted checks](DEPLOYMENT.md)
+
+## Historical Phase 8B.1 release decision
 
 December 2, 2026. **Hold public deployment.** The final Firefox comparison produced first vehicle frames between 4.63 and 18.49 s across three fresh profiles. The first navigation in a fresh Firefox copy took 36.43 s. Spoken screen-reader verification, physical iOS and Android testing, and hosted HTTPS checks remain open.
 

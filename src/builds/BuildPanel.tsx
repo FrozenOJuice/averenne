@@ -318,7 +318,10 @@ export function BuildPanel({
             Saved on this device <span>{mine.length}</span>
           </h3>
           {!a ? (
-            <p>No builds saved for this model.</p>
+            <p>
+              Name your first build above to keep this configuration and camera
+              view.
+            </p>
           ) : (
             <>
               <div className="shelf">

@@ -1,63 +1,54 @@
 # Averenne
 
-An original mid-engine supercar and real-time 3D frontend portfolio project by Averenne Automotive. **Averenne SR1 · Performance, refined.**
+![Racing-green SR1 in the Architectural showroom](docs/portfolio/hero.jpg)
 
-The [environment and lighting review](docs/LIGHTING_REVIEW.md) includes front and rear comparisons in all three rooms, technical closeups and the downloadable reference photograph.
+An automotive design studio that runs entirely in the browser. Start with the SR1 in a concrete pavilion, change its paint and fitted components, pull the car apart, then bring it back together for a photograph. The same vehicle, configuration and camera carry through the experience.
 
-Open the [complete SR1 1.4.0 master](assets/source/sr1/1.4.0/averenne_sr1.blend) in Blender. The [interior and mechanical review](docs/INTERIOR_REVIEW.md) pairs the two cockpit and assembly revisions, including browser closeups and neutral-light Blender studies. The [exterior review](docs/EXTERIOR_REVIEW.md) records the preceding body refinement. Orbit the vehicle at frame 1 or scrub to frame 48 to open the doors. Open **/** for the showroom and select **Configure** to edit the active vehicle. The SR1 offers exterior, wheel and brake, interior and aero controls. Undo, redo and resets apply to the current vehicle. On phones and tablets, **Views** opens the room and camera controls. Choose an environment, select a perspective, or use **Present** for an unobstructed view. The public showroom features the SR1. Open `/?fixtures` to explore the single-seat Rill, the carrier and Cape Road, or to restore their local builds. Existing share links open directly. See the [asset replacement guide and evidence](docs/ASSET_REPLACEMENT.md). **/study** retains the neutral material and motion harness.
+[Engineering case study](docs/PORTFOLIO_CASE_STUDY.md) · [Portfolio stills and films](docs/portfolio/README.md) · [Release and deployment guide](docs/DEPLOYMENT.md)
 
-[![The Averenne showroom with its model rail and room controls](docs/reviews/interface/after/desktop_showroom.jpg)](docs/INTERFACE_REVIEW.md)
+## Inside the studio
 
-The [interface review](docs/INTERFACE_REVIEW.md) compares the five modes on desktop, tablet and phone. The [production-readiness audit](docs/PRODUCTION_READINESS.md) records the tested browsers, accessibility findings, resource budgets and remaining manual checks. Use the [physical phone checklist](docs/PHYSICAL_DEVICE_CHECKLIST.md) to open the production build from iOS or Android on the same Wi-Fi.
+| Mode        | What to try                                                                                                                                                             |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Showroom    | Orbit the car, switch between the pavilion, Gallery and Blackbox, then enter presentation mode.                                                                         |
+| Configure   | Compare racing green with Atlantic Blue under the same light. Adjust clearcoat, fit different wheels or change the cabin trim. Undo a whole slider gesture in one step. |
+| Inspect     | Open a door, enter the cockpit, scrub the assembly separation slider and isolate the powertrain.                                                                        |
+| Photography | Set focal length, exposure and focus, then export a JPEG at up to 3840 pixels on its long edge.                                                                         |
+| Builds      | Save a named build locally. Duplicate it, compare two builds at a matched angle or open its share link in a fresh browser.                                              |
 
-Select **Inspect** to operate components, look around from the cockpit, separate and isolate assemblies or explore technical layers. The [inspection review](docs/INSPECTION_REVIEW.md) includes desktop and phone walkthrough recordings. See the [Configuration Studio review](docs/CONFIGURATION_REVIEW.md) for Phase 4 evidence. The [environment contract](docs/ENVIRONMENT_CONTRACT.md) explains how to register or replace a room. See the [Showroom review](docs/SHOWROOM_REVIEW.md) for the Phase 3B environment refinements, revised desktop and mobile screenshots, and measured performance. See the [Phase 2 browser screenshots and measurements](docs/RENDERING_VALIDATION.md) and the [asset replacement guide](docs/VEHICLE_CONTRACT.md). See the [prototype validation report](docs/PROTOTYPE_VALIDATION.md) for the render set, measurements, reproducibility checks and visual assessment.
+![Configuration Studio with Atlantic Blue paint](docs/portfolio/configuration.jpg)
+![SR1 separated into its mechanical assemblies](docs/portfolio/exploded.jpg)
+
+## How it works
+
+React and TypeScript own the interface and serializable build history. Three.js and React Three Fiber own lighting, GPU resources, camera motion and the scene graph. Zod validates vehicle definitions and incoming build data. IndexedDB holds the local library. Vite produces a static distribution with locally served fonts, textures and models.
+
+A vehicle definition maps logical material slots, variant sockets, cameras and inspection actions to prepared glTF nodes. An environment registration supplies placement, camera limits, lighting, quality-tier resources and disposal. The SR1 is the public car. Use `/?fixtures` for the Rill, carrier and Cape Road, or `/study/` for the neutral rendering harness. [Vehicle contract](docs/VEHICLE_CONTRACT.md) · [Environment contract](docs/ENVIRONMENT_CONTRACT.md) · [Replacement walkthrough](docs/ASSET_REPLACEMENT.md)
+
+Demand rendering lets a stationary scene stop drawing. Meshopt-compressed assets, compact geometry, adaptive pixel density and a prefiltered reflection map balance vehicle detail with startup cost. On the tested M1 MacBook Air, the accepted desktop orbit measured 60 fps and 16.7 ms at p95. Compact emulation used 5.98 MB on a cold local load. [Test conditions and measurements](docs/PRODUCTION_READINESS.md)
 
 ## Run locally
 
-Use Node 26.13.1 (pinned in `.node-version`) and npm. From the repository root:
+Use Node 26 (`.node-version` pins the development version) and npm. A frontend checkout can skip Git LFS downloads. Blender authoring requires the full LFS assets.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local address Vite prints. The app serves its fonts locally and needs no accounts, keys or environment file.
+Open the address printed by Vite. To review the production build, run `npm run build` and `npm run preview`. The app needs no accounts, API keys or backend.
 
-## Verify a checkout
+## Verify
 
 ```sh
 npx playwright install chromium
 npm run check
 ```
 
-The check runs Biome formatting and linting, Vitest, strict type checking, a production build and Playwright against the resulting `dist/` directory. Playwright uses loopback port 4173 by default. Set TEST_PORT to select a free test port. Reviewed desktop and mobile Chromium screenshot references were captured on macOS arm64. See [architecture](docs/ARCHITECTURE.md) for baseline review and other hosts.
+The gate runs formatting, lint, strict TypeScript, Vitest, a production build and desktop/mobile Playwright projects. Its visual references were captured on macOS arm64. Set `TEST_PORT` if port 4173 is in use. [Architecture and test conventions](docs/ARCHITECTURE.md)
 
-| Command                              | Purpose                                             |
-| ------------------------------------ | --------------------------------------------------- |
-| `npm run format`                     | Format supported source and configuration files     |
-| `npm run lint` / `npm run typecheck` | Run either static check independently               |
-| `npm test`                           | Run unit tests once                                 |
-| `npm run build` / `npm run preview`  | Build a static release and serve it locally         |
-| `npm run test:e2e`                   | Rebuild and test the release at both viewport sizes |
+## Source assets and limitations
 
-Blender 5.1.1 is the separate authoring runtime. Run its [headless preflight](docs/ASSET_PIPELINE.md#check-the-authoring-environment) before starting vehicle work. The native prototype is tracked with Git LFS. Run the [export and reimport procedure](docs/ASSET_PIPELINE.md#browser-export-and-replay) to rebuild the browser models. For the GPU benchmark, run `npm run build`, then `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`, and in a second terminal run `npm run study:review`. The review writes to `assets/generated/rendering-review/`.
+The [Blender master](assets/source/sr1/1.4.0/averenne_sr1.blend) and [Python authoring tools](tools/blender/) reproduce the SR1. Run `git lfs pull` before editing native sources. The [asset pipeline](docs/ASSET_PIPELINE.md) describes preflight, export, optimization and reimport. The [asset register](assets/REGISTER.md) credits the original models, Poly Haven CC0 inputs and Instrument Serif. Distributed notices are under `/licenses/`.
 
-For showroom captures and per-environment performance, serve the same build on port 4183 and run `npm run showroom:review`. See the [review procedure](docs/SHOWROOM_REVIEW.md#reproduce) for capture options and the Safari harness.
-
-## Project documents
-
-| Document                                      | Use it for                                               |
-| --------------------------------------------- | -------------------------------------------------------- |
-| [Project specification](docs/PROJECT_SPEC.md) | Intended experience, scope and constraints               |
-| [Architecture](docs/ARCHITECTURE.md)          | Stack decisions, ownership, budgets and verification     |
-| [Design system](docs/DESIGN_SYSTEM.md)        | Visual language, responsive UI, motion and accessibility |
-| [Vehicle specification](docs/VEHICLE_SPEC.md) | SR1 proportions, assemblies, pivots and material IDs     |
-| [Asset pipeline](docs/ASSET_PIPELINE.md)      | Blender authoring, export, validation and binary policy  |
-| [Roadmap](docs/ROADMAP.md)                    | Phase dependencies, deliverables and acceptance gates    |
-| [Agent guide](AGENTS.md)                      | Contributor workflow and documentation responsibilities  |
-
-For studio screenshots and the configured-vehicle benchmark, serve the production build on port 4183 and run `npm run configuration:review`. Set `QUICK=1` for screenshots alone. Run `npm run assets:previews` against the same preview after adding a fitted component, then rebuild to include its thumbnail.
-
-With the production preview running on port 4183, `npm run inspection:review` records the walkthroughs and screenshots. Set `BENCH=1` to measure exploded orbits or add `BENCH_AREA=technical` for the technical layers. `REVIEW_DIR` and `STUDY_URL` select the output directory and preview URL.
-
-Choose **Photography** to compose and export a high-resolution JPEG. **Builds** saves the configured vehicle, environment and camera on this browser origin. Select two saved builds for a matched-camera comparison, or share the current build by link. [Phase 6 evidence and reproduction](docs/BUILD_REVIEW.md)
+Firefox first render varies substantially on the tested Mac. Spoken VoiceOver output and sustained use on physical phones remain unverified. Local builds belong to their browser origin. Mechanical cutaways and airflow are illustrative. [Physical-device checklist](docs/PHYSICAL_DEVICE_CHECKLIST.md)
