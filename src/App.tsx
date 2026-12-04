@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, type ReactNode } from "react";
 import catalog from "./vehicles/catalog.json";
+import { StudioLoading } from "./StudioLoading";
 const Study = lazy(() => import("./study/Study"));
 const Showroom = lazy(() => import("./showroom/Showroom"));
 const ClassicShowroom =
@@ -37,10 +38,8 @@ export function App() {
     <StudioBoundary>
       <Suspense
         fallback={
-          <main className="arrival" role="status">
-            <p className="marque">Averenne</p>
-            <span>{catalog[0]?.label}</span>
-            <i>Opening the studio…</i>
+          <main className="arrival">
+            <StudioLoading vehicle={catalog[0]?.label} study={study} />
           </main>
         }
       >

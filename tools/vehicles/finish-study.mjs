@@ -21,7 +21,7 @@ try {
   await paint.getByRole("button", { name: "Atlantic Blue" }).click();
   await paint.getByText("Advanced material").click();
   const tiles = [];
-  const rooms = ["Architectural", "Gallery", "Blackbox"];
+  const rooms = ["Architectural", "Gallery", "Coastal Overlook"];
   const finishes = [
     "Gloss",
     "Satin",

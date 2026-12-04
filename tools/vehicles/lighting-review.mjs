@@ -42,7 +42,7 @@ try {
       });
     };
     if (process.env.PHOTO) {
-      await click("Blackbox");
+      await click("Coastal Overlook");
       await click("Photography");
       const panel = p.getByRole("complementary", {
         name: "Photography settings",
@@ -152,7 +152,7 @@ try {
       await p.close();
       continue;
     }
-    for (const room of ["Architectural", "Gallery", "Blackbox"]) {
+    for (const room of ["Architectural", "Gallery", "Coastal Overlook"]) {
       await click(room);
       await p.waitForTimeout(400);
       const name = room.toLowerCase();

@@ -27,6 +27,7 @@ import {
 import type { DrawerFrame } from "../engine/CameraRig";
 import type { Part } from "../engine/ComponentPicking";
 import { Stage } from "../engine/Stage";
+import { StudioLoading } from "../StudioLoading";
 import { clearRoomLoad, preloadRoom } from "../engine/ShowroomRoom";
 import { useVehicle } from "../engine/useVehicle";
 import { rooms } from "../environments/catalog";
@@ -72,14 +73,6 @@ type NavigationTool = keyof typeof tools;
 type Tool = NavigationTool | "Active";
 type PartSource = "parts" | "nearby" | "vehicle";
 const inert = () => {};
-
-function firstVisit() {
-  try {
-    return localStorage.getItem("averenne.arrival") !== "seen";
-  } catch {
-    return true;
-  }
-}
 
 export default function Showroom() {
   const params = new URLSearchParams(location.search);
@@ -180,6 +173,16 @@ export default function Showroom() {
       blendFrame.current = requestAnimationFrame(() => revealScene());
     });
   }, [dissolvingRoom, holdScene, revealScene]);
+  const [failed, setFailed] = useState(false),
+    [attempt, retry] = useState(0);
+  const { subject, setSubject, error } = useVehicle(
+    entry?.definition ?? "",
+    tier,
+    attempt,
+    failed,
+  );
+  const assetId = subject?.asset.scene.uuid;
+  const [renderedAssetId, setRenderedAssetId] = useState<string>();
   const roomReady = useCallback(
     (active: Environment) => {
       renderedRoom.current = active;
@@ -192,15 +195,14 @@ export default function Showroom() {
     },
     [revealScene],
   );
-  useEffect(() => () => cancelAnimationFrame(blendFrame.current), []);
-  const [failed, setFailed] = useState(false),
-    [attempt, retry] = useState(0);
-  const { subject, setSubject, error } = useVehicle(
-    entry?.definition ?? "",
-    tier,
-    attempt,
-    failed,
+  const sceneReady = useCallback(
+    (active: Environment) => {
+      setRenderedAssetId(assetId);
+      roomReady(active);
+    },
+    [assetId, roomReady],
   );
+  useEffect(() => () => cancelAnimationFrame(blendFrame.current), []);
   const vehicle = subject?.definition;
   const vehicleKey = vehicle ? buildKey(vehicle) : "";
   const [histories, setHistories] = useState<Record<string, History>>({});
@@ -299,7 +301,6 @@ export default function Showroom() {
     hash: string;
     build: Snapshot;
   } | null>(null);
-  const [arrival, setArrival] = useState(() => firstVisit() && !reduced);
   const [present, setPresent] = useState(false);
   const [presentationControls, showPresentationControls] = useState(true);
   const presentationPointer = useRef<{
@@ -350,9 +351,8 @@ export default function Showroom() {
   const controls = useRef<HTMLButtonElement>(null),
     trigger = useRef<HTMLButtonElement | null>(null);
   const partOrigin = useRef<HTMLElement | null>(null);
-  const ready = !!subject && !failed && !error;
-  const intro = arrival && !reduced;
-  const interactive = ready && !intro && !present;
+  const ready = !!assetId && renderedAssetId === assetId && !failed && !error;
+  const interactive = ready && !present;
   const picking = interactive && (!tool || tool === "Assemblies");
   const showPart = !!(
     part &&
@@ -606,15 +606,6 @@ export default function Showroom() {
   }, [activeDrawer]);
   const markerMode = markers && picking && !showPart;
 
-  const finish = useCallback(() => {
-    setArrival(false);
-    try {
-      localStorage.setItem("averenne.arrival", "seen");
-    } catch {}
-  }, []);
-  useEffect(() => {
-    if (reduced) finish();
-  }, [reduced, finish]);
   useEffect(() => {
     preloadRoom(room, tier);
   }, [room, tier]);
@@ -803,7 +794,6 @@ export default function Showroom() {
           throw Error("The shared vehicle is unavailable.");
         setPending({ hash, build: saved });
         choose(saved.vehicleId);
-        finish();
       } catch (error) {
         setPending(null);
         setMessage(
@@ -814,7 +804,7 @@ export default function Showroom() {
     follow();
     window.addEventListener("hashchange", follow);
     return () => window.removeEventListener("hashchange", follow);
-  }, [finish]);
+  }, []);
   const accept = useEffectEvent(restore);
   useEffect(() => {
     if (
@@ -1209,7 +1199,7 @@ export default function Showroom() {
               tier={tier}
               spatial
               room={room}
-              onRoomReady={roomReady}
+              onRoomReady={sceneReady}
               drawerFrame={drawerFrame}
               drawerOpen={drawerOpen}
               drawerDuration={drawerDuration}
@@ -1217,8 +1207,6 @@ export default function Showroom() {
               onDrawerTravel={drawDrawer}
               subject={configured}
               reduced={reduced}
-              reveal={intro}
-              onArrival={finish}
               onOrbit={orbit}
               onControlsReady={focusRecoveredView}
               measure={measure}
@@ -1764,34 +1752,26 @@ export default function Showroom() {
             </p>
           )}
         </div>
-        {(!ready || intro) && (
-          <div className={ready ? "reveal-state" : "load-state"}>
-            {!ready && (
+        {!ready && (
+          <div className="load-state">
+            {failed || error ? (
               <>
                 <p className="marque">Averenne</p>
-                <p role="status">
-                  {failed
-                    ? "3D view unavailable"
-                    : error || "Preparing showroom"}
-                </p>
+                <p role="status">{failed ? "3D view unavailable" : error}</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    retryFocus.current = true;
+                    clearRoomLoad(room, tier);
+                    setFailed(false);
+                    retry((value) => value + 1);
+                  }}
+                >
+                  Retry showroom
+                </button>
               </>
-            )}
-            {failed || error ? (
-              <button
-                type="button"
-                onClick={() => {
-                  retryFocus.current = true;
-                  clearRoomLoad(room, tier);
-                  setFailed(false);
-                  retry((value) => value + 1);
-                }}
-              >
-                Retry showroom
-              </button>
             ) : (
-              <button type="button" onClick={finish}>
-                Skip introduction
-              </button>
+              <StudioLoading vehicle={entry?.label} />
             )}
           </div>
         )}

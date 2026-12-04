@@ -1,22 +1,29 @@
-import { buildPass } from "./pass";
+import { buildOverlook, buildPass } from "./pass";
 import pass from "../showroom/swatches/pass.webp";
 import { registerEnvironments, type Environment } from "./contract";
 import { prepareRoom } from "./prepared";
 import architecturalPlate from "../showroom/swatches/architectural-plate.webp";
 import galleryPlate from "../showroom/swatches/gallery-plate.webp";
-import blackboxPlate from "../showroom/swatches/blackbox-plate.webp";
+import coastalPlate from "../showroom/swatches/coastal-plate.webp";
 import architecture from "../showroom/swatches/architectural.webp";
 import gallery from "../showroom/swatches/gallery.webp";
-import blackbox from "../showroom/swatches/blackbox.webp";
-import concrete from "../engine/room-assets/board-cast.webp";
-import floor from "../engine/room-assets/honed-slab.webp";
+
+import concrete from "../engine/room-assets/ashlar.webp";
+import floor from "../engine/room-assets/veined-stone.webp";
 import landscape from "../engine/room-assets/cape-hill.webp";
 import compactLandscape from "../engine/room-assets/cape-hill-compact.webp";
+import garden from "../engine/room-assets/pavilion-horizon.webp";
+import compactGarden from "../engine/room-assets/pavilion-horizon-compact.webp";
+import coast from "../engine/room-assets/coastal-horizon.webp";
+import compactCoast from "../engine/room-assets/coastal-horizon-compact.webp";
+import asphalt from "../engine/room-assets/road-surface.webp";
+import pine from "../engine/room-assets/pine-spray.webp";
+import cliff from "../engine/room-assets/cliff-strata.webp";
 import compactReflection from "../engine/room-assets/pavilion-compact.ktx2?url";
 import standardReflection from "../engine/room-assets/pavilion-standard.ktx2?url";
 
 const base = {
-  version: 2,
+  version: 3,
   camera: { minDistance: 0.4, maxDistance: 2.2, polarLimit: Math.PI * 0.494 },
   placement: { referenceLength: 4.6, referenceDistance: 9 },
   shadows: { radius: 3, strength: 0.89 },
@@ -30,7 +37,7 @@ export const rooms = registerEnvironments(
     ...base,
     id: "pavilion",
     label: "Architectural",
-    camera: { ...base.camera, maxDistance: 3.1 },
+    camera: { ...base.camera, maxDistance: 4.4 },
     preview: architecture,
     exhibitionPreview: architecturalPlate,
     lighting: {
@@ -44,12 +51,12 @@ export const rooms = registerEnvironments(
     tiers: {
       standard: {
         ...base.tiers.standard,
-        images: [landscape, concrete, floor],
+        images: [garden, concrete, floor, pine],
         reflectionMap: standardReflection,
       },
       compact: {
         ...base.tiers.compact,
-        images: [compactLandscape, concrete, floor],
+        images: [compactGarden, concrete, floor, pine],
         reflectionMap: compactReflection,
       },
     },
@@ -59,6 +66,7 @@ export const rooms = registerEnvironments(
     ...base,
     id: "gallery",
     label: "Gallery",
+    camera: { ...base.camera, maxDistance: 2.65 },
     preview: gallery,
     exhibitionPreview: galleryPlate,
     lighting: {
@@ -69,23 +77,39 @@ export const rooms = registerEnvironments(
       exposure: 1.04,
     },
     shadows: { radius: 4.2, strength: 0.42 },
+    tiers: {
+      standard: { ...base.tiers.standard, images: [floor] },
+      compact: { ...base.tiers.compact, images: [floor] },
+    },
     build: prepareRoom("rotunda"),
   },
   {
     ...base,
     id: "blackbox",
-    label: "Blackbox",
-    preview: blackbox,
-    exhibitionPreview: blackboxPlate,
+    version: 4,
+    label: "Coastal Overlook",
+    camera: { ...base.camera, maxDistance: 4.4 },
+    preview: coastalPlate,
+    exhibitionPreview: coastalPlate,
     lighting: {
-      sky: "#141921",
-      key: "#e6eef8",
-      power: 0.72,
-      reflection: 1.12,
+      sky: "#aec1d0",
+      key: "#ffdfb3",
+      power: 2.5,
+      reflection: 1.04,
       exposure: 1.015,
     },
-    shadows: { radius: 4.8, strength: 0.32 },
-    build: prepareRoom("sweep"),
+    shadows: { radius: 2.6, strength: 0.72 },
+    tiers: {
+      standard: {
+        ...base.tiers.standard,
+        images: [coast, asphalt, cliff, concrete, pine],
+      },
+      compact: {
+        ...base.tiers.compact,
+        images: [compactCoast, asphalt, cliff, concrete, pine],
+      },
+    },
+    build: buildOverlook,
   },
   {
     ...base,

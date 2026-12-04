@@ -21,6 +21,23 @@ export function clearRoomLoad(room: Environment, tier: Tier) {
   if (probe) useLoader.clear(ReflectionLoader, probe);
   useLoader.clear(ImageLoader, room.tiers[tier].images);
 }
+// Read the destination in the DOM transition before React Three Fiber updates its
+// independent render root. A slow image decode then leaves the old canvas visible.
+export function RoomTransitionResources({
+  room,
+  tier,
+}: {
+  room: Environment;
+  tier: Tier;
+}) {
+  const resources = room.tiers[tier];
+  useLoader(ImageLoader, resources.images);
+  useLoader(
+    ReflectionLoader,
+    resources.reflectionMap ? [resources.reflectionMap] : [],
+  );
+  return null;
+}
 interface Props {
   room: Environment;
   vehicle: Vehicle;
@@ -114,7 +131,7 @@ function Room({
     invalidate,
   ]);
   useFrame(({ camera }, dt) => {
-    instance.current?.frame?.(camera, dt, reveal);
+    instance.current?.frame?.(camera, reduced ? 0 : dt, reveal);
     if (cutaway.current?.update(camera, dt, !!reduced)) invalidate();
     if (cutawayCount) cutawayCount.current = cutaway.current?.count ?? 0;
     if (instance.current && awaitingFrame.current) {

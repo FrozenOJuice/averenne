@@ -57,7 +57,7 @@ try {
       }
       await click("Showroom");
       const rooms = [];
-      for (const room of ["Architectural", "Gallery", "Blackbox"]) {
+      for (const room of ["Architectural", "Gallery", "Coastal Overlook"]) {
         await click(room);
         await p
           .getByRole("button", { name: room, exact: true, pressed: true })

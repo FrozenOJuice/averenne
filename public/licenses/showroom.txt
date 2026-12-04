@@ -14,3 +14,12 @@ https://polyhaven.com/a/smooth_concrete_floor
 
 Instrument Serif copyright and license: /licenses/instrument-serif.txt
 Bundled software notices: /licenses/dependencies.md
+
+Revision 3 landscape panoramas and surface photographs, Poly Haven CC0.
+Alps Field — Andreas Mischok — https://polyhaven.com/a/alps_field
+Red Hill Curve — Greg Zaal — https://polyhaven.com/a/red_hill_curve
+White Sandstone Blocks 02 — Rob Tuytel — https://polyhaven.com/a/white_sandstone_blocks_02
+Marble 01 — Rob Tuytel — https://polyhaven.com/a/marble_01
+Clean Asphalt — Dimitrios Savva — https://polyhaven.com/a/clean_asphalt
+Marble Cliff 02 — Amal Kumar — https://polyhaven.com/a/marble_cliff_02
+Pine Tree 01, twig colour and alpha — Rob Tuytel (photography) and Rico Cilliers (model) — https://polyhaven.com/a/pine_tree_01

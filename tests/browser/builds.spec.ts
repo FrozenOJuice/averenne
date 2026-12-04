@@ -226,3 +226,36 @@ test("keeps the live build usable after local write and image encoding failures"
   await p.locator("canvas").press("ArrowRight");
   expect((await reading(p))?.colors.finish).toBe(blue);
 });
+
+test("restores the original Blackbox location and paint values into the coastal revision", async ({
+  page,
+}) => {
+  const previous = JSON.parse(
+    await readFile("public/models/sr1/1.4.0/definition.json", "utf8"),
+  );
+  const saved = {
+    version: 1,
+    room: "blackbox",
+    view: "rear",
+    orbit: null,
+    vehicleId: previous.id,
+    assetVersion: previous.assetVersion,
+    configurationVersion: previous.configurationVersion,
+    ...previous.defaults,
+  };
+  await page.goto(
+    `/?measure#build=${Buffer.from(JSON.stringify(saved)).toString("base64url")}`,
+  );
+  await expect(
+    page.getByRole("region", {
+      name: "Coastal Overlook environment",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect
+    .poll(async () => (await reading(page))?.finishes.finish?.roughness)
+    .toBe(previous.defaults.materials.finish.roughness);
+  await expect
+    .poll(async () => (await reading(page))?.position[2])
+    .toBeLessThan(0);
+});

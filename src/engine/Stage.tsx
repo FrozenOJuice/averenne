@@ -21,7 +21,7 @@ import type { LoadedVehicle } from "./asset";
 import { ContactPatch } from "./ContactPatch";
 import type { Environment } from "../environments/contract";
 import { CameraRig, type DrawerFrame } from "./CameraRig";
-import { ShowroomRoom } from "./ShowroomRoom";
+import { RoomTransitionResources, ShowroomRoom } from "./ShowroomRoom";
 import { Studio } from "./Studio";
 
 import { InspectionScene } from "../inspection/Scene";
@@ -431,11 +431,15 @@ export function Stage({
   reduced: boolean;
   failure: () => void;
 }) {
+  const firstRoom = useRef(showroom.room);
   const [pixelRatio, setPixelRatio] = useState(() =>
     density(tier, Boolean(spatial)),
   );
   return (
     <GraphicsBoundary failure={failure}>
+      {showroom.room && showroom.room !== firstRoom.current && (
+        <RoomTransitionResources room={showroom.room} tier={tier} />
+      )}
       <Canvas
         resize={{ debounce: 0 }}
         frameloop="demand"

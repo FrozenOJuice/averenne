@@ -33,7 +33,7 @@ import json
 
 def finishes():
     m = SimpleNamespace(
-        paint=material("body_paint", (0.009, 0.072, 0.039), 0.61, 0.28, 0.53),
+        paint=material("body_paint", (0.009, 0.072, 0.039), 0.61, 0.22, 0.78),
         glass=material("glass", (0.63, 0.72, 0.73), 0, 0.085, 0.05),
         backglass=material("engine_glass", (0.013, 0.022, 0.026), 0.04, 0.19, 0.08),
         dash=material("dash_trim", (0.0194, 0.0252, 0.0307), 0.015, 0.89),
@@ -54,11 +54,13 @@ def finishes():
         seal=material("seal", (0.009, 0.011, 0.013), 0.02, 0.46),
         wheel=material("wheel_finish", (0.137, 0.146, 0.143), 0.84, 0.24, 0.2),
         alloy=material("trim_metal", (0.46, 0.457, 0.411), 0.87, 0.24, 0.1),
-        rubber=material("tyre", (0.021, 0.023, 0.024), 0, 0.56),
-        rotor=material("rotor", (0.17, 0.165, 0.15), 0.69, 0.36),
+        rubber=material("tyre", (0.017, 0.018, 0.019), 0, 0.68),
+        rotor=material("rotor", (0.22, 0.212, 0.19), 0.75, 0.31),
         caliper=material("brake_caliper", (0.32, 0.215, 0.097), 0.68, 0.28),
     )
 
+    paint = next(n for n in m.paint.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    paint.inputs["Coat Roughness"].default_value = 0.085
     composite = next(n for n in m.tunnel.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     composite.inputs["IOR"].default_value = 1.32
     composite.inputs["Specular IOR Level"].default_value = 0.17
@@ -106,7 +108,7 @@ def mirrors_and_handles(asm, m):
         tube(
             "mirror_stem_" + key,
             [[pt(t) for t in series(0, 1, 9)]],
-            0.018,
+            0.013,
             m.carbon,
             parent,
         )

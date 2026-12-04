@@ -28,11 +28,7 @@ test("showroom retains its vehicle, camera and resources across rooms", async ({
     const observer = new MutationObserver((records) => {
       for (const record of records)
         for (const node of record.addedNodes)
-          if (
-            node instanceof Element &&
-            node.matches("main.arrival[role=status]")
-          )
-            count++;
+          if (node instanceof Element && node.matches("main.arrival")) count++;
     });
     observer.observe(document.getElementById("root") ?? document.body, {
       childList: true,
@@ -45,7 +41,7 @@ test("showroom retains its vehicle, camera and resources across rooms", async ({
   });
   for (const room of [
     "Gallery",
-    "Blackbox",
+    "Coastal Overlook",
     "Architectural",
     "Gallery",
     "Architectural",
@@ -82,27 +78,52 @@ test("showroom retains its vehicle, camera and resources across rooms", async ({
   ).toBe(true);
   expect(errors).toEqual([]);
 });
-test("first arrival is skippable during load and remembered", async ({
+test("opens the interactive showroom only after the car and room render", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  let resume = () => {};
-  const hold = new Promise<void>((r) => {
-    resume = r;
+  let releaseVehicle = () => {};
+  let releaseRoom = () => {};
+  const vehicle = new Promise<void>((resolve) => {
+    releaseVehicle = resolve;
+  });
+  const room = new Promise<void>((resolve) => {
+    releaseRoom = resolve;
   });
   await page.route("**/*.glb", async (route) => {
-    await hold;
+    await vehicle;
     await route.continue();
   });
-  await page.goto("/?classic");
-  await page.getByRole("button", { name: "Skip introduction" }).click();
-  resume();
-  await expect(page.getByLabel("Reset camera")).toBeEnabled();
+  await page.route("**/pavilion-*.ktx2", async (route) => {
+    await room;
+    await route.continue();
+  });
+  const modelRequest = page.waitForRequest("**/*.glb");
+  await page.goto("/?measure");
+  await modelRequest;
+  const loading = page
+    .getByRole("status")
+    .filter({ hasText: "Loading showroom…" });
+  const location = page.getByRole("button", { name: "Location", exact: true });
+  const skip = page.getByRole("button", { name: "Skip introduction" });
+  await expect(loading).toBeVisible();
+  await expect(location).toBeDisabled();
+  await expect(skip).toHaveCount(0);
+  const modelResponse = page.waitForResponse("**/*.glb");
+  releaseVehicle();
+  expect(await (await modelResponse).finished()).toBeNull();
+  await expect(loading).toBeVisible();
+  await expect(location).toBeDisabled();
+  releaseRoom();
+  await expect(location).toBeEnabled();
+  await expect(loading).toHaveCount(0);
+  expect(
+    await page.evaluate(() => window.vehicleReading?.().frames),
+  ).toBeGreaterThan(0);
+  await expect(skip).toHaveCount(0);
   await page.reload();
-  await expect(page.getByLabel("Reset camera")).toBeEnabled();
-  await expect(
-    page.getByRole("button", { name: "Skip introduction" }),
-  ).toHaveCount(0);
+  await expect(location).toBeEnabled();
+  await expect(skip).toHaveCount(0);
 });
 
 test("hands camera ownership to the visitor after a mid-reveal skip", async ({
@@ -169,7 +190,7 @@ test("fits the full perspective name and touch controls at the narrowest layout"
 });
 
 for (const [label, pattern, response] of [
-  ["missing pavilion image", "**/cape-hill*.webp", { status: 503 }],
+  ["missing pavilion image", "**/pavilion-horizon*.webp", { status: 503 }],
   [
     "invalid reflection cube",
     "**/pavilion-*.ktx2",

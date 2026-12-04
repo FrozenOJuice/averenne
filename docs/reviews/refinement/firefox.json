@@ -1,0 +1,32 @@
+{
+  "engine": "Playwright Firefox 159.0",
+  "viewport": [1440, 900],
+  "samples": [
+    {
+      "room": "Architectural",
+      "id": "sr1",
+      "frames": 4,
+      "draws": 98,
+      "tier": "standard",
+      "firstFrameMs": 3618
+    },
+    {
+      "room": "Gallery",
+      "id": "sr1",
+      "frames": 5,
+      "draws": 95,
+      "tier": "standard",
+      "firstFrameMs": 3618
+    },
+    {
+      "room": "Coastal Overlook",
+      "id": "sr1",
+      "frames": 6,
+      "draws": 174,
+      "tier": "standard",
+      "firstFrameMs": 3618
+    }
+  ],
+  "download": "sr1-photograph.jpg",
+  "errors": []
+}

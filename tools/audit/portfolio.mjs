@@ -88,7 +88,7 @@ try {
   await button("X-ray").click();
   await shot("x-ray");
   await button("X-ray").click();
-  await room("Blackbox");
+  await room("Coastal Overlook");
   await button("Camera").click();
   await perspectives.click();
   await button("Rear quarter").click();

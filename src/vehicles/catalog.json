@@ -1,7 +1,7 @@
 [
   {
     "label": "Averenne SR1",
-    "definition": "/models/sr1/1.4.0/definition.json",
+    "definition": "/models/sr1/1.6.0/definition.json",
     "displayName": "SR1",
     "id": "sr1"
   },

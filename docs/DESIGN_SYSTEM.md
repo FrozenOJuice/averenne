@@ -4,6 +4,8 @@ The model name and the car establish the hierarchy. The same canvas stays mounte
 
 ## Showroom instruments
 
+Startup uses one centred marque and a loading status while the application, car and room load. A narrow accent track indicates activity and stays still with reduced motion. The showroom becomes interactive after its first rendered frame. A load or graphics failure presents a retry action.
+
 A full-width graphite masthead carries the marque, four tool destinations and the active model. At narrow widths the destination buttons sit on a second row. The Parts trigger sits at lower left, and the vehicle and room identification sit at lower right. Opening a tool replaces this identification with its working controls. Drawer headers use the title and dismissal control. Only the current tool and any compatible part controls occupy viewport space.
 
 Graphite surfaces run from `#292E2F` to `#111516`. Fine light edges define their boundaries against bright concrete and the dark studio. Interface text uses the system sans, titles use the locally bundled Instrument Serif, and instrument values use tabular figures. Champagne accents identify active choices and the shutter. A two-pixel focus ring is distinct from the selection marker.

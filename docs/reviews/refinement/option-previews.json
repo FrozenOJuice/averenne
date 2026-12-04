@@ -1,0 +1,68 @@
+[
+  {
+    "group": "wheels",
+    "option": "fork",
+    "size": [280, 168],
+    "url": "/models/sr1/1.5.0/previews/wheels-fork.jpg"
+  },
+  {
+    "group": "wheels",
+    "option": "blade",
+    "size": [280, 168],
+    "url": "/models/sr1/1.5.0/previews/wheels-blade.jpg"
+  },
+  {
+    "group": "seats",
+    "option": "touring",
+    "size": [280, 168],
+    "url": "/models/sr1/1.5.0/previews/seats-touring.jpg"
+  },
+  {
+    "group": "seats",
+    "option": "club",
+    "size": [280, 168],
+    "url": "/models/sr1/1.5.0/previews/seats-club.jpg"
+  },
+  {
+    "group": "rear_aero",
+    "option": "clean",
+    "size": [280, 168],
+    "url": "/models/sr1/1.5.0/previews/rear_aero-clean.jpg"
+  },
+  {
+    "group": "rear_aero",
+    "option": "lip",
+    "size": [280, 168],
+    "url": "/models/sr1/1.5.0/previews/rear_aero-lip.jpg"
+  },
+  {
+    "group": "rear_aero",
+    "option": "wing",
+    "size": [280, 168],
+    "url": "/models/sr1/1.5.0/previews/rear_aero-wing.jpg"
+  },
+  {
+    "group": "splitter",
+    "option": "road",
+    "size": [280, 168],
+    "url": "/models/sr1/1.5.0/previews/splitter-road.jpg"
+  },
+  {
+    "group": "splitter",
+    "option": "club",
+    "size": [280, 168],
+    "url": "/models/sr1/1.5.0/previews/splitter-club.jpg"
+  },
+  {
+    "group": "diffuser",
+    "option": "road",
+    "size": [280, 168],
+    "url": "/models/sr1/1.5.0/previews/diffuser-road.jpg"
+  },
+  {
+    "group": "diffuser",
+    "option": "club",
+    "size": [280, 168],
+    "url": "/models/sr1/1.5.0/previews/diffuser-club.jpg"
+  }
+]

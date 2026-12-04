@@ -55,7 +55,7 @@ try {
         ].reduce((total, entry) => total + entry.transferSize, 0),
       );
       const rooms = [];
-      for (const room of ["Architectural", "Gallery", "Blackbox"]) {
+      for (const room of ["Architectural", "Gallery", "Coastal Overlook"]) {
         await click(room);
         await p
           .getByRole("button", { name: room, pressed: true, exact: true })
@@ -104,7 +104,7 @@ try {
       await shot("showroom_gallery");
       await p.getByLabel("Camera perspective").selectOption("profile");
       await shot("showroom_side");
-      await click("Blackbox");
+      await click("Coastal Overlook");
       await p.getByLabel("Camera perspective").selectOption("rear");
       await shot("showroom_blackbox");
       await click("Gallery");

@@ -54,3 +54,43 @@
   background: #252b2c;
   cursor: pointer;
 }
+
+.studio-loading {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  color: #c8c3b9;
+  font-size: 0.875rem;
+}
+
+.studio-loading-brand {
+  color: #e3ddd3;
+  font: 400 2.75rem / 1 var(--font-display);
+}
+
+.studio-loading-track {
+  overflow: hidden;
+  width: 96px;
+  height: 2px;
+  background: #333435;
+}
+
+.studio-loading-track::before {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: #d2bb8f;
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-loading-track::before {
+    animation: studio-loading 1.35s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes studio-loading {
+  to {
+    transform: translateX(185%);
+  }
+}

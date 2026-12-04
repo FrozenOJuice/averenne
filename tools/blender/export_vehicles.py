@@ -56,7 +56,7 @@ def sr1(source):
     shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
     output = next(n for n in tree.nodes if n.type == "OUTPUT_MATERIAL")
     tree.links.new(shader.outputs[0], output.inputs["Surface"])
-    shader.inputs["Alpha"].default_value = 0.63
+    shader.inputs["Alpha"].default_value = 0.47
     shader.inputs["Roughness"].default_value = 0.066
     # Convert curves, lettering and stacks with their evaluated split normals intact.
     select([ob for ob in root.children_recursive if ob.type != "EMPTY"])
@@ -150,7 +150,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument(
     "--sr1-source",
     type=Path,
-    default=ROOT / "assets/source/sr1/1.4.0/averenne_sr1.blend",
+    default=ROOT / "assets/source/sr1/1.6.0/averenne_sr1.blend",
 )
 args = parser.parse_args(
     sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []

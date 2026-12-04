@@ -53,7 +53,7 @@ try {
         ].reduce((sum, r) => sum + r.transferSize, 0),
       };
     });
-    for (const room of ["Architectural", "Gallery", "Blackbox"]) {
+    for (const room of ["Architectural", "Gallery", "Coastal Overlook"]) {
       await p.getByRole("button", { name: room, exact: true }).click();
       await p.waitForTimeout(350);
       await shot(room.toLowerCase() + (mobile ? "_mobile" : "_desktop"));

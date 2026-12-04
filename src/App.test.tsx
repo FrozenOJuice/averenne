@@ -5,5 +5,5 @@ import { App } from "./App";
 it("exposes the full vehicle name and loading state in the document", () => {
   const text = renderToStaticMarkup(<App />).replace(/<[^>]+>/g, "");
   expect(text).toContain("Averenne SR1");
-  expect(text).toContain("Opening the studio…");
+  expect(text).toContain("Loading showroom…");
 });

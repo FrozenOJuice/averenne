@@ -1,0 +1,16 @@
+{
+  "browser": "159.0.8154.6",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+  "platform": "MacIntel",
+  "hashes": {
+    "compact": {
+      "status": 200,
+      "sha256": "c8a367a51371654be42ea22d445e1bf54ff20dd89c52fa452774ca013341bb96"
+    },
+    "standard": {
+      "status": 200,
+      "sha256": "a840748554a2cf0b276214e41288a2df2cd625207e61afe2911a06f62becd92f"
+    }
+  },
+  "errors": []
+}

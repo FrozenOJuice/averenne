@@ -19,17 +19,28 @@ import {
   SRGBColorSpace,
   Vector3,
   BackSide,
+  DoubleSide,
+  IcosahedronGeometry,
   SphereGeometry,
+  MathUtils,
 } from "three";
-import type { Environment } from "./contract";
+import type { Environment, RoomInstance } from "./contract";
 
-function ribbon(left: number, right: number, level: number) {
+import { MeshBVH, acceleratedRaycast } from "three-mesh-bvh";
+import { pineGrove, roadside, vergeHeight, roadBend } from "./landscape";
+
+function ribbon(
+  left: number | ((z: number) => number),
+  right: number,
+  level: number,
+) {
   const pos: number[] = [],
     indices: number[] = [];
   for (let i = 0; i <= 96; i++) {
     const z = i - 48;
-    const bend = 0.00019 * z * z * z + 0.004 * z * z;
-    pos.push(bend + left, level, z, bend + right, level, z);
+    const bend = roadBend(z);
+    const edge = typeof left === "number" ? left : left(z);
+    pos.push(bend + edge, level, z, bend + right, level, z);
     if (i < 96) {
       const k = i * 2;
       indices.push(k, k + 2, k + 1, k + 2, k + 3, k + 1);
@@ -47,14 +58,31 @@ function ribbon(left: number, right: number, level: number) {
   return g;
 }
 
-export const buildPass: Environment["build"] = ({
-  room,
-  vehicle,
-  tier,
-  gl,
-  scene,
-  images,
-}) => {
+export const buildPass: Environment["build"] = (context) =>
+  prepareRoad(context, false);
+export const buildOverlook: Environment["build"] = (context) =>
+  prepareRoad(context, true);
+
+const coastalLanes = { inner: 2.15, center: 5.55, outer: 8.95 };
+const coastalPavementEdge = 9.34;
+const coastalCliffOffset = coastalPavementEdge - 5.2;
+
+function turnoutEdge(z: number) {
+  const turnout = 1 - MathUtils.smoothstep(Math.abs(z), 6.5, 15);
+  return MathUtils.lerp(1.76, -3.55, turnout);
+}
+
+function prepareRoad(
+  {
+    room,
+    vehicle,
+    tier,
+    gl,
+    scene,
+    images,
+  }: Parameters<Environment["build"]>[0],
+  coastal: boolean,
+): RoomInstance {
   const group = new Group(),
     capture = new Scene();
   const sky = new Color(room.lighting.sky);
@@ -76,8 +104,12 @@ export const buildPass: Environment["build"] = ({
   grain.colorSpace = SRGBColorSpace;
   grain.wrapS = grain.wrapT = RepeatWrapping;
   const verge = new Mesh(
-    ribbon(-9.1, 10.4, -0.061),
-    new MeshStandardMaterial({ color: "#8d8666", map: grain, roughness: 0.98 }),
+    coastal ? ribbon(-5.5, 9.46, -0.037) : ribbon(-9.1, 10.4, -0.061),
+    new MeshStandardMaterial({
+      color: coastal ? "#a09481" : "#8d8666",
+      map: grain,
+      roughness: 0.98,
+    }),
   );
   const posts = new InstancedMesh(
     new BoxGeometry(0.22, 0.55, 0.25),
@@ -87,14 +119,16 @@ export const buildPass: Environment["build"] = ({
   const marker = new Object3D();
   for (let i = 0; i < posts.count; i++) {
     const z = 3.7 * (i - 11.5);
-    marker.position.set(0.00019 * z * z * z + 0.004 * z * z - 5.68, 0.204, z);
+    marker.position.set(roadBend(z) - 5.68, 0.204, z);
     marker.rotation.y = Math.atan(0.00057 * z * z + 0.008 * z);
     marker.updateMatrix();
     posts.setMatrixAt(i, marker.matrix);
   }
   posts.castShadow = true;
   const road = new Mesh(
-    ribbon(-5.2, 5.2, -0.008),
+    coastal
+      ? ribbon(turnoutEdge, coastalPavementEdge, -0.008)
+      : ribbon(-5.2, 5.2, -0.008),
     new MeshStandardMaterial({ color: "#635f57", map: grain, roughness: 0.91 }),
   );
   road.receiveShadow = true;
@@ -102,14 +136,161 @@ export const buildPass: Environment["build"] = ({
     color: "#cfc6ab",
     roughness: 0.86,
   });
-  group.add(
-    verge,
-    posts,
-    road,
-
-    new Mesh(ribbon(-5.03, -4.96, -0.005), marking),
-    new Mesh(ribbon(4.96, 5.03, -0.005), marking),
-  );
+  group.add(verge, posts, road);
+  for (const edge of coastal
+    ? [coastalLanes.inner, coastalLanes.outer]
+    : [-4.995, 4.995])
+    group.add(new Mesh(ribbon(edge - 0.035, edge + 0.035, -0.005), marking));
+  const extraMaps: Texture[] = [];
+  if (coastal) {
+    function surface(image: HTMLImageElement | undefined) {
+      if (!image)
+        throw Error("Coastal Overlook requires asphalt and cliff maps");
+      const tex = new Texture(image);
+      tex.colorSpace = SRGBColorSpace;
+      tex.wrapS = tex.wrapT = RepeatWrapping;
+      tex.anisotropy = Math.min(12, gl.capabilities.getMaxAnisotropy());
+      tex.needsUpdate = true;
+      extraMaps.push(tex);
+      return tex;
+    }
+    const dashes = new InstancedMesh(
+      new BoxGeometry(0.09, 0.002, 2.35),
+      marking,
+      21,
+    );
+    for (let i = 0; i < dashes.count; i++) {
+      const z = (i - 10) * 4.35;
+      marker.position.set(roadBend(z) + coastalLanes.center, -0.005, z);
+      marker.rotation.set(0, Math.atan(0.00057 * z * z + 0.008 * z), 0);
+      marker.scale.set(1, 1, 1);
+      marker.updateMatrix();
+      dashes.setMatrixAt(i, marker.matrix);
+    }
+    group.add(dashes);
+    const asphalt = surface(images[1]);
+    asphalt.repeat.set(0.68, 0.68);
+    road.material.map = asphalt;
+    road.material.color.set("#a4a1a0");
+    road.material.bumpMap = asphalt;
+    road.material.bumpScale = 0.02;
+    const pavement = road.geometry.getAttribute("position"),
+      tint = [];
+    for (let i = 0; i < pavement.count; i++) {
+      const z = pavement.getZ(i),
+        v =
+          0.84 +
+          0.08 * Math.sin(z * 0.81) +
+          0.05 * Math.cos(z * 0.26 + (i % 2));
+      tint.push(v * 0.99, v, v * 1.01);
+    }
+    road.geometry.setAttribute("color", new Float32BufferAttribute(tint, 3));
+    road.material.vertexColors = true;
+    const stone = surface(images[2]);
+    const strata = new MeshStandardMaterial({
+      map: stone,
+      roughness: 0.88,
+      color: "#a6a7a2",
+    });
+    for (const side of [-1, 1]) {
+      const slope = new Mesh(roadside(side), strata);
+      if (side > 0) slope.position.x = coastalCliffOffset;
+      slope.geometry.boundsTree = new MeshBVH(slope.geometry);
+      slope.raycast = acceleratedRaycast;
+      slope.receiveShadow = true;
+      group.add(slope);
+    }
+    const boulder = new IcosahedronGeometry(1, 2);
+    const rock = boulder.getAttribute("position");
+    for (let i = 0; i < rock.count; i++) {
+      const x = rock.getX(i),
+        y = rock.getY(i),
+        z = rock.getZ(i);
+      const ridge =
+        1 +
+        0.15 * Math.sin(x * 5 + y * 2 + z * 3) +
+        0.11 * Math.cos(z * 4 - x * 3);
+      rock.setXYZ(
+        i,
+        x * ridge + 0.19 * y,
+        Math.max(-0.73, Math.min(0.77, y * ridge)),
+        z * ridge,
+      );
+    }
+    boulder.computeVertexNormals();
+    const blocks = new InstancedMesh(boulder, strata, 140);
+    const treeSites: [number, number, number, number][] = [];
+    for (let i = 0; i < 140; i++) {
+      const z = 46 * Math.sin(i * 53.27),
+        offset =
+          (i % 4 === 0 ? -1 : 1) *
+          (7.8 + 14 * (0.5 + 0.5 * Math.sin(i * 12.19)));
+      marker.position.set(
+        roadBend(z) + offset + (offset > 0 ? coastalCliffOffset : 0),
+        vergeHeight(offset, z) - 0.43,
+        z,
+      );
+      marker.rotation.set(i * 0.31, i * 1.54, i * 0.44);
+      marker.scale.set(
+        1.4 + 0.8 * Math.sin(i),
+        1.0 + 0.44 * Math.sin(i * 1.3),
+        1.7 + 0.8 * Math.cos(i * 0.84),
+      );
+      marker.updateMatrix();
+      blocks.setMatrixAt(i, marker.matrix);
+      if (i % 8 === 0)
+        treeSites.push([
+          marker.position.x,
+          marker.position.y - 0.2,
+          z,
+          3.2 + 1.6 * Math.sin(i * 0.7),
+        ]);
+    }
+    blocks.castShadow = blocks.receiveShadow = true;
+    const grove = new Mesh(
+      pineGrove(treeSites),
+      new MeshStandardMaterial({
+        vertexColors: true,
+        map: surface(images[4]),
+        alphaTest: 0.32,
+        side: DoubleSide,
+        roughness: 0.9,
+      }),
+    );
+    grove.geometry.boundsTree = new MeshBVH(grove.geometry);
+    grove.raycast = acceleratedRaycast;
+    grove.castShadow = grove.receiveShadow = true;
+    group.add(blocks, grove);
+    const wall = new InstancedMesh(
+      new BoxGeometry(1, 1, 1),
+      new MeshStandardMaterial({
+        map: surface(images[3]),
+        color: "#c1b9a5",
+        roughness: 0.85,
+      }),
+      168,
+    );
+    for (let i = 0; i < 168; i++) {
+      const course = i % 2,
+        z = (Math.floor(i / 2) - 42) * 0.98 + course * 0.47;
+      marker.position.set(roadBend(z) - 5.66, course * 0.23 + 0.07, z);
+      marker.rotation.set(0, Math.atan(0.00057 * z * z + 0.008 * z), 0);
+      marker.scale.set(
+        0.49 - course * 0.04,
+        0.224,
+        0.965 * Math.hypot(1, 0.00057 * z * z + 0.008 * z),
+      );
+      marker.updateMatrix();
+      wall.setMatrixAt(i, marker.matrix);
+      wall.setColorAt(
+        i,
+        new Color().setScalar(0.81 + 0.15 * Math.sin(i * 4.77)),
+      );
+    }
+    wall.receiveShadow = wall.castShadow = true;
+    group.add(wall);
+    posts.visible = false;
+  }
   const panorama = new Texture(images[0]);
   panorama.colorSpace = SRGBColorSpace;
   panorama.needsUpdate = true;
@@ -123,10 +304,11 @@ export const buildPass: Environment["build"] = ({
     }),
   );
   dome.scale.z = -1;
-  dome.rotation.y = -1.64;
+  dome.rotation.y = coastal ? 2.65 : -1.64;
   dome.renderOrder = -10;
+  if (coastal) dome.position.y = -4.8;
   group.add(dome);
-  const sunDir = new Vector3(-0.73, 0.57, -0.55).normalize();
+  const sunDir = new Vector3(-0.73, coastal ? 0.39 : 0.57, -0.55).normalize();
   const sun = new DirectionalLight(room.lighting.key, room.lighting.power),
     ambient = new HemisphereLight("#d7e6fa", "#a7997d", 0.88);
   sun.position.copy(sunDir).multiplyScalar(18);
@@ -161,9 +343,19 @@ export const buildPass: Environment["build"] = ({
   gl.shadowMap.autoUpdate = false;
   gl.shadowMap.needsUpdate = true;
   return {
-    foreground: [posts],
+    foreground: coastal
+      ? group.children.filter(
+          (obj): obj is Mesh =>
+            obj instanceof Mesh &&
+            obj !== dome &&
+            obj !== road &&
+            obj !== verge &&
+            obj.visible,
+        )
+      : [posts],
     frame(camera) {
       group.worldToLocal(dome.position.copy(camera.position));
+      if (coastal) dome.position.y -= 4.8;
     },
     dispose() {
       scene.remove(group, sun, ambient);
@@ -171,15 +363,16 @@ export const buildPass: Environment["build"] = ({
       group.traverse((obj) => {
         if (obj instanceof Mesh) {
           obj.geometry.dispose();
+          if (obj instanceof InstancedMesh) obj.dispose();
           materials.add(obj.material);
         }
       });
       for (const mat of materials) mat.dispose();
-      posts.dispose();
+      for (const texture of extraMaps) texture.dispose();
       panorama.dispose();
       grain.dispose();
       sun.shadow.dispose();
       probe.dispose();
     },
   };
-};
+}

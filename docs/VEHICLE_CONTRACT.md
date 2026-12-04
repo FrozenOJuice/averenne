@@ -60,3 +60,7 @@ A target’s optional `direction` points from the component toward the camera in
 ### Airflow response bindings
 
 A guide can provide base paths in `flow` and optional `flowResponses`. Each response identifies zero-based path and knot indices and supplies XYZ offsets in vehicle-space metres. Add `component` to gate the response on an installed variant. For a moving response, use one driver: `action` for an inspection actuator, or `motion` for the ID of an authored animation clip binding. The displacement follows normalized actuator or clip travel, including during reversal. Responses add, so a wing can have both an installed shape and a deployment adjustment. Validation rejects unknown bindings and out-of-range knots. A guide with only base paths retains its authored shape.
+
+SR1 revision 1.5.0 retains configuration generation 1 and the previous variant, material, camera, hotspot and assembly identifiers. Both optimized tiers are versioned together. The 11 fitted-option thumbnails are captured from the revised vehicle in Gallery and live under the same 1.5.0 directory as the GLBs. [Surface revision](SURFACE_REFINEMENT.md)
+
+SR1 revision 1.6.0 supplies new standard and compact geometry under its versioned path. Configuration generation 1, component IDs, fitments, pivots, camera targets and preview URLs carry forward. [Geometry and compatibility checks](SR1_GEOMETRY_REVIEW.md)

@@ -128,9 +128,9 @@ try {
     await until(
       () => button("Gallery")?.getAttribute("aria-pressed") === "true",
     );
-    await click("Blackbox");
+    await click("Coastal Overlook");
     await until(
-      () => button("Blackbox")?.getAttribute("aria-pressed") === "true",
+      () => button("Coastal Overlook")?.getAttribute("aria-pressed") === "true",
     );
     win().location.hash = new URL(link).hash;
     await until(

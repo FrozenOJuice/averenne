@@ -1,0 +1,106 @@
+[
+  {
+    "id": "pavilion",
+    "tag": "desktop",
+    "geometryBytes": 10192428,
+    "orbit": {
+      "intervals": 1800,
+      "peakDraws": 98,
+      "peakTriangles": 424840,
+      "fps": 60.00240009600382,
+      "p50": 16.69999999999891,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000109,
+      "max": 16.80000000000291,
+      "dpr": [1.5]
+    },
+    "cumulativeTransferBytes": 13628334,
+    "firstVehicleFrameMs": 1537.199999988079
+  },
+  {
+    "id": "gallery",
+    "tag": "desktop",
+    "geometryBytes": 10192428,
+    "orbit": {
+      "intervals": 1800,
+      "peakDraws": 95,
+      "peakTriangles": 405194,
+      "fps": 60.00260011267156,
+      "p50": 16.69999999999709,
+      "p95": 16.79999999998836,
+      "p99": 16.80000000000291,
+      "max": 16.80000000000291,
+      "dpr": [1.5]
+    },
+    "cumulativeTransferBytes": 13695910
+  },
+  {
+    "id": "coast",
+    "tag": "desktop",
+    "geometryBytes": 10192428,
+    "orbit": {
+      "intervals": 1800,
+      "peakDraws": 93,
+      "peakTriangles": 505738,
+      "fps": 60.00220008066964,
+      "p50": 16.69999999999709,
+      "p95": 16.70000000001164,
+      "p99": 16.80000000000291,
+      "max": 16.80000000000291,
+      "dpr": [1.5]
+    },
+    "cumulativeTransferBytes": 22058732
+  },
+  {
+    "id": "pavilion",
+    "tag": "mobile",
+    "geometryBytes": 5122320,
+    "orbit": {
+      "intervals": 1800,
+      "peakDraws": 98,
+      "peakTriangles": 193668,
+      "fps": 60.00240009600376,
+      "p50": 16.69999999999891,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000109,
+      "max": 16.80000000000291,
+      "dpr": [2]
+    },
+    "cumulativeTransferBytes": 7580914,
+    "firstVehicleFrameMs": 1017.6999999880791
+  },
+  {
+    "id": "gallery",
+    "tag": "mobile",
+    "geometryBytes": 5122320,
+    "orbit": {
+      "intervals": 1800,
+      "peakDraws": 95,
+      "peakTriangles": 174022,
+      "fps": 60.00240009600383,
+      "p50": 16.69999999999709,
+      "p95": 16.70000000001164,
+      "p99": 16.80000000000291,
+      "max": 16.80000000000291,
+      "dpr": [2]
+    },
+    "cumulativeTransferBytes": 7648490
+  },
+  {
+    "id": "coast",
+    "tag": "mobile",
+    "geometryBytes": 5122320,
+    "orbit": {
+      "intervals": 1800,
+      "peakDraws": 93,
+      "peakTriangles": 273078,
+      "fps": 60.00240009600383,
+      "p50": 16.69999999999709,
+      "p95": 16.70000000001164,
+      "p99": 16.80000000000291,
+      "max": 16.80000000000291,
+      "dpr": [2]
+    },
+    "cumulativeTransferBytes": 12022958
+  }
+]

@@ -42,7 +42,7 @@ try {
   );
   const start = performance.now();
   do {
-    for (const room of ["Blackbox", "Gallery", "Architectural"])
+    for (const room of ["Coastal Overlook", "Gallery", "Architectural"])
       await click(room);
     await click("Configure");
     await click("Atlantic Blue");

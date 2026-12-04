@@ -32,7 +32,10 @@ import {
   Vector3,
 } from "three";
 import type { Environment } from "./contract";
-import { galleryBays, limestone } from "./surfaces";
+import { polishedSurface } from "./polish";
+import { acceleratedRaycast, MeshBVH } from "three-mesh-bvh";
+import { pineGrove } from "./landscape";
+import { galleryBays } from "./surfaces";
 // Wall and floor share a continuous curved section. Vertex shading describes
 // the wall wash and loss of indirect light in the foot of the sweep.
 function cyclorama(radius: number, gallery: boolean) {
@@ -100,24 +103,24 @@ function arcade() {
   const wall = new Shape();
   wall.moveTo(-15, 4.45);
   wall.lineTo(-15, 0);
-  for (const start of [-14.6, -4.6, 5.4]) {
+  for (const start of [-14.5, -8.5, -2.5, 3.5, 9.5]) {
     wall.lineTo(start, 0);
-    wall.lineTo(start, 0.42);
-    wall.bezierCurveTo(start, 2.15, start + 1.72, 3.56, start + 4.47, 3.56);
+    wall.lineTo(start, 1.36);
+    wall.bezierCurveTo(start, 2.78, start + 0.97, 3.88, start + 2.48, 3.88);
     wall.bezierCurveTo(
-      start + 7.16,
-      3.56,
-      start + 8.94,
-      2.15,
-      start + 8.94,
-      0.42,
+      start + 3.99,
+      3.88,
+      start + 4.96,
+      2.78,
+      start + 4.96,
+      1.36,
     );
-    wall.lineTo(start + 8.94, 0);
+    wall.lineTo(start + 4.96, 0);
   }
   wall.lineTo(15, 0);
   wall.lineTo(15, 4.45);
   wall.closePath();
-  return new ExtrudeGeometry(wall, {
+  const arch = new ExtrudeGeometry(wall, {
     depth: 0.75,
     bevelEnabled: true,
     bevelSegments: 2,
@@ -125,6 +128,18 @@ function arcade() {
     bevelThickness: 0.033,
     curveSegments: 18,
   });
+  const pos = arch.getAttribute("position"),
+    normals = arch.getAttribute("normal"),
+    uv = arch.getAttribute("uv");
+  for (let i = 0; i < pos.count; i++) {
+    const face = Math.abs(normals.getZ(i)) > 0.62;
+    uv.setXY(
+      i,
+      face ? pos.getX(i) * 0.9 : pos.getZ(i) * 1.7,
+      pos.getY(i) * 0.93,
+    );
+  }
+  return arch;
 }
 
 export function prepareRoom(
@@ -205,12 +220,15 @@ export function prepareRoom(
     );
     const sky = new Color(room.lighting.sky);
     let dome: Mesh | undefined;
+    let animateWater: ((elapsed: number) => void) | undefined;
+    let waterTime = 0,
+      waterTick = 0;
     world.add(ceiling);
 
     ceiling.userData.cutawayHeight =
       vehicle.bounds.min[1] + (arch ? 4.3 : 5.1) * scale;
     if (arch && images) {
-      const floor = finish("#c2bcb0", 0.83);
+      const floor = finish("#e1d7c5", 0.38);
       box(floor, 0, -0.109, 0, 41, 0.2, 36).receiveShadow = true;
       const panorama = new Texture(images[0]);
       panorama.colorSpace = SRGBColorSpace;
@@ -223,18 +241,19 @@ export function prepareRoom(
       });
       dome = mesh(new SphereGeometry(38, 64, 32), backdrop);
       dome.scale.z = -1;
-      dome.rotation.y = -1.98;
+      dome.rotation.y = 1.55;
+      dome.position.y = -6.4;
       dome.renderOrder = -10;
 
       const cast = new Texture(images[1]);
       cast.colorSpace = SRGBColorSpace;
       cast.wrapS = cast.wrapT = RepeatWrapping;
-      cast.repeat.set(0.34, 0.54);
+      cast.repeat.set(0.28, 0.38);
       cast.anisotropy = textureFiltering;
       cast.needsUpdate = true;
       skin.map = cast;
       skin.bumpMap = cast;
-      skin.bumpScale = 0.032;
+      skin.bumpScale = 0.011;
       const slab = new Texture(images[2]);
       slab.colorSpace = SRGBColorSpace;
       slab.wrapS = slab.wrapT = RepeatWrapping;
@@ -244,10 +263,42 @@ export function prepareRoom(
       slab.needsUpdate = true;
       floor.map = slab;
       floor.bumpMap = slab;
-      floor.bumpScale = 0.013;
-      floor.roughnessMap = slab;
+      floor.bumpScale = 0.003;
+      const needles = new Texture(images[3]);
+      needles.colorSpace = SRGBColorSpace;
+      needles.anisotropy = textureFiltering;
+      needles.needsUpdate = true;
+      textures.push(needles);
+      const planting = mesh(
+        pineGrove([
+          [-14, 0, -14, 7.3],
+          [-6, 0, -16, 6.2],
+          [8, 0, -18, 5.9],
+          [-17, 0, 3, 6.2],
+          [11, 0, 16, 7.1],
+          [17, 0, 5, 6.1],
+        ]),
+        new MeshStandardMaterial({
+          vertexColors: true,
+          map: needles,
+          alphaTest: 0.32,
+          side: DoubleSide,
+          roughness: 0.9,
+        }),
+      );
+      planting.castShadow = planting.receiveShadow = true;
+      planting.geometry.boundsTree = new MeshBVH(planting.geometry);
+      planting.raycast = acceleratedRaycast;
+      foreground.push(planting);
       backdrop.color.set("#e1e7e9");
       textures.push(panorama, cast, slab);
+      const facing = slab.clone();
+      facing.rotation = 0;
+      facing.repeat.set(0.27, 0.32);
+      facing.needsUpdate = true;
+      textures.push(facing);
+      skin.map = skin.bumpMap = facing;
+      skin.roughness = 0.57;
       const arcadeWall = arcade();
       const piers = [
         [2.0, -9.2, -0.23],
@@ -275,7 +326,7 @@ export function prepareRoom(
       const plane = new PlaneGeometry(1, 1);
       materials.add(occlusion);
       geometries.add(plane);
-      const feet = new InstancedMesh(plane, occlusion, piers.length * 4);
+      const feet = new InstancedMesh(plane, occlusion, piers.length * 6);
       world.add(feet);
       let index = 0;
       for (const [x, z, yaw] of piers) {
@@ -286,7 +337,7 @@ export function prepareRoom(
         m.rotation.y = yaw;
         m.castShadow = m.receiveShadow = true;
         m.updateMatrix();
-        for (const footX of [-14.8, -5.13, 4.87, 14.7]) {
+        for (const footX of [-14.75, -9.02, -3.02, 2.98, 8.98, 14.73]) {
           const foot = new Object3D();
           foot.position.set(footX, 0, 0.36).applyMatrix4(m.matrix);
           foot.position.y = -0.007;
@@ -297,7 +348,9 @@ export function prepareRoom(
         }
       }
       // Honed coping above the distant court. The west arcade carries the cantilever roots.
-      const parapet = finish("#a59884", 0.78);
+      const parapet = finish("#bab4a5", 0.76);
+      parapet.bumpMap = cast;
+      parapet.bumpScale = 0.006;
       for (const z of [-12.2, 16.8]) {
         const rail = box(parapet, 0, 0.17, z, 39, 0.34, 0.6);
         rail.receiveShadow = true;
@@ -329,8 +382,11 @@ export function prepareRoom(
       );
       rim.position.set(-6.15, -0.016, 0);
       rim.receiveShadow = true;
+      rim.scale.x = 1.45;
       const water = new MeshPhysicalMaterial({
-        color: "#203b38",
+        color: "#45625e",
+        transparent: true,
+        opacity: 0.88,
         metalness: 0.16,
         roughness: 0.09,
         ior: 1.333,
@@ -342,16 +398,21 @@ export function prepareRoom(
         water,
       );
       const ripples = basin.geometry.getAttribute("position");
-      for (let i = 0; i < ripples.count; i++) {
-        const x = ripples.getX(i),
-          z = ripples.getZ(i);
-        ripples.setY(
-          i,
-          0.0018 * Math.sin(z * 4.5 + x * 5.0) +
-            0.0014 * Math.sin(z * 7.2 - x * 3.0),
-        );
-      }
-      basin.geometry.computeVertexNormals();
+      animateWater = (elapsed) => {
+        for (let i = 0; i < ripples.count; i++) {
+          const x = ripples.getX(i),
+            z = ripples.getZ(i);
+          ripples.setY(
+            i,
+            0.0018 * Math.sin(z * 4.5 + x * 5.0 + elapsed * 0.8) +
+              0.0014 * Math.sin(z * 7.2 - x * 3.0 - elapsed * 0.55),
+          );
+        }
+        ripples.needsUpdate = true;
+        basin.geometry.computeVertexNormals();
+      };
+      animateWater(0);
+      basin.scale.x = 1.45;
       basin.position.set(-6.15, 0.062, 0);
       basin.receiveShadow = true;
       // Broad roof planes frame an open court and leave a single bank of sunlight.
@@ -429,10 +490,22 @@ export function prepareRoom(
       if (gallery) {
         // The slab sits flush with tyre contact. The rolled bronze edge drops to the gallery floor.
 
-        const terrazzo = finish("#d3cfc4", 0.63);
-        const aggregate = limestone();
+        const terrazzo = finish("#e2d7c6", 0.31);
+        const aggregate = new Texture(images[0]);
+        aggregate.colorSpace = SRGBColorSpace;
+        aggregate.wrapS = aggregate.wrapT = RepeatWrapping;
+        aggregate.needsUpdate = true;
         aggregate.anisotropy = textureFiltering;
         textures.push(aggregate);
+        const outerFloor = finish("#b7ac9b", 0.42);
+        outerFloor.map = aggregate;
+        outerFloor.side = BackSide;
+        outerFloor.vertexColors = true;
+        sweepFloor.material = outerFloor;
+        const apron = sweepFloor.geometry.getAttribute("position"),
+          apronUV = sweepFloor.geometry.getAttribute("uv");
+        for (let i = 0; i < apron.count; i++)
+          apronUV.setXY(i, apron.getX(i) / 3.8, apron.getZ(i) / 3.8);
         terrazzo.map = aggregate;
         terrazzo.bumpMap = aggregate;
         terrazzo.bumpScale = 0.0014;
@@ -449,7 +522,7 @@ export function prepareRoom(
         const paving = dais.geometry.getAttribute("position");
         const pavingUV = dais.geometry.getAttribute("uv");
         for (let i = 0; i < paving.count; i++)
-          pavingUV.setXY(i, paving.getX(i) / 0.94, paving.getZ(i) / 0.94);
+          pavingUV.setXY(i, paving.getX(i) / 3.2, paving.getZ(i) / 3.2);
         rim(
           [
             [3.67, -0.045],
@@ -458,6 +531,13 @@ export function prepareRoom(
             [3.61, -0.174],
           ],
           revealMat,
+        );
+        rim(
+          [
+            [3.612, -0.123],
+            [3.612, -0.139],
+          ],
+          emitter(2.6, 1.45, 0.61),
         );
         sweepWall.position.y = -0.17;
         sweepFloor.position.y = -0.17;
@@ -495,7 +575,11 @@ export function prepareRoom(
         foreground.push(
           mesh(
             galleryBays(),
-            new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }),
+            new MeshBasicMaterial({
+              map: aggregate,
+              vertexColors: true,
+              side: DoubleSide,
+            }),
           ),
         );
         // Recessed battens soften the return from each lit bay to the plaster drum.
@@ -514,6 +598,17 @@ export function prepareRoom(
               t.updateMatrix();
               slats.setMatrixAt(j++, t.matrix);
             }
+        const flutes = new InstancedMesh(cubes, ribs, 25);
+        for (let i = 0; i < flutes.count; i++) {
+          const a = -2.91 + i * 0.009;
+          t.position.set(10.31 * Math.sin(a), 1.45, 10.31 * Math.cos(a));
+          t.rotation.y = a + 0.2;
+          t.scale.set(0.055, 2.65, 0.17);
+          t.updateMatrix();
+          flutes.setMatrixAt(i, t.matrix);
+        }
+        world.add(flutes);
+        foreground.push(flutes);
         world.add(slats);
         foreground.push(slats);
         rim(
@@ -637,6 +732,9 @@ export function prepareRoom(
       return env;
     }
     const env = prepareReflection();
+    const polished =
+      arch || gallery ? polishedSurface(arch, tier === "compact") : undefined;
+    if (polished) world.add(polished.mirror);
     scene.background = sky;
 
     scene.environment = env.texture;
@@ -683,7 +781,16 @@ export function prepareRoom(
     return {
       foreground,
       frame(camera, dt, reveal) {
-        if (dome) dome.position.copy(camera.position);
+        polished?.frame(dt);
+        if (dome) {
+          dome.position.copy(camera.position);
+          dome.position.y -= 6.4 * scale;
+        }
+        waterTime += Math.min(dt, 0.1);
+        if (animateWater && waterTime - waterTick > 0.1) {
+          animateWater(waterTime);
+          waterTick = waterTime;
+        }
         ceiling.visible = camera.position.y < ceiling.userData.cutawayHeight;
         if (!reveal && !sweep) return;
         sweep = reveal ? Math.min(1, sweep + Math.min(dt, 0.1) / 1.75) : 0;
@@ -697,6 +804,7 @@ export function prepareRoom(
         if (dome) scene.remove(dome);
 
         scene.environmentIntensity = 1;
+        polished?.dispose();
         pool.dispose();
         shadow.dispose();
         env.dispose();

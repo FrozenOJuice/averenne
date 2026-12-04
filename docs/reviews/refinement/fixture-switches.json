@@ -1,0 +1,74 @@
+[
+  {
+    "vehicle": "sr1",
+    "room": "Architectural",
+    "draws": 98,
+    "geometries": 87,
+    "textures": 11,
+    "frames": 5
+  },
+  {
+    "vehicle": "sr1",
+    "room": "Gallery",
+    "draws": 95,
+    "geometries": 91,
+    "textures": 7,
+    "frames": 6
+  },
+  {
+    "vehicle": "sr1",
+    "room": "Coastal Overlook",
+    "draws": 174,
+    "geometries": 90,
+    "textures": 11,
+    "frames": 7
+  },
+  {
+    "vehicle": "rill",
+    "room": "Architectural",
+    "draws": 45,
+    "geometries": 37,
+    "textures": 11,
+    "frames": 5
+  },
+  {
+    "vehicle": "rill",
+    "room": "Gallery",
+    "draws": 42,
+    "geometries": 41,
+    "textures": 7,
+    "frames": 6
+  },
+  {
+    "vehicle": "rill",
+    "room": "Coastal Overlook",
+    "draws": 71,
+    "geometries": 40,
+    "textures": 11,
+    "frames": 7
+  },
+  {
+    "vehicle": "carrier",
+    "room": "Architectural",
+    "draws": 23,
+    "geometries": 15,
+    "textures": 11,
+    "frames": 5
+  },
+  {
+    "vehicle": "carrier",
+    "room": "Gallery",
+    "draws": 20,
+    "geometries": 19,
+    "textures": 7,
+    "frames": 6
+  },
+  {
+    "vehicle": "carrier",
+    "room": "Coastal Overlook",
+    "draws": 27,
+    "geometries": 18,
+    "textures": 11,
+    "frames": 7
+  }
+]

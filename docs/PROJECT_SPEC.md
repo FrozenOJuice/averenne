@@ -15,7 +15,7 @@ Showroom interactions preserve visual continuity. Camera moves interpolate from 
 
 | Interaction       | Visitor can                                                                                                                                                                 |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Exhibition        | Skip the introduction, orbit freely, enter presentation and choose a location with its own lighting and architecture.                                                       |
+| Exhibition        | Enter the showroom when the scene is ready, orbit freely, enter presentation and choose a location with its own lighting and architecture.                                  |
 | Components        | Select a visible surface or use the parts index. Change finishes and fitted choices, operate authored mechanical actions, focus the part and undo or redo the current edit. |
 | Assemblies        | Separate the active vehicle, choose its exposed components, frame or isolate them and inspect the illustrated technical layers.                                             |
 | Camera and Garage | Compose and export the current scene, save and compare local builds, and share a reproducible configuration link.                                                           |

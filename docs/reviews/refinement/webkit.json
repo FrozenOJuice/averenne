@@ -1,0 +1,29 @@
+{
+  "engine": "Playwright WebKit 27.2",
+  "viewport": [390, 844],
+  "samples": [
+    {
+      "room": "Architectural",
+      "id": "sr1",
+      "frames": 4,
+      "draws": 98,
+      "tier": "compact"
+    },
+    {
+      "room": "Gallery",
+      "id": "sr1",
+      "frames": 5,
+      "draws": 95,
+      "tier": "compact"
+    },
+    {
+      "room": "Coastal Overlook",
+      "id": "sr1",
+      "frames": 6,
+      "draws": 174,
+      "tier": "compact"
+    }
+  ],
+  "download": "sr1-photograph.jpg",
+  "errors": []
+}

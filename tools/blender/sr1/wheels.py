@@ -98,13 +98,13 @@ def build_corner(asm, m, s, y, rear):
         for r, turn, span, dish in rows:
             for offset, relief in (
                 (-1, -0.004),
-                (-0.70, 0.002),
+                (-0.68, 0.003),
                 (0.35, 0.005),
                 (1, -0.002),
                 (0.86, -0.018),
                 (-0.85, -0.020),
             ):
-                verts.append(pt(half * dish + relief, r, angle + turn + span * offset))
+                verts.append(pt(half * dish + relief, r, angle + turn + span * offset * 0.83))
         for i in range(len(rows) - 1):
             for k in range(6):
                 a = 6 * i + k
@@ -311,7 +311,7 @@ def build_corner(asm, m, s, y, rear):
         a = 2.54 + 0.98 * u
         crown = sin(pi * u) ** 0.55
         boss = sin(2 * pi * u) ** 2
-        outer = disc + 0.005 + 0.018 * crown
+        outer = min(disc + 0.005 + 0.018 * crown, rim - 0.031)
         inner = disc - 0.031 - 0.025 * crown
         for x, r in [
             (half * 0.17, inner),

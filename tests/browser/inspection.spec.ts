@@ -45,7 +45,7 @@ test("operates the fitted vehicle then restores its exact assembly poses and con
   await click(p, "Powertrain & drive");
   await click(p, "Isolate");
   await toolbar(p, true);
-  await click(p, "Blackbox");
+  await click(p, "Coastal Overlook");
   await toolbar(p, false);
   await expect(button(p, "Isolate")).toHaveAttribute("aria-pressed", "true");
   await click(p, "Restore inspection");

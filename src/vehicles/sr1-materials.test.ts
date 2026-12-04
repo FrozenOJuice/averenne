@@ -1,16 +1,24 @@
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { MeshoptDecoder } from "meshoptimizer";
+import { parseVehicle } from "./contract";
+import catalog from "./catalog.json";
+import { readFile } from "node:fs/promises";
 import { expect, it } from "vitest";
 
-it.each(["standard", "compact"])(
+it.each(["standard", "compact"] as const)(
   "preserves the seat dyes and independently coloured surfaces in the %s SR1 export",
   async (tier) => {
     await MeshoptDecoder.ready;
+    const entry = catalog.find((vehicle) => vehicle.id === "sr1");
+    if (!entry) throw Error("Missing SR1 registration");
+    const definition = parseVehicle(
+      JSON.parse(await readFile(`public${entry.definition}`, "utf8")),
+    );
     const doc = await new NodeIO()
       .registerExtensions(ALL_EXTENSIONS)
       .registerDependencies({ "meshopt.decoder": MeshoptDecoder })
-      .read(`public/models/sr1/1.4.0/${tier}.glb`);
+      .read(`public${definition.resources[tier]}`);
     const nodes = doc.getRoot().listNodes();
     for (const group of [
       "seat_touring",

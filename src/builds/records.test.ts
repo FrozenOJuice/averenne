@@ -51,7 +51,7 @@ it("rejects malformed, oversized and unknown-version links", () => {
     expect(() => readLink(hash)).toThrow();
 });
 
-it.each(["1.2.0", "1.3.0"])(
+it.each(["1.2.0", "1.3.0", "1.4.0", "1.5.0"])(
   "restores the shipped SR1 %s fitment and material values",
   (revision) => {
     const old = parseVehicle(

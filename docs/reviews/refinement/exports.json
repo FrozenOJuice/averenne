@@ -1,0 +1,58 @@
+[
+  {
+    "vehicle": "sr1",
+    "definitionSha256": "600a355b40f1a425301905c3abdf77e3b9c5e55f565f459514a9947987e971ac",
+    "assetVersion": "1.5.0",
+    "tier": "standard",
+    "bytes": 4955788,
+    "sha256": "a840748554a2cf0b276214e41288a2df2cd625207e61afe2911a06f62becd92f",
+    "triangles": 413144,
+    "primitives": 94,
+    "nodes": 84,
+    "materials": 27,
+    "textures": 0,
+    "clips": ["door_left_open", "door_right_open"],
+    "checks": [
+      {
+        "label": "shipping",
+        "errors": 0,
+        "warnings": 0,
+        "messages": ["UNSUPPORTED_EXTENSION", "UNUSED_OBJECT"]
+      },
+      {
+        "label": "decoded",
+        "errors": 0,
+        "warnings": 0,
+        "messages": ["ACCESSOR_INDEX_TRIANGLE_DEGENERATE"]
+      }
+    ]
+  },
+  {
+    "vehicle": "sr1",
+    "definitionSha256": "600a355b40f1a425301905c3abdf77e3b9c5e55f565f459514a9947987e971ac",
+    "assetVersion": "1.5.0",
+    "tier": "compact",
+    "bytes": 2612932,
+    "sha256": "c8a367a51371654be42ea22d445e1bf54ff20dd89c52fa452774ca013341bb96",
+    "triangles": 169154,
+    "primitives": 94,
+    "nodes": 84,
+    "materials": 27,
+    "textures": 0,
+    "clips": ["door_left_open", "door_right_open"],
+    "checks": [
+      {
+        "label": "shipping",
+        "errors": 0,
+        "warnings": 0,
+        "messages": ["UNSUPPORTED_EXTENSION", "UNUSED_OBJECT"]
+      },
+      {
+        "label": "decoded",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  }
+]

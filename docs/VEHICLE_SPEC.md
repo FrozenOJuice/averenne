@@ -91,3 +91,11 @@ Two formed seat carriers support separate head, back and thigh pads. Both fit th
 The cluster, fixed column shroud, paddle-equipped flat-bottom wheel, selector bridge, door armrests and rear belt anchors fit within the accepted glasshouse. A lined bulkhead separates the cockpit from the engine compartment. Driver and dashboard poses are tuned for the revised cluster. Steering and closure pivots retain their previous origins and axes.
 
 The illustrative mechanical package includes boxed sills, apertured bulkheads, a central floor spine, cast damper towers, wishbone bushes, ball joints, bearing carriers, vented rotors and stepped inner wheel barrels. A V-bank engine, individual intake and exhaust runners, a ribbed transaxle housing and bellows-covered half-shafts sit between the rear wheels. Assembly offsets, exterior envelope and wheelbase carry forward. [1.4.0 definition](../public/models/sr1/1.4.0/definition.json) · [Refinement evidence](INTERIOR_REVIEW.md)
+
+## SR1 exterior revision 1.5.0
+
+The bonnet rises to 701 mm near the front axle station. A continuous transverse section joins its centre to the fender crown. A longer nose transition keeps adjacent forebody sections in longitudinal order. The door and rear-quarter skins retain the opening seam with a shallower lower return. The deck falls beneath the rear glazing rebate. Rim branches retain the registered option roots and expose more of the brake disc. The exterior envelope, nominal wheelbase and configuration generation carry forward. [Neutral clay and moving reflections](SURFACE_REFINEMENT.md)
+
+## SR1 exterior revision 1.6.0
+
+The bonnet centre is 752.5 mm above ground at the front axle. Its section falls 7.5 mm across the first 400 mm toward either fender. A separate rail crests 30.1 mm above centre. The upper arch openings have nominal radii of 375 mm front and 392 mm rear, concentric with the 345 mm and 360 mm tyres. The pan and diffuser returns follow the fixed ride-height wheel envelopes. [Measured sections and steering evidence](SR1_GEOMETRY_REVIEW.md)

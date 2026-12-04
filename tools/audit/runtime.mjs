@@ -94,7 +94,7 @@ try {
       await button("Location").click();
       sample.switches = [];
       for (let index = 0; index < 6; index++) {
-        for (const room of ["Gallery", "Blackbox", "Architectural"]) {
+        for (const room of ["Gallery", "Coastal Overlook", "Architectural"]) {
           await button(room).click();
           await region(`${room} environment`).waitFor();
           await page.waitForFunction(() => window.vehicleReading().frames > 1);

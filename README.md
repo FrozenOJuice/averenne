@@ -1,8 +1,8 @@
 # Averenne
 
-![Racing-green SR1 in the Architectural showroom](docs/portfolio/hero.jpg)
+![Racing-green SR1 in the Architectural showroom](docs/reviews/refinement/after-pavilion-desktop.jpg)
 
-An automotive design studio that runs entirely in the browser. Start with the SR1 in a concrete pavilion, change its paint and fitted components, pull the car apart, then bring it back together for a photograph. The same vehicle, configuration and camera carry through the experience.
+An automotive design studio that runs entirely in the browser. Start with the SR1 in a stone pavilion, change its paint and fitted components, pull the car apart, then bring it back together for a photograph. The same vehicle, configuration and camera carry through the experience.
 
 [Engineering case study](docs/PORTFOLIO_CASE_STUDY.md) · [Portfolio stills and films](docs/portfolio/README.md) · [Release and deployment guide](docs/DEPLOYMENT.md) · [Final audit and asset authoring](docs/FINAL_AUDIT.md)
 
@@ -12,7 +12,7 @@ Click or tap the car to reveal the controls for that part. **Parts** opens the c
 
 Drag to orbit, right-drag to pan, and scroll or pinch to change camera distance. With the viewport focused, use the arrow keys to orbit, Shift and the arrow keys to pan, and Home to restore the opening view. **Camera → Framing → Recenter** performs the same reset. Focal length changes perspective while keeping the subject’s size at the orbit target.
 
-[Desktop exhibition](docs/portfolio/hero.jpg) · [Phone layout](docs/portfolio/mobile.jpg) · [See it in motion](docs/portfolio/README.md) · [Current controls and screenshots](docs/DESIGN_SYSTEM.md)
+[Desktop exhibition](docs/reviews/refinement/after-pavilion-desktop.jpg) · [Phone layout](docs/portfolio/mobile.jpg) · [See it in motion](docs/portfolio/README.md) · [Current controls and screenshots](docs/DESIGN_SYSTEM.md)
 
 ## How it works
 
@@ -44,6 +44,10 @@ The gate runs formatting, lint, strict TypeScript, Vitest, a browser-test build 
 
 ## Source assets and limitations
 
-The [Blender master](assets/source/sr1/1.4.0/averenne_sr1.blend) and [Python authoring tools](tools/blender/) reproduce the SR1. Run `git lfs pull` before editing native sources. The [asset pipeline](docs/ASSET_PIPELINE.md) describes preflight, export, optimization and reimport. The [asset register](assets/REGISTER.md) credits the original models, Poly Haven CC0 inputs and Instrument Serif. Distributed notices are under `/licenses/`.
+The [Blender master](assets/source/sr1/1.6.0/averenne_sr1.blend) and [Python authoring tools](tools/blender/) reproduce the SR1. Run `git lfs pull` before editing native sources. The [asset pipeline](docs/ASSET_PIPELINE.md) describes preflight, export, optimization and reimport. The [asset register](assets/REGISTER.md) credits the original models, Poly Haven CC0 inputs and Instrument Serif. Distributed notices are under `/licenses/`.
 
 Firefox first render varies substantially on the tested Mac. Spoken VoiceOver output and sustained use on physical phones remain unverified. Local builds belong to their browser origin. Mechanical cutaways and airflow are illustrative. [Physical-device checklist](docs/PHYSICAL_DEVICE_CHECKLIST.md)
+
+Revision 1.6.0 rebuilds the bonnet and front arches. See the [matched exterior renders, steering sweeps and current showroom photographs](docs/SR1_GEOMETRY_REVIEW.md).
+
+See the [matched showroom and native surface comparisons](docs/SURFACE_REFINEMENT.md) for SR1 revision 1.5.0 and the three current locations.

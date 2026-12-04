@@ -36,3 +36,15 @@ Phase 8C portfolio media consists of screenshots and silent recordings from the 
 The three public Location plates are 560 × 320 WebP derivatives of clean stills exported from the app. The polished and soft 160 × 160 reflection samples were computed for Averenne from a sphere and two studio lights. The material editor tints them with the selected colour. Regenerate both from the project root with `node tools/vehicles/material-samples.mjs`. The UI icons are project-authored vector paths. [Location and material evidence](../docs/DESIGN_SYSTEM.md#visual-evidence)
 
 Meridian and Freight Court are original procedural audit inputs authored in `tools/audit/fixtures/`. Their generated Blender source, GLBs and floor textures live in a scratch build and are excluded from the public distribution. The current portfolio stills and films were recorded from the public exhibition. [Audit provenance and reproduction](../docs/FINAL_AUDIT.md#replay-the-isolated-trial)
+
+The final SR1 surfacing and all nearby landscape, planting, pavilion, pool and rotunda geometry are project-authored. The two horizons and four scanned surface photographs are resized WebP derivatives of Poly Haven CC0 originals. [Reproduction script](../tools/environments/prepare-landscape.py)
+
+- [Alps Field](https://polyhaven.com/a/alps_field) — Andreas Mischok.
+- [Red Hill Curve](https://polyhaven.com/a/red_hill_curve) — Greg Zaal.
+- [White Sandstone Blocks 02](https://polyhaven.com/a/white_sandstone_blocks_02) — Rob Tuytel.
+- [Marble 01](https://polyhaven.com/a/marble_01) — Rob Tuytel.
+- [Clean Asphalt](https://polyhaven.com/a/clean_asphalt) — Dimitrios Savva.
+- [Marble Cliff 02](https://polyhaven.com/a/marble_cliff_02) — Amal Kumar.
+- [Pine Tree 01 sprig and alpha mask](https://polyhaven.com/a/pine_tree_01) — Rob Tuytel (photography) and Rico Cilliers (model).
+
+The SR1 1.6.0 bonnet, fenders, flanks and wheel-clearance revisions are project-authored Blender geometry. The comparison images and reflection sequence were rendered from the original and revised local assets. [Source, measurements and captures](../docs/SR1_GEOMETRY_REVIEW.md)

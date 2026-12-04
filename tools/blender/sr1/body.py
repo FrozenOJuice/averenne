@@ -19,22 +19,22 @@ WIDTH = [
 ]
 DECK = [
     (NOSE, 0.456),
-    (-1.97, 0.475),
-    (-1.38, 0.551),
-    (-0.88, 0.64),
-    (-0.38, 0.655),
+    (-1.97, 0.572),
+    (-1.38, 0.701),
+    (-0.88, 0.699),
+    (-0.38, 0.691),
     (0.45, 0.686),
     (1.2, 0.738),
     (1.66, 0.736),
-    (2.01, 0.695),
-    (2.18, 0.714),
+    (2.01, 0.733),
+    (2.18, 0.740),
     (TAIL, 0.748),
 ]
 SHOULDER = [
     (NOSE, 0.491),
     (-1.93, 0.632),
-    (-1.4, 0.797),
-    (-1.12, 0.754),
+    (-1.38, 0.781),
+    (-1.10, 0.749),
     (-0.65, 0.673),
     (-0.12, 0.671),
     (0.38, 0.706),
@@ -60,33 +60,47 @@ def crest(y):
 def plan_y(y, p):
     return (
         y
-        + 0.385 * p**2.6 * (1 - smooth(NOSE, -1.82, y))
+        + 0.32 * p**2.6 * (1 - smooth(NOSE, -1.43, y))
         - 0.217 * p**3 * smooth(1.85, TAIL, y)
     )
 
 
 def upper(y, p, s=1):
-    # The fender peak sits inboard of a rolled shoulder. The inner trough
-    # separates the bonnet highlight from the crown without an applied crease.
-    h = profile(
-        [
-            (0, deck(y)),
-            (0.09, deck(y) - 0.0004),
-            (0.31, deck(y) - 0.007),
-            (0.51, deck(y) - 0.017),
-            (0.68, mix(deck(y), crest(y), 0.35)),
-            (0.82, crest(y) - 0.003),
-            (0.88, crest(y)),
-            (0.95, crest(y) - 0.015),
-            (1, crest(y) - 0.058),
-        ],
-        p,
+    shoulder = crest(y)
+    rear_section = (
+        mix(deck(y), shoulder + 0.022, sin(0.5 * pi * p) ** 2) - 0.071 * p**12
     )
-    bonnet = smooth(-2.27, -1.88, y) * (1 - smooth(-1.25, -0.80, y))
-    h += bonnet * (
-        0.012 * exp(-((p / 0.34) ** 2)) - 0.018 * exp(-(((p - 0.59) / 0.133) ** 2))
+    # The bonnet is a crowned sheet with an independent outer fender rail.
+    # A cubic longitudinal rail levels into the cowl; the transverse curvature
+    # stays negative across the central sheet even directly between the tyres.
+    t = min(1, (y - NOSE) / 1.26)
+    spine = (
+        (1 - t) ** 3 * 0.489
+        + 3 * (1 - t) ** 2 * t * 0.659
+        + 3 * (1 - t) * t * t * 0.786
+        + t**3 * 0.764
     )
-    return (s * p * width(y), plan_y(y, p), h)
+    sheet = spine - 0.045 * p * p
+    rail = max(0, min(1, (p - 0.51) / 0.42))
+    rail = rail**3 * (10 - 15 * rail + 6 * rail * rail)
+    forebody = mix(sheet, shoulder + 0.007 + 0.012 * p**10, rail) - 0.064 * p**17
+    h = mix(forebody, rear_section, smooth(-1.07, -0.63, y))
+    # Round the top into the flank by shortening the last transverse tangent.
+    # The outside edge, arch station and door datum remain fixed.
+    x = width(y) * (p + 0.64 * p**13 * (1 - p))
+    return (s * x, plan_y(y, p), h)
+
+
+def arch_station(physical_y):
+    # Invert the swept plan of the outer skin before cutting the arch.
+    lo, hi = NOSE, TAIL
+    for _ in range(36):
+        mid = (lo + hi) * 0.5
+        if plan_y(mid, 1) < physical_y:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) * 0.5
 
 
 def wheel_edge(y):
@@ -102,35 +116,32 @@ def wheel_edge(y):
 
 def flank(y, v, s):
     x, yp, top = upper(y, 1)
-    bot = wheel_edge(y) + 0.112 * smooth(1.80, TAIL, y)
+    bot = wheel_edge(yp) + 0.112 * smooth(1.80, TAIL, y)
     # Trim a full-height flank at the arch. Basing its curvature on the cut
     # edge itself pinches the moving highlight at the tyre's tangencies.
     z = mix(top, bot, v)
     rocker = 0.154 + 0.016 * smooth(0.1, 1.85, y) + 0.112 * smooth(1.8, TAIL, y)
     span = top - rocker
     depth = (top - z) / span
-    x += span * (0.14 * sin(pi * depth) - 0.12 * depth - 0.105 * sin(pi * depth) ** 3)
+    x += span * (0.13 * sin(pi * depth) - 0.12 * depth)
     # A concave draw behind the front axle deepens towards the intake. The
     # shoulder and lower return remain convex, so a strip light traces both.
     draw = smooth(-1.02, -0.48, y) * (1 - smooth(0.68, 1.11, y))
-    line = 0.70 - 0.31 * smooth(-0.82, 0.75, y)
-    x -= draw * (
-        0.031 * sin(pi * depth) ** 2
-        + 0.057 * exp(-(((depth - line) / 0.24) ** 2)) * sin(pi * depth)
-    )
+    x -= draw * 0.56 * depth**2 * (1 - depth) ** 2
     return x * s, yp, z
 
 
 def arch_stations(axle, r, start, end):
     """Distribute rows by arc angle at the near-vertical sides of the opening."""
     outer = r + 0.024
-    return (
-        series(start, axle - outer, 20)[:-1]
+    physical = (
+        series(plan_y(start, 1), axle - outer, 20)[:-1]
         + series(axle - outer, axle - r, 7)[:-1]
         + [axle - r * cos(a) for a in series(0, pi, 88)[:-1]]
         + series(axle + r, axle + outer, 7)[:-1]
-        + series(axle + outer, end, 20)
+        + series(axle + outer, plan_y(end, 1), 20)
     )
+    return [start, *(arch_station(y) for y in physical[1:-1]), end]
 
 
 def boundaries(v):
@@ -153,69 +164,61 @@ def build_shell(asm, m):
             return 0.704 * smooth(-1.17, -0.84, y) * (1 - smooth(1.16, 1.66, y))
 
         def bonnet_width(y):
-            return (
-                0.39 + 0.31 * smooth(-2.14, -1.66, y) + 0.058 * smooth(-1.66, -0.85, y)
-            )
+            t = min(1, max(0, (y + 2.14) / 1.29))
+            return 0.54 + 0.221 * (1 - (1 - t) ** 3)
 
         def deck_panel(name, point, nu, nv, parent=body):
-            return patch(
+            us, vs = series(0, 1, nu), series(0, 1, nv)
+            panel = patch(
                 name + "_" + side,
                 point,
-                series(0, 1, nu),
-                series(0, 1, nv),
+                us,
+                vs,
                 m.paint,
                 parent,
                 (0, 0, 1),
             )
 
-        deck_panel("nose_cap", lambda t, v: upper(mix(NOSE, -2.141, t), v, s), 18, 50)
-        # The shut line is a real gap between independently selectable skins.
-        for start, end, duct in [
-            (-2.138, -1.76, False),
-            (-1.76, -1.205, True),
-            (-1.205, -0.849, False),
-        ]:
+            # Sample the tangent plane on the master section. Adjacent skins use
+            # the same limit normal even when their tessellations and origins differ.
+            normals = []
+            step = 0.0001
+            for u in us:
+                for v in vs:
+                    du = Vector(point(min(1, u + step), v)) - Vector(
+                        point(max(0, u - step), v)
+                    )
+                    dv = Vector(point(u, min(1, v + step))) - Vector(
+                        point(u, max(0, v - step))
+                    )
+                    normal = du.cross(dv).normalized()
+                    normals.append(tuple(normal if normal.z >= 0 else -normal))
+            panel.data.normals_split_custom_set_from_vertices(normals)
+            return panel
 
-            def cap(t, p):
-                y = mix(start, end, t)
-                u = mix(cabin_cut(y), bonnet_width(y) - 0.002, p)
-                return upper(y, u, s)
+        # The wings now run continuously from the lamp to the door shut line.
+        # Only the bonnet's perimeter has a gap. The frontal band beneath it
+        # meets the wings on the same section and tangent plane.
+        def cap(t, p):
+            arc = 0.101 * (1 - cos(0.5 * pi * p)) ** 3
+            y = mix(-2.138 + arc, -0.849, t)
+            u = mix(sin(0.5 * pi * p), p, smooth(-2.03, -1.80, y))
+            return upper(y, mix(cabin_cut(y), bonnet_width(y) - 0.002, u), s)
 
-            if not duct:
-                deck_panel("bonnet_" + ("nose" if start < -2 else "cowl"), cap, 30, 36)
-            else:
-                for i, part in enumerate(
-                    ("centre", "inner_return", "channel", "outer_return", "shoulder")
-                ):
+        def nose(t, p):
+            arc = 0.101 * (1 - cos(0.5 * pi * p)) ** 3
+            y = mix(NOSE, -2.141 + arc, t)
+            u = mix(sin(0.5 * pi * p), p, smooth(-2.03, -1.80, y))
+            return upper(y, u * bonnet_width(y), s)
 
-                    def channel(t, v):
-                        center = 0.48 + 0.235 * t - 0.06 * t * t
-                        span = 0.006 + 0.075 * sin(pi * t) ** 0.88
-                        bands = (
-                            0,
-                            center - span,
-                            center - 0.63 * span,
-                            center + 0.32 * span,
-                            center + span,
-                            1,
-                        )
-                        depth = (0, 0, 0.024, 0.028, 0, 0)
-                        x, y, z = cap(t, mix(bands[i], bands[i + 1], v))
-                        return (
-                            x,
-                            y,
-                            z - mix(depth[i], depth[i + 1], v) * sin(pi * t) ** 0.9,
-                        )
+        def wing(t, p):
+            y = mix(NOSE, -0.849, t)
+            gap = 0.002 * smooth(-2.046, -2.037, y)
+            return upper(y, mix(bonnet_width(y) + gap, 1, p), s)
 
-                    ob = deck_panel("bonnet_" + part, channel, 50, 16)
-                    if i == 2:
-                        ob.data.materials[0] = m.duct
-
-            def wing(t, p):
-                y = mix(start, end, t)
-                return upper(y, mix(bonnet_width(y) + 0.002, 1, p), s)
-
-            deck_panel("fender_crown_" + str(round(-1000 * start)), wing, 40, 25)
+        deck_panel("nose_cap", nose, 15, 36)
+        deck_panel("bonnet_skin", cap, 98, 48)
+        deck_panel("fender_crown", wing, 112, 36)
         # Door shoulders carry the glass and outer skin together at the hinge.
         for name, a, b, parent in (
             ("door_crown", -0.846, 0.689, pivot),
@@ -273,7 +276,7 @@ def build_shell(asm, m):
                 TAIL,
             ]
 
-        depths = [0, 0.004, 0.072, 0.112, 0.053, 0, 0]
+        depths = [0, 0.003, 0.049, 0.085, 0.065, 0, 0]
         for i, (label, count) in enumerate(
             (
                 ("intake_edge", 3),
@@ -288,9 +291,9 @@ def build_shell(asm, m):
             def quarter(t, v):
                 rows = intake_rows(v)
                 yy = t if label == "rear_quarter" else mix(rows[i], rows[i + 1], t)
-                depth = (
-                    mix(depths[i], depths[i + 1], smooth(0, 1, t)) * sin(pi * v) ** 1.20
-                )
+                depth = (profile(list(zip(rows, depths)), yy) if i < 5 else 0) * sin(
+                    pi * v
+                ) ** 1.5
                 x, yp, z = flank(yy, v, s)
                 return x - s * depth, yp, z
 
@@ -311,7 +314,7 @@ def build_shell(asm, m):
 
             def lining(y, t):
                 x, yp, z = flank(y, 1, s)
-                xx = mix(x, s * 0.634, t)
+                xx = mix(x, s * (0.601 if corner == "f" else 0.634), t)
                 # Follow the descending inner bonnet. A level arch barrel
                 # reaches above the low deck even when the tyre fits its crown.
                 roof_z = upper(y, min(abs(xx) / width(y), 1))[2] - 0.019
@@ -320,7 +323,12 @@ def build_shell(asm, m):
             patch(
                 "arch_liner_" + side + "_" + corner,
                 lining,
-                arch_stations(axle, r, axle - r - 0.026, axle + r + 0.026),
+                arch_stations(
+                    axle,
+                    r,
+                    arch_station(axle - r - 0.026),
+                    arch_station(axle + r + 0.026),
+                ),
                 series(0, 1, 12),
                 m.duct,
                 body,
@@ -336,7 +344,12 @@ def build_shell(asm, m):
             patch(
                 "wheelhouse_back_" + side + "_" + corner,
                 bulkhead,
-                arch_stations(axle, r, axle - r - 0.026, axle + r + 0.026),
+                arch_stations(
+                    axle,
+                    r,
+                    arch_station(axle - r - 0.026),
+                    arch_station(axle + r + 0.026),
+                ),
                 [0, 1],
                 m.duct,
                 asm["chassis"],
@@ -347,7 +360,7 @@ def build_shell(asm, m):
         # Turn the lower skin in towards the pan until it meets the wheelhouse.
         # This closes the daylight slot under the rear quarter in side elevation.
         for tag, start, end in [
-            ("front_chin", NOSE, -1.754),
+            ("front_chin", NOSE, arch_station(-1.752)),
             ("rear_spat", 1.768, TAIL),
         ]:
 
@@ -397,17 +410,25 @@ def build_shell(asm, m):
             (s, 0, 0),
             0.005,
         )
+    # Narrow the pan locally at each wheel. The centre tub retains its width.
+    pan_rail = [
+        (-1.94, 0.61),
+        (-1.76, 0.61),
+        (-1.55, 0.585),
+        (-1.15, 0.585),
+        (-0.91, 0.72),
+        (-0.74, 0.77),
+        (0.82, 0.77),
+        (1.07, 0.635),
+        (1.63, 0.635),
+        (1.77, 0.69),
+    ]
     solid(
         "underfloor",
         [
-            (-0.61, -1.94, 0.145),
-            (0.61, -1.94, 0.145),
-            (0.77, -1.48, 0.145),
-            (0.77, 1.48, 0.145),
-            (0.69, 1.77, 0.145),
-            (-0.69, 1.77, 0.145),
-            (-0.77, 1.48, 0.145),
-            (-0.77, -1.48, 0.145),
+            (sign * w, y, 0.145)
+            for sign in (1, -1)
+            for y, w in (pan_rail if sign == 1 else reversed(pan_rail))
         ],
         (0, 0, -0.024),
         m.tunnel,
@@ -418,8 +439,8 @@ def build_shell(asm, m):
 
 # Rows mark windscreen foot, headers, sail and engine-cover transitions.
 CAB = [
-    (-1.18, 0.604, 0.62, 0.631),
-    (-0.91, 0.677, 0.637, 0.761),
+    (-1.18, 0.604, 0.62, 0.659),
+    (-0.91, 0.677, 0.637, 0.799),
     (-0.56, 0.72, 0.594, 0.948),
     (-0.29, 0.747, 0.561, 1.069),
     (-0.09, 0.753, 0.552, 1.118),
@@ -444,10 +465,11 @@ def roof(y, p, s):
     # Seat the front edge on the actual bonnet rather than a planar header.
     if y < -0.90:
         foot = upper(-1.18 + 0.19 * p * p, 0.62 * p / width(-1.18 + 0.19 * p * p))[2]
-        z += (foot - 0.003 - (0.631 - 0.009 * p**2.4)) * (1 - smooth(-1.18, -0.90, y))
+        z += (foot - 0.003 - (0.659 - 0.009 * p**2.05)) * (1 - smooth(-1.18, -0.90, y))
     if y > 1.20:
         landing = upper(yp, w * p / width(yp))[2] + 0.003
-        z = mix(z, landing, smooth(1.20, 1.69, y))
+        # The backlight terminates on a narrow raised rebate, above the deck.
+        z = landing + max(0, z - landing) * (1 - smooth(1.20, 1.69, y)) + 0.009
     return s * w * p, yp, z
 
 
@@ -460,7 +482,7 @@ def sideglass(y, v, s):
     height = mix(z, foot[2] - 0.002, v)
     if y > 1.15:
         landing = upper(foot_y, xx / width(foot_y))[2] + 0.002
-        height = mix(height, landing, smooth(1.15, 1.69, y))
+        height = mix(height, landing + 0.009 * (1 - v), smooth(1.15, 1.69, y))
     return (
         s * xx,
         mix(yp, foot_y, v),
@@ -624,12 +646,12 @@ def fascia(rear, p, v, s):
     )
     if not rear:
         z += sin(pi * v) * (
-            0.048 * sin(pi * p) ** 2
+            0.022 * sin(pi * p) ** 2
             - 0.033 * exp(-((p / 0.23) ** 2))
-            - 0.045 * exp(-(((p - 0.66) / 0.15) ** 2))
+            - 0.018 * exp(-(((p - 0.66) / 0.15) ** 2))
         )
     else:
-        z += 0.062 * sin(pi * v) * (sin(pi * p) ** 2 - 0.80 * exp(-((p / 0.32) ** 2)))
+        z += 0.024 * sin(pi * v) * (sin(pi * p) ** 2 - 0.80 * exp(-((p / 0.32) ** 2)))
     return Vector((x, yp, z))
 
 
@@ -864,7 +886,7 @@ def lamps_and_valance(asm, m):
         def lens(t, v):
             p = mix(0.408, 0.966, t)
             mid = 0.17 - 0.061 * sin(pi * t) - 0.073 * t**3
-            half = 0.109 * (0.12 + 0.88 * sin(pi * t) ** 0.63)
+            half = 0.093 * (0.12 + 0.88 * sin(pi * t) ** 0.63)
             pos = fascia(False, p, mid + half * v, s)
             pos.y -= 0.004
             return pos
@@ -938,7 +960,7 @@ def lamps_and_valance(asm, m):
                 (-0.024, z),
                 (-0.064, z - 0.006),
                 (-0.19, 0.135 + 0.031 * tunnel),
-                (-0.49, 0.116 + 0.009 * p),
+                (-0.49 + 0.16 * smooth(0.54, 0.91, p), 0.116 + 0.009 * p),
             ]
             dy, zz = stations[row]
             # The exhaust recesses are fully backed faces with a pressed return.

@@ -1,0 +1,10 @@
+{
+  "panels": 26,
+  "longitudinal_edges": 32824,
+  "reversed_edges": 122,
+  "minimum_forward_step_mm": -2.4115,
+  "collapsed_quads": 0,
+  "matched_boundary_normals": 660,
+  "p95_boundary_angle_degrees": 45.271,
+  "maximum_boundary_angle_degrees": 45.7939
+}

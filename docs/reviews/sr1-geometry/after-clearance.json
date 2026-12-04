@@ -1,0 +1,38 @@
+{
+  "lf": {
+    "moving_meshes": 35,
+    "checked_obstacles": 28,
+    "brake_contacts": [],
+    "hull_padding_mm": 2.515,
+    "samples": 53,
+    "lock_degrees": 12.605,
+    "contacts": {}
+  },
+  "rf": {
+    "moving_meshes": 35,
+    "checked_obstacles": 28,
+    "brake_contacts": [],
+    "hull_padding_mm": 2.515,
+    "samples": 53,
+    "lock_degrees": 12.605,
+    "contacts": {}
+  },
+  "lr": {
+    "moving_meshes": 35,
+    "checked_obstacles": 37,
+    "brake_contacts": [],
+    "hull_padding_mm": 1.0,
+    "samples": 1,
+    "lock_degrees": 0.0,
+    "contacts": {}
+  },
+  "rr": {
+    "moving_meshes": 35,
+    "checked_obstacles": 37,
+    "brake_contacts": [],
+    "hull_padding_mm": 1.0,
+    "samples": 1,
+    "lock_degrees": 0.0,
+    "contacts": {}
+  }
+}

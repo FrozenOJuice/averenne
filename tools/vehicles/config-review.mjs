@@ -101,7 +101,7 @@ try {
     await top();
     await shot("aero");
     await category("exterior");
-    for (const room of ["Architectural", "Gallery", "Blackbox"]) {
+    for (const room of ["Architectural", "Gallery", "Coastal Overlook"]) {
       if (mobile) await click("Views");
       await click(room);
       if (mobile) await click("Close views");

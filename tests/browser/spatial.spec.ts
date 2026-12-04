@@ -13,6 +13,7 @@ const activePart = (page: Page) =>
 async function start(page: Page) {
   await page.goto("/?measure");
   await page.waitForFunction(() => (window.vehicleReading?.().frames ?? 0) > 0);
+  await expect(button(page, "Location")).toBeEnabled();
 }
 
 test("Location opens on screen after a reduced-motion dock handoff", async ({
@@ -34,9 +35,11 @@ test("Location opens on screen after a reduced-motion dock handoff", async ({
   await button(page, "Location").click();
   const location = page.getByRole("region", { name: "Location gallery" });
   await expect(location).toBeInViewport();
-  await location.getByRole("button", { name: "Blackbox", exact: true }).click();
+  await location
+    .getByRole("button", { name: "Coastal Overlook", exact: true })
+    .click();
   await expect(
-    page.getByRole("region", { name: "Blackbox environment" }),
+    page.getByRole("region", { name: "Coastal Overlook environment" }),
   ).toBeVisible();
   await button(page, "Camera").click();
   await button(page, "Location").click();
@@ -1248,7 +1251,7 @@ test("Location frames the car beside its animated list and reveals the latest ro
   await button(page, "Location").click();
   const panel = page.getByRole("region", { name: "Location gallery" });
   const choices = panel.getByRole("button", {
-    name: /Architectural|Gallery|Blackbox/,
+    name: /Architectural|Gallery|Coastal Overlook/,
   });
   const boxes = await choices.evaluateAll((nodes) =>
     nodes.map((n) => {
@@ -1283,9 +1286,9 @@ test("Location frames the car beside its animated list and reveals the latest ro
     dissolve.evaluate((layer) => Number(getComputedStyle(layer).opacity));
   await button(page, "Gallery").click();
   expect(await opacity()).toBeGreaterThan(0);
-  await button(page, "Blackbox").click();
+  await button(page, "Coastal Overlook").click();
   await expect(
-    page.getByRole("region", { name: "Blackbox environment" }),
+    page.getByRole("region", { name: "Coastal Overlook environment" }),
   ).toBeVisible();
   await page.waitForFunction(() => {
     const layer = document.querySelector("[data-room-reveal]");
@@ -1295,7 +1298,7 @@ test("Location frames the car beside its animated list and reveals the latest ro
   });
   expect((await pose()).position).toEqual(home.position);
   await expect.poll(opacity).toBe(0);
-  await expect(button(page, "Blackbox")).toHaveAttribute(
+  await expect(button(page, "Coastal Overlook")).toHaveAttribute(
     "aria-pressed",
     "true",
   );
@@ -1920,6 +1923,50 @@ test("keeps component controls available through focus, isolation, and visibilit
   await show.press("Enter");
   await expect(button(page, "Hide part")).toBeFocused();
   await expect(focus).toBeEnabled();
+});
+
+test("zooms beyond the previous limit in every public location", async ({
+  page,
+}) => {
+  await start(page);
+  const canvas = page.locator("canvas");
+  const read = () =>
+    page.evaluate(() => {
+      const reading = window.vehicleReading?.();
+      if (!reading?.cameraTarget) throw Error("Missing camera diagnostics");
+      const target = reading.cameraTarget;
+      return {
+        radius: Math.hypot(
+          ...reading.position.map(
+            (value, index) => value - (target[index] ?? 0),
+          ),
+        ),
+        lens: reading.focalLength,
+      };
+    });
+  for (const [room, minimum] of [
+    ["Architectural", 20],
+    ["Gallery", 12],
+    ["Coastal Overlook", 20],
+  ] as const) {
+    if (room !== "Architectural") {
+      await button(page, "Location").click();
+      await button(page, room).click();
+      await expect(
+        page.getByRole("region", { name: `${room} environment`, exact: true }),
+      ).toBeVisible();
+      await button(page, "Close location").click();
+    }
+    const initial = await read();
+    for (let i = 0; i < 10; i++) await canvas.press("-");
+    const wide = await read();
+    expect(wide.radius).toBeGreaterThan(minimum);
+    expect(wide.lens).toBe(initial.lens);
+    await canvas.press("-");
+    expect((await read()).radius).toBeCloseTo(wide.radius, 6);
+    await canvas.press("Home");
+    expect((await read()).radius).toBeCloseTo(initial.radius, 6);
+  }
 });
 
 test("clears foreground architecture without changing the wide orbit or pan", async ({

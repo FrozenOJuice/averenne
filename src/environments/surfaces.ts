@@ -1,56 +1,11 @@
-import {
-  BufferGeometry,
-  CanvasTexture,
-  Float32BufferAttribute,
-  RepeatWrapping,
-  SRGBColorSpace,
-} from "three";
-
-// Ground and polish compress the aggregate into small, low-contrast flecks.
-export function limestone() {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 256;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw Error("Stone texture canvas unavailable");
-  const pixels = ctx.createImageData(256, 256);
-  let seed = 3957;
-  function random() {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  }
-  for (let i = 0; i < pixels.data.length; i += 4) {
-    const base = 223 + random() * 15;
-    pixels.data[i] = base;
-    pixels.data[i + 1] = base - 1;
-    pixels.data[i + 2] = base - 4;
-    pixels.data[i + 3] = 255;
-  }
-  ctx.putImageData(pixels, 0, 0);
-  for (let i = 0; i < 2400; i++) {
-    const x = random() * 256,
-      y = random() * 256;
-    const r = 0.28 + random() ** 3 * 1.7;
-    ctx.fillStyle =
-      random() > 0.58 ? "rgba(109,105,96,0.32)" : "rgba(254,252,242,0.72)";
-    ctx.beginPath();
-    ctx.moveTo(x - r, y);
-    ctx.lineTo(x, y - r * 0.64);
-    ctx.lineTo(x + r * 1.4, y + r * 0.22);
-    ctx.lineTo(x + r * 0.28, y + r * 0.71);
-    ctx.closePath();
-    ctx.fill();
-  }
-  const texture = new CanvasTexture(canvas);
-  texture.colorSpace = SRGBColorSpace;
-  texture.wrapS = texture.wrapT = RepeatWrapping;
-  return texture;
-}
+import { BufferGeometry, Float32BufferAttribute } from "three";
 
 // Backlit, curved opal-glass bays. The deep jamb and head return turn the wall wash
 // away from the lens. The reveal and the interior face share a continuous section.
 export function galleryBays() {
   const pos: number[] = [],
     colors: number[] = [],
+    uv: number[] = [],
     indices: number[] = [];
   const sections = 64;
   for (const center of [-2.6, -0.4, 1.64]) {
@@ -83,6 +38,7 @@ export function galleryBays() {
           (0.55 + 0.42 * grazing + 0.06 * leaf) *
           (0.56 + 0.44 * edge) *
           (joint ? 0.8 : 1.0);
+        uv.push(u * 3.4, y / 3.2);
         pos.push(radius * Math.sin(a), y, radius * Math.cos(a));
         colors.push(value * 1.06, value * 0.98, value * 0.84);
       }
@@ -96,6 +52,7 @@ export function galleryBays() {
   const geo = new BufferGeometry();
   geo.setAttribute("position", new Float32BufferAttribute(pos, 3));
   geo.setAttribute("color", new Float32BufferAttribute(colors, 3));
+  geo.setAttribute("uv", new Float32BufferAttribute(uv, 2));
   geo.setIndex(indices);
   return geo;
 }

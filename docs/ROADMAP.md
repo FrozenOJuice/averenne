@@ -111,3 +111,7 @@ The [inspection review](INSPECTION_REVIEW.md) records the SR1 and carrier covera
 **Visual overhaul.** The showroom tools and neutral study use graphite controls. The [current design system](DESIGN_SYSTEM.md) includes full-resolution desktop and phone evidence.
 
 The [final experience audit](FINAL_AUDIT.md) records post-redesign remediation and an isolated vehicle and room registration trial. The public SR1 lineup is unchanged. A hosted portfolio preview remains subject to release approval.
+
+The public exhibition now opens on the first rendered frame, and Coastal Overlook places the car in a turnout alongside its two-lane road. [Arrival and road review](SHOWROOM_REVIEW.md#public-arrival-and-coastal-overlook)
+
+The [final vehicle and environment refinement](SURFACE_REFINEMENT.md) records the SR1 1.5.0 master, revised pavilion and gallery, Coastal Overlook replacement, compatibility evidence and visual limitations.

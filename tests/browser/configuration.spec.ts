@@ -121,7 +121,7 @@ test("groups slider drags and retains each build through rooms, modes and replac
     .toBe(sr1.defaults.materials.finish?.roughness);
   await click(page, "Redo");
   await click(page, "Showroom");
-  for (const room of ["Gallery", "Blackbox", "Architectural"]) {
+  for (const room of ["Gallery", "Coastal Overlook", "Architectural"]) {
     await click(page, room);
     await expect
       .poll(async () => (await read(page))?.colors.finish)

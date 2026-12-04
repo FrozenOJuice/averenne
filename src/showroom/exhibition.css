@@ -1471,8 +1471,7 @@
 .exhibition .share-result .atelier-field {
   margin: 0;
 }
-.exhibition .load-state,
-.exhibition .reveal-state {
+.exhibition .load-state {
   position: absolute;
   inset: 0;
   z-index: 9;
@@ -1482,19 +1481,12 @@
   gap: 10px;
   padding: 24px;
   text-align: center;
-}
-.exhibition .load-state {
-  background: #111516;
+  background: #101516;
 }
 .exhibition .load-state .marque {
   font: 400 64px / 1 var(--font-display);
 }
-.exhibition .reveal-state {
-  place-content: end center;
-  pointer-events: none;
-}
-.exhibition :is(.load-state, .reveal-state) button {
-  pointer-events: auto;
+.exhibition .load-state button {
   min-height: 44px;
   border: 1px solid var(--stroke);
   background: var(--metal);

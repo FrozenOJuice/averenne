@@ -6,7 +6,7 @@ A visitor can select a wheel, see that wheel move away from the chassis in an ex
 
 ## Designing around the car
 
-The opening view uses deep racing green against warm concrete. The arcade gives the paint long reflections and establishes the vehicle’s scale. Gallery provides a neutral reference for material work. Blackbox uses photographic highlights to make the roofline and rear surfaces legible. The car itself opens configuration and mechanical actions. Location, Assemblies, Camera and Garage appear as temporary instruments. On narrow screens, component controls dock beneath the scene.
+The opening view uses deep racing green against honed stone. The arcade gives the paint long reflections and establishes the vehicle’s scale. Gallery provides a neutral reference for material work. Coastal Overlook places the car on a hillside turnout above the bay. Its photographic horizon and nearby road geometry supply the paint reflections. The car itself opens configuration and mechanical actions. Location, Assemblies, Camera and Garage appear as temporary instruments. On narrow screens, component controls dock beneath the scene.
 
 ## Turning authored geometry into a product
 
