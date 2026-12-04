@@ -1,0 +1,78 @@
+{
+  "browser": "159.0.8154.6",
+  "warmupSeconds": 2,
+  "orbitSeconds": 8,
+  "measurements": [
+    {
+      "layout": "desktop",
+      "deviceScaleFactor": 2,
+      "initial": {
+        "width": 2880,
+        "height": 1800,
+        "dpr": 2
+      },
+      "msaa": true,
+      "maxAnisotropy": 16,
+      "p95": 16.7,
+      "fps": 60,
+      "dprs": [2],
+      "settled": {
+        "width": 2880,
+        "height": 1800,
+        "dpr": 2
+      },
+      "idleFrames": 0,
+      "drawCalls": 96,
+      "triangles": 413322
+    },
+    {
+      "layout": "phone emulation",
+      "deviceScaleFactor": 2,
+      "initial": {
+        "width": 780,
+        "height": 1688,
+        "dpr": 2
+      },
+      "msaa": true,
+      "maxAnisotropy": 16,
+      "p95": 16.7,
+      "fps": 60,
+      "dprs": [2],
+      "settled": {
+        "width": 780,
+        "height": 1688,
+        "dpr": 2
+      },
+      "idleFrames": 0,
+      "drawCalls": 96,
+      "triangles": 174822
+    },
+    {
+      "layout": "desktop high density",
+      "deviceScaleFactor": 3,
+      "initial": {
+        "width": 3240,
+        "height": 2025,
+        "dpr": 2.25
+      },
+      "msaa": true,
+      "maxAnisotropy": 16,
+      "p95": 16.7,
+      "fps": 60,
+      "dprs": [2.25],
+      "settled": {
+        "width": 3240,
+        "height": 2025,
+        "dpr": 2.25
+      },
+      "idleFrames": 0,
+      "drawCalls": 96,
+      "triangles": 413322,
+      "stress": {
+        "initial": 2.25,
+        "stressed": 1.25,
+        "recovered": 2.25
+      }
+    }
+  ]
+}

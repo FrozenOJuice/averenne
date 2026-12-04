@@ -2,6 +2,10 @@ import { Component, lazy, Suspense, type ReactNode } from "react";
 import catalog from "./vehicles/catalog.json";
 const Study = lazy(() => import("./study/Study"));
 const Showroom = lazy(() => import("./showroom/Showroom"));
+const ClassicShowroom =
+  import.meta.env.MODE === "test"
+    ? lazy(() => import("./showroom/ClassicShowroom"))
+    : null;
 class StudioBoundary extends Component<
   { children: ReactNode },
   { failed: boolean }
@@ -40,7 +44,15 @@ export function App() {
           </main>
         }
       >
-        {study ? <Study /> : <Showroom />}
+        {study ? (
+          <Study />
+        ) : ClassicShowroom &&
+          typeof window !== "undefined" &&
+          new URLSearchParams(window.location.search).has("classic") ? (
+          <ClassicShowroom />
+        ) : (
+          <Showroom />
+        )}
       </Suspense>
     </StudioBoundary>
   );

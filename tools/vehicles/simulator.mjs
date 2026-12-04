@@ -2,7 +2,7 @@ import { sampleOrbit } from "./orbit.mjs";
 const frame = document.querySelector("iframe"),
   out = document.querySelector("output");
 const showroom = new URLSearchParams(location.search).has("showroom");
-frame.src = showroom ? "/?measure" : "/study?measure&plate";
+frame.src = showroom ? "/?classic&measure" : "/study?measure&plate";
 try {
   const win = frame.contentWindow,
     start = performance.now();

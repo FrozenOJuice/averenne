@@ -121,7 +121,7 @@
   background: #dce3d7;
   border-color: #dce3d7;
 }
-.swatch {
+.study .swatch {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -129,13 +129,15 @@
   font-size: 14px;
   cursor: pointer;
 }
-.swatch input {
-  width: 32px;
+.swatch-sample {
+  flex: none;
+  width: 30px;
   height: 30px;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
+  border: 1px solid #c6bcac;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 2px 4px #fff3,
+    inset 0 -4px 7px #0005;
 }
 .orbit-help {
   font-size: 12px;
@@ -188,4 +190,36 @@
     margin-bottom: 14px;
     padding-bottom: 14px;
   }
+}
+
+.study {
+  background: #131819;
+  color: #eff0eb;
+}
+.study aside {
+  color: #d8ddda;
+}
+.study :is(legend, .control-group > label) {
+  font: 550 13px / 1.4 system-ui;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.study .choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 5px;
+}
+.study .choices button,
+.study .stage-state button {
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  background: var(--metal);
+  padding: 7px 10px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.study .choices button[aria-pressed="true"] {
+  color: #f7dfb6;
+  border-color: #a38c67;
+  background: linear-gradient(140deg, #393931, #262a28);
 }

@@ -21,7 +21,7 @@ test("saves, compares, manages and shares vehicle builds", async ({
       // Browsers omit this secure-context API on a phone's LAN HTTP origin.
       Object.defineProperty(crypto, "randomUUID", { value: undefined });
     });
-  await p.goto("/?measure");
+  await p.goto("/?classic&measure");
   await click(p, "Gallery");
   await click(p, "Builds");
   const name = p.getByLabel("Build name");
@@ -92,7 +92,7 @@ test("saves, compares, manages and shares vehicle builds", async ({
   await expect.poll(async () => (await reading(p))?.colors.finish).toBe(blue);
   const shared = await context.newPage();
   const url = new URL(link);
-  url.search = "measure";
+  url.search = "classic&measure";
   await shared.goto(url.href);
   await expect
     .poll(async () => (await reading(shared))?.colors.finish)
@@ -105,7 +105,7 @@ test("saves, compares, manages and shares vehicle builds", async ({
   await expect(btn(shared, "Atlantic Edition")).toHaveCount(0);
   await click(shared, "Share current build");
   const carrier = new URL(await shared.getByLabel("Build link").inputValue());
-  carrier.search = "measure";
+  carrier.search = "classic&measure";
   let release = () => {};
   const hold = new Promise<void>((resolve) => {
     release = resolve;
@@ -123,7 +123,7 @@ test("saves, compares, manages and shares vehicle builds", async ({
     p.getByRole("heading", { name: "Carrier fixture" }),
   ).toBeVisible();
   await shared.close();
-  await p.goto("/?measure#build=broken");
+  await p.goto("/?classic&measure#build=broken");
   try {
     await expect(p.getByText(/link is invalid/)).toBeVisible();
   } finally {
@@ -135,7 +135,7 @@ test("saves, compares, manages and shares vehicle builds", async ({
 test("exports composed stills and restores the live viewport", async ({
   page: p,
 }) => {
-  await p.goto("/?measure");
+  await p.goto("/?classic&measure");
   await click(p, "Gallery");
   await click(p, "Photography");
   const canvas = p.locator("canvas");
@@ -199,7 +199,7 @@ test("exports composed stills and restores the live viewport", async ({
 test("keeps the live build usable after local write and image encoding failures", async ({
   page: p,
 }) => {
-  await p.goto("/?measure");
+  await p.goto("/?classic&measure");
   await click(p, "Configure");
   await click(p, "Atlantic Blue");
   const blue = (await reading(p))?.colors.finish;

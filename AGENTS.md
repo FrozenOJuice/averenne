@@ -13,4 +13,4 @@ The active SR1 master is revision 1.4.0. Read the [interior and mechanical revie
 
 Consult the [asset replacement review](docs/ASSET_REPLACEMENT.md) before adding, retiring or revising a registered vehicle or environment.
 
-Consult the [production-readiness audit](docs/PRODUCTION_READINESS.md) before changing release packaging, platform requirements or final acceptance checks.
+Consult the [final experience audit](docs/FINAL_AUDIT.md) before changing the public exhibition or replaying asset registration. Stage unfamiliar test vehicles and environments in an isolated source copy and check the exact catalog and provider changes there. Consult the [production-readiness audit](docs/PRODUCTION_READINESS.md) before changing release packaging, platform requirements or final acceptance checks.

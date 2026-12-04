@@ -4,6 +4,8 @@ import { Stage, type Subject } from "../engine/Stage";
 import catalog from "../vehicles/catalog.json";
 import type { Tier } from "../vehicles/contract";
 import "./study.css";
+import { Selector } from "../showroom/Instruments";
+import { ColourPicker } from "../showroom/ColourPicker";
 
 import { useMedia } from "../useMedia";
 const initial = catalog[0]?.definition ?? "";
@@ -101,7 +103,8 @@ export default function Study() {
         <aside aria-label="Study controls">
           <div className="control-group">
             <label htmlFor="vehicle">Vehicle asset</label>
-            <select
+            <Selector
+              caption="Vehicle asset"
               id="vehicle"
               value={path}
               onChange={(e) => select(e.target.value)}
@@ -111,7 +114,7 @@ export default function Study() {
                   {v.label}
                 </option>
               ))}
-            </select>
+            </Selector>
           </div>
           {vehicle && subject && (
             <>
@@ -137,16 +140,17 @@ export default function Study() {
                   <legend>Materials</legend>
                   {vehicle.materials
                     .filter((s) => s.properties.includes("color"))
-                    .map((slot) => (
-                      <label key={slot.id} className="swatch">
-                        <input
-                          type="color"
-                          value={
-                            subject.configuration.materials[slot.id]?.color ??
-                            "#000000"
-                          }
-                          onChange={(e) => {
-                            const color = e.target.value;
+                    .map((slot) => {
+                      const color =
+                        subject.configuration.materials[slot.id]?.color ??
+                        "#000000";
+                      return (
+                        <ColourPicker
+                          key={`${vehicle.id}/${slot.id}`}
+                          caption={`${slot.label} colour`}
+                          className="swatch"
+                          value={color}
+                          onChange={(color) => {
                             update((s) => ({
                               ...s,
                               configuration: {
@@ -161,10 +165,16 @@ export default function Study() {
                               },
                             }));
                           }}
-                        />
-                        {slot.label}
-                      </label>
-                    ))}
+                        >
+                          <span
+                            className="swatch-sample"
+                            aria-hidden="true"
+                            style={{ backgroundColor: color }}
+                          />
+                          {slot.label}
+                        </ColourPicker>
+                      );
+                    })}
                 </fieldset>
               )}
               {vehicle.capabilities.motion && (

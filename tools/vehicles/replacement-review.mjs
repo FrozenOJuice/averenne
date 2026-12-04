@@ -31,7 +31,7 @@ try {
     p.on("console", (m) => {
       if (m.type() === "error") errors.push(m.text());
     });
-    await p.goto(`${base}/?measure`);
+    await p.goto(`${base}/?classic&measure`);
     const ready = (id) =>
       p.waitForFunction(
         (id) =>
@@ -169,7 +169,9 @@ try {
       await shot("builds");
       await btn("Share current build");
       const url = await p.getByLabel("Build link").inputValue();
-      await p.goto(url);
+      const classic = new URL(url);
+      classic.searchParams.set("classic", "");
+      await p.goto(classic.href);
       await readyForBuild();
       async function readyForBuild() {
         await p.getByText("Build restored.", { exact: true }).waitFor();
@@ -193,7 +195,7 @@ try {
         deviceScaleFactor: mobile ? 3 : 1.5,
         reducedMotion: "reduce",
       });
-      await cold.goto(`${base}/?measure${previous.hash}`);
+      await cold.goto(`${base}/?classic&measure${previous.hash}`);
       await cold.getByText("Build restored.", { exact: true }).waitFor();
       await cold.waitForFunction(
         () =>

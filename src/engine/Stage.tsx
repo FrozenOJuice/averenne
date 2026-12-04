@@ -4,11 +4,14 @@ import {
   useEffect,
   useLayoutEffect,
   useRef,
+  useState,
   type ReactNode,
 } from "react";
 import {
   AgXToneMapping,
+  Mesh,
   PCFShadowMap,
+  PerspectiveCamera,
   Quaternion,
   Scene,
   SRGBColorSpace,
@@ -17,12 +20,17 @@ import type { Configuration, Tier, Vehicle, View } from "../vehicles/contract";
 import type { LoadedVehicle } from "./asset";
 import { ContactPatch } from "./ContactPatch";
 import type { Environment } from "../environments/contract";
-import { CameraRig } from "./CameraRig";
+import { CameraRig, type DrawerFrame } from "./CameraRig";
 import { ShowroomRoom } from "./ShowroomRoom";
 import { Studio } from "./Studio";
 
 import { InspectionScene } from "../inspection/Scene";
 import type { InspectionControls } from "../inspection/state";
+
+import {
+  ComponentPicking,
+  type ComponentInteraction,
+} from "./ComponentPicking";
 
 export interface Subject {
   definition: Vehicle;
@@ -43,6 +51,11 @@ export interface Reading {
   geometryBytes: number;
   dpr: number;
   position: number[];
+  focalLength: number;
+  cameraTarget: number[] | null;
+  foregroundCutaways: number;
+  projection: number[];
+  airflow: Record<string, number>;
   centers: Record<string, number[]>;
   downloadMs: number;
   decodeMs: number;
@@ -59,9 +72,17 @@ declare global {
   }
 }
 type ShowroomOptions = {
+  spatial?: boolean;
+  componentInteraction?: ComponentInteraction | undefined;
   studioCamera?: import("../photography/capture").StudioCamera | undefined;
   inspection?: InspectionControls | undefined;
   room?: Environment;
+  onRoomReady?: (room: Environment) => void;
+  drawerFrame?: DrawerFrame | null;
+  drawerOpen?: boolean;
+  drawerDuration?: number;
+  keepDrawerFraming?: boolean;
+  onDrawerTravel?: (travel: number) => void;
   reveal?: boolean;
   onArrival?: () => void;
   onOrbit?: () => void;
@@ -72,6 +93,7 @@ type SceneProps = ShowroomOptions & {
   tier: Tier;
   reduced: boolean;
   measure: boolean;
+  changePixelRatio: ((dpr: number) => void) | undefined;
 };
 function Car({
   subject,
@@ -79,17 +101,29 @@ function Car({
   reduced,
   measure,
   room,
+  onRoomReady,
+  drawerFrame,
+  drawerOpen,
+  drawerDuration,
+  keepDrawerFraming,
+  onDrawerTravel,
   reveal,
   onArrival,
   onOrbit,
   onControlsReady,
   inspection,
   studioCamera,
+  spatial,
+  componentInteraction,
+  changePixelRatio,
 }: SceneProps) {
   const { asset, definition, configuration, open, view } = subject;
+  const cameraAccess = studioCamera?.access;
   const { gl, scene, camera, invalidate, setDpr } = useThree();
-  const adaptation = useRef({ slow: 0, fast: 0 });
-  const ceiling = Math.min(devicePixelRatio, tier === "compact" ? 1 : 1.5);
+  const adaptation = useRef({ slow: 0, fast: 0, settle: 0 });
+  const cutawayCount = useRef(0);
+  const ceiling = density(tier, Boolean(spatial));
+  const scale = changePixelRatio ?? setDpr;
   useLayoutEffect(() => {
     asset.apply(configuration);
     invalidate();
@@ -107,9 +141,12 @@ function Car({
       invalidate();
   }, [asset, open, invalidate]);
   useLayoutEffect(() => {
-    setDpr(ceiling);
-    adaptation.current = { slow: 0, fast: 0 };
-  }, [ceiling, setDpr]);
+    scale(ceiling);
+    const history = adaptation.current;
+    history.slow = 0;
+    history.fast = 0;
+    return () => window.clearTimeout(history.settle);
+  }, [ceiling, scale]);
   useLayoutEffect(() => {
     // Submit the installed materials together before a draw requests the first
     // program's uniforms. The driver can queue links against the actual room.
@@ -138,16 +175,25 @@ function Car({
       invalidate();
     }
     const history = adaptation.current,
-      goal = tier === "compact" ? 1 / 30 : 1 / 60;
+      goal = spatial || tier === "compact" ? 1 / 30 : 1 / 60;
     history.slow = dt > goal * 1.3 && dt < 0.5 ? history.slow + 1 : 0;
     history.fast = dt > 0 && dt < goal * 1.09 ? history.fast + 1 : 0;
     const current = gl.getPixelRatio(),
-      floor = Math.min(0.75, ceiling);
+      floor = Math.min(spatial ? 1.25 : 0.75, ceiling);
+    if (spatial && current < ceiling) {
+      window.clearTimeout(history.settle);
+      history.settle = window.setTimeout(() => {
+        history.slow = 0;
+        history.fast = 0;
+        scale(ceiling);
+        invalidate();
+      }, 300);
+    }
     if (history.slow >= 18 && current > floor) {
-      setDpr(Math.max(floor, current - 0.25));
+      scale(Math.max(floor, current - 0.25));
       history.slow = 0;
     } else if (history.fast >= 150 && current < ceiling) {
-      setDpr(Math.min(ceiling, current + 0.25));
+      scale(Math.min(ceiling, current + 0.25));
       history.fast = 0;
     }
   });
@@ -174,6 +220,21 @@ function Car({
       geometryBytes: asset.geometryBytes,
       dpr: gl.getPixelRatio(),
       position: camera.position.toArray(),
+      focalLength:
+        camera instanceof PerspectiveCamera ? camera.getFocalLength() : 0,
+      projection: camera.projectionMatrix.toArray(),
+      airflow: (() => {
+        const mesh = scene.getObjectByName("Inspection airflow");
+        return mesh instanceof Mesh
+          ? Object.fromEntries(
+              Object.entries(mesh.morphTargetDictionary ?? {}).map(
+                ([name, i]) => [name, mesh.morphTargetInfluences?.[i] ?? 0],
+              ),
+            )
+          : {};
+      })(),
+      cameraTarget: cameraAccess?.current?.orbit().target ?? null,
+      foregroundCutaways: cutawayCount.current,
       centers: Object.fromEntries(
         [...asset.nodes].map(([id, n]) => [
           id,
@@ -221,19 +282,19 @@ function Car({
       delete window.vehicleReading;
       scene.onAfterRender = original;
     };
-  }, [asset, gl, scene, camera, measure, definition, tier, invalidate]);
+  }, [
+    asset,
+    gl,
+    scene,
+    camera,
+    cameraAccess,
+    measure,
+    definition,
+    tier,
+    invalidate,
+  ]);
   return (
     <>
-      {room ? (
-        <ShowroomRoom
-          vehicle={definition}
-          tier={tier}
-          reveal={Boolean(reveal)}
-          room={room}
-        />
-      ) : (
-        <Studio vehicle={definition} tier={tier} />
-      )}
       {inspection ? (
         <InspectionScene
           asset={asset}
@@ -241,6 +302,7 @@ function Car({
           config={configuration}
           controls={inspection}
           reduced={reduced}
+          interactive={!spatial}
         />
       ) : (
         <primitive object={asset.scene} dispose={null} />
@@ -259,6 +321,16 @@ function Car({
         />
       )}
       <CameraRig
+        drawerFrame={drawerFrame}
+        drawerOpen={drawerOpen}
+        drawerDuration={drawerDuration}
+        keepDrawerFraming={keepDrawerFraming}
+        onDrawerTravel={onDrawerTravel}
+        contextFrame={
+          componentInteraction?.composing
+            ? componentInteraction.safeFrame
+            : undefined
+        }
         studioCamera={studioCamera}
         model={asset.scene}
         vehicle={definition}
@@ -270,6 +342,27 @@ function Car({
         onOrbit={onOrbit}
         onControlsReady={onControlsReady}
       />
+      {room ? (
+        <ShowroomRoom
+          vehicle={definition}
+          tier={tier}
+          reveal={Boolean(reveal)}
+          room={room}
+          onRoomReady={onRoomReady}
+          clearForeground={spatial}
+          reduced={reduced}
+          cutawayCount={measure ? cutawayCount : undefined}
+        />
+      ) : (
+        <Studio vehicle={definition} tier={tier} />
+      )}
+      {componentInteraction && (
+        <ComponentPicking
+          asset={asset}
+          vehicle={definition}
+          interaction={componentInteraction}
+        />
+      )}
     </>
   );
 }
@@ -312,12 +405,24 @@ function ContextGuard({ lost }: { lost: () => void }) {
   }, [gl, lost, setFrameloop, invalidate]);
   return null;
 }
+function density(tier: Tier, spatial: boolean) {
+  const limit = spatial
+    ? tier === "compact"
+      ? 2
+      : 2.25
+    : tier === "compact"
+      ? 1
+      : 1.5;
+  return Math.min(window.devicePixelRatio, limit);
+}
+
 export function Stage({
   subject,
   tier,
   measure,
   reduced,
   failure,
+  spatial,
   ...showroom
 }: ShowroomOptions & {
   subject: Subject | null;
@@ -326,13 +431,16 @@ export function Stage({
   reduced: boolean;
   failure: () => void;
 }) {
+  const [pixelRatio, setPixelRatio] = useState(() =>
+    density(tier, Boolean(spatial)),
+  );
   return (
     <GraphicsBoundary failure={failure}>
       <Canvas
         resize={{ debounce: 0 }}
         frameloop="demand"
         shadows={{ type: PCFShadowMap }}
-        dpr={1}
+        dpr={spatial ? pixelRatio : 1}
         gl={{
           antialias: true,
           alpha: false,
@@ -352,6 +460,8 @@ export function Stage({
             subject={subject}
             tier={tier}
             {...showroom}
+            spatial={spatial ?? false}
+            changePixelRatio={spatial ? setPixelRatio : undefined}
             measure={measure}
             reduced={reduced}
           />

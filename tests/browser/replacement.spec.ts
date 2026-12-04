@@ -6,7 +6,7 @@ import legacy from "../../docs/reviews/replacement/legacy.json" with {
 test("opens a retired asset revision and its local build with the current car and room", async ({
   page,
 }) => {
-  await page.goto(`/?measure${legacy.hash}`);
+  await page.goto(`/?classic&measure${legacy.hash}`);
   const read = () => page.evaluate(() => window.vehicleReading?.());
   await expect
     .poll(async () => (await read())?.colors.coachwork)
@@ -35,7 +35,7 @@ test("opens a retired asset revision and its local build with the current car an
       }),
     legacy.record,
   );
-  await page.goto("/?measure");
+  await page.goto("/?classic&measure");
   await page.reload();
   await page
     .getByLabel("Vehicle", { exact: true })
@@ -57,13 +57,13 @@ test("opens a retired asset revision and its local build with the current car an
 test("keeps the public lineup separate and handles retired bindings and incompatible shares", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?classic");
   const vehicles = page.getByLabel("Vehicle", { exact: true });
   await expect(vehicles.locator("option")).toHaveText(["Averenne SR1"]);
   await expect(
     page.getByRole("button", { name: "Cape Road", exact: true }),
   ).toHaveCount(0);
-  await page.goto(`/${legacy.hash}`);
+  await page.goto(`/?classic${legacy.hash}`);
   await expect(
     page.getByRole("button", { name: "Cape Road", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -71,7 +71,7 @@ test("keeps the public lineup separate and handles retired bindings and incompat
     const hash = Buffer.from(
       JSON.stringify({ ...legacy.record.build, ...changes }),
     ).toString("base64url");
-    await page.goto(`/#build=${hash}`);
+    await page.goto(`/?classic#build=${hash}`);
   };
   await follow({
     room: "retired_perch",
@@ -106,7 +106,7 @@ test("reports a broken prepared binding and recovers by selecting a different as
     definition.components.bonnet.node = "missing_pressing";
     await route.fulfill({ json: definition });
   });
-  await page.goto("/?measure");
+  await page.goto("/?classic&measure");
   const select = page.getByLabel("Vehicle", { exact: true });
   await select.selectOption({ label: "Averenne Rill" });
   await expect(page.getByText(/missing_pressing/)).toBeVisible();
@@ -132,7 +132,7 @@ test("manual vehicle selection cancels a delayed shared restore", async ({
     },
     { times: 1 },
   );
-  await page.goto(`/?measure${legacy.hash}`);
+  await page.goto(`/?classic&measure${legacy.hash}`);
   const vehicle = page.getByLabel("Vehicle", { exact: true });
   try {
     await request;

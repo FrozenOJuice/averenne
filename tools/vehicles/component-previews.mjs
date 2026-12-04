@@ -17,7 +17,7 @@ try {
     reducedMotion: "reduce",
   });
   await page.goto(
-    `${process.env.STUDY_URL ?? "http://127.0.0.1:4183"}/?measure`,
+    `${process.env.STUDY_URL ?? "http://127.0.0.1:4183"}/?classic&measure`,
   );
   await page.waitForFunction(() => window.vehicleReading?.().frames > 0);
   await page.getByRole("button", { name: "Gallery", exact: true }).click();

@@ -48,7 +48,7 @@ try {
       });
     };
     await p.goto(
-      `${process.env.STUDY_URL ?? "http://127.0.0.1:4183"}/?measure`,
+      `${process.env.STUDY_URL ?? "http://127.0.0.1:4183"}/?classic&measure`,
     );
     await click("Gallery");
     await click("Configure");

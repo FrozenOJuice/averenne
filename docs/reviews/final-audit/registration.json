@@ -1,0 +1,8 @@
+{
+  "sourcePathsCompared": 80,
+  "changedPaths": [
+    "src/environments/catalog.ts",
+    "src/environments/freight-court.ts",
+    "src/vehicles/catalog.json"
+  ]
+}

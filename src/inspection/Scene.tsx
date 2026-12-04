@@ -10,8 +10,13 @@ import { Html } from "@react-three/drei/web/Html.js";
 import { Vector3, Vector2, Mesh, Raycaster, type Object3D } from "three";
 import type { Vehicle, Configuration } from "../vehicles/contract";
 import type { LoadedVehicle } from "../engine/asset";
-import { installed, type InspectionControls } from "./state";
+import { canShowAirflow, installed, type InspectionControls } from "./state";
 import { Airflow } from "./Airflow";
+import {
+  assemblyDisplacement,
+  componentView,
+  visibleComponentView,
+} from "./focus";
 import { mountRig } from "./rig";
 export function InspectionScene({
   asset,
@@ -19,12 +24,14 @@ export function InspectionScene({
   config,
   controls,
   reduced,
+  interactive = true,
 }: {
   asset: LoadedVehicle;
   v: Vehicle;
   config: Configuration;
   controls: InspectionControls;
   reduced: boolean;
+  interactive?: boolean;
 }) {
   const { state: s, pick, camera: frame } = controls;
   const { invalidate, gl, size, camera } = useThree();
@@ -45,7 +52,7 @@ export function InspectionScene({
   useLayoutEffect(() => {
     rig.current?.appearance(
       {
-        selected: s.selected,
+        selected: interactive || s.isolated ? s.selected : "",
         hidden: s.hidden,
         isolated: s.isolated,
         xray: s.xray,
@@ -59,6 +66,7 @@ export function InspectionScene({
     invalidate();
   }, [
     s.selected,
+    interactive,
     s.hidden,
     s.isolated,
     s.xray,
@@ -92,22 +100,22 @@ export function InspectionScene({
     anchorAt(s.annotations ? [center.x, b.max.y + 0.08, center.z] : null);
     if (s.frame !== lastFrame.current) {
       lastFrame.current = s.frame;
-      const span = Math.max(0.3, b.getSize(new Vector3()).length()),
-        distance = (span * 1.16) / Math.min(1, size.width / size.height);
-      frame({
-        id: "inspection_focus",
-        label: target.label,
-        detail: true,
-        target: center.toArray(),
-        eye: center
-          .clone()
-          .addScaledVector(
-            new Vector3(...(target.direction ?? [1, 0.55, 1])).normalize(),
-            distance,
-          )
-          .toArray(),
-        focalLength: 33,
-      });
+      const part = asset.nodes.get(target.component);
+      if (!part) return;
+      const displacement = assemblyDisplacement(v, asset.nodes, part, s.amount);
+      const view = componentView(
+        v,
+        target,
+        b,
+        size.width / size.height,
+        controls.focusWindow?.(),
+        displacement,
+      );
+      frame(
+        !s.isolated && target.revealWhenOccluded && !target.interior
+          ? visibleComponentView(view, part, asset.scene, v)
+          : view,
+      );
     }
   }, [
     targets,
@@ -124,11 +132,12 @@ export function InspectionScene({
       gl.shadowMap.needsUpdate = true;
       invalidate();
     }
-  });
+  }, -0.5);
   const activate = useEffectEvent((id: string) =>
     pick(id, s.area === "Explore" || s.area === "Cockpit"),
   );
   useLayoutEffect(() => {
+    if (!interactive) return;
     const canvas = gl.domElement,
       ray = new Raycaster(),
       pointer = new Vector2();
@@ -218,12 +227,32 @@ export function InspectionScene({
       canvas.removeEventListener("pointercancel", leave);
       canvas.removeEventListener("pointerleave", leave);
     };
-  }, [s.area, s.selected, s.xray, v.guide, gl, targets, asset, camera]);
+  }, [
+    s.area,
+    s.selected,
+    s.xray,
+    v.guide,
+    gl,
+    targets,
+    asset,
+    camera,
+    interactive,
+  ]);
   return (
     <>
       <primitive object={asset.scene} dispose={null} />
-      {s.airflow && v.guide?.flow.length ? (
-        <Airflow paths={v.guide.flow} />
+      {s.airflow && canShowAirflow(s) && v.guide?.flow.length ? (
+        <Airflow
+          guide={v.guide}
+          variants={v.variants}
+          choices={config.variants}
+          deployment={(target) => rig.current?.deployment(target) ?? 0}
+          motion={(id) => {
+            const clip = asset.motions.find((motion) => motion.id === id);
+            return clip?.duration ? clip.action.time / clip.duration : 0;
+          }}
+          reduced={reduced}
+        />
       ) : null}
       {s.annotations && anchor && (
         <Html position={anchor} center style={{ pointerEvents: "none" }}>

@@ -1,0 +1,58 @@
+[
+  {
+    "vehicle": "meridian",
+    "definitionSha256": "7f5d01a7b34c68a21f62a9570ccd36ca7471860b9fd1f219972f937297b07295",
+    "assetVersion": "1.0.0",
+    "tier": "standard",
+    "bytes": 33652,
+    "sha256": "1745bbfc08982e599d2f1ebbf2dac15b7c5ebc5e83a33b47ce26f220ee48d171",
+    "triangles": 888,
+    "primitives": 18,
+    "nodes": 25,
+    "materials": 5,
+    "textures": 0,
+    "clips": [],
+    "checks": [
+      {
+        "label": "shipping",
+        "errors": 0,
+        "warnings": 0,
+        "messages": ["UNSUPPORTED_EXTENSION", "UNUSED_OBJECT"]
+      },
+      {
+        "label": "decoded",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  },
+  {
+    "vehicle": "meridian",
+    "definitionSha256": "7f5d01a7b34c68a21f62a9570ccd36ca7471860b9fd1f219972f937297b07295",
+    "assetVersion": "1.0.0",
+    "tier": "compact",
+    "bytes": 33652,
+    "sha256": "1745bbfc08982e599d2f1ebbf2dac15b7c5ebc5e83a33b47ce26f220ee48d171",
+    "triangles": 888,
+    "primitives": 18,
+    "nodes": 25,
+    "materials": 5,
+    "textures": 0,
+    "clips": [],
+    "checks": [
+      {
+        "label": "shipping",
+        "errors": 0,
+        "warnings": 0,
+        "messages": ["UNSUPPORTED_EXTENSION", "UNUSED_OBJECT"]
+      },
+      {
+        "label": "decoded",
+        "errors": 0,
+        "warnings": 0,
+        "messages": []
+      }
+    ]
+  }
+]

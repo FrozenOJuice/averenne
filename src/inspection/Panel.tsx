@@ -184,7 +184,7 @@ export function InspectionPanel({
           </div>
           {s.airflow && (
             <p className="inspect-note">
-              Illustrative flow paths · no CFD simulation.
+              Illustrative flow paths with no CFD simulation.
             </p>
           )}
         </fieldset>
@@ -299,7 +299,7 @@ export function InspectionPanel({
             <legend>
               {all.find((t) => t.id === selected.parent)?.label ??
                 selected.label}{" "}
-              · Parts
+              parts
             </legend>
             <div className="inspect-index">
               {all

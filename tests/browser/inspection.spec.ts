@@ -12,7 +12,7 @@ test("operates the fitted vehicle then restores its exact assembly poses and con
 }) => {
   const errors: string[] = [];
   p.on("pageerror", (e) => errors.push(e.message));
-  await p.goto("/?measure");
+  await p.goto("/?classic&measure");
   await click(p, "Gallery");
   await click(p, "Configure");
   await click(p, "Atlantic Blue");
@@ -85,7 +85,7 @@ test("operates the fitted vehicle then restores its exact assembly poses and con
 test("interrupts and reverses separation without drifting after reassembly", async ({
   page: p,
 }) => {
-  await p.goto("/?measure");
+  await p.goto("/?classic&measure");
   await click(p, "Inspect");
   await p.emulateMedia({ reducedMotion: "no-preference" });
   await click(p, "Assemblies");
@@ -106,7 +106,7 @@ test("interrupts and reverses separation without drifting after reassembly", asy
 test("picks the rendered car and releases temporary inspection resources on repeated visits", async ({
   page: p,
 }, info) => {
-  await p.goto("/?measure");
+  await p.goto("/?classic&measure");
   await click(p, "Inspect");
   await click(p, "Technical");
   const canvas = p.locator("canvas");

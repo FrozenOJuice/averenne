@@ -50,7 +50,7 @@ try {
       });
     };
     await p.goto(
-      `${process.env.STUDY_URL ?? "http://127.0.0.1:4183"}/?measure`,
+      `${process.env.STUDY_URL ?? "http://127.0.0.1:4183"}/?classic&measure`,
     );
     await p.waitForFunction(() => window.vehicleReading?.().frames > 0);
     const initial = await p.evaluate(() => {

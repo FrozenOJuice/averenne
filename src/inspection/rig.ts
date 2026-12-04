@@ -72,6 +72,16 @@ export function mountRig(asset: LoadedVehicle, v: Vehicle) {
     hover: string,
     config: Configuration,
   ) {
+    const variantMeshes = new Map(
+      v.variants.flatMap((g) =>
+        g.options.flatMap((o) =>
+          o.components.map(
+            (id) =>
+              [asset.nodes.get(id), config.variants[g.id] === o.id] as const,
+          ),
+        ),
+      ),
+    );
     const active = installed(v, config),
       selected = active.find((t) => t.id === s.selected);
     const hidden = active.filter((t) => s.hidden.includes(t.id));
@@ -79,7 +89,7 @@ export function mountRig(asset: LoadedVehicle, v: Vehicle) {
     for (const { mesh, original, visible, ids } of meshes) {
       const marked = !!selected && ids.has(selected.component);
       mesh.visible =
-        visible &&
+        (variantMeshes.get(mesh) ?? visible) &&
         (!s.isolated || marked) &&
         !hidden.some((t) => ids.has(t.component));
       const ghost = s.xray && v.guide?.xray.some((n) => ids.has(n));
@@ -211,5 +221,8 @@ export function mountRig(asset: LoadedVehicle, v: Vehicle) {
     asset.mixer.update(0);
     asset.scene.updateMatrixWorld(true);
   }
-  return { appearance, separate, drive, bounds, dispose };
+  function deployment(target: string) {
+    return actuators.find((a) => a.action.target === target)?.amount ?? 0;
+  }
+  return { appearance, separate, drive, deployment, bounds, dispose };
 }

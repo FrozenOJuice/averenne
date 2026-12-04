@@ -1,9 +1,10 @@
-import { useRef, useLayoutEffect } from "react";
+import { useRef, useLayoutEffect, type RefObject } from "react";
 import { useThree, useLoader, useFrame } from "@react-three/fiber";
 import { ImageLoader } from "three";
 import type { Environment, RoomInstance } from "../environments/contract";
 import type { Tier, Vehicle } from "../vehicles/contract";
 import { mountEnvironment } from "../environments/lifecycle";
+import { foregroundCutaway } from "../environments/foreground";
 import {
   ReflectionLoader,
   type PreparedReflection,
@@ -25,6 +26,11 @@ interface Props {
   vehicle: Vehicle;
   tier: Tier;
   reveal: boolean;
+  clearForeground?: boolean | undefined;
+  reduced?: boolean | undefined;
+  cutawayCount?: RefObject<number> | undefined;
+  detail?: boolean | undefined;
+  onRoomReady?: ((room: Environment) => void) | undefined;
 }
 type PreparedProps = Props & { reflection?: PreparedReflection };
 const noImages: HTMLImageElement[] = [];
@@ -58,9 +64,17 @@ function Room({
   reveal,
   images,
   reflection,
+  detail,
+  clearForeground,
+  reduced,
+  cutawayCount,
+  onRoomReady,
 }: PreparedProps & { images: HTMLImageElement[] }) {
   const { gl, scene, invalidate } = useThree();
   const instance = useRef<RoomInstance | null>(null);
+  const cutaway = useRef<ReturnType<typeof foregroundCutaway> | null>(null);
+  const awaitingFrame = useRef(false);
+  const readyFrame = useRef(0);
   useLayoutEffect(() => {
     const lighting = mountEnvironment({
       room,
@@ -68,16 +82,48 @@ function Room({
       tier,
       images,
       reflection,
+      detail,
       gl,
       scene,
     });
     instance.current = lighting;
+    if (clearForeground && lighting.foreground?.length) {
+      cutaway.current = foregroundCutaway(lighting.foreground, vehicle.bounds);
+    }
+    awaitingFrame.current = true;
     invalidate();
     return () => {
+      cancelAnimationFrame(readyFrame.current);
       instance.current = null;
+      cutaway.current?.dispose();
+      cutaway.current = null;
+      if (cutawayCount) cutawayCount.current = 0;
       lighting.dispose();
     };
-  }, [room, vehicle, tier, images, reflection, gl, scene, invalidate]);
-  useFrame(({ camera }, dt) => instance.current?.frame?.(camera, dt, reveal));
+  }, [
+    room,
+    vehicle,
+    tier,
+    images,
+    reflection,
+    detail,
+    clearForeground,
+    cutawayCount,
+    gl,
+    scene,
+    invalidate,
+  ]);
+  useFrame(({ camera }, dt) => {
+    instance.current?.frame?.(camera, dt, reveal);
+    if (cutaway.current?.update(camera, dt, !!reduced)) invalidate();
+    if (cutawayCount) cutawayCount.current = cutaway.current?.count ?? 0;
+    if (instance.current && awaitingFrame.current) {
+      awaitingFrame.current = false;
+      // useFrame runs before the draw. Keep the outgoing image through that
+      // paint, including any first-use shader compilation for the new room.
+      if (onRoomReady)
+        readyFrame.current = requestAnimationFrame(() => onRoomReady(room));
+    }
+  });
   return null;
 }

@@ -67,7 +67,7 @@ async function record(label, fn) {
   result.checks.push(label);
 }
 try {
-  await page.goto(`${url}/?measure`);
+  await page.goto(`${url}/?classic&measure`);
   await page.waitForFunction(
     () => window.vehicleReading?.().frames > 0,
     undefined,
@@ -124,7 +124,7 @@ try {
       await click("Restore build");
       await expect(btn("Gallery")).toHaveAttribute("aria-pressed", "true");
       const color = (await read()).colors.finish;
-      await page.goto(link.replace("/#", "/?measure#"));
+      await page.goto(link.replace("/#", "/?classic&measure#"));
       await expect(
         page.getByText("Build restored.", { exact: true }),
       ).toBeVisible();
@@ -203,7 +203,7 @@ try {
     },
   );
   await record("Invalid link and development vehicle recovery", async () => {
-    await page.goto(`${url}/?measure#build=invalid`);
+    await page.goto(`${url}/?classic&measure#build=invalid`);
     await expect(page.getByText(/link is invalid/)).toBeVisible();
     await page.getByLabel("Vehicle", { exact: true }).selectOption("rill");
     await expect.poll(async () => (await read())?.id).toBe("rill");

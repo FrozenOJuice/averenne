@@ -64,7 +64,7 @@ try {
       });
     const row = { layout };
     report.measurements.push(row);
-    await page.goto(base);
+    await page.goto(`${base}/?classic`);
     await expect(
       page.getByRole("button", { name: "Present", exact: true }),
     ).toBeEnabled();
@@ -77,7 +77,7 @@ try {
       page.getByRole("button", { name: "Present", exact: true }),
     ).toBeEnabled();
     row.publicReload = await size();
-    await page.goto(`${base}/?measure`);
+    await page.goto(`${base}/?classic&measure`);
     await page.waitForFunction(() => window.vehicleReading?.().frames > 0);
     const sample = await page.evaluate(sampleOrbit, mobile);
     row.orbit = {

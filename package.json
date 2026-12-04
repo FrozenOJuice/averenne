@@ -15,7 +15,7 @@
     "format:check": "biome format .",
     "lint": "biome lint --error-on-warnings .",
     "test": "vitest run",
-    "test:e2e": "npm run build && playwright test",
+    "test:e2e": "npm run build -- --mode test --outDir dist-test && playwright test",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:e2e",
     "assets:pack": "node tools/vehicles/pack.mjs",
     "study:review": "node tools/vehicles/review.mjs",
@@ -34,6 +34,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "0.187.0",
+    "three-mesh-bvh": "0.8.3",
     "zod": "4.6.7"
   },
   "devDependencies": {

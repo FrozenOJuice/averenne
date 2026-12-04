@@ -1,0 +1,162 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.6",
+  "samples": [
+    {
+      "viewport": [1440, 900],
+      "tier": "standard",
+      "firstFrameMs": 1179.699999988079,
+      "decodeMs": 44.80000001192093,
+      "transferBytes": 8869787,
+      "orbit": {
+        "intervals": 1800,
+        "peakDraws": 96,
+        "peakTriangles": 413322,
+        "fps": 60.002400096003704,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000109,
+        "max": 16.80000000000291,
+        "dpr": [1.5]
+      },
+      "geometryBytes": 11155788,
+      "idleFrames": 0,
+      "switches": [
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        }
+      ]
+    },
+    {
+      "viewport": [820, 1180],
+      "tier": "compact",
+      "firstFrameMs": 659.1999999880791,
+      "decodeMs": 22.700000017881393,
+      "transferBytes": 6075235,
+      "orbit": {
+        "intervals": 1800,
+        "peakDraws": 96,
+        "peakTriangles": 174822,
+        "fps": 60.00240009600373,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000109,
+        "max": 16.80000000000291,
+        "dpr": [2]
+      },
+      "geometryBytes": 5191836,
+      "idleFrames": 0,
+      "switches": [
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        }
+      ]
+    },
+    {
+      "viewport": [390, 844],
+      "tier": "compact",
+      "firstFrameMs": 686.2999999821186,
+      "decodeMs": 22.19999998807907,
+      "transferBytes": 6075235,
+      "orbit": {
+        "intervals": 1800,
+        "peakDraws": 96,
+        "peakTriangles": 174822,
+        "fps": 60.002400096003704,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000109,
+        "max": 16.80000000000291,
+        "dpr": [2]
+      },
+      "geometryBytes": 5191836,
+      "idleFrames": 0,
+      "switches": [
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        },
+        {
+          "geometries": 85,
+          "textures": 9,
+          "programs": 23
+        }
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@ test("showroom retains its vehicle, camera and resources across rooms", async ({
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
-  await page.goto("/?measure");
+  await page.goto("/?classic&measure");
   await expect(page).toHaveTitle("Averenne SR1 — Averenne Automotive");
   await expect(
     page.getByRole("heading", { name: "Averenne SR1" }),
@@ -94,7 +94,7 @@ test("first arrival is skippable during load and remembered", async ({
     await hold;
     await route.continue();
   });
-  await page.goto("/");
+  await page.goto("/?classic");
   await page.getByRole("button", { name: "Skip introduction" }).click();
   resume();
   await expect(page.getByLabel("Reset camera")).toBeEnabled();
@@ -109,7 +109,7 @@ test("hands camera ownership to the visitor after a mid-reveal skip", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/?measure");
+  await page.goto("/?classic&measure");
   await page.waitForFunction(
     () => window.vehicleReading && window.vehicleReading().frames > 0,
   );
@@ -136,7 +136,7 @@ test("fits the full perspective name and touch controls at the narrowest layout"
       ? { width: 320, height: 680 }
       : { width: 1280, height: 800 },
   );
-  await page.goto("/");
+  await page.goto("/?classic");
   const perspective = page.getByLabel("Camera perspective");
   await expect(perspective).toBeEnabled();
   for (const option of await perspective.locator("option").all()) {
@@ -183,7 +183,7 @@ for (const [label, pattern, response] of [
     await page.route(pattern, (route) =>
       broken ? route.fulfill(response) : route.continue(),
     );
-    await page.goto("/?measure");
+    await page.goto("/?classic&measure");
     await expect(page.getByText("3D view unavailable")).toBeVisible();
     broken = false;
     await page.getByRole("button", { name: "Retry showroom" }).press("Enter");
@@ -207,6 +207,6 @@ test("offers a keyboard recovery when the studio module cannot load", async ({
   await page.unroute("**/assets/Showroom-*.js");
   await reload.press("Enter");
   await expect(
-    page.getByRole("button", { name: "Present", exact: true }),
+    page.getByRole("button", { name: "Parts", exact: true }),
   ).toBeEnabled();
 });

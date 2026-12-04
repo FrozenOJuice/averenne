@@ -1,0 +1,227 @@
+[
+  {
+    "engine": "chromium",
+    "version": "159.0.8154.6",
+    "samples": [
+      {
+        "viewport": [1440, 900],
+        "tier": "standard",
+        "firstFrameMs": 940.7999999821186,
+        "decodeMs": 31.5,
+        "transferBytes": 8869728,
+        "axe": [
+          {
+            "tool": "Showroom",
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": [
+                  [".exhibition-brand > span"],
+                  ["nav > button:nth-child(1) > span"],
+                  ["nav > button:nth-child(2) > span"],
+                  ["nav > button:nth-child(3) > span"],
+                  ["nav > button:nth-child(4) > span"],
+                  [".header-model"],
+                  [".vehicle-location"],
+                  ["h1"],
+                  [".parts-trigger > span"]
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "Location",
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": [
+                  [".exhibition-brand > span"],
+                  ["nav > button:nth-child(1) > span"],
+                  ["nav > button:nth-child(2) > span"],
+                  ["nav > button:nth-child(3) > span"],
+                  ["button:nth-child(4) > span"],
+                  [".header-model"],
+                  ["h2"],
+                  [".location-plates > button:nth-child(1) > span"],
+                  [".location-plates > button:nth-child(2) > span"],
+                  [".location-plates > button:nth-child(3) > span"]
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "Exterior",
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": [
+                  [".exhibition-brand > span"],
+                  ["nav > button[type=\"button\"]:nth-child(1) > span"],
+                  ["nav > button[type=\"button\"]:nth-child(2) > span"],
+                  ["nav > button[type=\"button\"]:nth-child(3) > span"],
+                  ["nav > button[type=\"button\"]:nth-child(4) > span"],
+                  [".header-model"],
+                  ["aside > .instrument-head > h2"],
+                  [".instrument-head > .text-control[type=\"button\"]"],
+                  [".part-index > button[type=\"button\"]:nth-child(1)"],
+                  [".part-index > button[type=\"button\"]:nth-child(2)"],
+                  ["p"],
+                  [".finish-caption > span"],
+                  [".finish-options > legend"],
+                  [".options-row > button[type=\"button\"]:nth-child(1)"],
+                  [".options-row > button[type=\"button\"]:nth-child(2)"],
+                  [".options-row > button[type=\"button\"]:nth-child(3)"],
+                  [".options-row > button[type=\"button\"]:nth-child(4)"],
+                  [".options-row > button[type=\"button\"]:nth-child(5)"],
+                  [".material-page"],
+                  ["button[aria-label=\"Undo\"] > span"],
+                  [".part-footer > .text-control[type=\"button\"]"]
+                ]
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "nodes": [[".custom-colour"]]
+              }
+            ]
+          },
+          {
+            "tool": "Assemblies",
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": [
+                  [".exhibition-brand > span"],
+                  ["nav > button:nth-child(1) > span"],
+                  ["nav > button:nth-child(2) > span"],
+                  ["nav > button:nth-child(3) > span"],
+                  ["nav > button:nth-child(4) > span"],
+                  [".header-model"],
+                  [".parts-trigger > span"],
+                  [".assembly-instrument > .instrument-head > h2"],
+                  ["label"],
+                  ["output"],
+                  ["button[aria-label=\"Disassemble\"]"],
+                  [
+                    ".assembly-instrument > .instrument-actions > button:nth-child(1)"
+                  ],
+                  [
+                    ".assembly-instrument > .instrument-actions > button:nth-child(2)"
+                  ],
+                  [".instrument-actions > button:nth-child(3)"]
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "Photography",
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": [
+                  [".exhibition-brand > span"],
+                  ["button:nth-child(1) > span"],
+                  ["nav > button:nth-child(2) > span"],
+                  ["button:nth-child(3) > span"],
+                  ["button:nth-child(4) > span"],
+                  [".header-model"],
+                  ["h2"],
+                  [".camera-tabs > button:nth-child(1)"],
+                  [".camera-tabs > button:nth-child(2)"],
+                  [".camera-tabs > button:nth-child(3)"],
+                  [".atelier-field"],
+                  ["#_r_4_-perspective"],
+                  [".parameter"],
+                  ["output"],
+                  [".text-control"],
+                  [".shutter"],
+                  [".clean-button"]
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "Garage",
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": [
+                  [".exhibition-brand > span"],
+                  ["nav > button:nth-child(1) > span"],
+                  ["button:nth-child(2) > span"],
+                  ["button:nth-child(3) > span"],
+                  ["button:nth-child(4) > span"],
+                  [".header-model"],
+                  ["h2"],
+                  ["#_r_8_-current"],
+                  [".ink-action"],
+                  [".garage-current > .library-actions > button:nth-child(2)"],
+                  ["#_r_8_-saved"],
+                  ["#_r_8_-saved > span"],
+                  [".garage-record > span"],
+                  [
+                    "#_r_8_-bd52a55f-c4f1-45a8-bc23-170cf27a2b1a > .library-actions > button:nth-child(1)"
+                  ],
+                  [".garage-more"],
+                  [".garage-status"]
+                ]
+              }
+            ]
+          }
+        ],
+        "jpeg": [4096, 3075]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "samples": [
+      {
+        "viewport": [1440, 900],
+        "tier": "standard",
+        "firstFrameMs": 973,
+        "decodeMs": 53,
+        "transferBytes": 8869218,
+        "axe": [],
+        "jpeg": [4096, 3075]
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "version": "159.0",
+    "samples": [
+      {
+        "viewport": [1440, 900],
+        "tier": "standard",
+        "firstFrameMs": 3143,
+        "decodeMs": 98,
+        "transferBytes": 8869728,
+        "axe": [],
+        "jpeg": [4096, 3075]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "samples": [
+      {
+        "viewport": [1440, 900],
+        "tier": "standard",
+        "firstFrameMs": 17327,
+        "decodeMs": 76,
+        "transferBytes": 8869277,
+        "axe": [],
+        "jpeg": [4096, 3075]
+      }
+    ],
+    "motion": "normal"
+  }
+]

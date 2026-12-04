@@ -4,28 +4,23 @@
 
 An automotive design studio that runs entirely in the browser. Start with the SR1 in a concrete pavilion, change its paint and fitted components, pull the car apart, then bring it back together for a photograph. The same vehicle, configuration and camera carry through the experience.
 
-[Engineering case study](docs/PORTFOLIO_CASE_STUDY.md) · [Portfolio stills and films](docs/portfolio/README.md) · [Release and deployment guide](docs/DEPLOYMENT.md)
+[Engineering case study](docs/PORTFOLIO_CASE_STUDY.md) · [Portfolio stills and films](docs/portfolio/README.md) · [Release and deployment guide](docs/DEPLOYMENT.md) · [Final audit and asset authoring](docs/FINAL_AUDIT.md)
 
-## Inside the studio
+## Explore the exhibition
 
-| Mode        | What to try                                                                                                                                                             |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Showroom    | Orbit the car, switch between the pavilion, Gallery and Blackbox, then enter presentation mode.                                                                         |
-| Configure   | Compare racing green with Atlantic Blue under the same light. Adjust clearcoat, fit different wheels or change the cabin trim. Undo a whole slider gesture in one step. |
-| Inspect     | Open a door, enter the cockpit, scrub the assembly separation slider and isolate the powertrain.                                                                        |
-| Photography | Set focal length, exposure and focus, then export a JPEG at up to 3840 pixels on its long edge.                                                                         |
-| Builds      | Save a named build locally. Duplicate it, compare two builds at a matched angle or open its share link in a fresh browser.                                              |
+Click or tap the car to reveal the controls for that part. **Parts** opens the categorized list and optional hotspots. Use the back arrow in a part’s controls to return to the list. **Location** changes the lighting and setting. **Assemblies** separates the car and exposes its mechanical layers. **Camera** photographs the current scene, including an open door or exploded assembly. **Garage** stores and compares versions of your specification.
 
-![Configuration Studio with Atlantic Blue paint](docs/portfolio/configuration.jpg)
-![SR1 separated into its mechanical assemblies](docs/portfolio/exploded.jpg)
+Drag to orbit, right-drag to pan, and scroll or pinch to change camera distance. With the viewport focused, use the arrow keys to orbit, Shift and the arrow keys to pan, and Home to restore the opening view. **Camera → Framing → Recenter** performs the same reset. Focal length changes perspective while keeping the subject’s size at the orbit target.
+
+[Desktop exhibition](docs/portfolio/hero.jpg) · [Phone layout](docs/portfolio/mobile.jpg) · [See it in motion](docs/portfolio/README.md) · [Current controls and screenshots](docs/DESIGN_SYSTEM.md)
 
 ## How it works
 
 React and TypeScript own the interface and serializable build history. Three.js and React Three Fiber own lighting, GPU resources, camera motion and the scene graph. Zod validates vehicle definitions and incoming build data. IndexedDB holds the local library. Vite produces a static distribution with locally served fonts, textures and models.
 
-A vehicle definition maps logical material slots, variant sockets, cameras and inspection actions to prepared glTF nodes. An environment registration supplies placement, camera limits, lighting, quality-tier resources and disposal. The SR1 is the public car. Use `/?fixtures` for the Rill, carrier and Cape Road, or `/study/` for the neutral rendering harness. [Vehicle contract](docs/VEHICLE_CONTRACT.md) · [Environment contract](docs/ENVIRONMENT_CONTRACT.md) · [Replacement walkthrough](docs/ASSET_REPLACEMENT.md)
+A vehicle definition maps logical material slots, variant sockets, cameras and inspection actions to prepared glTF nodes. An environment registration supplies placement, camera limits, lighting, quality-tier resources and disposal. The SR1 is the public car. Use `/?fixtures` for the Rill, carrier and Cape Road, or `/study/` for the neutral rendering harness. [Vehicle contract](docs/VEHICLE_CONTRACT.md) · [Environment contract](docs/ENVIRONMENT_CONTRACT.md) · [Add a vehicle](docs/FINAL_AUDIT.md#adding-a-vehicle-from-scratch) · [Add an environment](docs/FINAL_AUDIT.md#adding-an-environment-from-scratch)
 
-Demand rendering lets a stationary scene stop drawing. Meshopt-compressed assets, compact geometry, adaptive pixel density and a prefiltered reflection map balance vehicle detail with startup cost. On the tested M1 MacBook Air, the accepted desktop orbit measured 60 fps and 16.7 ms at p95. Compact emulation used 5.98 MB on a cold local load. [Test conditions and measurements](docs/PRODUCTION_READINESS.md)
+Demand rendering lets a stationary scene stop drawing. Meshopt-compressed assets, compact geometry, adaptive pixel density and a prefiltered reflection map balance vehicle detail with startup cost. The final audit records cold transfer, steady orbit, resource counts after room switches, and the test conditions for desktop and emulated compact profiles. [Measurements](docs/FINAL_AUDIT.md#verification-and-release)
 
 ## Run locally
 
@@ -45,7 +40,7 @@ npx playwright install chromium
 npm run check
 ```
 
-The gate runs formatting, lint, strict TypeScript, Vitest, a production build and desktop/mobile Playwright projects. Its visual references were captured on macOS arm64. Set `TEST_PORT` if port 4173 is in use. [Architecture and test conventions](docs/ARCHITECTURE.md)
+The gate runs formatting, lint, strict TypeScript, Vitest, a browser-test build and desktop/mobile Playwright projects. Its visual references were captured on macOS arm64. Set `TEST_PORT` if port 4173 is in use. [Architecture and test conventions](docs/ARCHITECTURE.md)
 
 ## Source assets and limitations
 

@@ -1,7 +1,17 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Icon } from "./Icon";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+  type Ref,
+} from "react";
 
 interface Props {
   label: string;
+  exit?: () => void;
+  back?: { label: string; click: () => void; ref: Ref<HTMLButtonElement> };
   title: string;
   collapsedTitle?: string;
   className?: string;
@@ -13,6 +23,8 @@ interface Props {
 
 export function StudioPanel({
   label,
+  exit,
+  back,
   title,
   collapsedTitle,
   className = "",
@@ -45,24 +57,46 @@ export function StudioPanel({
   return (
     <aside
       ref={panel}
-      className={`config-panel ${className}${expanded ? " expanded" : ""}`}
+      className={`config-panel ${exit ? "instrument-drawer " : ""}${className}${expanded ? " expanded" : ""}`}
       aria-label={label}
     >
       <header className="panel-head">
+        {back && (
+          <button
+            type="button"
+            className="icon-control panel-back"
+            aria-label={back.label}
+            onClick={back.click}
+            ref={back.ref}
+          >
+            <Icon name="Back" />
+          </button>
+        )}
         <h2>{!open && collapsedTitle ? collapsedTitle : title}</h2>
-        <button
-          type="button"
-          className="panel-toggle"
-          ref={toggle}
-          aria-expanded={open}
-          aria-controls={id}
-          onClick={() => {
-            closeViews();
-            expand(!open);
-          }}
-        >
-          {open ? "Collapse" : "Expand"}
-        </button>
+        {exit ? (
+          <button
+            type="button"
+            className="icon-control"
+            aria-label={`Close ${label.toLowerCase()}`}
+            onClick={exit}
+          >
+            <Icon name="Close" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="panel-toggle"
+            ref={toggle}
+            aria-expanded={open}
+            aria-controls={id}
+            onClick={() => {
+              closeViews();
+              expand(!open);
+            }}
+          >
+            {open ? "Collapse" : "Expand"}
+          </button>
+        )}
       </header>
       <div id={id} className="panel-content">
         {children}

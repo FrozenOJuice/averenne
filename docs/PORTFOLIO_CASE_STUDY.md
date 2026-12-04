@@ -1,4 +1,4 @@
-# Averenne · One car through five modes
+# Averenne · One car, one exhibition
 
 ![Averenne SR1 in the architectural pavilion](portfolio/hero.jpg)
 
@@ -6,13 +6,13 @@ A visitor can select a wheel, see that wheel move away from the chassis in an ex
 
 ## Designing around the car
 
-The opening view uses deep racing green against warm concrete. The arcade gives the paint long reflections and establishes the vehicle’s scale. Gallery provides a neutral reference for material work. Blackbox uses photographic highlights to make the roofline and rear surfaces legible. Persistent mode navigation and a contextual editor leave the vehicle in place. On narrow screens the editor becomes an expandable sheet and Views gives the camera controls their own space.
+The opening view uses deep racing green against warm concrete. The arcade gives the paint long reflections and establishes the vehicle’s scale. Gallery provides a neutral reference for material work. Blackbox uses photographic highlights to make the roofline and rear surfaces legible. The car itself opens configuration and mechanical actions. Location, Assemblies, Camera and Garage appear as temporary instruments. On narrow screens, component controls dock beneath the scene.
 
 ## Turning authored geometry into a product
 
-Blender Python builds the SR1 as independent body panels, moving parts and mechanical assemblies. The export pipeline preserves stable identifiers, local pivots and variant sockets, then produces standard and compact Meshopt-compressed GLBs. A definition associates those assets with named choices such as a wheel design or paint slot. The UI enumerates what the active vehicle supports. The single-seat Rill and limited carrier fixture exercise different layouts and capability sets through the same code. Old share links pass through version and capability validation when restored. [Asset replacement evidence](ASSET_REPLACEMENT.md)
+Blender Python builds the SR1 as independent body panels, moving parts and mechanical assemblies. The export pipeline preserves stable identifiers, local pivots and variant sockets, then produces standard and compact Meshopt-compressed GLBs. A definition associates those assets with named choices such as a wheel design or paint slot. The UI enumerates what the active vehicle supports. The single-seat Rill and limited carrier fixture exercise different layouts and capability sets through the same code. I added a three-wheel utility trike and a freight yard in an isolated copy to test an unseen hierarchy, a new material vocabulary, different camera and room settings, and a smaller action set. Registration changed the two catalogs and added the room provider. Saved builds survived the room revision and reported a fallback when it was retired. Old share links pass through version and capability validation when restored. [Asset replacement evidence](FINAL_AUDIT.md#extensibility-trial)
 
-![Paint controls and their result under gallery lighting](portfolio/advanced-material.jpg)
+![Paint controls and their result under gallery lighting](portfolio/configuration.jpg)
 
 A configuration is a serializable set of choices. Changing a material updates its live renderer binding, while changing a component selects geometry at its fitted socket. One slider drag enters history as one edit. Builds can therefore compare two configurations using a single renderer and matched framing. Fast switching gives the viewer a consistent angle and avoids paying for two simultaneous WebGL scenes.
 
@@ -32,4 +32,4 @@ The Phase 8B.1 desktop orbit reached 60 fps at 16.7 ms p95 on an M1 MacBook Air.
 
 ## What is ready to show
 
-The application runs from static files with no service credentials. Browser tests exercise material changes, reversible inspection, still export, persistence, migration and error recovery. The portfolio accepts the measured Firefox variability and outstanding spoken VoiceOver verification. Mobile captures use emulation. Real handset thermals, OS downloads and hosted cache behavior still require hands-on verification. [Recorded interactions](portfolio/README.md) · [Deployment checklist](DEPLOYMENT.md)
+The application runs from static files with no service credentials. Browser tests exercise material changes, reversible inspection, still export, persistence, migration and error recovery. The portfolio accepts the measured Firefox variability and outstanding spoken VoiceOver verification. Mobile captures use emulation. Real handset thermals, OS downloads and hosted cache behavior still require hands-on verification. [Recorded interactions](portfolio/README.md) · [Measured release audit](FINAL_AUDIT.md#verification-and-release) · [Deployment checklist](DEPLOYMENT.md)

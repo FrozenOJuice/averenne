@@ -182,7 +182,8 @@
       "label": "Driver\u2019s bucket",
       "component": "bucket",
       "assembly": true,
-      "interior": true
+      "interior": true,
+      "view": "seat_detail"
     },
     {
       "id": "safety_arch",
@@ -192,6 +193,7 @@
     },
     {
       "id": "wishbones",
+      "revealWhenOccluded": true,
       "label": "Front steering",
       "component": "wishbones",
       "assembly": true

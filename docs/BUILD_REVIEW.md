@@ -1,6 +1,10 @@
 # Photography and build management
 
-Open **Photography** to compose a still. Open **Builds**, enter a name and choose **Save current build** to keep a configuration on this device. Selecting a saved record makes its restore, compare, duplicate, rename and delete actions available. The library holds separate records for each registered vehicle. Rename has its own field and deletion has a confirmation.
+Open **Camera** to compose a still. In **Garage**, **Save build** opens the name field for the current configuration and **Share link** shares the current setup. Choose a row under **Saved builds** to reveal that build’s actions. **Load build** applies its configuration, camera and location. **Manage** groups sharing the saved version, duplicating, renaming and deleting it. Deletion asks for confirmation. Configuration undo and redo are available through Parts.
+
+**Compare** previews two saved builds in the current camera and location. The header’s back arrow returns to the saved builds and restores the current setup. The differences table labels each column with its build name. The library holds separate records for each registered vehicle.
+
+Reviewed the Garage library, Manage menu, thumbnail framing and comparison in Chromium at 1280 × 800 and in emulated WebKit at 375 × 812 and 320 × 568. [Desktop library](reviews/usability/garage-library-desktop.jpg) · [Phone library](reviews/usability/garage-library-phone.jpg) · [Manage menu](reviews/usability/garage-manage-phone.jpg) · [Phone comparison](reviews/usability/garage-compare-phone.jpg)
 
 A shared build is applied only while its URL fragment is current. If a visitor follows another link during a vehicle download, the newer link determines the configuration and status message.
 
@@ -14,11 +18,13 @@ A shared build is applied only while its URL fragment is current. If a visitor f
 
 ## Design and compatibility
 
-The camera uses the registered vehicle’s framing and the selected room’s exposure and reflections. Lens changes and manual orbit remain available in the live viewport. JPEG export preserves the viewport aspect ratio at 2048 or 3840 pixels on the long edge and excludes interface elements. An optional twelve-sample shallow-focus export focuses on the orbit target. The interactive preview uses deep focus to keep its single render pass.
+The camera uses the registered vehicle’s framing and the selected room’s exposure and reflections. Lens changes and manual orbit remain available in the live viewport. The showroom frames the JPEG at 2048 or 3840 pixels on the long edge and starts with the viewfinder crop. The renderer captures a wider source, so the visitor can zoom out to include more surroundings or drag the composition before download. The source is capped at 4096 pixels on the long edge to bound capture memory. Tight crops can use interpolation at the chosen export size. The classic fixture exports the full viewport. Both exclude interface elements. An optional twelve-sample shallow-focus export focuses on the orbit target. The interactive preview uses deep focus to keep its single render pass.
+
+In the showroom, Take photograph captures the current composition, plays a brief shutter animation when motion is enabled, and opens the captured image for review. Download JPEG saves the edited crop from the review. Reset crop restores the original viewfinder composition. Closing the review returns focus to the shutter. Free composition is always selectable and recenters the view. The Light tab resets exposure and reflected light together while preserving framing and output settings.
 
 A/B comparison uses one renderer and swaps materials and installed components at a fixed viewpoint under the current lighting. The index lists changed values from the active definition. Exiting comparison restores the working configuration. A saved or shared build restores its own room and camera. Restore enters the vehicle’s configuration history once. Undo, redo and category or complete reset act on vehicle choices. They preserve the local records.
 
-Version 1 is the first persistent release. Each local UUID has an independent IndexedDB record. Names and IDs stay local. Links carry validated vehicle, material, component, environment, camera and orbit data in a base64url fragment. They can open in a fresh browser on the same running application. A loopback address requires the application on the recipient’s computer. Compatible asset revisions retain recognized choices and use current defaults for retired choices. A missing room falls back to the default room. Unknown record formats, malformed links and incompatible vehicle configuration versions cannot replace the current configuration. Camera and capture adjustments for a photograph are temporary. [Vehicle contract](VEHICLE_CONTRACT.md)
+Version 1 is the first persistent release. Each local UUID has an independent IndexedDB record. Names and IDs stay local. Links carry validated vehicle, material, component, environment, camera and orbit data in a base64url fragment. They can open in a fresh browser on the same running application. A loopback address requires the application on the recipient’s computer. Compatible asset revisions retain recognized choices and use current defaults for retired choices. A missing room falls back to the default room. Unknown record formats, malformed links and incompatible vehicle configuration versions cannot replace the current configuration. The spatial showroom includes an optional adjusted focal length in the saved orbit. Earlier version 1 records use the registered view’s fitted lens. Exposure, reflection and capture settings remain local to the photography session. [Vehicle contract](VEHICLE_CONTRACT.md)
 
 ## Verification and reproduction
 
@@ -47,7 +53,7 @@ The [Phase 7C lighting review](LIGHTING_REVIEW.md) records the revised photograp
 
 ## Phase 8A library presentation
 
-New records can include a bounded 320 px JPEG preview of the saved composition. The preview is optional in IndexedDB and omitted from portable snapshots. Records without it display their saved material colours. Copy link retries clipboard access, and the selectable URL supports manual copying. See the [interface review](INTERFACE_REVIEW.md).
+New records can include a bounded 320 px JPEG preview. The Garage crops the preview around the composed vehicle with the same thumbnail aspect ratio on both screen sizes. The preview is optional in IndexedDB and omitted from portable snapshots. Records without it display their saved material colours. Copy link retries clipboard access, and the selectable URL supports manual copying. See the [interface review](INTERFACE_REVIEW.md).
 
 Phase 8B verified restoration in native browsers. Reset photograph restores the 3840 px long edge and clears the previous export result in addition to resetting the lens, exposure, reflections, focus and framing. Export releases the temporary image canvas after encoding and restores the live renderer if rendering or encoding fails. [Cross-browser evidence](PRODUCTION_READINESS.md)
 

@@ -99,3 +99,15 @@ The [inspection review](INSPECTION_REVIEW.md) records the SR1 and carrier covera
 | Mobile budgets may conflict with complete exploded internals                | Named GPU/device captures, tiered meshes and independently loadable internal assemblies during Phases 5 and 7.                     |
 | Large source history and generated binaries may exceed free storage         | Measure the first candidate, test a fresh LFS checkout and record the free delivery path before expanding asset production.        |
 | Native storage can be unavailable or evicted                                | Exercise denied storage, migration, quota and share-link recovery paths when build management lands.                               |
+
+## Experience redesign
+
+**Iteration 1.** The default showroom adopts spatial navigation and a wheel-anchored editor. The classic layout still covers Phase 8 workflows and visual references. [Prototype review](SPATIAL_SHOWROOM.md)
+
+**Complete redesign.** One public exhibition replaces the earlier mode rail and wheel prototype. Its [review](EXHIBITION_REDESIGN.md) records the consolidated interactions and release evidence.
+
+**Interaction refinement.** Framing and lens controls have distinct behavior, Parts provides a return path, and spatial overlays fit around active instruments. [Usability review](USABILITY_REVIEW.md)
+
+**Visual overhaul.** The showroom tools and neutral study use graphite controls. The [current design system](DESIGN_SYSTEM.md) includes full-resolution desktop and phone evidence.
+
+The [final experience audit](FINAL_AUDIT.md) records post-redesign remediation and an isolated vehicle and room registration trial. The public SR1 lineup is unchanged. A hosted portfolio preview remains subject to release approval.

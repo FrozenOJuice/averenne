@@ -161,6 +161,7 @@ export const buildPass: Environment["build"] = ({
   gl.shadowMap.autoUpdate = false;
   gl.shadowMap.needsUpdate = true;
   return {
+    foreground: [posts],
     frame(camera) {
       group.worldToLocal(dome.position.copy(camera.position));
     },

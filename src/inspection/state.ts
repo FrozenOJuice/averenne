@@ -29,6 +29,9 @@ export function initialInspection(): Inspection {
     frame: 0,
   };
 }
+export function canShowAirflow({ amount, playing }: Inspection) {
+  return amount === 0 && playing !== 1;
+}
 export function installed(v: Vehicle, config: Configuration) {
   return v.inspection.filter((t) =>
     v.variants.every((g) =>
@@ -60,4 +63,5 @@ export interface InspectionControls {
   change: (patch: Partial<Inspection>) => void;
   pick: (id: string, operate?: boolean) => void;
   camera: (view: View) => void;
+  focusWindow?: () => View["window"];
 }

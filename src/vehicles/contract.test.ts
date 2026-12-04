@@ -69,3 +69,54 @@ it("restores supported properties across a compatible revision and defaults reti
     restoreConfiguration(primary, { ...data, vehicleId: "different" }),
   ).toEqual(primary.defaults);
 });
+
+it("names invalid spatial bindings and rejects non-image preview paths", () => {
+  const target = primary.inspection[0];
+  const variant = primary.variants[0];
+  if (!target || !variant) throw Error("Missing audit inputs");
+  expect(() =>
+    parseVehicle({
+      ...primary,
+      inspection: [{ ...target, category: "absent" }],
+    }),
+  ).toThrow(/unknown configuration category absent/);
+  expect(() =>
+    parseVehicle({ ...primary, inspection: [{ ...target, view: "absent" }] }),
+  ).toThrow(/unknown inspection camera absent/);
+  expect(() =>
+    parseVehicle({
+      ...primary,
+      variants: [
+        {
+          ...variant,
+          options: variant.options.map((option) => ({
+            ...option,
+            preview: "/models/../index.html",
+          })),
+        },
+      ],
+    }),
+  ).toThrow(/versioned image/);
+});
+
+it("rejects invalid airflow bindings and control points", () => {
+  const guide = primary.guide;
+  const response = guide?.flowResponses?.[0];
+  if (!guide || !response) throw Error("Missing SR1 flow response");
+  for (const change of [
+    { component: "absent" },
+    { component: undefined },
+    { action: "headlights" },
+    { motion: "absent" },
+    { motion: "release_left", action: "wing_circuit" },
+    { paths: [guide.flow.length] },
+    { knots: [{ index: 100, offset: [0, 0, 0] }] },
+  ]) {
+    expect(() =>
+      parseVehicle({
+        ...primary,
+        guide: { ...guide, flowResponses: [{ ...response, ...change }] },
+      }),
+    ).toThrow(/airflow/);
+  }
+});

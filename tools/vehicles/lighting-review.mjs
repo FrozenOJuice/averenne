@@ -29,7 +29,7 @@ try {
     p.on("console", (m) => {
       if (m.type() === "error") errors.push(m.text());
     });
-    await p.goto(`${url}/?measure`);
+    await p.goto(`${url}/?classic&measure`);
     await p.waitForFunction(() => window.vehicleReading?.().frames > 0);
     const click = (name) =>
       p.getByRole("button", { name, exact: true }).click();

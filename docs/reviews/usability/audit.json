@@ -1,0 +1,77 @@
+[
+  {
+    "engine": "Chromium",
+    "version": "159.0.8154.6",
+    "viewport": "desktop",
+    "width": 1440,
+    "height": 900,
+    "flows": [
+      "Focal length, distance, lighting, shallow JPEG and presentation round trip",
+      "Location switch retained camera",
+      "Paint, material properties, history, wheels, brakes, interior, aero, door and cockpit",
+      "Assembly timeline, layers, selection, visibility and reset",
+      "Garage save, duplicate, rename, compare, share, deletion cancel and restore"
+    ],
+    "errors": []
+  },
+  {
+    "engine": "Chromium",
+    "version": "159.0.8154.6",
+    "viewport": "phone",
+    "width": 390,
+    "height": 844,
+    "flows": [
+      "Focal length, distance, lighting, shallow JPEG and presentation round trip",
+      "Location switch retained camera",
+      "Paint, material properties, history, wheels, brakes, interior, aero, door and cockpit",
+      "Assembly timeline, layers, selection, visibility and reset",
+      "Garage save, duplicate, rename, compare, share, deletion cancel and restore"
+    ],
+    "errors": []
+  },
+  {
+    "engine": "WebKit",
+    "version": "27.2",
+    "viewport": "tablet",
+    "width": 820,
+    "height": 1180,
+    "flows": [
+      "Focal length, distance, lighting, shallow JPEG and presentation round trip",
+      "Location switch retained camera",
+      "Paint, material properties, history, wheels, brakes, interior, aero, door and cockpit",
+      "Assembly timeline, layers, selection, visibility and reset",
+      "Garage save, duplicate, rename, compare, share, deletion cancel and restore"
+    ],
+    "errors": []
+  },
+  {
+    "engine": "WebKit",
+    "version": "27.2",
+    "viewport": "landscape",
+    "width": 740,
+    "height": 390,
+    "flows": [
+      "Focal length, distance, lighting, shallow JPEG and presentation round trip",
+      "Location switch retained camera",
+      "Paint, material properties, history, wheels, brakes, interior, aero, door and cockpit",
+      "Assembly timeline, layers, selection, visibility and reset",
+      "Garage save, duplicate, rename, compare, share, deletion cancel and restore"
+    ],
+    "errors": []
+  },
+  {
+    "engine": "WebKit",
+    "version": "27.2",
+    "viewport": "narrow",
+    "width": 320,
+    "height": 568,
+    "flows": [
+      "Focal length, distance, lighting, shallow JPEG and presentation round trip",
+      "Location switch retained camera",
+      "Paint, material properties, history, wheels, brakes, interior, aero, door and cockpit",
+      "Assembly timeline, layers, selection, visibility and reset",
+      "Garage save, duplicate, rename, compare, share, deletion cancel and restore"
+    ],
+    "errors": []
+  }
+]

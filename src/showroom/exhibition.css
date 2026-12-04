@@ -1,0 +1,2004 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: Rules are grouped by instrument and responsive variant. */
+.part-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.part-card,
+.discovery-pin {
+  pointer-events: auto;
+}
+.part-pin,
+.part-leader {
+  display: none;
+  position: absolute;
+  left: var(--part-x);
+  top: var(--part-y);
+}
+.part-overlay[data-anchor="selected"] .part-pin,
+.part-overlay[data-anchor="hover"] .part-pin,
+.part-leader[data-connected] {
+  display: block;
+}
+.part-pin {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #ffebbf;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #16171070;
+  transform: translate(-50%, -50%);
+}
+.part-leader {
+  width: var(--leader-length);
+  border-top: 1px solid #ffebbf;
+  transform: rotate(var(--leader-angle));
+  transform-origin: left center;
+  filter: drop-shadow(0 1px 1px #1b1a11);
+}
+.discovery-pin {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+.discovery-pin:before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: #1c1d18;
+  box-shadow: 0 0 0 3px #16171080;
+}
+.discovery-pin span {
+  position: absolute;
+  margin-left: 14px;
+  top: 10px;
+  padding: 3px 7px;
+  background: #1c1d18;
+  border: 1px solid #9a8766;
+  color: var(--milk);
+  white-space: nowrap;
+  font-size: 12px;
+}
+.discovery-pin span[data-extra]:after {
+  content: attr(data-extra);
+}
+.discovery-pin:hover:before {
+  background: var(--accent);
+}
+.viewfinder {
+  pointer-events: none;
+  position: absolute;
+  inset: 16% 13% 15%;
+  border: 1px solid #fff8e140;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #0b0e1260;
+}
+.viewfinder i {
+  position: absolute;
+  width: clamp(16px, 2vw, 32px);
+  height: clamp(16px, 2vw, 32px);
+  border: solid #fff8e1e6;
+  border-width: 2px 0 0 2px;
+  filter: drop-shadow(0 0 2px #06080c);
+}
+.viewfinder::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(#fff8e1bc, #fff8e1bc) center / 1px 100% no-repeat,
+    linear-gradient(#fff8e1bc, #fff8e1bc) center / 100% 1px no-repeat;
+  filter: drop-shadow(0 0 2px #06080c);
+}
+.shutter-plate {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  background: #080a0c;
+}
+.viewfinder i:nth-child(2) {
+  right: 0;
+  transform: rotate(90deg);
+}
+.viewfinder i:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+.viewfinder i:nth-child(4) {
+  bottom: 0;
+  transform: rotate(270deg);
+}
+.discovery-pin[data-side="left"] span {
+  right: calc(100% + 2px);
+  margin-left: 0;
+}
+.discovery-pin[data-side="right"] span {
+  left: calc(100% + 2px);
+  margin-left: 0;
+}
+
+/* The showroom instruments share the metal finish, typography and control geometry. */
+
+.salon.exhibition {
+  --margin: clamp(16px, 2.7vw, 50px);
+  --edge: max(64px, calc(52px + env(safe-area-inset-top)));
+  --motion: 160ms;
+  position: relative;
+  display: block;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #121617;
+  padding: 0;
+}
+.exhibition-scene,
+.exhibition .canvas-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.exhibition canvas {
+  touch-action: none;
+}
+.exhibition-scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: min(24vh, 210px);
+  background: linear-gradient(transparent, #080c0dbc);
+  pointer-events: none;
+  transition: opacity var(--motion) ease-out;
+}
+.clean-view .exhibition-scene::after {
+  opacity: 0;
+}
+.exhibition-header {
+  position: absolute;
+  z-index: 7;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: env(safe-area-inset-top) var(--margin) 0;
+  min-height: var(--edge);
+  background: linear-gradient(100deg, #101416f7, #191d1eed 58%, #111516f5);
+  border-bottom: 1px solid #dbdfd92b;
+  box-shadow: 0 3px 16px #0002;
+}
+.exhibition-brand {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.29em;
+  font-weight: 620;
+}
+.exhibition-brand i {
+  width: 28px;
+  height: 21px;
+  background: linear-gradient(130deg, #faf2da, #bf9c68 52%, #e1ceaa);
+  clip-path: polygon(
+    0 100%,
+    42% 0,
+    61% 0,
+    19% 100%,
+    0 100%,
+    59% 53%,
+    71% 26%,
+    100% 100%,
+    81% 100%,
+    60% 53%
+  );
+}
+.header-end {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+}
+.header-model {
+  border-left: 1px solid var(--stroke);
+  padding-left: clamp(8px, 1.5vw, 20px);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+.exhibition-header nav {
+  display: flex;
+  align-self: stretch;
+  gap: clamp(2px, 1vw, 18px);
+}
+.exhibition-header nav button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 clamp(8px, 1.1vw, 20px);
+  font-size: 13px;
+  font-weight: 530;
+  letter-spacing: 0.045em;
+  color: #c6cbc8;
+}
+.exhibition-header nav button svg {
+  width: 17px;
+  height: 17px;
+}
+.exhibition-header nav button[aria-expanded="true"] {
+  color: #f8e0b8;
+  background: linear-gradient(0deg, #cfa66e17, transparent 64%);
+}
+.exhibition-header nav button[aria-expanded="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.exhibition-header nav button:hover {
+  color: white;
+  background-color: #ffffff08;
+}
+.vehicle-title {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(22px, 4.6vh, 56px);
+  right: var(--margin);
+  text-align: right;
+  pointer-events: none;
+  text-shadow: 0 2px 16px #0009;
+}
+.vehicle-location {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 530;
+  letter-spacing: 0.06em;
+}
+.vehicle-location svg {
+  width: 17px;
+  color: #e1c799;
+}
+.vehicle-title h1 {
+  margin: 5px 0 0;
+  font: 400 clamp(68px, 7.8vw, 126px) / 0.87 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.discovery,
+.clean-button {
+  position: absolute;
+  z-index: 5;
+  bottom: clamp(20px, 4vh, 44px);
+}
+.discovery {
+  left: var(--margin);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.clean-button {
+  left: var(--margin);
+}
+.location-chrome {
+  transition: opacity var(--motion) ease-in-out;
+}
+.exhibition .location-chrome[inert] {
+  animation: none;
+  opacity: 0;
+}
+.tool-surface {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  outline: none;
+}
+.tool-surface > * {
+  pointer-events: auto;
+}
+.tool-surface[inert]:not(.showroom-drawer, .parts-surface) {
+  animation: tool-exit 180ms ease-in both;
+}
+.tool-surface[inert] > * {
+  pointer-events: none;
+}
+@keyframes tool-exit {
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.exhibition .part-scroll,
+.exhibition .vehicle-title,
+.exhibition .panel-content > .camera-group,
+.exhibition .panel-content > .camera-output {
+  animation: instrument-in var(--motion) ease-out;
+}
+.exhibition :where(button, select, summary) {
+  min-height: 44px;
+  cursor: pointer;
+}
+.exhibition button {
+  transition:
+    background-color var(--motion),
+    border-color var(--motion),
+    color var(--motion);
+}
+.exhibition button:disabled,
+.exhibition input:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+.exhibition :where(button, select, a, input):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+.exhibition
+  :where(
+    .part-card,
+    .part-library,
+    .assembly-instrument,
+    .instrument-drawer,
+    .location-gallery
+  ) {
+  position: absolute;
+  border: 1px solid var(--stroke);
+  border-radius: 13px;
+  box-shadow: var(--elevation);
+  background: var(--surface);
+  color: var(--ink);
+  overflow: hidden;
+  animation: instrument-in var(--motion) ease-out;
+}
+@keyframes instrument-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.exhibition .config-panel {
+  --inset: 18px;
+  --dark: var(--accent);
+  --paper: #1a1f20;
+  --control: #24292a;
+  --stroke: #ffffff36;
+  --line: #ffffff21;
+  --focus: #f4d7a7;
+  color-scheme: dark;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.exhibition .instrument-head,
+.exhibition .panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 17px;
+  min-height: 55px;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(110deg, #ffffff07, transparent);
+}
+.exhibition .instrument-head h2,
+.exhibition .panel-head h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: 400 28px / 1.06 var(--font-display);
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.exhibition .part-card .instrument-head {
+  padding-left: 4px;
+  gap: 3px;
+}
+.exhibition .part-card h2 {
+  font-size: 24px;
+}
+.exhibition
+  :is(
+    .icon-control,
+    .text-control,
+    .clean-button,
+    .discovery button,
+    .material-page,
+    .instrument-actions button,
+    .part-actions button,
+    .shutter,
+    .library-actions button,
+    .ink-action,
+    .text-action,
+    .history-actions button
+  ) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.18;
+  font-size: 13px;
+  font-weight: 540;
+}
+.exhibition .icon-control {
+  width: 40px;
+  flex: none;
+  border-radius: 7px;
+  color: var(--muted);
+}
+.exhibition .icon-control:hover,
+.exhibition .text-control:hover {
+  background: #ffffff0f;
+  color: white;
+}
+.exhibition :is(.discovery button, .clean-button) {
+  border: 1px solid #d3d5cf55;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #282e2eeb, #111718ef);
+  padding-inline: 17px;
+  box-shadow: var(--elevation);
+}
+.exhibition .discovery button svg,
+.exhibition .clean-button svg {
+  width: 18px;
+  color: var(--accent);
+}
+.exhibition .discovery button[aria-expanded="true"],
+.exhibition .discovery button:hover,
+.exhibition .clean-button:hover {
+  border-color: var(--accent);
+}
+.exhibition
+  :is(
+    .text-control,
+    .instrument-actions button,
+    .assembly-transport button,
+    .part-actions button,
+    .config-panel .text-action,
+    .library-actions button,
+    .history-actions button,
+    .options-row button,
+    .compare-switch button
+  ) {
+  color: var(--ink);
+  border: 1px solid var(--stroke);
+  background: var(--metal);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 530;
+  padding: 0 12px;
+}
+.exhibition
+  :is(
+    .text-control,
+    .options-row button,
+    .library-actions button,
+    .history-actions button,
+    .instrument-actions button,
+    .assembly-transport button,
+    .part-actions button,
+    .text-action,
+    .compare-switch button
+  ):hover:enabled {
+  background: #303637;
+  border-color: #ffffff60;
+}
+.exhibition
+  :is(
+    .options-row,
+    .component-options,
+    .compare-switch,
+    .part-actions,
+    .instrument-actions,
+    .assembly-transport,
+    .shelf
+  )
+  button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #403b30, #2b2b26);
+  border-color: #c1a475;
+  color: #ffe7c0;
+  box-shadow: inset 0 0 0 1px #ddbd8815;
+}
+.exhibition .instrument-head .text-control {
+  border: 0;
+  background: transparent;
+  padding-inline: 9px;
+  color: var(--accent);
+}
+.exhibition .text-control svg,
+.exhibition
+  :is(.instrument-actions, .part-actions, .library-actions, .history-actions)
+  svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.exhibition .panel-content,
+.exhibition .part-scroll,
+.index-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #636965 transparent;
+}
+.exhibition .panel-content {
+  padding: 16px var(--inset);
+}
+.exhibition .panel-content p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.exhibition :is(.location-gallery, .location-dock) {
+  top: calc(var(--edge) + 14px);
+  left: var(--margin);
+  width: clamp(194px, 23vw, 272px);
+  max-height: calc(100% - var(--edge) - 28px);
+  display: flex;
+  flex-direction: column;
+  --location-travel: 0;
+  animation: none;
+  translate: calc((var(--location-travel) - 1) * (100% + var(--margin) + 24px))
+    0;
+}
+.location-plates {
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+}
+.location-plates button {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #171c1d;
+  border: 1px solid var(--stroke);
+  text-align: left;
+  --plate-travel: clamp(
+    0,
+    calc(var(--location-travel) * 1.6 - var(--location-index) * 0.12),
+    1
+  );
+  opacity: var(--plate-travel);
+  translate: calc((var(--plate-travel) - 1) * 12px) 0;
+}
+.location-plates img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.4;
+  object-fit: cover;
+}
+.location-plates span {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 11px;
+  font-size: 14px;
+  font-weight: 520;
+}
+.location-plates span svg {
+  width: 15px;
+}
+.location-plates button[aria-pressed="true"],
+.location-plates button:hover {
+  border-color: var(--accent);
+}
+.location-plates button[aria-pressed="true"] span {
+  color: #f5d7a5;
+  background: #292b26;
+}
+.location-plates button[data-pending] {
+  border-color: var(--accent);
+}
+.scene-dissolve[data-room-reveal] {
+  mask-image: linear-gradient(
+    to right,
+    transparent 33.333333%,
+    black 66.666667%
+  );
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
+}
+.scene-dissolve {
+  opacity: 0;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+.exhibition-scene {
+  overflow: clip;
+  --parts-width: min(362px, calc(100% - 2 * var(--margin)));
+  --parts-bottom: clamp(20px, 4vh, 44px);
+  --parts-top: calc(var(--edge) + 9px);
+  --parts-trigger-width: 96px;
+  --parts-trigger-height: 44px;
+  --parts-morph: 290ms;
+  --parts-content: 100ms;
+  --parts-content-delay: 100ms;
+}
+.part-dock {
+  position: absolute;
+  inset: 0 var(--margin) var(--parts-bottom);
+  visibility: hidden;
+  pointer-events: none;
+}
+.part-overlay[data-part-dock="right"] .part-dock {
+  bottom: var(--margin);
+}
+.part-library {
+  left: var(--margin);
+  bottom: var(--parts-bottom);
+  z-index: 6;
+  width: var(--parts-width);
+  max-height: min(542px, calc(100% - var(--edge) - 112px));
+  display: flex;
+  flex-direction: column;
+}
+/* Reveal the list from the exact footprint of the trigger. Keeping the
+   surface mounted allows the transition to reverse from its current shape. */
+.exhibition .discovery {
+  transition: none;
+}
+.exhibition .discovery[inert]:not([data-parts-morphing]) {
+  transition: opacity 150ms ease-out;
+}
+.exhibition .discovery[data-parts-morphing] {
+  opacity: 0;
+  transition: none;
+}
+.exhibition .discovery .parts-trigger {
+  width: var(--parts-trigger-width);
+  height: var(--parts-trigger-height);
+  justify-content: center;
+}
+.exhibition .parts-surface .part-library {
+  --parts-collapsed: inset(
+    calc(100% - var(--parts-trigger-height))
+      calc(100% - var(--parts-trigger-width)) 0 0 round 9px
+  );
+  clip-path: var(--parts-collapsed);
+  visibility: hidden;
+  animation: none;
+  transition: clip-path var(--parts-morph) ease-in-out;
+}
+.exhibition .parts-surface[data-expanded] .part-library {
+  clip-path: inset(0 0 0 0 round 13px);
+}
+.exhibition .parts-surface:is([data-expanded], [data-moving]) .part-library {
+  visibility: visible;
+}
+.exhibition .parts-surface .part-library > :not(.parts-caption) {
+  opacity: 0;
+  transition: opacity var(--parts-content) ease-out;
+}
+.exhibition .parts-surface[data-expanded] .part-library > :not(.parts-caption) {
+  opacity: 1;
+  transition-delay: var(--parts-content-delay);
+}
+.parts-caption {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: var(--parts-trigger-width);
+  height: var(--parts-trigger-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 530 13px / 1 system-ui;
+  pointer-events: none;
+  transition: opacity var(--parts-content) ease-out var(--parts-content-delay);
+}
+.parts-caption svg {
+  width: 18px;
+  color: var(--accent);
+}
+.parts-surface[data-expanded] .parts-caption {
+  opacity: 0;
+  transition-delay: 0s;
+}
+[data-parts-at-top] .parts-caption {
+  top: 0;
+  bottom: auto;
+}
+.exhibition .parts-surface[data-replaced] .part-library {
+  transition: none;
+}
+.exhibition [data-parts-departing] .parts-surface .part-library {
+  opacity: 0;
+  translate: -16px 0;
+  transition:
+    opacity var(--motion) ease-out,
+    translate var(--motion) ease-in-out;
+  clip-path: inset(0 0 0 0 round 13px);
+}
+.exhibition [data-parts-departing] .parts-caption {
+  opacity: 0;
+}
+.exhibition [data-parts-at-top] .parts-surface .part-library {
+  --parts-collapsed: inset(
+    0 calc(100% - var(--parts-trigger-width))
+      calc(100% - var(--parts-trigger-height)) 0 round 9px
+  );
+  top: var(--parts-top);
+  bottom: auto;
+  max-height: min(34svh, calc(100% - var(--parts-top)));
+}
+.exhibition
+  [data-parts-at-top]
+  .part-overlay[data-part-dock="left"]
+  .part-dock {
+  top: var(--parts-top);
+  bottom: var(--margin);
+}
+.part-library.nearby-parts {
+  left: auto;
+  right: var(--margin);
+  bottom: var(--margin);
+  max-height: min(
+    542px,
+    calc(100% - var(--assembly-bottom, var(--edge)) - var(--margin) - 8px)
+  );
+}
+.index-scroll {
+  padding: 0 12px 12px;
+}
+.index-scroll h3 {
+  font: 600 12px / 1.4 system-ui;
+  color: var(--muted);
+  margin: 12px 7px 5px;
+}
+.index-scroll button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  padding: 0 9px;
+  border-radius: 5px;
+  border-bottom: 1px solid var(--line);
+}
+.index-scroll button span {
+  flex: 1;
+}
+.index-scroll button svg {
+  width: 16px;
+  color: var(--accent);
+}
+.index-scroll button svg:last-child {
+  width: 12px;
+  color: var(--muted);
+}
+.index-scroll button:hover,
+.index-scroll button[data-current-part] {
+  background: #ffffff0e;
+}
+.exhibition .part-card {
+  --inset: 15px;
+  width: var(--parts-width);
+  height: auto;
+  top: var(--panel-top, auto);
+  bottom: var(--panel-bottom, auto);
+  left: var(--panel-x, auto);
+  max-height: var(--panel-limit, calc(100% - 112px));
+}
+.part-overlay:not([data-positioned]) .part-controls-surface:not([inert]) {
+  opacity: 0;
+}
+.part-overlay:not([data-positioned])
+  .part-controls-surface:not([inert])
+  .part-card {
+  right: var(--margin);
+  bottom: var(--margin);
+  top: auto;
+  left: auto;
+}
+.part-overlay[data-part-dock="left"]:not([data-positioned])
+  .part-controls-surface:not([inert])
+  .part-card {
+  left: var(--margin);
+  right: auto;
+  bottom: var(--parts-bottom);
+}
+[data-parts-at-top]
+  .part-overlay[data-part-dock="left"]:not([data-positioned])
+  .part-controls-surface:not([inert])
+  .part-card {
+  top: var(--parts-top);
+  bottom: auto;
+}
+@media (max-width: 579px) {
+  .part-library,
+  .parts-dock-measure {
+    --parts-compact-height: min(
+      34svh,
+      calc(100% - var(--edge) - var(--parts-bottom))
+    );
+    max-height: var(--parts-compact-height);
+  }
+  .parts-dock-measure {
+    bottom: var(--parts-bottom);
+    height: var(--parts-compact-height);
+  }
+  .part-library.nearby-parts {
+    max-height: min(34svh, calc(100% - var(--edge) - var(--margin)));
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .exhibition :is(.part-library, .parts-dock-measure) {
+    --parts-compact-height: min(
+      30svh,
+      calc(100% - var(--parts-top) - var(--parts-bottom))
+    );
+  }
+  .exhibition .parts-surface .part-library,
+  .exhibition .parts-dock-measure {
+    bottom: var(--parts-bottom);
+    height: var(--parts-compact-height);
+    max-height: var(--parts-compact-height);
+  }
+  .exhibition .parts-surface[data-follow-assembly] .part-library {
+    top: auto;
+    bottom: calc(
+      var(--parts-bottom) +
+      var(--assembly-travel, 0) *
+      (
+        100% -
+        var(--parts-top) -
+        var(--parts-compact-height) -
+        var(--parts-bottom)
+      )
+    );
+  }
+  .exhibition :is(.assemblies-surface, .dock-measure)[data-paired-parts] {
+    --drawer-height: min(35svh, calc(100% - var(--edge) - 88px));
+  }
+  .exhibition .assemblies-surface .drawer-body {
+    transition: height var(--parts-morph) ease-in-out;
+  }
+}
+@media (max-width: 950px) and (orientation: landscape) {
+  .exhibition-scene {
+    --parts-width: min(362px, 42vw);
+  }
+}
+@media (max-width: 700px) and (orientation: landscape) {
+  .exhibition :is(.assemblies-surface, .dock-measure)[data-paired-parts] {
+    --drawer-width: 42vw;
+  }
+}
+.exhibition .part-index,
+.exhibition .camera-tabs {
+  display: flex;
+  gap: 2px;
+  flex: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #606561 transparent;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #111617;
+  margin: 10px 12px 4px;
+  padding: 2px;
+}
+.exhibition .part-index button,
+.exhibition .camera-tabs button {
+  flex: 1 0 auto;
+  white-space: nowrap;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 540;
+  color: var(--muted);
+  border-radius: 5px;
+  border: 1px solid transparent;
+}
+.exhibition .part-index {
+  flex-wrap: wrap;
+}
+.exhibition .part-index:has(button:nth-child(4)) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.exhibition .part-index button {
+  white-space: normal;
+}
+.exhibition :is(.part-index, .camera-tabs) button[aria-pressed="true"] {
+  color: #f4dcb6;
+  background: linear-gradient(125deg, #363a36, #2b2e2c);
+  border-color: #9c886854;
+  box-shadow: 0 1px 5px #0004;
+}
+.exhibition .part-scroll {
+  padding: 10px var(--inset) 12px;
+}
+.exhibition .part-note {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+.exhibition .part-footer,
+.exhibition .print-foot,
+.exhibition .config-panel > .history-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  background: #14191a;
+  border-top: 1px solid var(--line);
+  padding: 5px 12px;
+}
+.exhibition .part-footer {
+  justify-content: space-between;
+}
+.exhibition .part-footer .history-actions {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.exhibition .history-actions button,
+.exhibition .part-footer .text-control {
+  background: none;
+  border-color: transparent;
+  padding: 0 7px;
+  min-width: 0;
+}
+.exhibition .part-footer .text-control {
+  color: var(--muted);
+}
+.exhibition
+  .config-panel
+  fieldset:not(.part-index, .camera-tabs, .history-actions, .camera-group) {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.exhibition .config-panel legend,
+.exhibition .atelier-field,
+.exhibition .parameter {
+  font: 520 13px / 1.4 system-ui;
+  color: #ccd0cc;
+}
+.exhibition .config-panel legend {
+  margin: 0 0 7px;
+}
+.exhibition .material-control .paint-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 2px 0 7px;
+}
+.exhibition .paint-chip,
+.exhibition .custom-colour {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: 49px;
+  border-radius: 6px;
+}
+.exhibition .paint-chip i,
+.exhibition .custom-colour span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff56;
+  border-radius: 50%;
+}
+.exhibition .paint-chip i {
+  background:
+    radial-gradient(ellipse at 34% 17%, #fffc 0%, #fff5 6%, transparent 23%),
+    linear-gradient(
+      155deg,
+      #ffffff2e 12%,
+      #ffffff09 39%,
+      #ffffff3d 47%,
+      #0007 50%,
+      #0008 69%,
+      #ffffff1a 83%
+    ),
+    currentColor;
+  box-shadow:
+    inset -4px -5px 7px #0008,
+    inset 2px 2px 4px #fff2,
+    0 3px 6px #0007;
+}
+.exhibition .paint-chip[aria-pressed="true"] i {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+.exhibition .paint-chip:hover i {
+  outline: 1px solid #e7e4d3;
+  outline-offset: 3px;
+}
+.exhibition .custom-colour span {
+  border-style: dashed;
+  color: #d5c39e;
+  background: #191f20;
+  font-size: 20px;
+}
+.finish-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.exhibition .finish-name {
+  margin: 0;
+  font: 400 25px / 1.1 var(--font-display);
+  color: var(--ink);
+}
+.finish-caption > span {
+  font:
+    11px / 1.5 ui-monospace,
+    monospace;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.exhibition .options-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 4px;
+}
+.exhibition .options-row button {
+  flex: 1 1 max-content;
+  min-inline-size: min(100%, 4em);
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: 9px;
+  font-size: 13px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.exhibition .material-page {
+  width: 100%;
+  justify-content: flex-start;
+  border-top: 1px solid var(--line);
+  padding: 3px 0;
+  color: var(--accent);
+}
+.exhibition .material-page svg {
+  width: 17px;
+}
+.exhibition .material-page svg:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.exhibition .component-options {
+  grid-auto-rows: 1fr;
+}
+.exhibition .component-options,
+.exhibition .shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  align-items: stretch;
+}
+.exhibition .component-options button,
+.exhibition .shelf button {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 0;
+  border: 1px solid var(--stroke);
+  background: #14191a;
+  border-radius: 7px;
+  overflow: hidden;
+  padding: 0;
+}
+.exhibition .component-options img,
+.exhibition .shelf img,
+.exhibition .shelf .build-palette {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.9;
+  object-fit: cover;
+  border-radius: 0;
+}
+.exhibition .shelf .build-palette {
+  display: flex;
+}
+.exhibition .component-options span,
+.exhibition .shelf button > span {
+  padding: 8px 9px;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.exhibition .component-options button[aria-pressed="true"] span::before,
+.exhibition .shelf button[aria-pressed="true"] > span::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin: 0 6px 1px 0;
+}
+.assembly-scrub {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+}
+.exhibition .parameter output {
+  color: #ecd0a6;
+  font:
+    540 13px / 1.3 ui-monospace,
+    monospace;
+}
+.assembly-transport {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 0;
+}
+.exhibition .assembly-transport button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-inline: 4px;
+}
+.exhibition .assembly-transport svg {
+  width: 16px;
+  flex: none;
+}
+.exhibition :is(.part-actions, .instrument-actions) {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+}
+.exhibition :is(.part-actions, .instrument-actions) button {
+  flex: 1 1 auto;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.exhibition .camera-surface .panel-content {
+  padding: 8px 16px;
+}
+.exhibition .camera-tabs {
+  margin: 0 0 12px;
+}
+.exhibition .camera-group {
+  display: grid;
+  align-items: center;
+  gap: 11px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.exhibition .camera-group legend {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.exhibition .atelier-field {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  font-weight: 540;
+}
+.exhibition .camera-group .atelier-field {
+  margin: 0;
+}
+.exhibition .parameter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 5px;
+  align-items: center;
+}
+.exhibition .parameter input {
+  grid-column: 1 / -1;
+}
+.exhibition input[type="range"]:where(:not(.colour-popup *)) {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  margin: 0;
+  cursor: pointer;
+  background: transparent;
+  accent-color: var(--accent);
+}
+.exhibition
+  input[type="range"]:where(
+    :not(.colour-popup *)
+  )::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #dbc09b var(--fill), #535b5d var(--fill));
+}
+.exhibition input[type="range"]:where(:not(.colour-popup *))::-moz-range-track {
+  height: 3px;
+  border-radius: 3px;
+  background: #535b5d;
+}
+.exhibition
+  input[type="range"]:where(:not(.colour-popup *))::-moz-range-progress {
+  height: 3px;
+  background: #dbc09b;
+}
+.exhibition .framing-lens {
+  --lens-track: linear-gradient(
+    90deg,
+    #373d3f var(--lens-start),
+    #dbc09b var(--lens-start) var(--fill),
+    #768081 var(--fill) var(--lens-end),
+    #373d3f var(--lens-end)
+  );
+}
+.exhibition input.framing-lens::-webkit-slider-runnable-track {
+  background: var(--lens-track);
+}
+.exhibition input.framing-lens::-moz-range-track {
+  background: var(--lens-track);
+}
+.exhibition input.framing-lens::-moz-range-progress {
+  background: transparent;
+}
+.exhibition
+  input[type="range"]:where(:not(.colour-popup *))::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border: 2px solid #f1dfc4;
+  border-radius: 50%;
+  background: #bb9867;
+  box-shadow: 0 1px 4px #0009;
+}
+.exhibition input[type="range"]:where(:not(.colour-popup *))::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #f1dfc4;
+  border-radius: 50%;
+  background: #bb9867;
+}
+.exhibition .lens-limit {
+  margin-inline-end: 8px;
+  color: var(--accent);
+  font: 550 11px / 1 system-ui;
+}
+.exhibition input[data-lens-limit]::-webkit-slider-thumb {
+  background: #ffedcf;
+  box-shadow: 0 0 0 3px #ffedcf3d;
+}
+.exhibition input[data-lens-limit]::-moz-range-thumb {
+  background: #ffedcf;
+  box-shadow: 0 0 0 3px #ffedcf3d;
+}
+.exhibition .camera-light-reset {
+  justify-self: start;
+}
+.exhibition .camera-footer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px 10px;
+}
+.exhibition .camera-footer .shutter {
+  justify-self: end;
+  gap: 6px;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+.camera-footer [role="status"] {
+  grid-column: 1 / -1;
+}
+.exhibition .capture-review {
+  width: min(
+    calc(100% - 24px),
+    max(260px, calc((100dvh - 200px) * var(--photo-aspect, 1.4))),
+    1080px
+  );
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--stroke);
+  border-radius: 13px;
+  background: #171c1d;
+  color: var(--ink);
+  pointer-events: auto;
+  overflow: auto;
+}
+.exhibition .capture-review::backdrop {
+  background: #080a0de0;
+}
+.photo-crop {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: var(--photo-aspect, 1.4);
+  touch-action: none;
+  cursor: grab;
+  background: #0c0f10;
+}
+.photo-crop:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.photo-crop:active {
+  cursor: grabbing;
+}
+.photo-crop img {
+  position: absolute;
+  left: var(--crop-left);
+  top: var(--crop-top);
+  width: calc(100% * var(--crop-scale));
+  height: calc(100% * var(--crop-scale));
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.capture-review footer {
+  display: grid;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+.crop-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.crop-instruction {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.exhibition .camera-output > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.exhibition .camera-output .text-action {
+  grid-column: 1 / -1;
+}
+.exhibition .shutter {
+  border: 1px solid #dac3a15e;
+  background: linear-gradient(120deg, #454137, #282b29);
+  color: #ffebcf;
+  padding: 0 14px;
+  border-radius: 24px;
+}
+.shutter-release {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #323936;
+  outline: 1px solid #dfcfb5;
+  background: linear-gradient(145deg, #fffaed, #bcbcb2);
+}
+.exhibition .atelier h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 480 20px / 1.18 var(--font-display);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin: 15px 0 10px;
+}
+.exhibition .atelier h3 span,
+.exhibition .differences b {
+  color: #d3bb91;
+  font: 550 12px / 1.4 system-ui;
+}
+.exhibition .library-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.exhibition .library-actions.secondary {
+  grid-template-columns: repeat(3, 1fr);
+}
+.exhibition .library-actions button {
+  padding: 0 6px;
+}
+.exhibition .library-actions .ink-action,
+.exhibition .library-actions button[type="submit"] {
+  background: linear-gradient(120deg, #e2cba7, #bea47f);
+  color: #181a19;
+  border-color: #debf8d;
+}
+.exhibition .compare-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.exhibition .compare-switch button {
+  padding: 6px 10px;
+  min-height: 48px;
+}
+.exhibition .atelier small[role="status"]:not(:empty) {
+  color: var(--ink);
+  background: #26322e;
+  border-left: 2px solid #a2baa6;
+  font-size: 13px;
+}
+.exhibition .share-result {
+  align-items: end;
+}
+.exhibition .share-result .atelier-field {
+  margin: 0;
+}
+.exhibition .load-state,
+.exhibition .reveal-state {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+}
+.exhibition .load-state {
+  background: #111516;
+}
+.exhibition .load-state .marque {
+  font: 400 64px / 1 var(--font-display);
+}
+.exhibition .reveal-state {
+  place-content: end center;
+  pointer-events: none;
+}
+.exhibition :is(.load-state, .reveal-state) button {
+  pointer-events: auto;
+  min-height: 44px;
+  border: 1px solid var(--stroke);
+  background: var(--metal);
+  border-radius: 7px;
+  padding: 0 16px;
+}
+.exhibition-notice {
+  position: absolute;
+  z-index: 8;
+  left: var(--margin);
+  top: calc(var(--edge) + 10px);
+  max-width: calc(100% - 2 * var(--margin));
+  background: #1f2728;
+  border: 1px solid #b8a07d;
+  border-radius: 7px;
+  padding: 8px 12px;
+}
+.exhibition .viewfinder {
+  pointer-events: none;
+}
+.exhibition .part-pin,
+.exhibition .discovery-pin:before {
+  width: 11px;
+  height: 11px;
+  background: #e5d1ab;
+  border: 2px solid #38403d;
+  outline: 1px solid #e6cd9c;
+  box-shadow: 0 0 0 5px #10151342;
+}
+.exhibition .discovery-pin span {
+  border-color: #d3bc8e70;
+  background: #14191aee;
+  color: #f4efe5;
+  border-radius: 5px;
+}
+.exhibition .part-leader {
+  border-color: #e7cd99;
+}
+@media (max-width: 760px) {
+  .salon.exhibition {
+    --edge: calc(90px + env(safe-area-inset-top));
+    --margin: 12px;
+  }
+  .exhibition-header {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 38px 46px;
+    gap: 0 10px;
+    padding-inline: 14px;
+    padding-top: calc(5px + env(safe-area-inset-top));
+  }
+  .exhibition-brand {
+    font-size: 12px;
+    gap: 9px;
+  }
+  .exhibition-brand i {
+    width: 21px;
+    height: 16px;
+  }
+  .header-end {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .header-model {
+    font-size: 14px;
+  }
+  .exhibition-header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 1px;
+  }
+  .exhibition-header nav button {
+    padding-inline: 4px;
+    gap: 5px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .exhibition-header nav button svg {
+    width: 15px;
+  }
+  .vehicle-title h1 {
+    font-size: 68px;
+  }
+  .viewfinder {
+    inset: 17% 5% 44%;
+  }
+  .clean-button {
+    top: calc(var(--edge) + 9px);
+    bottom: auto;
+  }
+  .exhibition .part-card {
+    max-height: var(--panel-limit, 45svh);
+  }
+}
+@media (max-width: 550px) {
+  .exhibition .camera-surface .panel-content {
+    padding: 6px 12px;
+  }
+  .exhibition .camera-tabs {
+    margin-bottom: 6px;
+  }
+  .exhibition :is(.location-gallery, .location-dock) {
+    width: clamp(120px, 38vw, 175px);
+  }
+  .exhibition .location-gallery .instrument-head {
+    padding-inline: 8px 1px;
+    gap: 0;
+  }
+  .exhibition .location-gallery h2 {
+    font-size: clamp(22px, 6.4vw, 28px);
+  }
+  .exhibition .location-plates {
+    padding: 6px;
+  }
+  .exhibition .location-plates span {
+    min-height: 39px;
+    padding: 5px 6px;
+    font-size: 12px;
+    gap: 2px;
+  }
+  .exhibition .location-plates span svg {
+    width: 12px;
+    flex: none;
+  }
+  .exhibition .instrument-head,
+  .exhibition .panel-head {
+    min-height: 48px;
+  }
+}
+@media (max-width: 365px) {
+  .exhibition-header nav button {
+    padding-inline: 3px;
+    gap: 3px;
+  }
+  .exhibition-header nav button svg {
+    flex: none;
+    width: 13px;
+  }
+}
+@media (max-height: 510px) and (min-width: 551px) {
+  .salon.exhibition {
+    --edge: 50px;
+  }
+  .exhibition-header {
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: 1fr;
+    padding-top: 0;
+    height: var(--edge);
+  }
+  .exhibition-header nav {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: center;
+  }
+  .header-end {
+    grid-column: 3;
+  }
+  .location-plates img {
+    aspect-ratio: 3.8;
+  }
+  .exhibition .part-card {
+    max-height: min(calc(100% - 70px), var(--panel-limit, 100%));
+  }
+}
+@media (max-width: 365px) and (max-height: 650px) {
+  .exhibition .part-footer .history-actions button {
+    padding-inline: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .salon.exhibition {
+    --motion: 0s;
+  }
+  .exhibition-scene {
+    --parts-morph: 0s;
+    --parts-content: 0s;
+    --parts-content-delay: 0s;
+  }
+  .exhibition .discovery[inert]:not([data-parts-morphing]) {
+    transition: none;
+  }
+  .exhibition * {
+    animation-duration: 0s;
+  }
+  .exhibition .location-gallery,
+  .exhibition .location-plates button {
+    animation: none;
+  }
+}
+
+/* The two reflection studies are colorized with the fitted material's paint. */
+.exhibition .paint-chip i {
+  position: relative;
+  overflow: hidden;
+  background:
+    url("./swatches/soft-sample.webp") center / cover,
+    currentColor;
+  background-blend-mode: hard-light;
+  box-shadow:
+    inset 0 0 2px #fff5,
+    0 2px 5px #0008;
+}
+.exhibition .paint-chip i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    url("./swatches/polished-sample.webp") center / cover,
+    currentColor;
+  background-blend-mode: hard-light;
+  opacity: var(--polish, 1);
+}
+.exhibition .material-control:has(.trim-sample) .paint-chip i {
+  border-radius: 8px;
+  transform: rotate(-7deg);
+}
+.exhibition .material-control[data-surface="grain"] .paint-chip i::before,
+.exhibition .material-control[data-surface="suede"] .paint-chip i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    28deg,
+    transparent 0 1px,
+    #14161728 1px 2px
+  );
+  opacity: 0.7;
+}
+.exhibition .trim-sample {
+  display: block;
+  width: 100%;
+  height: 22px;
+  border-radius: 3px;
+  background-image: linear-gradient(155deg, #ffffff2f, transparent 50%, #0003);
+}
+.exhibition .trim-sample[data-texture="twill"] {
+  background-image:
+    repeating-linear-gradient(45deg, #0005 0 2px, #fff2 2px 4px),
+    repeating-linear-gradient(-45deg, transparent 0 2px, #0004 2px 5px);
+}
+.exhibition .trim-sample[data-texture="grain"],
+.exhibition .trim-sample[data-texture="suede"] {
+  background-image: repeating-linear-gradient(
+    120deg,
+    #fff1 0 1px,
+    #0001 1px 3px
+  );
+}
+.exhibition .options-row button:has(.trim-sample) {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 5px;
+  min-height: 56px;
+}
+.exhibition .material-control fieldset:has(> .paint-row) > legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.exhibition .finish-caption {
+  padding: 6px 0 10px;
+}
+.exhibition .material-control .paint-row {
+  gap: 2px;
+  padding-bottom: 4px;
+}
+.exhibition .compare-switch button:has(img) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  text-align: left;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  padding: 0 0 8px;
+}
+.exhibition .compare-switch img {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 2.2;
+  object-fit: cover;
+}
+.exhibition .compare-switch small {
+  margin: 0 0 0 7px;
+  color: var(--accent);
+}
+.control-hint {
+  position: fixed;
+  z-index: 10;
+  max-width: 166px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: #171d1efc;
+  border: 1px solid #a89a7a88;
+  border-radius: 5px;
+  padding: 4px 9px;
+  font: 500 12px / 1.45 system-ui;
+  box-shadow: 0 4px 12px #0004;
+  color: #faf3df;
+}
+
+/* The tool bodies share one reserved slot and slide on the camera's frame clock. */
+.exhibition :is(.showroom-drawer, .dock-measure) {
+  --drawer-travel: 0;
+  --drawer-width: clamp(276px, 30vw, 382px);
+  --drawer-height: min(42svh, calc(100% - var(--edge) - 88px));
+  animation: none;
+}
+.exhibition .drawer-body {
+  position: absolute;
+  inset: calc(var(--edge) + 15px) var(--margin) 12px auto;
+  width: min(var(--drawer-width), calc(100% - 2 * var(--margin)));
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  translate: calc((1 - var(--drawer-travel)) * (100% + var(--margin) + 24px)) 0;
+}
+.exhibition .drawer-body > :is(.instrument-drawer, .assembly-instrument) {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-height: 100%;
+  height: auto;
+  pointer-events: auto;
+  animation: none;
+}
+.exhibition .drawer-body > .assembly-instrument {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.exhibition .drawer-body > .active-instrument {
+  height: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.exhibition .active-trigger {
+  white-space: nowrap;
+  color: var(--accent);
+  padding-inline: 9px;
+  gap: 4px;
+}
+.exhibition .active-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+.active-items {
+  margin: 0;
+  padding: 0 12px;
+  list-style: none;
+}
+.active-items li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 6px;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.active-items li + li {
+  border-top: 1px solid var(--line);
+}
+.active-instrument button {
+  flex-shrink: 0;
+}
+.exhibition .showroom-drawer[inert] .drawer-body > * {
+  pointer-events: none;
+}
+.exhibition .showroom-drawer .viewfinder {
+  opacity: var(--drawer-travel);
+  inset: max(calc(var(--edge) + 12px), 16%)
+    calc(
+      13% +
+      var(--drawer-travel) *
+      (var(--drawer-width) + var(--margin)) *
+      0.84
+    )
+    15% calc(13% - var(--drawer-travel) * 8%);
+}
+.exhibition .showroom-drawer .clean-button {
+  opacity: var(--drawer-travel);
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .exhibition .drawer-body {
+    inset: auto var(--margin) 12px;
+    width: auto;
+    height: var(--drawer-height);
+    translate: 0 calc((1 - var(--drawer-travel)) * (100% + 36px));
+  }
+  .exhibition .drawer-body > .instrument-drawer:not(.active-instrument) {
+    height: 100%;
+  }
+  .exhibition :is(.active-surface, .dock-measure[data-active-dock]) {
+    --drawer-height: min(
+      calc(57px + 57px * var(--active-rows)),
+      42svh,
+      calc(100% - var(--edge) - 88px)
+    );
+  }
+  .exhibition .active-surface .drawer-body {
+    align-items: flex-end;
+    transition: height var(--motion) ease-in-out;
+  }
+  .exhibition .showroom-drawer .viewfinder {
+    inset: max(calc(var(--edge) + 64px), 20%) 5%
+      calc(15% + var(--drawer-height) * var(--drawer-travel) * 0.82);
+  }
+  .exhibition .assembly-discovery {
+    top: calc(var(--edge) + 9px);
+    bottom: auto;
+  }
+}
+
+.parts-dock-measure {
+  position: absolute;
+  left: var(--margin);
+  width: var(--parts-width);
+  height: 34svh;
+}
+.exhibition .dock-measure {
+  visibility: hidden;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.exhibition
+  .drawer-body
+  > *
+  > :is(
+    .instrument-head,
+    .panel-head,
+    .panel-content,
+    .assembly-scrub,
+    .instrument-actions,
+    footer
+  ) {
+  animation: tool-content-in 180ms ease-out both;
+}
+@keyframes tool-content-in {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exhibition
+    .drawer-body
+    > *
+    > :is(
+      .instrument-head,
+      .panel-head,
+      .panel-content,
+      .assembly-scrub,
+      .instrument-actions,
+      footer
+    ) {
+    animation: none;
+  }
+}
+
+.exhibition .location-dock {
+  position: absolute;
+  border: 1px solid transparent;
+}
+
+.presentation-tools {
+  position: absolute;
+  bottom: var(--margin);
+  left: 50%;
+  translate: -50%;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  transition:
+    opacity var(--motion),
+    translate var(--motion);
+}
+.presentation-tools[inert] {
+  opacity: 0;
+  translate: -50% 8px;
+  pointer-events: none;
+}
+.presentation-reveal {
+  position: absolute;
+  z-index: 5;
+  top: var(--margin);
+  right: var(--margin);
+  opacity: 0;
+  pointer-events: none;
+}
+.presentation-reveal:focus-visible {
+  opacity: 1;
+}

@@ -94,8 +94,7 @@
   position: relative;
   cursor: pointer;
 }
-.category-index input,
-.custom-colour input {
+.category-index input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -259,7 +258,7 @@
   background: var(--dark);
 }
 .category-index label:focus-within > span,
-.custom-colour:focus-within {
+.custom-colour:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }

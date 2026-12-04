@@ -4,7 +4,7 @@ import {
   PlaneGeometry,
   Path,
   BoxGeometry,
-  type BufferGeometry,
+  BufferGeometry,
   Color,
   DirectionalLight,
   DoubleSide,
@@ -44,9 +44,8 @@ function cyclorama(radius: number, gallery: boolean) {
     );
   });
   // Radial rings carry the light pool continuously from the turntable out to the cove.
-  section.unshift(
-    ...[0, 2, 3.5, 5, 6.8, 7.9].map((r) => new Vector2(r, -0.017)),
-  );
+  const flatRings = [0, 2, 3.5, 5, 6.8, 7.9];
+  section.unshift(...flatRings.map((r) => new Vector2(r, -0.017)));
   for (const y of [0.82, 1.18, 1.7, 2.18, 2.48, 2.8, 3.2, 3.8, 4.8, 6.5]) {
     if (y > (gallery ? 0.68 : 2)) section.push(new Vector2(radius, y));
   }
@@ -78,7 +77,22 @@ function cyclorama(radius: number, gallery: boolean) {
     }
   }
   geo.setAttribute("color", new Float32BufferAttribute(colors, 3));
-  return geo;
+  // Keep the continuous normals, shading and UVs while allowing the upright
+  // cove to fade independently of the ground plane.
+  const floorIndices: number[] = [];
+  const wallIndices: number[] = [];
+  const indices = geo.index?.array ?? [];
+  for (let i = 0; i < indices.length; i += 6) {
+    const ring = (i / 6) % (section.length - 1);
+    const part = ring < flatRings.length ? floorIndices : wallIndices;
+    part.push(...indices.slice(i, i + 6));
+  }
+  geo.setIndex(floorIndices);
+  const cove = new BufferGeometry();
+  for (const attrib of Object.keys(geo.attributes))
+    cove.setAttribute(attrib, geo.getAttribute(attrib));
+  cove.setIndex(wallIndices);
+  return { floor: geo, cove };
 }
 
 // A continuous poured spandrel with arched openings. Extrusion UVs use metres.
@@ -116,7 +130,11 @@ function arcade() {
 export function prepareRoom(
   form: "arcade" | "rotunda" | "sweep",
 ): Environment["build"] {
-  return ({ room, vehicle, tier, gl, scene, images, reflection }) => {
+  return ({ room, vehicle, tier, gl, scene, images, reflection, detail }) => {
+    const textureFiltering = Math.min(
+      detail ? (tier === "standard" ? 16 : 8) : 4,
+      gl.capabilities.getMaxAnisotropy(),
+    );
     const arch = form === "arcade",
       gallery = form === "rotunda";
     const scale = Math.max(
@@ -132,6 +150,7 @@ export function prepareRoom(
     const geometries = new Set<BufferGeometry>(),
       materials = new Set<Material>(),
       textures: Texture[] = [];
+    const foreground: Mesh[] = [];
     function mesh(
       geometry: BufferGeometry,
       material: Material,
@@ -211,7 +230,7 @@ export function prepareRoom(
       cast.colorSpace = SRGBColorSpace;
       cast.wrapS = cast.wrapT = RepeatWrapping;
       cast.repeat.set(0.34, 0.54);
-      cast.anisotropy = Math.min(4, gl.capabilities.getMaxAnisotropy());
+      cast.anisotropy = textureFiltering;
       cast.needsUpdate = true;
       skin.map = cast;
       skin.bumpMap = cast;
@@ -261,6 +280,7 @@ export function prepareRoom(
       let index = 0;
       for (const [x, z, yaw] of piers) {
         const m = mesh(arcadeWall, skin);
+        foreground.push(m);
         m.scale.set(0.9, 0.93, 1.7);
         m.position.set(x, 0, z);
         m.rotation.y = yaw;
@@ -279,7 +299,9 @@ export function prepareRoom(
       // Honed coping above the distant court. The west arcade carries the cantilever roots.
       const parapet = finish("#a59884", 0.78);
       for (const z of [-12.2, 16.8]) {
-        box(parapet, 0, 0.17, z, 39, 0.34, 0.6).receiveShadow = true;
+        const rail = box(parapet, 0, 0.17, z, 39, 0.34, 0.6);
+        rail.receiveShadow = true;
+        foreground.push(rail);
       }
       // An inset reflecting channel runs the length of the loggia. Its water sits
       // below the coping; a low-amplitude stationary ripple breaks up the reflections.
@@ -386,8 +408,12 @@ export function prepareRoom(
           );
         };
       }
-      const sweepWall = mesh(cyclorama(radius, gallery), sweepSkin);
-      sweepWall.receiveShadow = true;
+      const sweep = cyclorama(radius, gallery);
+      const sweepFloor = mesh(sweep.floor, sweepSkin);
+      const sweepWall = mesh(sweep.cove, sweepSkin);
+      for (const surface of [sweepFloor, sweepWall])
+        surface.receiveShadow = true;
+      foreground.push(sweepWall);
       function rim(
         profile: [number, number][],
         material: Material,
@@ -405,7 +431,7 @@ export function prepareRoom(
 
         const terrazzo = finish("#d3cfc4", 0.63);
         const aggregate = limestone();
-        aggregate.anisotropy = Math.min(4, gl.capabilities.getMaxAnisotropy());
+        aggregate.anisotropy = textureFiltering;
         textures.push(aggregate);
         terrazzo.map = aggregate;
         terrazzo.bumpMap = aggregate;
@@ -434,34 +460,43 @@ export function prepareRoom(
           revealMat,
         );
         sweepWall.position.y = -0.17;
-        rim(
-          [
-            [10.92, 0.085],
-            [10.21, 0.115],
-            [10.21, 0.164],
-            [10.89, 0.19],
-          ],
-          revealMat,
+        sweepFloor.position.y = -0.17;
+        foreground.push(
+          rim(
+            [
+              [10.92, 0.085],
+              [10.21, 0.115],
+              [10.21, 0.164],
+              [10.89, 0.19],
+            ],
+            revealMat,
+          ),
         );
-        rim(
-          [
-            [10.99, 2.52],
-            [10.19, 2.57],
-            [10.19, 2.63],
-            [10.98, 2.69],
-          ],
-          revealMat,
+        foreground.push(
+          rim(
+            [
+              [10.99, 2.52],
+              [10.19, 2.57],
+              [10.19, 2.63],
+              [10.98, 2.69],
+            ],
+            revealMat,
+          ),
         );
-        rim(
-          [
-            [10.97, 2.68],
-            [10.97, 2.78],
-          ],
-          light,
+        foreground.push(
+          rim(
+            [
+              [10.97, 2.68],
+              [10.97, 2.78],
+            ],
+            light,
+          ),
         );
-        mesh(
-          galleryBays(),
-          new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }),
+        foreground.push(
+          mesh(
+            galleryBays(),
+            new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }),
+          ),
         );
         // Recessed battens soften the return from each lit bay to the plaster drum.
         const ribs = finish("#857864", 0.46, 0.34);
@@ -480,6 +515,7 @@ export function prepareRoom(
               slats.setMatrixAt(j++, t.matrix);
             }
         world.add(slats);
+        foreground.push(slats);
         rim(
           [
             [5.7, 5.1],
@@ -639,9 +675,13 @@ export function prepareRoom(
     );
     pool.position.set(-3 * scale, 5.4 * scale, 1.5 * scale);
     scene.add(world, sunlight, ambient, pool);
+    foreground.push(
+      ...ceiling.children.filter((object) => object instanceof Mesh),
+    );
     gl.shadowMap.autoUpdate = false;
     gl.shadowMap.needsUpdate = true;
     return {
+      foreground,
       frame(camera, dt, reveal) {
         if (dome) dome.position.copy(camera.position);
         ceiling.visible = camera.position.y < ceiling.userData.cutawayHeight;

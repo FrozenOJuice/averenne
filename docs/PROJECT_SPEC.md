@@ -9,14 +9,16 @@ Averenne is one of five flagship portfolio projects. Its purpose is to demonstra
 
 ## Experience contract
 
-The visitor moves through one continuous experience with one persistent vehicle. Changing a mode preserves the active build and the vehicle's identity. Every mode must earn its place through the quality of its final rendered view.
+The visitor moves through one continuous exhibition with one persistent vehicle. The current configuration, camera and mechanical state remain available as the visitor changes tools.
 
-| Area                 | Visitor can                                                                                                                                                                                                                                                |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Showroom             | Skip the brief introduction, orbit freely, recall camera presets, enter presentation mode and view the car in Architectural, Gallery or Blackbox lighting.                                                                                                 |
-| Configuration Studio | Change exterior paint, finish and trim, swap wheels and brakes, vary upholstery and stitching, and choose aero components. Edit custom colour, metallic response, roughness, clearcoat and pearlescence. Relevant edits bring the affected part into view. |
-| Inspection           | Operate doors, lights and active aero. Enter the cockpit, inspect surfaces, view engineering and aero overlays, vary exploded separation, select a component and isolate its assembly.                                                                     |
-| Creative tools       | Frame and export a photograph with advanced camera controls. Save, duplicate and compare local builds, share a reproducible configuration URL, and undo, redo or reset edits.                                                                              |
+Showroom interactions preserve visual continuity. Camera moves interpolate from the current view, scene replacements blend once ready, and tools enter and leave with motion. Manual camera input takes priority during these transitions. Reduced motion applies the destination state directly.
+
+| Interaction       | Visitor can                                                                                                                                                                 |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Exhibition        | Skip the introduction, orbit freely, enter presentation and choose a location with its own lighting and architecture.                                                       |
+| Components        | Select a visible surface or use the parts index. Change finishes and fitted choices, operate authored mechanical actions, focus the part and undo or redo the current edit. |
+| Assemblies        | Separate the active vehicle, choose its exposed components, frame or isolate them and inspect the illustrated technical layers.                                             |
+| Camera and Garage | Compose and export the current scene, save and compare local builds, and share a reproducible configuration link.                                                           |
 
 ## Constraints and measures of success
 
@@ -29,4 +31,4 @@ The visitor moves through one continuous experience with one persistent vehicle.
 
 Visual credibility takes priority over physical simulation. The package dimensions and assembly depth in [the vehicle spec](VEHICLE_SPEC.md) are design targets. Target hardware, the final reflection environment, paint implementation and the feasible level of mechanical detail require prototype evidence. The [roadmap](ROADMAP.md) governs when these decisions become production commitments.
 
-The Phase 1 SR1 is provisionally accepted for application development. All product modes consume a prepared, replaceable vehicle definition through the shared engine. The second asset is an architectural test fixture. Final SR1 modelling follows the working inspection and photography tools in Phase 7.
+The Phase 1 SR1 is provisionally accepted for application development. All exhibition tools consume a prepared, replaceable vehicle definition through the shared engine. The second asset is an architectural test fixture. Final SR1 modelling follows the working inspection and photography tools in Phase 7.

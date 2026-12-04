@@ -10,7 +10,7 @@ const read = (p: Page) => p.evaluate(() => window.vehicleReading?.());
 const click = (p: Page, name: string) =>
   p.getByRole("button", { name, exact: true }).click();
 async function open(p: Page) {
-  await p.goto("/?measure");
+  await p.goto("/?classic&measure");
   await click(p, "Configure");
   await expect.poll(async () => (await read(p))?.id).toBe(sr1.id);
 }
@@ -97,7 +97,10 @@ test("groups slider drags and retains each build through rooms, modes and replac
 }) => {
   await open(page);
   const original = await page.locator("canvas").elementHandle();
-  await page.getByLabel("Custom Exterior colour").fill("#ac3377");
+  await click(page, "Custom paint colour");
+  const paint = page.getByRole("dialog", { name: "Paint colour" });
+  await paint.getByRole("textbox", { name: "Hex" }).fill("#ac3377");
+  await paint.getByRole("button", { name: "Apply" }).click();
   await page.getByText("Advanced material", { exact: true }).click();
   const slider = page.getByRole("slider", { name: "Roughness", exact: true });
   await slider.scrollIntoViewIfNeeded();
@@ -206,9 +209,17 @@ test("keeps Showroom usable with a replacement definition without studio control
   page,
 }) => {
   await page.route("**/sr1/*/definition.json", (route) =>
-    route.fulfill({ json: { ...sr1, studio: undefined } }),
+    route.fulfill({
+      json: {
+        ...sr1,
+        studio: undefined,
+        inspection: sr1.inspection.map(
+          ({ category: _category, ...target }) => target,
+        ),
+      },
+    }),
   );
-  await page.goto("/?measure");
+  await page.goto("/?classic&measure");
   await page.waitForFunction(
     () => (window.vehicleReading?.()?.frames ?? 0) > 0,
   );

@@ -691,6 +691,7 @@
   "inspection": [
     {
       "id": "body",
+      "direction": [0.82, 0.38, 1],
       "label": "Bodywork",
       "component": "body",
       "note": "The painted shell carries the glazing, light signatures and independently hinged doors.",
@@ -698,6 +699,7 @@
     },
     {
       "id": "aero",
+      "direction": [0.74, 0.33, -1],
       "label": "Aerodynamics",
       "component": "aero",
       "note": "The underfloor, splitter and rear deck carry the currently fitted aero package.",
@@ -705,6 +707,8 @@
     },
     {
       "id": "cockpit",
+      "revealWhenOccluded": true,
+      "direction": [0.85, 0.94, 0.5],
       "label": "Interior",
       "component": "cockpit",
       "note": "Cockpit furniture, seat shells and interior trim retain the selected upholstery.",
@@ -712,6 +716,8 @@
     },
     {
       "id": "chassis",
+      "revealWhenOccluded": true,
+      "direction": [0.82, 0.8, 1],
       "label": "Chassis",
       "component": "chassis",
       "note": "The floor, sill rails and cradle illustrate the central load-bearing structure.",
@@ -719,6 +725,7 @@
     },
     {
       "id": "powertrain",
+      "revealWhenOccluded": true,
       "label": "Powertrain & drive",
       "component": "powertrain",
       "note": "Illustrative V-bank casting, induction runners, bundled exhaust primaries and transaxle with articulated half-shafts.",
@@ -727,6 +734,8 @@
     },
     {
       "id": "suspension",
+      "revealWhenOccluded": true,
+      "direction": [1, 0.68, 0.58],
       "label": "Suspension",
       "component": "suspension",
       "note": "Paired wishbones locate each upright alongside a coil-over damper.",
@@ -734,6 +743,8 @@
     },
     {
       "id": "brakes",
+      "revealWhenOccluded": true,
+      "direction": [1, 0.46, 0.58],
       "label": "Brakes",
       "component": "brakes",
       "note": "Four slotted discs and calipers sit inboard of the removable wheels.",
@@ -741,6 +752,7 @@
     },
     {
       "id": "wheels",
+      "direction": [1, 0.36, 0.62],
       "label": "Wheels",
       "component": "wheels",
       "note": "Tyres, barrels and fitted wheel faces separate together from each axle.",
@@ -748,6 +760,7 @@
     },
     {
       "id": "door_left",
+      "direction": [1, 0.27, 0.22],
       "label": "Left door",
       "component": "door_left",
       "note": "Driver-side closure with glazing and mirror.",
@@ -757,6 +770,7 @@
     },
     {
       "id": "door_right",
+      "direction": [-1, 0.27, 0.22],
       "label": "Right door",
       "component": "door_right",
       "note": "Passenger-side closure with glazing and mirror.",
@@ -766,6 +780,7 @@
     },
     {
       "id": "headlights",
+      "direction": [0.16, 0.14, 1],
       "label": "Headlights",
       "component": "headlights",
       "note": "Front signature emitter strips.",
@@ -775,6 +790,7 @@
     },
     {
       "id": "taillights",
+      "direction": [0.12, 0.09, -1],
       "label": "Taillights",
       "component": "taillights",
       "note": "Rear light ribbon across the transom.",
@@ -783,7 +799,29 @@
       "parent": "body"
     },
     {
+      "id": "spoiler_lip",
+      "component": "spoiler_lip",
+      "label": "Deck spoiler",
+      "parent": "aero",
+      "direction": [0.52, 0.32, -1]
+    },
+    {
+      "id": "splitter_blades",
+      "component": "splitter_blades",
+      "label": "Splitter blades",
+      "parent": "aero",
+      "direction": [0.64, 0.2, 1]
+    },
+    {
+      "id": "diffuser_strakes",
+      "component": "diffuser_strakes",
+      "label": "Diffuser strakes",
+      "parent": "aero",
+      "direction": [0.35, 0.12, -1]
+    },
+    {
       "id": "wing_circuit",
+      "direction": [0.62, 0.37, -1],
       "label": "Active wing",
       "component": "wing_circuit",
       "note": "Raise the fitted circuit wing on its supports.",
@@ -798,6 +836,7 @@
       "note": "Turn the steering wheel and both front wheel assemblies.",
       "view": "dash",
       "interior": true,
+      "category": "interior",
       "parent": "cockpit"
     },
     {
@@ -807,6 +846,7 @@
       "note": "Inspect the configured dashboard surface.",
       "view": "dash",
       "interior": true,
+      "category": "interior",
       "parent": "cockpit"
     },
     {
@@ -816,6 +856,7 @@
       "note": "Contoured touring squab and inset ribbed backrest with twin-needle seams on a composite carrier.",
       "view": "cabin",
       "interior": true,
+      "category": "interior",
       "parent": "cockpit"
     },
     {
@@ -825,6 +866,7 @@
       "note": "Deeper shoulder restraints and quilted insert on a composite bucket with fixed seat runners.",
       "view": "cabin",
       "interior": true,
+      "category": "interior",
       "parent": "cockpit"
     },
     {
@@ -836,6 +878,7 @@
     },
     {
       "id": "brake_lf",
+      "revealWhenOccluded": true,
       "component": "brake_lf",
       "label": "Left front brake",
       "parent": "brakes",
@@ -843,6 +886,7 @@
     },
     {
       "id": "links_lf",
+      "revealWhenOccluded": true,
       "component": "links_lf",
       "label": "Left front links",
       "parent": "suspension",
@@ -857,6 +901,7 @@
     },
     {
       "id": "brake_rf",
+      "revealWhenOccluded": true,
       "component": "brake_rf",
       "label": "Right front brake",
       "parent": "brakes",
@@ -864,6 +909,7 @@
     },
     {
       "id": "links_rf",
+      "revealWhenOccluded": true,
       "component": "links_rf",
       "label": "Right front links",
       "parent": "suspension",
@@ -878,6 +924,7 @@
     },
     {
       "id": "brake_lr",
+      "revealWhenOccluded": true,
       "component": "brake_lr",
       "label": "Left rear brake",
       "parent": "brakes",
@@ -885,6 +932,7 @@
     },
     {
       "id": "links_lr",
+      "revealWhenOccluded": true,
       "component": "links_lr",
       "label": "Left rear links",
       "parent": "suspension",
@@ -899,6 +947,7 @@
     },
     {
       "id": "brake_rr",
+      "revealWhenOccluded": true,
       "component": "brake_rr",
       "label": "Right rear brake",
       "parent": "brakes",
@@ -906,6 +955,7 @@
     },
     {
       "id": "links_rr",
+      "revealWhenOccluded": true,
       "component": "links_rr",
       "label": "Right rear links",
       "parent": "suspension",
@@ -1218,7 +1268,184 @@
         [1.13, 0.53, -1.0],
         [1.04, 0.57, -1.91],
         [1.07, 0.61, -2.66]
+      ],
+      [
+        [-0.48, 0.17, 2.7],
+        [-0.47, 0.09, 2.08],
+        [-0.49, 0.08, 1.19],
+        [-0.51, 0.08, 0.03],
+        [-0.53, 0.09, -1.03],
+        [-0.55, 0.15, -1.73],
+        [-0.58, 0.26, -2.19],
+        [-0.61, 0.36, -2.8]
+      ],
+      [
+        [0.48, 0.17, 2.7],
+        [0.47, 0.09, 2.08],
+        [0.49, 0.08, 1.19],
+        [0.51, 0.08, 0.03],
+        [0.53, 0.09, -1.03],
+        [0.55, 0.15, -1.73],
+        [0.58, 0.26, -2.19],
+        [0.61, 0.36, -2.8]
       ]
+    ],
+    "flowResponses": [
+      {
+        "component": "spoiler_lip",
+        "paths": [0, 1],
+        "knots": [
+          {
+            "index": 5,
+            "offset": [0, 0.025, 0]
+          },
+          {
+            "index": 6,
+            "offset": [0, 0.11, 0]
+          },
+          {
+            "index": 7,
+            "offset": [0, 0.21, 0]
+          }
+        ]
+      },
+      {
+        "component": "wing_circuit",
+        "paths": [0, 1],
+        "knots": [
+          {
+            "index": 5,
+            "offset": [0, 0.085, 0]
+          },
+          {
+            "index": 6,
+            "offset": [0, 0.26, 0]
+          },
+          {
+            "index": 7,
+            "offset": [0, 0.4, 0]
+          }
+        ]
+      },
+      {
+        "component": "wing_circuit",
+        "action": "wing_circuit",
+        "paths": [0, 1],
+        "knots": [
+          {
+            "index": 5,
+            "offset": [0, 0.018, 0]
+          },
+          {
+            "index": 6,
+            "offset": [0, 0.105, 0]
+          },
+          {
+            "index": 7,
+            "offset": [0, 0.21, 0]
+          }
+        ]
+      },
+      {
+        "component": "splitter_blades",
+        "paths": [2, 3],
+        "knots": [
+          {
+            "index": 0,
+            "offset": [0, -0.05, 0]
+          },
+          {
+            "index": 1,
+            "offset": [0, -0.14, 0]
+          },
+          {
+            "index": 2,
+            "offset": [0, -0.09, 0]
+          },
+          {
+            "index": 3,
+            "offset": [0, -0.035, 0]
+          }
+        ]
+      },
+      {
+        "component": "diffuser_strakes",
+        "paths": [4, 5],
+        "knots": [
+          {
+            "index": 5,
+            "offset": [0, 0.035, 0]
+          },
+          {
+            "index": 6,
+            "offset": [0, 0.12, 0]
+          },
+          {
+            "index": 7,
+            "offset": [0, 0.27, 0]
+          }
+        ]
+      },
+      {
+        "motion": "release_left",
+        "paths": [3],
+        "knots": [
+          {
+            "index": 1,
+            "offset": [0.08, 0.02, 0]
+          },
+          {
+            "index": 2,
+            "offset": [0.54, 0.13, 0]
+          },
+          {
+            "index": 3,
+            "offset": [1.02, 0.34, 0]
+          },
+          {
+            "index": 4,
+            "offset": [1.03, 0.36, 0]
+          },
+          {
+            "index": 5,
+            "offset": [0.78, 0.27, 0]
+          },
+          {
+            "index": 6,
+            "offset": [0.58, 0.18, 0]
+          }
+        ]
+      },
+      {
+        "motion": "release_right",
+        "paths": [2],
+        "knots": [
+          {
+            "index": 1,
+            "offset": [-0.08, 0.02, 0]
+          },
+          {
+            "index": 2,
+            "offset": [-0.54, 0.13, 0]
+          },
+          {
+            "index": 3,
+            "offset": [-1.02, 0.34, 0]
+          },
+          {
+            "index": 4,
+            "offset": [-1.03, 0.36, 0]
+          },
+          {
+            "index": 5,
+            "offset": [-0.78, 0.27, 0]
+          },
+          {
+            "index": 6,
+            "offset": [-0.58, 0.18, 0]
+          }
+        ]
+      }
     ],
     "glazing": ["mat_glass"]
   },

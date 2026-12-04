@@ -39,7 +39,7 @@
   text-align: center;
   gap: 10px;
   color: #e3ddd3;
-  background: #151b17;
+  background: #101516;
 }
 .arrival .marque {
   font: clamp(40px, 7vw, 96px) / 1 var(--font-display);
@@ -49,6 +49,8 @@
   justify-self: center;
   padding: 10px 20px;
   min-height: 44px;
-  border: 1px solid currentColor;
+  border: 1px solid #d2bb8f80;
+  border-radius: 7px;
+  background: #252b2c;
   cursor: pointer;
 }

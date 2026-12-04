@@ -27,7 +27,12 @@ test("drives two different contracts through the same live canvas", async ({
     .toBeLessThan(0);
   await page.locator("canvas").press("ArrowRight");
   await page.locator("canvas").press("+");
-  await page.getByLabel("Exterior", { exact: true }).fill("#8855ee");
+  const exterior = page.getByRole("button", { name: "Exterior", exact: true });
+  await exterior.press("Enter");
+  const paint = page.getByRole("dialog", { name: "Exterior colour" });
+  await paint.getByRole("textbox", { name: "Hex" }).fill("#8855ee");
+  await paint.getByRole("button", { name: "Apply" }).click();
+  await expect(exterior).toBeFocused();
   await expect
     .poll(async () => (await read(page))?.colors.finish)
     .toBe("8855ee");
@@ -55,7 +60,12 @@ test("drives two different contracts through the same live canvas", async ({
     await expect
       .poll(async () => (await read(page))?.visible.cargo_lid)
       .toBe(true);
-    await page.getByLabel("Hull enamel").fill("#445566");
+    await page
+      .getByRole("button", { name: "Hull enamel", exact: true })
+      .click();
+    const enamel = page.getByRole("dialog", { name: "Hull enamel colour" });
+    await enamel.getByRole("textbox", { name: "Hex" }).fill("#445566");
+    await enamel.getByRole("button", { name: "Apply" }).click();
     await expect
       .poll(async () => (await read(page))?.colors.enamel)
       .toBe("445566");

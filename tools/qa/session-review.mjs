@@ -35,7 +35,7 @@ async function sample() {
   return { cycle: result.cycles, liveHeapBytes: usedSize, ...gpu };
 }
 try {
-  await page.goto(`${base}/?measure`);
+  await page.goto(`${base}/?classic&measure`);
   await page.waitForFunction(() => window.vehicleReading?.().frames > 0);
   result.firstFrameMs = await page.evaluate(() =>
     Math.round(window.vehicleReading().firstFrameMs),

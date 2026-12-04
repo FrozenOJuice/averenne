@@ -1,8 +1,18 @@
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
+import { Selector } from "../showroom/Instruments";
+import { Icon } from "../showroom/Icon";
 import { StudioPanel } from "../showroom/StudioPanel";
 import { HistoryActions } from "../configuration/Panel";
 import type { History, Edit } from "../configuration/history";
-import { useState, useEffect, useMemo, useRef } from "react";
 import type { Configuration, Vehicle, Finish } from "../vehicles/contract";
+import "./garage.css";
 import {
   buildId,
   readShelf,
@@ -14,6 +24,131 @@ import {
   type Snapshot,
   type Saved,
 } from "./records";
+
+function BuildImage({ build }: { build: Saved }) {
+  if (build.image)
+    return <img src={build.image} width="76" height="50" alt="" />;
+  return (
+    <i className="build-palette" aria-hidden="true">
+      {Object.entries(build.build.materials)
+        .filter(
+          ([, material]) =>
+            typeof material.color === "string" &&
+            /^#[0-9a-f]{6}$/i.test(material.color),
+        )
+        .slice(0, 3)
+        .map(([slot, material]) => (
+          <b key={slot} style={{ backgroundColor: String(material.color) }} />
+        ))}
+    </i>
+  );
+}
+
+function BuildOptions({
+  name,
+  actions,
+}: {
+  name: string;
+  actions: {
+    label: string;
+    run: () => void;
+    disabled?: boolean;
+    danger?: boolean;
+  }[];
+}) {
+  const id = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const close = () => ref.current?.hidePopover();
+    window.addEventListener("resize", close);
+    window.addEventListener("scroll", close, true);
+    return () => {
+      window.removeEventListener("resize", close);
+      window.removeEventListener("scroll", close, true);
+    };
+  }, [open]);
+  function dismiss() {
+    ref.current?.hidePopover();
+    trigger.current?.focus({ preventScroll: true });
+  }
+  function closeOnEscape(event: KeyboardEvent) {
+    if (event.key !== "Escape" || !ref.current?.matches(":popover-open"))
+      return;
+    event.preventDefault();
+    event.stopPropagation();
+    dismiss();
+  }
+  return (
+    <>
+      <button
+        className="garage-more"
+        type="button"
+        ref={trigger}
+        popoverTarget={id}
+        aria-haspopup="dialog"
+        aria-label={`Manage ${name}`}
+        onClick={(event) => event.currentTarget.focus({ preventScroll: true })}
+        onKeyDown={closeOnEscape}
+      >
+        Manage
+      </button>
+      <div
+        id={id}
+        ref={ref}
+        popover="auto"
+        role="dialog"
+        aria-label={`Options for ${name}`}
+        className="garage-options"
+        onBeforeToggle={(event) => {
+          if (event.newState === "open")
+            delete event.currentTarget.dataset.positioned;
+        }}
+        onToggle={(event) => {
+          const menu = event.currentTarget;
+          const visible = event.newState === "open";
+          setOpen(visible);
+          const anchor = trigger.current?.getBoundingClientRect();
+          if (!visible || !anchor) return;
+          const width = menu.offsetWidth;
+          const height = menu.offsetHeight;
+          const header = menu
+            .closest(".exhibition")
+            ?.querySelector(".exhibition-header");
+          const top = (header?.getBoundingClientRect().bottom ?? 0) + 6;
+          const y =
+            anchor.bottom + height + 16 <= innerHeight
+              ? anchor.bottom + 6
+              : anchor.top - height - 6;
+          menu.style.left = `${Math.max(8, Math.min(anchor.right - width, innerWidth - width - 8))}px`;
+          menu.style.top = `${Math.max(top, Math.min(y, innerHeight - height - 8))}px`;
+          menu.dataset.positioned = "";
+          menu
+            .querySelector<HTMLButtonElement>("button:enabled")
+            ?.focus({ preventScroll: true });
+        }}
+        onKeyDown={closeOnEscape}
+      >
+        {actions.map(({ label, run, disabled, danger }) => (
+          <button
+            type="button"
+            key={label}
+            disabled={disabled}
+            data-danger={danger || undefined}
+            onClick={() => {
+              dismiss();
+              run();
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
 function differences(v: Vehicle, a: Configuration, b: Configuration) {
   const rows: { label: string; a: string; b: string }[] = [];
   for (const g of v.variants) {
@@ -36,7 +171,7 @@ function differences(v: Vehicle, a: Configuration, b: Configuration) {
         rows.push({
           label:
             m.label +
-            " · " +
+            " (" +
             {
               metalness: "Metallic",
               clearcoatRoughness: "Coat roughness",
@@ -45,7 +180,8 @@ function differences(v: Vehicle, a: Configuration, b: Configuration) {
               surface: "Surface",
               roughness: "Roughness",
               iridescence: "Iridescence",
-            }[key],
+            }[key] +
+            ")",
           a: finishValue(a, key),
           b: finishValue(b, key),
         });
@@ -62,9 +198,11 @@ export function BuildPanel({
   preview,
   viewsOpen,
   closeViews,
+  exit,
 }: {
   viewsOpen: boolean;
   closeViews: () => void;
+  exit?: () => void;
   vehicle: Vehicle;
   history: History;
   edit: (action: Edit) => void;
@@ -73,16 +211,27 @@ export function BuildPanel({
   restore: (s: Snapshot) => void;
   preview: (c: Configuration | null) => void;
 }) {
+  const garage = !!exit;
   const newRowFocus = useRef("");
+  const saveTrigger = useRef<HTMLButtonElement>(null);
+  const saveField = useRef<HTMLInputElement>(null);
+  const renameField = useRef<HTMLInputElement>(null);
+  const deleteCancel = useRef<HTMLButtonElement>(null);
+  const compareTrigger = useRef<HTMLButtonElement>(null);
+  const compareBack = useRef<HTMLButtonElement>(null);
   const [rows, setRows] = useState<Saved[]>([]),
     [selected, select] = useState(""),
     [other, selectOther] = useState(""),
     [side, setSide] = useState<"A" | "B">("A"),
     [compare, setCompare] = useState(false);
-  const [name, setName] = useState(""),
+  const [loading, setLoading] = useState(true),
+    [saveOpen, setSaveOpen] = useState(false),
+    [name, setName] = useState(""),
     [renaming, setRenaming] = useState<string | null>(null),
     [notice, announce] = useState(""),
-    [link, setLink] = useState(""),
+    [link, setLink] = useState<{ url: string; saved: string | null } | null>(
+      null,
+    ),
     [confirm, setConfirm] = useState(false);
   useEffect(() => {
     async function load() {
@@ -90,6 +239,8 @@ export function BuildPanel({
         setRows(await readShelf());
       } catch {
         announce("Local storage is unavailable.");
+      } finally {
+        setLoading(false);
       }
     }
     load();
@@ -97,7 +248,7 @@ export function BuildPanel({
     return () => window.removeEventListener("focus", load);
   }, []);
   const mine = rows.filter((r) => r.build.vehicleId === vehicle.id),
-    a = mine.find((r) => r.id === selected) ?? mine[0],
+    a = mine.find((r) => r.id === selected) ?? (garage ? undefined : mine[0]),
     candidates = mine.filter(
       (r) =>
         r !== a &&
@@ -119,8 +270,32 @@ export function BuildPanel({
   );
   useEffect(() => {
     preview(pair?.[side === "A" ? 0 : 1] ?? null);
-    return () => preview(null);
   }, [preview, pair, side]);
+  useEffect(() => () => preview(null), [preview]);
+
+  const comparing = !!pair;
+  const renameOpen = renaming !== null;
+  useEffect(() => {
+    if (saveOpen) saveField.current?.focus();
+  }, [saveOpen]);
+  useEffect(() => {
+    if (renameOpen) renameField.current?.focus();
+  }, [renameOpen]);
+  useEffect(() => {
+    if (garage && confirm) deleteCancel.current?.focus();
+  }, [confirm, garage]);
+  useEffect(() => {
+    if (comparing && compareBack.current) {
+      compareBack.current
+        .closest("aside")
+        ?.querySelector(".panel-content")
+        ?.scrollTo(0, 0);
+      compareBack.current.focus();
+    }
+  }, [comparing]);
+  useEffect(() => {
+    if (compare && !comparing) setCompare(false);
+  }, [compare, comparing]);
   async function store(action: () => Promise<unknown>, message: string) {
     try {
       await action();
@@ -170,6 +345,7 @@ export function BuildPanel({
       }
       newRowFocus.current = id;
       select(id);
+      setSaveOpen(false);
       setName((value) => (value.trim() === clean ? "" : value));
     }, "Build saved.");
     setSaving(false);
@@ -186,28 +362,248 @@ export function BuildPanel({
       announce("Select and copy the build link.");
     }
   }
-  async function share() {
+  async function share(saved?: Saved) {
     try {
-      const url = shareURL(make());
-      setLink(url);
+      const url = shareURL(saved?.build ?? make());
+      setLink({ url, saved: saved?.id ?? null });
       await copy(url);
     } catch {
       announce("Could not create the link.");
     }
   }
+  function duplicate(row: Saved) {
+    return store(async () => {
+      const id = buildId();
+      await writeRecord({ ...row, id, name: `${row.name.slice(0, 59)} copy` });
+      newRowFocus.current = id;
+      select(id);
+      setLink(null);
+    }, "Build duplicated.");
+  }
+  function startRename(row: Saved) {
+    setConfirm(false);
+    setRenaming(row.name);
+  }
+  function startComparison() {
+    announce("");
+    setConfirm(false);
+    setRenaming(null);
+    setSide("A");
+    setCompare(true);
+  }
+  function endComparison() {
+    setCompare(false);
+    requestAnimationFrame(() => compareTrigger.current?.focus());
+  }
+  function choose(row: Saved) {
+    select(garage && row === a ? "" : row.id);
+    setConfirm(false);
+    setRenaming(null);
+    if (link?.saved) setLink(null);
+  }
+  const garageId = useId();
+  const Select = exit ? Selector : "select";
   const changes = pair ? differences(vehicle, ...pair) : [];
+  const selectedCompatible =
+    a?.build.configurationVersion === vehicle.configurationVersion;
+  function focusNewRow(node: HTMLButtonElement | null, row: Saved) {
+    if (node && newRowFocus.current === row.id) {
+      newRowFocus.current = "";
+      node.focus({ preventScroll: true });
+      node.scrollIntoView({ block: "nearest" });
+    }
+  }
+  function shareResult(url: string) {
+    return (
+      <div className="share-result">
+        <label className="atelier-field">
+          Build link
+          <input
+            ref={field}
+            readOnly
+            value={url}
+            onFocus={(event) => event.target.select()}
+          />
+        </label>
+        <button type="button" className="text-action" onClick={() => copy(url)}>
+          Copy link
+        </button>
+      </div>
+    );
+  }
+  const saveForm = (
+    <form
+      className={garage ? "garage-edit" : undefined}
+      onSubmit={(event) => {
+        event.preventDefault();
+        void save();
+      }}
+    >
+      <label className="atelier-field">
+        Build name
+        <input
+          ref={saveField}
+          maxLength={64}
+          placeholder={garage ? "e.g. Weekend touring" : "Name your build"}
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+        />
+      </label>
+      <div className="library-actions">
+        <button
+          type="submit"
+          className="ink-action"
+          disabled={!clean || saving}
+        >
+          {saving ? "Saving…" : "Save current build"}
+        </button>
+        {garage ? (
+          <button
+            type="button"
+            onClick={() => {
+              setSaveOpen(false);
+              requestAnimationFrame(() => saveTrigger.current?.focus());
+            }}
+          >
+            Cancel
+          </button>
+        ) : (
+          <button type="button" onClick={() => share()}>
+            Share current build
+          </button>
+        )}
+      </div>
+    </form>
+  );
+  function editBuild(row: Saved) {
+    return (
+      <>
+        {renaming !== null && (
+          <form
+            className={garage ? "garage-edit" : undefined}
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (renaming.trim())
+                void store(async () => {
+                  await renameRecord(row.id, renaming.trim());
+                  if (garage) newRowFocus.current = row.id;
+                }, "Build renamed.");
+            }}
+          >
+            <label className="atelier-field">
+              New name
+              <input
+                ref={renameField}
+                maxLength={64}
+                value={renaming}
+                onChange={(event) => setRenaming(event.target.value)}
+              />
+            </label>
+            <div className="library-actions">
+              <button
+                type="submit"
+                disabled={!renaming.trim() || renaming.trim() === row.name}
+              >
+                Apply name
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (garage) newRowFocus.current = row.id;
+                  setRenaming(null);
+                }}
+              >
+                Cancel rename
+              </button>
+            </div>
+          </form>
+        )}
+        {confirm && (
+          <div className={garage ? "garage-delete" : undefined}>
+            {garage && <p>Delete “{row.name}”?</p>}
+            <div className="library-actions">
+              <button
+                type="button"
+                data-danger={garage || undefined}
+                onClick={() =>
+                  store(async () => {
+                    await deleteRecord(row.id);
+                    if (garage) {
+                      setLink(null);
+                      const index = mine.findIndex(
+                        (item) => item.id === row.id,
+                      );
+                      const next = mine[index + 1] ?? mine[index - 1];
+                      if (next) newRowFocus.current = next.id;
+                      else
+                        requestAnimationFrame(() =>
+                          saveTrigger.current?.focus(),
+                        );
+                    }
+                  }, "Build deleted.")
+                }
+              >
+                {garage ? "Delete build" : `Delete “${row.name}”`}
+              </button>
+              <button
+                type="button"
+                ref={deleteCancel}
+                onClick={() => {
+                  if (garage) newRowFocus.current = row.id;
+                  setConfirm(false);
+                }}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </>
+    );
+  }
   return (
     <StudioPanel
-      label="Build library"
-      title={pair ? "Comparison" : "Build library"}
-      className="atelier"
+      label={garage ? "Garage" : "Build library"}
+      title={
+        pair
+          ? garage
+            ? "Compare builds"
+            : "Comparison"
+          : garage
+            ? "Garage"
+            : "Build library"
+      }
+      {...(exit ? { exit } : {})}
+      {...(garage && pair
+        ? {
+            back: {
+              label: "Back to saved builds",
+              click: endComparison,
+              ref: compareBack,
+            },
+          }
+        : {})}
+      className={garage ? "atelier garage-panel" : "atelier"}
       viewsOpen={viewsOpen}
       closeViews={closeViews}
-      footer={!pair && <HistoryActions history={history} edit={edit} />}
+      footer={
+        garage ? (
+          <div className="garage-status" role="status">
+            {notice}
+          </div>
+        ) : (
+          !pair && <HistoryActions history={history} edit={edit} />
+        )
+      }
     >
       {pair && a && b ? (
         <>
-          <div className="compare-switch">
+          <fieldset
+            className={
+              garage ? "compare-switch garage-compare" : "compare-switch"
+            }
+            aria-label="Build preview"
+          >
             {(
               [
                 ["A", a],
@@ -220,24 +616,62 @@ export function BuildPanel({
                 aria-pressed={side === id}
                 onClick={() => setSide(id)}
               >
-                <small>{id}</small>
-                {r.name}
+                {garage ? (
+                  <>
+                    <BuildImage build={r} />
+                    <span>
+                      {r.name}
+                      <small>{side === id ? "Previewing" : "Preview"}</small>
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <small>{id}</small>
+                    {r.name}
+                  </>
+                )}
               </button>
             ))}
-          </div>
-          <label className="atelier-field">
-            Compare with
-            <select value={b.id} onChange={(e) => selectOther(e.target.value)}>
-              {candidates.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          </fieldset>
+          {(!garage || candidates.length > 1) && (
+            <label className="atelier-field" htmlFor={`${garageId}-compare`}>
+              Compare with
+              <Select
+                id={`${garageId}-compare`}
+                caption="Compare with"
+                value={b.id}
+                onChange={(e) => selectOther(e.target.value)}
+              >
+                {candidates.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.name}
+                  </option>
+                ))}
+              </Select>
+            </label>
+          )}
           <h3>Configuration differences</h3>
           {changes.length === 0 ? (
             <p>Both builds have the same specification.</p>
+          ) : garage ? (
+            <table className="garage-differences">
+              <thead>
+                <tr>
+                  <th scope="col">Option</th>
+                  <th scope="col">{a.name}</th>
+                  <th scope="col">{b.name}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {changes.map((change) => (
+                  <tr key={change.label}>
+                    <th scope="row">{change.label}</th>
+                    <td>{change.a}</td>
+                    <td>{change.b}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           ) : (
             <dl className="differences">
               {changes.map((d) => (
@@ -255,64 +689,144 @@ export function BuildPanel({
               ))}
             </dl>
           )}
-          <button
-            type="button"
-            className="text-action"
-            onClick={() => setCompare(false)}
+          {!garage && (
+            <button
+              type="button"
+              className="text-action"
+              onClick={endComparison}
+            >
+              Exit comparison
+            </button>
+          )}
+        </>
+      ) : garage ? (
+        <>
+          <section
+            aria-labelledby={`${garageId}-current`}
+            className="garage-current"
           >
-            Exit comparison
-          </button>
+            <h3 id={`${garageId}-current`}>Current build</h3>
+            <div className="library-actions">
+              <button
+                ref={saveTrigger}
+                type="button"
+                className="ink-action"
+                aria-expanded={saveOpen}
+                onClick={() => setSaveOpen(!saveOpen)}
+              >
+                <Icon name="Save" /> Save build
+              </button>
+              <button type="button" onClick={() => share()}>
+                <Icon name="Link" /> Share link
+              </button>
+            </div>
+            {saveOpen && saveForm}
+            {link && !link.saved && shareResult(link.url)}
+          </section>
+          <section
+            aria-labelledby={`${garageId}-saved`}
+            className="garage-library"
+          >
+            <h3 id={`${garageId}-saved`}>
+              Saved builds <span>{mine.length}</span>
+            </h3>
+            {loading ? (
+              <p>Loading builds…</p>
+            ) : mine.length === 0 ? (
+              <p>No builds saved on this device.</p>
+            ) : (
+              <ul className="garage-builds">
+                {mine.map((row) => {
+                  const active = row === a;
+                  return (
+                    <li
+                      key={row.id}
+                      className="garage-build"
+                      data-selected={active || undefined}
+                    >
+                      <button
+                        className="garage-record"
+                        type="button"
+                        aria-expanded={active}
+                        aria-controls={`${garageId}-${row.id}`}
+                        ref={(node) => focusNewRow(node, row)}
+                        onClick={() => choose(row)}
+                      >
+                        <BuildImage build={row} />
+                        <span>{row.name}</span>
+                        <Icon name="Down" />
+                      </button>
+                      {active && (
+                        <div
+                          id={`${garageId}-${row.id}`}
+                          className="garage-build-actions"
+                        >
+                          {!selectedCompatible && (
+                            <p>Requires a different configuration version.</p>
+                          )}
+                          <div className="library-actions">
+                            <button
+                              type="button"
+                              disabled={!selectedCompatible}
+                              onClick={() => restore(row.build)}
+                            >
+                              Load build
+                            </button>
+                            {b && selectedCompatible && (
+                              <button
+                                type="button"
+                                ref={compareTrigger}
+                                onClick={startComparison}
+                              >
+                                Compare
+                              </button>
+                            )}
+                            <BuildOptions
+                              name={row.name}
+                              actions={[
+                                {
+                                  label: "Share saved build",
+                                  disabled: !selectedCompatible,
+                                  run: () => {
+                                    setConfirm(false);
+                                    setRenaming(null);
+                                    void share(row);
+                                  },
+                                },
+                                {
+                                  label: "Duplicate",
+                                  run: () => void duplicate(row),
+                                },
+                                {
+                                  label: "Rename",
+                                  run: () => startRename(row),
+                                },
+                                {
+                                  label: "Delete",
+                                  danger: true,
+                                  run: () => {
+                                    setRenaming(null);
+                                    setConfirm(true);
+                                  },
+                                },
+                              ]}
+                            />
+                          </div>
+                          {link?.saved === row.id && shareResult(link.url)}
+                          {editBuild(row)}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
         </>
       ) : (
         <>
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              void save();
-            }}
-          >
-            <label className="atelier-field">
-              Build name
-              <input
-                maxLength={64}
-                placeholder="Name your build"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </label>
-            <div className="library-actions">
-              <button
-                type="submit"
-                className="ink-action"
-                disabled={!clean || saving}
-              >
-                {saving ? "Saving…" : "Save current build"}
-              </button>
-              <button type="button" onClick={share}>
-                Share current build
-              </button>
-            </div>
-          </form>
-          {link && (
-            <div className="share-result">
-              <label className="atelier-field">
-                Build link
-                <input
-                  ref={field}
-                  readOnly
-                  value={link}
-                  onFocus={(e) => e.target.select()}
-                />
-              </label>
-              <button
-                type="button"
-                className="text-action"
-                onClick={() => copy(link)}
-              >
-                Copy link
-              </button>
-            </div>
-          )}
+          {saveForm}
+          {link && shareResult(link.url)}
           <small role="status">{notice}</small>
           <h3>
             Saved on this device <span>{mine.length}</span>
@@ -325,154 +839,47 @@ export function BuildPanel({
           ) : (
             <>
               <div className="shelf">
-                {mine.map((r) => (
+                {mine.map((row) => (
                   <button
                     type="button"
-                    key={r.id}
-                    ref={(node) => {
-                      if (node && newRowFocus.current === r.id) {
-                        newRowFocus.current = "";
-                        node.focus({ preventScroll: true });
-                        node.scrollIntoView({ block: "nearest" });
-                      }
-                    }}
-                    aria-pressed={a.id === r.id}
-                    onClick={() => {
-                      select(r.id);
-                      setConfirm(false);
-                      setRenaming(null);
-                    }}
+                    key={row.id}
+                    ref={(node) => focusNewRow(node, row)}
+                    aria-pressed={a === row}
+                    onClick={() => choose(row)}
                   >
-                    {r.image ? (
-                      <img src={r.image} width="76" height="50" alt="" />
-                    ) : (
-                      <i className="build-palette" aria-hidden="true">
-                        {Object.entries(r.build.materials)
-                          .filter(
-                            ([, m]) =>
-                              typeof m.color === "string" &&
-                              /^#[0-9a-f]{6}$/i.test(m.color),
-                          )
-                          .slice(0, 3)
-                          .map(([slot, m]) => (
-                            <b
-                              key={slot}
-                              style={{ backgroundColor: String(m.color) }}
-                            />
-                          ))}
-                      </i>
-                    )}
-                    {r.name}
+                    <BuildImage build={row} />
+                    <span>{row.name}</span>
                   </button>
                 ))}
               </div>
               <div className="library-actions">
                 <button
                   type="button"
-                  disabled={
-                    a.build.configurationVersion !==
-                    vehicle.configurationVersion
-                  }
-                  onClick={() => {
-                    restore(a.build);
-                  }}
+                  disabled={!selectedCompatible}
+                  onClick={() => restore(a.build)}
                 >
                   Restore build
                 </button>
                 <button
                   type="button"
-                  disabled={
-                    !b ||
-                    a.build.configurationVersion !==
-                      vehicle.configurationVersion
-                  }
-                  onClick={() => {
-                    announce("");
-                    setSide("A");
-                    setCompare(true);
-                  }}
+                  disabled={!b || !selectedCompatible}
+                  onClick={startComparison}
                 >
                   Compare builds
                 </button>
               </div>
               <div className="library-actions secondary">
-                <button
-                  type="button"
-                  onClick={() =>
-                    store(async () => {
-                      const id = buildId();
-                      await writeRecord({
-                        ...a,
-                        id,
-                        name: `${a.name.slice(0, 59)} copy`,
-                      });
-                      newRowFocus.current = id;
-                      select(id);
-                    }, "Build duplicated.")
-                  }
-                >
+                <button type="button" onClick={() => duplicate(a)}>
                   Duplicate
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setConfirm(false);
-                    setRenaming(a.name);
-                  }}
-                >
+                <button type="button" onClick={() => startRename(a)}>
                   Rename
                 </button>
                 <button type="button" onClick={() => setConfirm(!confirm)}>
                   Delete
                 </button>
               </div>
-              {renaming !== null && (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (renaming.trim())
-                      void store(
-                        () => renameRecord(a.id, renaming.trim()),
-                        "Build renamed.",
-                      );
-                  }}
-                >
-                  <label className="atelier-field">
-                    New name
-                    <input
-                      maxLength={64}
-                      value={renaming}
-                      onChange={(e) => setRenaming(e.target.value)}
-                    />
-                  </label>
-                  <div className="library-actions">
-                    <button
-                      type="submit"
-                      disabled={!renaming.trim() || renaming.trim() === a.name}
-                    >
-                      Apply name
-                    </button>
-                    <button type="button" onClick={() => setRenaming(null)}>
-                      Cancel rename
-                    </button>
-                  </div>
-                </form>
-              )}
-              {confirm && (
-                <div className="library-actions">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      store(() => deleteRecord(a.id), "Build deleted.")
-                    }
-                  >
-                    Delete “{a.name}”
-                  </button>
-                  <button type="button" onClick={() => setConfirm(false)}>
-                    Cancel
-                  </button>
-                </div>
-              )}
+              {editBuild(a)}
             </>
           )}
         </>

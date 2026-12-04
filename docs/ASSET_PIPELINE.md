@@ -2,6 +2,8 @@
 
 The reproducible input to a vehicle revision is the pinned Blender version, reviewed Python, declared source files and their licensing record. Blender MCP is the interactive workbench for inspecting a view, testing a curve or checking a pivot. A live scene and a chat transcript cannot reproduce a release.
 
+The [final audit workflow](FINAL_AUDIT.md#adding-a-vehicle-from-scratch) lists the exact vehicle and environment files, commands and compatibility checks. Its isolated trial includes a Blender utility trike and a typed procedural room.
+
 ## Check the authoring environment
 
 From the repository root, use the Blender 5.1.1 executable. On macOS:

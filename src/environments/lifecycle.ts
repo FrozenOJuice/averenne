@@ -10,6 +10,7 @@ export function mountEnvironment(context: RoomContext): RoomInstance {
   scene.fog = room.fog ? new FogExp2(room.fog.color, room.fog.density) : null;
   gl.toneMappingExposure = room.lighting.exposure;
   return {
+    foreground: instance.foreground,
     frame(camera, elapsed, reveal) {
       instance.frame?.(camera, elapsed, reveal);
     },

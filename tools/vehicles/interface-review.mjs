@@ -23,7 +23,7 @@ try {
       [1440, 900],
     ]) {
       await p.setViewportSize({ width, height });
-      await p.goto(url);
+      await p.goto(`${url}/?classic`);
       for (const mode of [
         "Showroom",
         "Configure",
@@ -111,7 +111,9 @@ try {
         )
           throw Error(`Overflow ${layout} ${name}`);
       }
-      await p.goto(url + (process.env.BENCH ? "/?measure" : "/"));
+      await p.goto(
+        url + (process.env.BENCH ? "/?classic&measure" : "/?classic"),
+      );
       await p.getByRole("button", { name: "Configure", exact: true }).waitFor();
       if (process.env.BENCH) {
         await p.waitForFunction(() => window.vehicleReading?.().frames > 0);

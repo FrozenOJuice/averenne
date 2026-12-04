@@ -13,7 +13,9 @@ try {
     viewport: { width: 1280, height: 800 },
     reducedMotion: "reduce",
   });
-  await p.goto(`${process.env.STUDY_URL ?? "http://127.0.0.1:4183"}/?measure`);
+  await p.goto(
+    `${process.env.STUDY_URL ?? "http://127.0.0.1:4183"}/?classic&measure`,
+  );
   await p.getByRole("button", { name: "Configure", exact: true }).click();
   const paint = p.getByRole("region", { name: "Exterior", exact: true });
   await paint.getByRole("button", { name: "Atlantic Blue" }).click();

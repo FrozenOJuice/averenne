@@ -1,0 +1,41 @@
+{
+  "engine": "27.2",
+  "observations": [
+    {
+      "label": "desktop",
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "jpeg": "sr1-photograph.jpg",
+      "errors": [],
+      "result": "Passed room, discovery, door, layers, camera and export"
+    },
+    {
+      "label": "tablet",
+      "width": 820,
+      "height": 1180,
+      "touch": true,
+      "jpeg": "sr1-photograph.jpg",
+      "errors": [],
+      "result": "Passed room, discovery, door, layers, camera and export"
+    },
+    {
+      "label": "small-phone",
+      "width": 320,
+      "height": 568,
+      "touch": true,
+      "jpeg": "sr1-photograph.jpg",
+      "errors": [],
+      "result": "Passed room, discovery, door, layers, camera and export"
+    },
+    {
+      "label": "phone-landscape",
+      "width": 740,
+      "height": 390,
+      "touch": true,
+      "jpeg": "sr1-photograph.jpg",
+      "errors": [],
+      "result": "Passed room, discovery, door, layers, camera and export"
+    }
+  ]
+}

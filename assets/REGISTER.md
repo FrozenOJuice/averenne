@@ -32,3 +32,7 @@ Rill 1.0.1, its procedural Blender source, Cape Road roadbed, road markers, grai
 The two Architectural KTX 2 reflection cubemaps in `src/engine/room-assets` are generated from Averenne’s existing pavilion rig and previously credited panorama and concrete inputs. The files store the renderer’s filtered half-float samples for both tiers. [Rebuild procedure](../docs/ENVIRONMENT_CONTRACT.md#prepared-reflections)
 
 Phase 8C portfolio media consists of screenshots and silent recordings from the local showroom. The social card is a crop of its Architectural hero view. The favicon is project-authored. [Media index](../docs/portfolio/README.md)
+
+The three public Location plates are 560 × 320 WebP derivatives of clean stills exported from the app. The polished and soft 160 × 160 reflection samples were computed for Averenne from a sphere and two studio lights. The material editor tints them with the selected colour. Regenerate both from the project root with `node tools/vehicles/material-samples.mjs`. The UI icons are project-authored vector paths. [Location and material evidence](../docs/DESIGN_SYSTEM.md#visual-evidence)
+
+Meridian and Freight Court are original procedural audit inputs authored in `tools/audit/fixtures/`. Their generated Blender source, GLBs and floor textures live in a scratch build and are excluded from the public distribution. The current portfolio stills and films were recorded from the public exhibition. [Audit provenance and reproduction](../docs/FINAL_AUDIT.md#replay-the-isolated-trial)

@@ -1,0 +1,340 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: Shared inputs and their modal choice sheet have distinct scopes. */
+.salon.exhibition,
+.study,
+.colour-popup,
+.selection-sheet {
+  --ink: #f2f2ed;
+  --muted: #b4b9b6;
+  --accent: #dfbd85;
+  --focus: #f4d7a7;
+  --line: #ffffff21;
+  --stroke: #ffffff36;
+  --control: #212727;
+  --metal: linear-gradient(120deg, #2c3232 0%, #1c2122 50%, #191e1f 100%);
+  --surface: linear-gradient(128deg, #292e2ff7, #1a1e1ff8 46%, #111516fa);
+  --elevation: inset 0 1px #ffffff0f, 0 9px 30px #0005;
+  font:
+    450 14px / 1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+  color-scheme: dark;
+}
+.precision-select {
+  display: grid;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+}
+.precision-select svg {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+  width: 14px;
+  height: 14px;
+}
+.precision-select select,
+.exhibition .precision-select select,
+.study .precision-select select,
+.exhibition .atelier-field input {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--stroke, #687071);
+  border-radius: 6px;
+  background: var(--metal, linear-gradient(120deg, #292f30, #191e1f));
+  color: #f2f2ed;
+  font: 490 14px / 1.3 system-ui;
+}
+.exhibition .atelier-field input {
+  padding: 0 11px;
+  background: #111617;
+}
+.exhibition .atelier-field input::placeholder {
+  color: #a7aeac;
+}
+.selection-sheet {
+  position: fixed;
+  margin: 0;
+  max-height: calc(100dvh - 24px);
+  max-width: calc(100vw - 24px);
+  padding: 0;
+  border: 1px solid var(--stroke);
+  border-radius: 11px;
+  background: #191f20;
+  box-shadow: 0 12px 45px #0008;
+  overflow: auto;
+}
+.selection-sheet[open] {
+  animation: choice-sheet-in 190ms ease-out;
+}
+.selection-sheet[data-closing] {
+  pointer-events: none;
+}
+.selection-sheet::backdrop {
+  background: #080b0c59;
+  transition: opacity 145ms ease-in;
+}
+.selection-sheet[open]::backdrop {
+  animation: choice-backdrop-in 190ms ease-out;
+}
+.selection-sheet[data-closing]::backdrop {
+  opacity: 0;
+}
+@keyframes choice-sheet-in {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}
+@keyframes choice-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+.selection-sheet header {
+  position: sticky;
+  top: 0;
+  background: #1e2425;
+}
+.selection-items {
+  padding: 6px;
+}
+.selection-items button {
+  width: 100%;
+  padding: 0 10px;
+  justify-content: space-between;
+  border-radius: 5px;
+  text-align: left;
+}
+.selection-items svg {
+  width: 16px;
+}
+.selection-items button:is(:hover, [aria-pressed="true"]) {
+  color: var(--accent);
+  background: #ffffff0c;
+}
+
+.selection-sheet button {
+  min-height: 44px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  font: 500 14px / 1.3 system-ui;
+}
+.selection-sheet header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.selection-sheet h2 {
+  flex: 1;
+  font: 400 27px / 1.1 var(--font-display);
+}
+.selection-sheet header button {
+  justify-content: center;
+  width: 44px;
+  color: var(--muted);
+}
+.selection-sheet button:disabled {
+  opacity: 0.45;
+}
+.selection-sheet :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.colour-popup {
+  position: fixed;
+  inset: auto;
+  width: 242px;
+  margin: 0;
+  padding: 9px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: #1b2021;
+  box-shadow: 0 8px 23px #0006;
+  overflow: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(3px) scale(0.98);
+  pointer-events: none;
+  transition:
+    opacity 115ms ease-out,
+    transform 115ms ease-out,
+    display 115ms allow-discrete,
+    overlay 115ms allow-discrete;
+}
+.colour-popup form {
+  display: grid;
+  gap: 3px;
+}
+.colour-popup:popover-open[data-positioned] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@starting-style {
+  .colour-popup:popover-open[data-positioned] {
+    opacity: 0;
+    transform: translateY(3px) scale(0.98);
+  }
+}
+.colour-plane {
+  position: relative;
+  height: 86px;
+  background:
+    linear-gradient(0deg, #000, transparent),
+    linear-gradient(90deg, #fff, transparent), hsl(var(--hue) 100% 50%);
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: none;
+}
+.colour-plane span {
+  position: absolute;
+  top: clamp(7px, var(--brightness), calc(100% - 7px));
+  left: clamp(7px, var(--saturation), calc(100% - 7px));
+  translate: -50% -50%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #000b;
+  pointer-events: none;
+}
+.hue-control {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.hue-control input {
+  --hue-track: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  border-radius: 5px;
+  background: var(--hue-track) center / 100% 5px no-repeat;
+  cursor: pointer;
+}
+.hue-control input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: hsl(var(--hue) 100% 38%);
+  box-shadow: 0 0 0 1px #0009;
+}
+.hue-control input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: hsl(var(--hue) 100% 38%);
+  box-shadow: 0 0 0 1px #0009;
+}
+.colour-footer {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+}
+.colour-preview {
+  width: 19px;
+  height: 19px;
+  border: 1px solid #ffffff60;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 3px 5px #fff3,
+    inset 0 -4px 7px #0006;
+}
+.hex-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  background: #111617;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hex-control:focus-within {
+  border-color: var(--focus);
+}
+.hex-control:has(input[aria-invalid="true"]) {
+  border-color: #eaa096;
+}
+.hex-control input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  color: var(--ink);
+  font:
+    16px / 1.3 ui-monospace,
+    monospace;
+}
+.hex-control input:focus-visible {
+  outline: none;
+}
+.colour-popup button.apply-colour {
+  min-height: 44px;
+  padding: 0 9px;
+  border: 1px solid #ad9167;
+  border-radius: 6px;
+  background: #3b3326;
+  color: #f5d7a8;
+  font: 520 13px / 1 system-ui;
+}
+.colour-popup button.apply-colour:hover:not(:disabled) {
+  background: #4c3d28;
+}
+.colour-popup button.apply-colour:disabled {
+  opacity: 0.45;
+}
+.colour-popup :is(.hue-control input, .apply-colour):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* Reserve the anchor geometry while the native modal owns interaction. */
+.exhibition :is(.instrument-drawer, .discovery),
+.study .control-group {
+  transition: opacity 145ms ease-out;
+}
+:is(.instrument-drawer, .discovery, .study .control-group):has(
+  select[aria-expanded="true"]
+) {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .selection-sheet[open] {
+    animation: none;
+  }
+  .selection-sheet::backdrop {
+    transition: none;
+  }
+  .selection-sheet[open]::backdrop {
+    animation: none;
+  }
+  .exhibition :is(.instrument-drawer, .discovery),
+  .study .control-group,
+  .colour-popup {
+    transition: none;
+  }
+}

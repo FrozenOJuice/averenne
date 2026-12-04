@@ -1,0 +1,85 @@
+{
+  "browser": "159.0.8154.6",
+  "deviceScaleFactor": 2,
+  "viewport": "matched edge-to-edge canvases",
+  "warmupSeconds": 2,
+  "orbitSeconds": 8,
+  "measurements": [
+    {
+      "layout": "desktop",
+      "classic": true,
+      "initial": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "msaa": true,
+      "p95": 16.700000000000728,
+      "fps": 60.003000150007466,
+      "dprs": [1, 1.25, 1.5],
+      "settled": {
+        "width": 2160,
+        "height": 1350,
+        "dpr": 1.5
+      },
+      "idleFrames": 0
+    },
+    {
+      "layout": "desktop",
+      "classic": false,
+      "initial": {
+        "width": 2880,
+        "height": 1800,
+        "dpr": 2
+      },
+      "msaa": true,
+      "p95": 16.799999999999272,
+      "fps": 60.00225008437813,
+      "dprs": [2],
+      "settled": {
+        "width": 2880,
+        "height": 1800,
+        "dpr": 2
+      },
+      "idleFrames": 0
+    },
+    {
+      "layout": "phone-emulation",
+      "classic": true,
+      "initial": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "msaa": true,
+      "p95": 16.700000000000728,
+      "fps": 60.00300015000749,
+      "dprs": [1],
+      "settled": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "idleFrames": 0
+    },
+    {
+      "layout": "phone-emulation",
+      "classic": false,
+      "initial": {
+        "width": 682,
+        "height": 1477,
+        "dpr": 1.75
+      },
+      "msaa": true,
+      "p95": 16.799999999999272,
+      "fps": 60.00300015000749,
+      "dprs": [1.75],
+      "settled": {
+        "width": 682,
+        "height": 1477,
+        "dpr": 1.75
+      },
+      "idleFrames": 0
+    }
+  ]
+}

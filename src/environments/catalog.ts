@@ -2,6 +2,9 @@ import { buildPass } from "./pass";
 import pass from "../showroom/swatches/pass.webp";
 import { registerEnvironments, type Environment } from "./contract";
 import { prepareRoom } from "./prepared";
+import architecturalPlate from "../showroom/swatches/architectural-plate.webp";
+import galleryPlate from "../showroom/swatches/gallery-plate.webp";
+import blackboxPlate from "../showroom/swatches/blackbox-plate.webp";
 import architecture from "../showroom/swatches/architectural.webp";
 import gallery from "../showroom/swatches/gallery.webp";
 import blackbox from "../showroom/swatches/blackbox.webp";
@@ -27,7 +30,9 @@ export const rooms = registerEnvironments(
     ...base,
     id: "pavilion",
     label: "Architectural",
+    camera: { ...base.camera, maxDistance: 3.1 },
     preview: architecture,
+    exhibitionPreview: architecturalPlate,
     lighting: {
       sky: "#829aa7",
       key: "#ffead0",
@@ -55,6 +60,7 @@ export const rooms = registerEnvironments(
     id: "gallery",
     label: "Gallery",
     preview: gallery,
+    exhibitionPreview: galleryPlate,
     lighting: {
       sky: "#767979",
       key: "#fffcf5",
@@ -70,6 +76,7 @@ export const rooms = registerEnvironments(
     id: "blackbox",
     label: "Blackbox",
     preview: blackbox,
+    exhibitionPreview: blackboxPlate,
     lighting: {
       sky: "#141921",
       key: "#e6eef8",
@@ -99,7 +106,7 @@ export const rooms = registerEnvironments(
       exposure: 1.0,
     },
     shadows: { strength: 0.81, radius: 2 },
-    camera: { minDistance: 0.42, maxDistance: 1.85, polarLimit: 1.54 },
+    camera: { minDistance: 0.42, maxDistance: 2.6, polarLimit: 1.54 },
     build: buildPass,
   },
 );

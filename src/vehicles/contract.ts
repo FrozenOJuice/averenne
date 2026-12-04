@@ -44,6 +44,12 @@ const category = identified.extend({
 const modelPath = z
   .string()
   .regex(/^\/models\/(?:[a-z0-9_-]+\/)+\d+\.\d+\.\d+\/[a-z0-9_-]+\.glb$/);
+const previewPath = z
+  .string()
+  .regex(
+    /^\/models\/(?:[a-z0-9_-]+\/)+\d+\.\d+\.\d+\/previews\/[a-z0-9_-]+\.(?:jpe?g|png|webp|avif)$/,
+    "Expected a versioned image under /models/<id>/<revision>/previews/",
+  );
 const definition = z.strictObject({
   schemaVersion: z.literal(1),
   configurationVersion: z.int().positive(),
@@ -110,7 +116,9 @@ const definition = z.strictObject({
       assembly: z.boolean().optional(),
       parent: id.optional(),
       direction: vector.optional(),
+      revealWhenOccluded: z.boolean().optional(),
       interior: z.boolean().optional(),
+      category: id.optional(),
       view: id.optional(),
     }),
   ),
@@ -121,6 +129,19 @@ const definition = z.strictObject({
       glazing: z.array(label).optional(),
       xray: z.array(id),
       flow: z.array(z.array(vector).min(2)),
+      flowResponses: z
+        .array(
+          z.object({
+            component: id.optional(),
+            action: id.optional(),
+            motion: id.optional(),
+            paths: z.array(z.int().nonnegative()).min(1),
+            knots: z
+              .array(z.object({ index: z.int().nonnegative(), offset: vector }))
+              .min(1),
+          }),
+        )
+        .optional(),
       actions: z.array(
         z.discriminatedUnion("kind", [
           z.object({ kind: z.literal("light"), target: id, material: label }),
@@ -144,7 +165,7 @@ const definition = z.strictObject({
         .array(
           identified.extend({
             components: z.array(id),
-            preview: z.string().startsWith("/models/").optional(),
+            preview: previewPath.optional(),
           }),
         )
         .min(1),
@@ -166,9 +187,26 @@ export type Vehicle = z.infer<typeof definition>;
 export type Category = z.infer<typeof category>;
 export type Finish = z.infer<typeof finish>;
 export type Configuration = Vehicle["defaults"];
-export type View = Vehicle["cameras"][number];
+export type FrameWindow = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+export type View = Vehicle["cameras"][number] & {
+  window?: FrameWindow | undefined;
+};
 export type Vec3 = z.infer<typeof vector>;
 export type Tier = "compact" | "standard";
+
+export function vehicleViews(vehicle: Vehicle): View[] {
+  return [
+    ...vehicle.cameras,
+    ...(vehicle.studio?.views ?? []),
+    ...(vehicle.detailViews ?? []),
+    ...(vehicle.guide?.views ?? []),
+  ];
+}
 
 export function inspectionMaterials(v: Vehicle): string[] {
   return [
@@ -211,12 +249,33 @@ export function parseVehicle(input: unknown): Vehicle {
   unique(v.materials.map((s) => s.material));
   unique(v.assemblies.map((s) => s.component));
   unique(v.motions.map((s) => s.clip));
-  for (const pose of v.cameras)
-    requireValue(
-      pose.eye.some((p, i) => p !== pose.target[i]),
-      "degenerate camera",
-    );
   for (const entry of [...v.inspection, ...v.assemblies]) ref(entry.component);
+  const views = vehicleViews(v);
+  unique(views.map((view) => view.id));
+  for (const view of views)
+    requireValue(
+      view.eye.some((value, i) => value !== view.target[i]),
+      `degenerate camera ${view.id}`,
+    );
+  for (const target of v.inspection) {
+    if (target.category)
+      requireValue(
+        v.studio?.categories.some((item) => item.id === target.category),
+        `unknown configuration category ${target.category} for ${target.id}`,
+      );
+    if (target.parent)
+      requireValue(
+        v.inspection.some(
+          (item) => item.id === target.parent && item.assembly && !item.parent,
+        ),
+        `unknown assembly parent ${target.parent} for ${target.id}`,
+      );
+    if (target.view)
+      requireValue(
+        views.some((item) => item.id === target.view),
+        `unknown inspection camera ${target.view} for ${target.id}`,
+      );
+  }
   for (const m of v.motions) {
     ref(m.pivot);
     requireValue(
@@ -260,15 +319,9 @@ export function parseVehicle(input: unknown): Vehicle {
   );
   if (v.studio) {
     const views = [...v.cameras, ...(v.detailViews ?? []), ...v.studio.views];
-    unique(views.map((x) => x.id));
     unique(v.studio.categories.map((c) => c.id));
     unique(v.studio.categories.flatMap((c) => c.materials));
     unique(v.studio.categories.flatMap((c) => c.variants));
-    for (const view of views)
-      requireValue(
-        view.eye.some((x, i) => x !== view.target[i]),
-        "degenerate studio camera",
-      );
     for (const slot of v.materials) {
       if (slot.view)
         requireValue(
@@ -316,34 +369,18 @@ export function parseVehicle(input: unknown): Vehicle {
     }
   }
   if (v.guide) {
-    const views = [...v.cameras, ...(v.detailViews ?? []), ...v.guide.views];
-    unique(views.map((c) => c.id));
     const view = (id: string) =>
       requireValue(
         views.some((c) => c.id === id),
         "unknown inspection camera",
       );
     view(v.guide.overview);
-    for (const p of v.guide.views)
-      requireValue(
-        p.eye.some((n, i) => n !== p.target[i]),
-        "degenerate inspection camera",
-      );
     for (const t of v.inspection)
       if (t.direction)
         requireValue(
           Math.hypot(...t.direction) > 0,
           "degenerate focus direction",
         );
-    for (const target of v.inspection)
-      if (target.parent)
-        requireValue(
-          v.inspection.some(
-            (p) => p.id === target.parent && p.assembly && !p.parent,
-          ),
-          "unknown assembly parent",
-        );
-    for (const t of v.inspection) if (t.view) view(t.view);
     for (const a of v.guide.actions) {
       requireValue(
         v.inspection.some((t) => t.id === a.target),
@@ -354,6 +391,45 @@ export function parseVehicle(input: unknown): Vehicle {
         requireValue(
           Math.abs(Math.hypot(...a.axis) - 1) < 0.001,
           "invalid action axis",
+        );
+      }
+    }
+    for (const response of v.guide.flowResponses ?? []) {
+      requireValue(
+        !!(response.component || response.action || response.motion) &&
+          !(response.action && response.motion),
+        "airflow response needs a component or a single motion driver",
+      );
+      const component = response.component;
+      if (component)
+        requireValue(
+          v.variants.some((group) =>
+            group.options.some((option) =>
+              option.components.includes(component),
+            ),
+          ),
+          "airflow component must belong to an installable option",
+        );
+      if (response.motion)
+        requireValue(
+          v.motions.some((motion) => motion.id === response.motion),
+          "unknown airflow motion binding",
+        );
+      if (response.action)
+        requireValue(
+          v.guide.actions.some(
+            (action) =>
+              action.target === response.action && action.kind !== "light",
+          ),
+          "unknown airflow deployment action",
+        );
+      unique(response.paths.map(String));
+      unique(response.knots.map((knot) => String(knot.index)));
+      for (const index of response.paths) {
+        const path = v.guide.flow[index];
+        requireValue(
+          !!path && response.knots.every((knot) => knot.index < path.length),
+          "airflow response references a missing path or knot",
         );
       }
     }

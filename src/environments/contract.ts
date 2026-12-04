@@ -1,8 +1,9 @@
-import type { Camera, Scene, WebGLRenderer } from "three";
+import type { Camera, Mesh, Scene, WebGLRenderer } from "three";
 import type { PreparedReflection } from "./reflection";
 import type { Tier, Vehicle } from "../vehicles/contract";
 
 export interface RoomInstance {
+  foreground?: readonly Mesh[] | undefined;
   frame?(camera: Camera, elapsed: number, reveal: boolean): void;
   dispose(): void;
 }
@@ -12,6 +13,7 @@ export interface Environment {
   fixture?: boolean;
   version: number;
   preview: string;
+  exhibitionPreview?: string;
   lighting: {
     sky: string;
     key: string;
@@ -42,6 +44,7 @@ export interface RoomContext {
   tier: Tier;
   images: HTMLImageElement[];
   reflection?: PreparedReflection | undefined;
+  detail?: boolean | undefined;
 }
 export function registerEnvironments(
   first: Environment,

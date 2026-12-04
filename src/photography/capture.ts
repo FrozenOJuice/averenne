@@ -1,4 +1,5 @@
 import {
+  Matrix4,
   type PerspectiveCamera,
   Vector2,
   Vector3,
@@ -17,6 +18,12 @@ export const neutral: Photo = {
   reflection: 1,
   aperture: false,
 };
+export type CaptureFrame = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
 export async function capture(
   gl: WebGLRenderer,
   scene: Scene,
@@ -24,12 +31,15 @@ export async function capture(
   focus: Vector3,
   shallow: boolean,
   edge: number,
+  frame?: CaptureFrame,
 ) {
   const size = gl.getSize(new Vector2()),
     ratio = gl.getPixelRatio();
-  const scale = edge / Math.max(size.x, size.y),
-    w = Math.max(1, Math.round(size.x * scale)),
-    h = Math.max(1, Math.round(size.y * scale));
+  const width = size.x * (frame?.width ?? 1),
+    height = size.y * (frame?.height ?? 1),
+    scale = edge / Math.max(width, height),
+    w = Math.max(1, Math.round(width * scale)),
+    h = Math.max(1, Math.round(height * scale));
   const out = document.createElement("canvas");
   out.width = w;
   out.height = h;
@@ -37,6 +47,35 @@ export async function capture(
   if (!ctx) throw Error("Image export unavailable.");
   const lens = cam.clone(),
     samples = shallow ? 12 : 1;
+  const projection = cam.projectionMatrix.clone();
+  if (frame) {
+    // Reproject the visible viewfinder rectangle to fill the output buffer.
+    const { x, y, width, height } = frame;
+    const centerX = 2 * x + width - 1;
+    const centerY = 1 - 2 * y - height;
+    projection.premultiply(
+      new Matrix4().set(
+        1 / width,
+        0,
+        0,
+        -centerX / width,
+        0,
+        1 / height,
+        0,
+        -centerY / height,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+      ),
+    );
+  }
+  lens.projectionMatrix.copy(projection);
+  lens.projectionMatrixInverse.copy(projection).invert();
   const right = new Vector3(1, 0, 0).applyQuaternion(cam.quaternion),
     up = new Vector3(0, 1, 0).applyQuaternion(cam.quaternion);
   const focusDepth = Math.max(cam.near, -cam.worldToLocal(focus.clone()).z);
@@ -54,10 +93,10 @@ export async function capture(
             .addScaledVector(up, r * Math.sin(a));
           // Parallel lens samples meet at the focus plane. Toe-in would shear a
           // focused door or wheel sideways at the edges of a wide photograph.
-          lens.projectionMatrix.copy(cam.projectionMatrix);
-          const projection = lens.projectionMatrix.elements;
-          projection[8] -= (projection[0] * r * Math.cos(a)) / focusDepth;
-          projection[9] -= (projection[5] * r * Math.sin(a)) / focusDepth;
+          lens.projectionMatrix.copy(projection);
+          const shifted = lens.projectionMatrix.elements;
+          shifted[8] -= (shifted[0] * r * Math.cos(a)) / focusDepth;
+          shifted[9] -= (shifted[5] * r * Math.sin(a)) / focusDepth;
           lens.projectionMatrixInverse.copy(lens.projectionMatrix).invert();
         }
         gl.render(scene, lens);
@@ -82,12 +121,28 @@ export async function capture(
 }
 export interface CameraAccess {
   orbit(): import("../builds/records").OrbitPose;
+  inspectionView(): {
+    preset: import("../vehicles/contract").View | null;
+    moving: boolean;
+    inside: boolean;
+  };
 
-  still(shallow: boolean, edge: number): Promise<Blob>;
+  holdFrame?(
+    canvas: HTMLCanvasElement,
+    previousOpacity: number,
+    roomChange: boolean,
+    maskProgress: number | null,
+  ): boolean;
+
+  still(shallow: boolean, edge: number, frame?: CaptureFrame): Promise<Blob>;
 }
 export interface StudioCamera {
   access: import("react").RefObject<CameraAccess | null>;
   photo: Photo | null;
+  followFraming?: boolean;
+  lens?: number | null;
+  limitedLens?: (mm: number) => void;
+  lensRange?: (range: [number, number]) => void;
   fittedLens: ((mm: number) => void) | undefined;
   restored: import("../builds/records").OrbitPose | null;
 }

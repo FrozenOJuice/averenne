@@ -12,7 +12,11 @@ const point = z.tuple([
   z.number().min(-10000).max(10000),
 ]);
 const orbitSchema = z
-  .object({ eye: point, target: point })
+  .object({
+    eye: point,
+    target: point,
+    lens: z.number().positive().max(1000).optional(),
+  })
   .refine(
     (p) => Math.hypot(...p.eye.map((v, i) => v - (p.target[i] ?? 0))) > 0.01,
   );

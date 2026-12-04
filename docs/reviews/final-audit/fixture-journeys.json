@@ -1,0 +1,73 @@
+{
+  "add": [
+    {
+      "mode": "desktop",
+      "source": "chromium",
+      "id": "carrier",
+      "tier": "standard",
+      "zoomLimit": 8.621249999999998,
+      "colors": {
+        "enamel": "d07e2c"
+      },
+      "textures": 6,
+      "geometries": 8
+    },
+    {
+      "mode": "phone",
+      "source": "webkit",
+      "id": "carrier",
+      "tier": "compact",
+      "zoomLimit": 8.62125,
+      "colors": {
+        "enamel": "d07e2c"
+      },
+      "textures": 6,
+      "geometries": 8
+    }
+  ],
+  "replace": [
+    {
+      "mode": "desktop",
+      "id": "meridian",
+      "tier": "standard",
+      "colors": {
+        "fleet": "cf8839",
+        "loom": "566442"
+      },
+      "textures": 6,
+      "geometries": 19
+    }
+  ],
+  "remove": [
+    {
+      "mode": "desktop",
+      "id": "meridian",
+      "tier": "standard",
+      "colors": {
+        "fleet": "cf8839",
+        "loom": "566442"
+      },
+      "textures": 9,
+      "geometries": 24
+    }
+  ],
+  "retire": [
+    {
+      "mode": "desktop",
+      "id": "sr1",
+      "tier": "standard",
+      "colors": {
+        "finish": "194b37",
+        "rims": "676b6a",
+        "trim": "242a2b",
+        "calipers": "997f58",
+        "accent": "b5b5ac",
+        "upholstery": "ad6842",
+        "stitch": "796f58",
+        "dashboard": "262c31"
+      },
+      "textures": 9,
+      "geometries": 85
+    }
+  ]
+}
