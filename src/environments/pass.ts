@@ -31,7 +31,7 @@ import { pineGrove, roadside, vergeHeight, roadBend } from "./landscape";
 
 function ribbon(
   left: number | ((z: number) => number),
-  right: number,
+  right: number | ((z: number) => number),
   level: number,
 ) {
   const pos: number[] = [],
@@ -39,8 +39,9 @@ function ribbon(
   for (let i = 0; i <= 96; i++) {
     const z = i - 48;
     const bend = roadBend(z);
-    const edge = typeof left === "number" ? left : left(z);
-    pos.push(bend + edge, level, z, bend + right, level, z);
+    const a = typeof left === "number" ? left : left(z);
+    const b = typeof right === "number" ? right : right(z);
+    pos.push(bend + a, level, z, bend + b, level, z);
     if (i < 96) {
       const k = i * 2;
       indices.push(k, k + 2, k + 1, k + 2, k + 3, k + 1);
@@ -104,7 +105,7 @@ function prepareRoad(
   grain.colorSpace = SRGBColorSpace;
   grain.wrapS = grain.wrapT = RepeatWrapping;
   const verge = new Mesh(
-    coastal ? ribbon(-5.5, 9.46, -0.037) : ribbon(-9.1, 10.4, -0.061),
+    coastal ? ribbon(-5.78, 9.62, -0.037) : ribbon(-9.1, 10.4, -0.061),
     new MeshStandardMaterial({
       color: coastal ? "#a09481" : "#8d8666",
       map: grain,
@@ -174,6 +175,21 @@ function prepareRoad(
     road.material.color.set("#a4a1a0");
     road.material.bumpMap = asphalt;
     road.material.bumpScale = 0.02;
+    const shoulder = new MeshStandardMaterial({
+      color: "#80746a",
+      map: asphalt,
+      roughness: 0.98,
+    });
+    const apron = new Mesh(
+      ribbon((z) => turnoutEdge(z) - 0.32, turnoutEdge, -0.012),
+      shoulder,
+    );
+    const gutter = new Mesh(
+      ribbon(coastalPavementEdge, 9.55, -0.027),
+      shoulder,
+    );
+    apron.receiveShadow = gutter.receiveShadow = true;
+    group.add(apron, gutter);
     const pavement = road.geometry.getAttribute("position"),
       tint = [];
     for (let i = 0; i < pavement.count; i++) {
@@ -189,6 +205,8 @@ function prepareRoad(
     const stone = surface(images[2]);
     const strata = new MeshStandardMaterial({
       map: stone,
+      bumpMap: stone,
+      bumpScale: 0.045,
       roughness: 0.88,
       color: "#a6a7a2",
     });
@@ -241,18 +259,30 @@ function prepareRoad(
       if (i % 8 === 0)
         treeSites.push([
           marker.position.x,
-          marker.position.y - 0.2,
+          vergeHeight(offset, z) - 0.12,
           z,
           3.2 + 1.6 * Math.sin(i * 0.7),
         ]);
     }
+    for (let i = 0; i < 28; i++) {
+      const z = (i - 13.5) * 2.9 + 0.8 * Math.cos(i * 9.3);
+      const side = i % 3 === 0 ? 1 : -1;
+      const offset = side * (6.35 + 1.6 * Math.sin(i * 13.4) ** 2);
+      treeSites.push([
+        roadBend(z) + offset + (side > 0 ? coastalCliffOffset : 0),
+        vergeHeight(offset, z) - 0.08,
+        z,
+        0.55 + 0.66 * Math.sin(i * 2.19) ** 2,
+      ]);
+    }
     blocks.castShadow = blocks.receiveShadow = true;
     const grove = new Mesh(
-      pineGrove(treeSites),
+      pineGrove(treeSites, true),
       new MeshStandardMaterial({
         vertexColors: true,
         map: surface(images[4]),
-        alphaTest: 0.32,
+        alphaTest: 0.39,
+        alphaToCoverage: true,
         side: DoubleSide,
         roughness: 0.9,
       }),
@@ -261,34 +291,67 @@ function prepareRoad(
     grove.raycast = acceleratedRaycast;
     grove.castShadow = grove.receiveShadow = true;
     group.add(blocks, grove);
+    const masonry = surface(images[3]);
+    const stoneBlock = new BoxGeometry(1, 1, 1);
     const wall = new InstancedMesh(
-      new BoxGeometry(1, 1, 1),
+      stoneBlock,
       new MeshStandardMaterial({
-        map: surface(images[3]),
-        color: "#c1b9a5",
-        roughness: 0.85,
+        map: masonry,
+        bumpMap: masonry,
+        bumpScale: 0.024,
+        color: "#c5bba7",
+        roughness: 0.87,
       }),
       168,
     );
     for (let i = 0; i < 168; i++) {
       const course = i % 2,
-        z = (Math.floor(i / 2) - 42) * 0.98 + course * 0.47;
-      marker.position.set(roadBend(z) - 5.66, course * 0.23 + 0.07, z);
+        joint = (n: number) =>
+          (n - 42) * 0.98 +
+          course * 0.47 +
+          0.2 * Math.sin(n * 2.39 + course * 0.7),
+        start = joint(Math.floor(i / 2)),
+        end = joint(Math.floor(i / 2) + 1),
+        z = (start + end) / 2;
+      marker.position.set(
+        roadBend(z) - 5.66 + 0.018 * Math.sin(i * 11),
+        course * 0.23 + 0.07,
+        z,
+      );
       marker.rotation.set(0, Math.atan(0.00057 * z * z + 0.008 * z), 0);
       marker.scale.set(
         0.49 - course * 0.04,
         0.224,
-        0.965 * Math.hypot(1, 0.00057 * z * z + 0.008 * z),
+        (end - start - 0.014) * Math.hypot(1, 0.00057 * z * z + 0.008 * z),
       );
       marker.updateMatrix();
       wall.setMatrixAt(i, marker.matrix);
       wall.setColorAt(
         i,
-        new Color().setScalar(0.81 + 0.15 * Math.sin(i * 4.77)),
+        new Color().setScalar(0.87 + 0.11 * Math.sin(i * 4.77)),
       );
     }
     wall.receiveShadow = wall.castShadow = true;
-    group.add(wall);
+    const coping = new InstancedMesh(
+      stoneBlock,
+      new MeshStandardMaterial({
+        map: masonry,
+        color: "#8d8475",
+        roughness: 0.91,
+      }),
+      72,
+    );
+    for (let i = 0; i < coping.count; i++) {
+      const z = (i - 35.5) * 1.14;
+      const tangent = 0.00057 * z * z + 0.008 * z;
+      marker.position.set(roadBend(z) - 5.66, 0.45, z);
+      marker.rotation.set(0, Math.atan(tangent), 0);
+      marker.scale.set(0.58, 0.08, 1.128 * Math.hypot(1, tangent));
+      marker.updateMatrix();
+      coping.setMatrixAt(i, marker.matrix);
+    }
+    coping.castShadow = coping.receiveShadow = true;
+    group.add(wall, coping);
     posts.visible = false;
   }
   const panorama = new Texture(images[0]);

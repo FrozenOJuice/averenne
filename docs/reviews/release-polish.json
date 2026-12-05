@@ -1,0 +1,587 @@
+{
+  "date": "2026-12-05",
+  "machine": "Apple M1 MacBook Air, 16 GB, macOS 27.2.1",
+  "baseCommit": "c65d9d289dc088b11c26f9e3fbbdcc3e3d71e84b",
+  "vehicle": "SR1 1.6.0",
+  "chromiumComparison": {
+    "browser": "159.0.8154.6",
+    "cold": [
+      {
+        "width": 1440,
+        "height": 900,
+        "profile": "loopback",
+        "build": "audited",
+        "firstFrameMs": 3729.099999964237,
+        "assetBytes": 5023152,
+        "decodeMs": 56.5,
+        "transferBytes": 14897520
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "profile": "loopback",
+        "build": "release",
+        "firstFrameMs": 2199.899999976158,
+        "assetBytes": 5023152,
+        "decodeMs": 53.5,
+        "transferBytes": 10256835
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "profile": "20Mbps/80ms",
+        "build": "audited",
+        "firstFrameMs": 9700,
+        "assetBytes": 5023152,
+        "decodeMs": 89.19999998807907,
+        "transferBytes": 14897520
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "profile": "20Mbps/80ms",
+        "build": "release",
+        "firstFrameMs": 5920.699999988079,
+        "assetBytes": 5023152,
+        "decodeMs": 46.69999998807907,
+        "transferBytes": 10256835
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "profile": "loopback",
+        "build": "audited",
+        "firstFrameMs": 2908.599999964237,
+        "assetBytes": 5023152,
+        "decodeMs": 53.30000001192093,
+        "transferBytes": 14897520
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "profile": "loopback",
+        "build": "release",
+        "firstFrameMs": 1950.5,
+        "assetBytes": 5023152,
+        "decodeMs": 49,
+        "transferBytes": 10256835
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "profile": "loopback",
+        "build": "audited",
+        "firstFrameMs": 2010.6000000238419,
+        "assetBytes": 2637832,
+        "decodeMs": 35.59999996423721,
+        "transferBytes": 8807636
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "profile": "loopback",
+        "build": "release",
+        "firstFrameMs": 1552.4000000357628,
+        "assetBytes": 2637832,
+        "decodeMs": 35.69999998807907,
+        "transferBytes": 6422593
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "profile": "20Mbps/80ms",
+        "build": "audited",
+        "firstFrameMs": 5560.800000011921,
+        "assetBytes": 2637832,
+        "decodeMs": 38.30000001192093,
+        "transferBytes": 8807636
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "profile": "20Mbps/80ms",
+        "build": "release",
+        "firstFrameMs": 4159.199999988079,
+        "assetBytes": 2637832,
+        "decodeMs": 41.60000002384186,
+        "transferBytes": 6422593
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "profile": "loopback",
+        "build": "audited",
+        "firstFrameMs": 2084.600000023842,
+        "assetBytes": 2637832,
+        "decodeMs": 42.60000002384186,
+        "transferBytes": 8807636
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "profile": "loopback",
+        "build": "release",
+        "firstFrameMs": 1505.699999988079,
+        "assetBytes": 2637832,
+        "decodeMs": 35.19999998807907,
+        "transferBytes": 6422593
+      }
+    ],
+    "orbit": [
+      {
+        "width": 1440,
+        "height": 900,
+        "orbit": {
+          "intervals": 1329,
+          "peakDraws": 98,
+          "peakTriangles": 432712,
+          "fps": 44.277271000886024,
+          "p50": 16.700000000000728,
+          "p95": 33.400000000001455,
+          "p99": 33.400000000001455,
+          "max": 133.3000000000029,
+          "dpr": [1.5]
+        },
+        "idleFrames": 0,
+        "roomReturns": [
+          {
+            "geometries": 87,
+            "textures": 10,
+            "programs": 62
+          },
+          {
+            "geometries": 87,
+            "textures": 10,
+            "programs": 62
+          },
+          {
+            "geometries": 87,
+            "textures": 10,
+            "programs": 62
+          },
+          {
+            "geometries": 87,
+            "textures": 10,
+            "programs": 62
+          }
+        ],
+        "tier": "standard"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "orbit": {
+          "intervals": 1726,
+          "peakDraws": 98,
+          "peakTriangles": 196269,
+          "fps": 57.53544296624199,
+          "p50": 16.69999999999891,
+          "p95": 16.799999999999272,
+          "p99": 33.400000000000546,
+          "max": 200,
+          "dpr": [2]
+        },
+        "idleFrames": 0,
+        "roomReturns": [
+          {
+            "geometries": 87,
+            "textures": 10,
+            "programs": 62
+          },
+          {
+            "geometries": 87,
+            "textures": 10,
+            "programs": 62
+          },
+          {
+            "geometries": 87,
+            "textures": 10,
+            "programs": 62
+          },
+          {
+            "geometries": 87,
+            "textures": 10,
+            "programs": 62
+          }
+        ],
+        "tier": "compact"
+      }
+    ]
+  },
+  "firefoxTextureExperiment": {
+    "engine": "Playwright Firefox 159.0, fresh foreground profiles, uncompressed loopback",
+    "auditedCold": [
+      {
+        "firstFrameMs": 2839,
+        "textureUploadMs": 532,
+        "programInfoMs": 827
+      },
+      {
+        "firstFrameMs": 2811,
+        "textureUploadMs": 752,
+        "programInfoMs": 890
+      }
+    ],
+    "smallerTexturesCold": [
+      {
+        "firstFrameMs": 2995,
+        "textureUploadMs": 154,
+        "programInfoMs": 1526
+      },
+      {
+        "firstFrameMs": 2026,
+        "textureUploadMs": 173,
+        "programInfoMs": 682
+      }
+    ]
+  },
+  "browserJourneys": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "jpegReview": [4096, 3075]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "jpegReview": [4096, 3075]
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "jpegReview": [4096, 3075]
+    }
+  ],
+  "desktopSafari": {
+    "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "checks": [
+      "Architectural to Gallery",
+      "Public Parts paint and undo",
+      "Assembly playback and exact restoration",
+      "Photography JPEG encoding and review",
+      "Garage stores a build across reload"
+    ],
+    "firstFrameMs": 4817,
+    "viewport": [1248, 625],
+    "stage": "Garage stores a build across reload",
+    "photo": [4096, 2595],
+    "savedBeforeReload": true,
+    "ok": true
+  },
+  "accessibility": {
+    "axeModes": 6,
+    "axeViolations": 0,
+    "axeNeedsReview": ["color-contrast"],
+    "renderedContrastTextSamples": 151,
+    "renderedContrastBelowThreshold": 0,
+    "layoutStates": 28,
+    "horizontalOverflowStates": 0,
+    "widths": [1280, 375, 320, 812]
+  },
+  "vitePreviewTransfer": [
+    {
+      "build": "audited",
+      "width": 1440,
+      "height": 900,
+      "firstFrameMs": 2775,
+      "transferBytes": 13697145,
+      "resources": [
+        {
+          "path": "/assets/useMedia-DMC54h9_.js",
+          "type": "script",
+          "bytes": 326305,
+          "decoded": 1199844
+        },
+        {
+          "path": "/assets/pavilion-standard-CefMv15p.ktx2",
+          "type": "fetch",
+          "bytes": 1571036,
+          "decoded": 1570736
+        },
+        {
+          "path": "/assets/pavilion-horizon-ByeSjmZA.webp",
+          "type": "img",
+          "bytes": 4915162,
+          "decoded": 4914862
+        },
+        {
+          "path": "/assets/veined-stone-CTN3imBz.webp",
+          "type": "img",
+          "bytes": 348996,
+          "decoded": 348696
+        },
+        {
+          "path": "/assets/ashlar-Bh6Ywvub.webp",
+          "type": "img",
+          "bytes": 1293852,
+          "decoded": 1293552
+        },
+        {
+          "path": "/models/sr1/1.6.0/standard.glb",
+          "type": "fetch",
+          "bytes": 5023452,
+          "decoded": 5023152
+        }
+      ]
+    },
+    {
+      "build": "audited",
+      "width": 390,
+      "height": 844,
+      "firstFrameMs": 2346.5,
+      "transferBytes": 7607261,
+      "resources": [
+        {
+          "path": "/assets/useMedia-DMC54h9_.js",
+          "type": "script",
+          "bytes": 326305,
+          "decoded": 1199844
+        },
+        {
+          "path": "/assets/pavilion-compact-CK717EVv.ktx2",
+          "type": "fetch",
+          "bytes": 1568774,
+          "decoded": 1568474
+        },
+        {
+          "path": "/assets/pavilion-horizon-compact-B0B9G1_4.webp",
+          "type": "img",
+          "bytes": 1212860,
+          "decoded": 1212560
+        },
+        {
+          "path": "/assets/veined-stone-CTN3imBz.webp",
+          "type": "img",
+          "bytes": 348996,
+          "decoded": 348696
+        },
+        {
+          "path": "/assets/ashlar-Bh6Ywvub.webp",
+          "type": "img",
+          "bytes": 1293852,
+          "decoded": 1293552
+        },
+        {
+          "path": "/models/sr1/1.6.0/compact.glb",
+          "type": "fetch",
+          "bytes": 2638132,
+          "decoded": 2637832
+        }
+      ]
+    },
+    {
+      "build": "release",
+      "width": 1440,
+      "height": 900,
+      "firstFrameMs": 1891,
+      "transferBytes": 9054774,
+      "resources": [
+        {
+          "path": "/assets/useMedia-DNlzycuK.js",
+          "type": "script",
+          "bytes": 326963,
+          "decoded": 1201637
+        },
+        {
+          "path": "/assets/pavilion-standard-MngI5Llv.ktx2",
+          "type": "fetch",
+          "bytes": 1571337,
+          "decoded": 1571037
+        },
+        {
+          "path": "/assets/pavilion-horizon-DbnXpDoY.webp",
+          "type": "img",
+          "bytes": 1840196,
+          "decoded": 1839896
+        },
+        {
+          "path": "/models/sr1/1.6.0/standard.glb",
+          "type": "fetch",
+          "bytes": 5023452,
+          "decoded": 5023152
+        }
+      ]
+    },
+    {
+      "build": "release",
+      "width": 390,
+      "height": 844,
+      "firstFrameMs": 1431.800000011921,
+      "transferBytes": 5220532,
+      "resources": [
+        {
+          "path": "/assets/useMedia-DNlzycuK.js",
+          "type": "script",
+          "bytes": 326963,
+          "decoded": 1201637
+        },
+        {
+          "path": "/assets/pavilion-compact-BchE2wTd.ktx2",
+          "type": "fetch",
+          "bytes": 1569023,
+          "decoded": 1568723
+        },
+        {
+          "path": "/assets/pavilion-horizon-compact-BwlFvuiq.webp",
+          "type": "img",
+          "bytes": 393588,
+          "decoded": 393288
+        },
+        {
+          "path": "/models/sr1/1.6.0/compact.glb",
+          "type": "fetch",
+          "bytes": 2638132,
+          "decoded": 2637832
+        }
+      ]
+    },
+    {
+      "build": "static-release",
+      "width": 1440,
+      "height": 900,
+      "firstFrameMs": 1738.5999999642372,
+      "transferBytes": 10256835,
+      "resources": [
+        {
+          "path": "/assets/index-DNN4ORf1.js",
+          "type": "script",
+          "bytes": 223882,
+          "decoded": 223582
+        },
+        {
+          "path": "/assets/Showroom-CcUC__lh.js",
+          "type": "script",
+          "bytes": 105468,
+          "decoded": 105168
+        },
+        {
+          "path": "/assets/useMedia-DNlzycuK.js",
+          "type": "script",
+          "bytes": 1201937,
+          "decoded": 1201637
+        },
+        {
+          "path": "/assets/pavilion-standard-MngI5Llv.ktx2",
+          "type": "fetch",
+          "bytes": 1571337,
+          "decoded": 1571037
+        },
+        {
+          "path": "/assets/pavilion-horizon-DbnXpDoY.webp",
+          "type": "img",
+          "bytes": 1840196,
+          "decoded": 1839896
+        },
+        {
+          "path": "/models/sr1/1.6.0/standard.glb",
+          "type": "fetch",
+          "bytes": 5023452,
+          "decoded": 5023152
+        }
+      ]
+    },
+    {
+      "build": "static-release",
+      "width": 390,
+      "height": 844,
+      "firstFrameMs": 987.6999999880791,
+      "transferBytes": 6422593,
+      "resources": [
+        {
+          "path": "/assets/index-DNN4ORf1.js",
+          "type": "script",
+          "bytes": 223882,
+          "decoded": 223582
+        },
+        {
+          "path": "/assets/Showroom-CcUC__lh.js",
+          "type": "script",
+          "bytes": 105468,
+          "decoded": 105168
+        },
+        {
+          "path": "/assets/useMedia-DNlzycuK.js",
+          "type": "script",
+          "bytes": 1201937,
+          "decoded": 1201637
+        },
+        {
+          "path": "/assets/pavilion-compact-BchE2wTd.ktx2",
+          "type": "fetch",
+          "bytes": 1569023,
+          "decoded": 1568723
+        },
+        {
+          "path": "/assets/pavilion-horizon-compact-BwlFvuiq.webp",
+          "type": "img",
+          "bytes": 393588,
+          "decoded": 393288
+        },
+        {
+          "path": "/models/sr1/1.6.0/compact.glb",
+          "type": "fetch",
+          "bytes": 2638132,
+          "decoded": 2637832
+        }
+      ]
+    }
+  ],
+  "finalBrowserJourneys": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "firstFrameMs": 2190,
+      "jpegReview": [4096, 3075],
+      "axeViolations": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "firstFrameMs": 3178,
+      "jpegReview": [4096, 3075],
+      "axeViolations": 0
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "firstFrameMs": 4257,
+      "jpegReview": [4096, 3075],
+      "axeViolations": 0
+    }
+  ],
+  "release": {
+    "runtimeSha256": "a51ac73a80c3f693c2af5f8ed46d1de247c730114bac939ca7d5f3bf53db6816",
+    "artifactSha256": "8c434118d6b0d8de7d877a6ef024c645562ed51a0423f6dbae011dddde8ff215"
+  },
+  "acceptance": {
+    "formatLintTypesAndBuild": "passed",
+    "unit": 23,
+    "browserFullRun": {
+      "passed": 123,
+      "total": 124,
+      "failure": "Desktop legacy-link assertion ran before first frame."
+    },
+    "legacyLinkRerunAfterReadinessWait": {
+      "passed": 2,
+      "total": 2
+    },
+    "focusedHandoff": {
+      "passed": 2,
+      "total": 2
+    },
+    "blenderPreflight": "passed",
+    "glbsValidatedWithoutWarnings": 6,
+    "portfolioMediaVerified": 16
+  },
+  "desktopPreviewOrbitWithoutAverenneBrowserTests": {
+    "intervals": 1800,
+    "peakDraws": 98,
+    "peakTriangles": 432712,
+    "fps": 60.00240009600373,
+    "p50": 16.69999999999891,
+    "p95": 16.700000000004366,
+    "p99": 16.800000000000182,
+    "max": 16.80000000000291,
+    "dpr": [1.5]
+  }
+}

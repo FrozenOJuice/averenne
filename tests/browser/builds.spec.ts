@@ -246,6 +246,7 @@ test("restores the original Blackbox location and paint values into the coastal 
   await page.goto(
     `/?measure#build=${Buffer.from(JSON.stringify(saved)).toString("base64url")}`,
   );
+  await page.waitForFunction(() => (window.vehicleReading?.().frames ?? 0) > 0);
   await expect(
     page.getByRole("region", {
       name: "Coastal Overlook environment",

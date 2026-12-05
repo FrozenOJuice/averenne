@@ -6,6 +6,7 @@ import {
   type Scene,
   type WebGLRenderer,
 } from "three";
+import type { RefObject } from "react";
 export type Photo = {
   lens: number | null;
   ev: number;
@@ -24,6 +25,21 @@ export type CaptureFrame = {
   width: number;
   height: number;
 };
+
+export function captureWindow(
+  frame: HTMLElement,
+  viewport: HTMLElement,
+): CaptureFrame | undefined {
+  const rect = frame.getBoundingClientRect();
+  const view = viewport.getBoundingClientRect();
+  if (!rect.width || !rect.height || !view.width || !view.height) return;
+  return {
+    x: (rect.left - view.left) / view.width,
+    y: (rect.top - view.top) / view.height,
+    width: rect.width / view.width,
+    height: rect.height / view.height,
+  };
+}
 export async function capture(
   gl: WebGLRenderer,
   scene: Scene,
@@ -137,8 +153,10 @@ export interface CameraAccess {
   still(shallow: boolean, edge: number, frame?: CaptureFrame): Promise<Blob>;
 }
 export interface StudioCamera {
-  access: import("react").RefObject<CameraAccess | null>;
+  access: RefObject<CameraAccess | null>;
   photo: Photo | null;
+  viewfinder?: RefObject<HTMLDivElement | null> | undefined;
+  fitViewfinder?: boolean;
   followFraming?: boolean;
   lens?: number | null;
   limitedLens?: (mm: number) => void;

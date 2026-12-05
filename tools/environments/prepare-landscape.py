@@ -18,20 +18,20 @@ def source_file(record, name):
     return source
 
 
-for asset, field, name, widths in (
-    ('red_hill_curve', 'tonemapped', 'coastal-horizon', (8192, 4096)),
-    ('alps_field', 'tonemapped', 'pavilion-horizon', (6144, 3072)),
-    ('white_sandstone_blocks_02', 'Diffuse', 'ashlar', (2048,)),
-    ('marble_01', 'Diffuse', 'veined-stone', (2048,)),
-    ('clean_asphalt', 'Diffuse', 'road-surface', (2048,)),
-    ('marble_cliff_02', 'Diffuse', 'cliff-strata', (2048,)),
+for asset, field, name, encodes in (
+    ('red_hill_curve', 'tonemapped', 'coastal-horizon', ((8192, 86), (4096, 86))),
+    ('alps_field', 'tonemapped', 'pavilion-horizon', ((4096, 79), (2048, 78))),
+    ('white_sandstone_blocks_02', 'Diffuse', 'ashlar', ((1536, 80),)),
+    ('marble_01', 'Diffuse', 'veined-stone', ((1280, 81),)),
+    ('clean_asphalt', 'Diffuse', 'road-surface', ((2048, 86),)),
+    ('marble_cliff_02', 'Diffuse', 'cliff-strata', ((2048, 86),)),
 ):
     meta = json.loads(subprocess.check_output(['curl', '-fLsS', 'https://api.polyhaven.com/files/' + asset]))
     record = meta[field] if field == 'tonemapped' else meta[field]['2k']['jpg']
     source = source_file(record, asset + '.jpg')
-    for i, width in enumerate(widths):
+    for i, (width, quality) in enumerate(encodes):
         target = out / (name + ('-compact' if i else '') + '.webp')
-        subprocess.run(['cwebp', '-quiet', '-mt', '-resize', str(width), '0', '-q', '86',
+        subprocess.run(['cwebp', '-quiet', '-mt', '-resize', str(width), '0', '-q', str(quality),
                         str(source), '-o', str(target)], check=True)
 
 pine = json.loads(subprocess.check_output(['curl', '-fLsS', 'https://api.polyhaven.com/files/pine_tree_01']))

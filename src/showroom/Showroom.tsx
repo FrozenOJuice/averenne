@@ -40,7 +40,12 @@ import {
   isOn,
   type Inspection,
 } from "../inspection/state";
-import { neutral, type CameraAccess, type Photo } from "../photography/capture";
+import {
+  captureWindow,
+  neutral,
+  type CameraAccess,
+  type Photo,
+} from "../photography/capture";
 import { PhotoPanel } from "../photography/PhotoPanel";
 import { useMedia } from "../useMedia";
 import catalog from "../vehicles/catalog.json";
@@ -694,16 +699,8 @@ export default function Showroom() {
       .finished.catch(inert);
   }
   function captureFrame() {
-    const frame = viewfinder.current?.getBoundingClientRect();
-    const viewport = scene.current?.getBoundingClientRect();
-    if (!frame?.width || !frame.height || !viewport?.width || !viewport.height)
-      return undefined;
-    return {
-      x: (frame.left - viewport.left) / viewport.width,
-      y: (frame.top - viewport.top) / viewport.height,
-      width: frame.width / viewport.width,
-      height: frame.height / viewport.height,
-    };
+    if (viewfinder.current && scene.current)
+      return captureWindow(viewfinder.current, scene.current);
   }
   function buildThumbnail() {
     const viewport = scene.current;
@@ -1220,6 +1217,8 @@ export default function Showroom() {
                 limitedLens: (lens) => setPhoto((old) => ({ ...old, lens })),
                 followFraming: true,
                 photo: tool === "Camera" ? photo : null,
+                viewfinder: drawer === "Camera" ? viewfinder : undefined,
+                fitViewfinder: framedDrawer === "Camera",
               }}
               inspection={
                 vehicle?.inspection.length

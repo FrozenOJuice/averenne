@@ -245,26 +245,18 @@ export function prepareRoom(
       dome.position.y = -6.4;
       dome.renderOrder = -10;
 
-      const cast = new Texture(images[1]);
-      cast.colorSpace = SRGBColorSpace;
-      cast.wrapS = cast.wrapT = RepeatWrapping;
-      cast.repeat.set(0.28, 0.38);
-      cast.anisotropy = textureFiltering;
-      cast.needsUpdate = true;
-      skin.map = cast;
-      skin.bumpMap = cast;
       skin.bumpScale = 0.011;
-      const slab = new Texture(images[2]);
+      const slab = new Texture(images[1]);
       slab.colorSpace = SRGBColorSpace;
       slab.wrapS = slab.wrapT = RepeatWrapping;
-      slab.anisotropy = cast.anisotropy;
+      slab.anisotropy = textureFiltering;
       slab.repeat.set(7, 10);
       slab.rotation = Math.PI / 2;
       slab.needsUpdate = true;
       floor.map = slab;
       floor.bumpMap = slab;
       floor.bumpScale = 0.003;
-      const needles = new Texture(images[3]);
+      const needles = new Texture(images[2]);
       needles.colorSpace = SRGBColorSpace;
       needles.anisotropy = textureFiltering;
       needles.needsUpdate = true;
@@ -291,7 +283,7 @@ export function prepareRoom(
       planting.raycast = acceleratedRaycast;
       foreground.push(planting);
       backdrop.color.set("#e1e7e9");
-      textures.push(panorama, cast, slab);
+      textures.push(panorama, slab);
       const facing = slab.clone();
       facing.rotation = 0;
       facing.repeat.set(0.27, 0.32);
@@ -349,7 +341,7 @@ export function prepareRoom(
       }
       // Honed coping above the distant court. The west arcade carries the cantilever roots.
       const parapet = finish("#bab4a5", 0.76);
-      parapet.bumpMap = cast;
+      parapet.bumpMap = facing;
       parapet.bumpScale = 0.006;
       for (const z of [-12.2, 16.8]) {
         const rail = box(parapet, 0, 0.17, z, 39, 0.34, 0.6);

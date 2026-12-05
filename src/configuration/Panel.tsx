@@ -153,7 +153,9 @@ function MaterialControl({
                   value={value.color ?? "#000000"}
                   onChange={(color) => change({ color })}
                 >
-                  <span aria-hidden="true">＋</span>
+                  <span aria-hidden="true">
+                    <Icon name="Add" />
+                  </span>
                 </ColourPicker>
               </div>
               {exhibition && (

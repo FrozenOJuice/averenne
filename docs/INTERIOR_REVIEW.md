@@ -2,6 +2,10 @@
 
 The 1.4.0 SR1 is ready for visual acceptance. The driver now looks through a flat-bottom wheel at a recessed instrument cluster. The cockpit lifts out as a trimmed assembly, and removing the body exposes the bulkheads, suspension mounts, V-bank engine and transaxle. The body envelope, wheelbase, door hinges and steering axes carry forward from the accepted exterior. [Complete Blender master](../assets/source/sr1/1.4.0/averenne_sr1.blend) · [Standard GLB](../public/models/sr1/1.4.0/standard.glb) · [Compact GLB](../public/models/sr1/1.4.0/compact.glb)
 
+## Release polish on SR1 1.6.0
+
+The browser renderer adds fine, derivative-filtered object-space grain to the SR1’s existing upholstery and dash slots. Saddle leather gets subtle texture even in the Plain finish. Microsuede and twill retain their distinct responses. The 1.6.0 Blender source, mesh and configuration IDs carry forward. [New driver-seat capture](portfolio/current/cockpit.jpg)
+
 ## Visual evidence
 
 The plates place accepted revision 1.3.0 on the left and 1.4.0 on the right. The browser cockpit comparison uses Saddle upholstery, the same microsuede dash preset and the Gallery room on both cars. The seat closeup compares the Touring option. Both inspection sequences subsequently fit the Club bucket. Driver and detail cameras use the poses shipped with each revision. The four Blender studies hold camera positions, lenses, floor, lighting and exposure fixed. They show the native materials encoded in each revision's standard GLB.

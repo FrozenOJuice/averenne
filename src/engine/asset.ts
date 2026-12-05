@@ -155,8 +155,15 @@ export async function loadVehicle(v: Vehicle, tier: Tier, signal: AbortSignal) {
         // Object-space grain also works on prepared meshes without a UV set.
         const pattern = { value: 0 };
         patterns.set(material, pattern);
+        const cabin = {
+          value: Number(
+            v.id === "sr1" &&
+              (slot.id === "upholstery" || slot.id === "dashboard"),
+          ),
+        };
         material.onBeforeCompile = (shader) => {
           shader.uniforms.uSurface = pattern;
+          shader.uniforms.uCabin = cabin;
           shader.vertexShader = shader.vertexShader
             .replace(
               "#include <common>",
@@ -169,19 +176,23 @@ export async function loadVehicle(v: Vehicle, tier: Tier, signal: AbortSignal) {
           shader.fragmentShader = shader.fragmentShader
             .replace(
               "#include <common>",
-              "#include <common>\nvarying vec3 vGrain; uniform float uSurface;",
+              "#include <common>\nvarying vec3 vGrain; uniform float uSurface; uniform float uCabin;",
             )
             .replace(
               "#include <color_fragment>",
               `#include <color_fragment>
           float textileRelief = 0.0;
-          if(uSurface>0.5){
+          if(uSurface>0.5 || uCabin>0.5){
             vec2 uv=vec2(vGrain.x+vGrain.z*.57,vGrain.y-vGrain.z*.73)*1600.;
             float fade=1.-smoothstep(1.1,4.8,max(fwidth(uv.x),fwidth(uv.y)));
             float weave=sin(uv.x+uv.y*.42)*cos(uv.y-uv.x*.42);
             float grain=sin(uv.x*.57+cos(uv.y))*sin(uv.y*1.3);
-            textileRelief = fade * (uSurface<1.5 ? weave : grain);
-            diffuseColor.rgb*=1.+textileRelief*(uSurface<1.5?.22:(uSurface<2.5?.13:.07));
+            float folds = sin(uv.y*.47+sin(uv.x*.38))*cos(uv.x*.79+cos(uv.y*.71));
+            float cabinGrain = mix(grain, folds, .58);
+            bool twill = uSurface>.5 && uSurface<1.5;
+            textileRelief = fade * (twill ? weave : mix(grain, cabinGrain, uCabin));
+            float strength = twill ? .22 : (uSurface>2.5 ? .07 : .13);
+            diffuseColor.rgb*=1.+textileRelief*strength;
           }`,
             )
             .replace(

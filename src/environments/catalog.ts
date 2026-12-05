@@ -36,6 +36,7 @@ export const rooms = registerEnvironments(
   {
     ...base,
     id: "pavilion",
+    version: 4,
     label: "Architectural",
     camera: { ...base.camera, maxDistance: 4.4 },
     preview: architecture,
@@ -51,12 +52,12 @@ export const rooms = registerEnvironments(
     tiers: {
       standard: {
         ...base.tiers.standard,
-        images: [garden, concrete, floor, pine],
+        images: [garden, floor, pine],
         reflectionMap: standardReflection,
       },
       compact: {
         ...base.tiers.compact,
-        images: [compactGarden, concrete, floor, pine],
+        images: [compactGarden, floor, pine],
         reflectionMap: compactReflection,
       },
     },
@@ -65,6 +66,7 @@ export const rooms = registerEnvironments(
   {
     ...base,
     id: "gallery",
+    version: 4,
     label: "Gallery",
     camera: { ...base.camera, maxDistance: 2.65 },
     preview: gallery,
@@ -86,7 +88,7 @@ export const rooms = registerEnvironments(
   {
     ...base,
     id: "blackbox",
-    version: 4,
+    version: 5,
     label: "Coastal Overlook",
     camera: { ...base.camera, maxDistance: 4.4 },
     preview: coastalPlate,

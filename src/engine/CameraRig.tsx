@@ -1,4 +1,8 @@
-import { capture, type StudioCamera } from "../photography/capture";
+import {
+  capture,
+  captureWindow,
+  type StudioCamera,
+} from "../photography/capture";
 import { OrbitControls } from "@react-three/drei/core/OrbitControls.js";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
@@ -10,6 +14,7 @@ import {
 } from "react";
 import {
   Box3,
+  type Box2,
   Ray,
   MathUtils,
   PerspectiveCamera,
@@ -21,7 +26,7 @@ import {
 import type { FrameWindow, Vehicle, View } from "../vehicles/contract";
 import type { Environment } from "../environments/contract";
 import { lensLimits } from "./lens";
-import { frameVehicle } from "./framing";
+import { fitPhotoWindow, frameVehicle, projectBounds } from "./framing";
 export type DrawerFrame = FrameWindow & { scale: number };
 
 export function CameraRig({
@@ -85,6 +90,32 @@ export function CameraRig({
     manualZoom: boolean;
   } | null>(null);
   const last = useRef("");
+  const presetBounds = useRef<Box2 | null>(null);
+  const photoWindow = useRef<FrameWindow | null>(null);
+  const viewfinder = studioCamera?.viewfinder;
+  const photoDock = Boolean(viewfinder && studioCamera?.fitViewfinder);
+  useLayoutEffect(() => {
+    const element = viewfinder?.current;
+    if (!element) return;
+    const readViewfinder = () => {
+      const frame = captureWindow(element, gl.domElement);
+      if (!frame) return;
+      photoWindow.current = {
+        ...frame,
+        x: frame.x + frame.width / 2,
+        y: frame.y + frame.height / 2,
+      };
+      invalidate();
+    };
+    const observer = new ResizeObserver(readViewfinder);
+    observer.observe(element);
+    observer.observe(gl.domElement);
+    readViewfinder();
+    return () => {
+      observer.disconnect();
+      photoWindow.current = null;
+    };
+  }, [viewfinder, gl, invalidate]);
   const transition = useRef<{
     fovFrom: number;
     fovTo: number;
@@ -172,6 +203,17 @@ export function CameraRig({
         2 * Math.atan(Math.tan(MathUtils.degToRad(pose.fov) / 2) / fit),
       );
     }
+    if (
+      followFraming &&
+      vehicle.cameras.some((view) => view.id === preset.id) &&
+      !preset.firstPerson
+    ) {
+      const frame = new PerspectiveCamera(pose.fov, aspect);
+      frame.position.setFromSpherical(pose.offset).add(pose.target);
+      frame.lookAt(pose.target);
+      frame.updateMatrixWorld();
+      presetBounds.current = projectBounds(vehicle.bounds, frame);
+    } else presetBounds.current = null;
     const frameKey = [
       vehicle.id,
       vehicle.assetVersion,
@@ -501,16 +543,28 @@ export function CameraRig({
     from: typeof dock.current;
     elapsed: number;
   } | null>(null);
-  const requestedDock = useRef(drawerFrame);
+  const requestedDock = useRef({
+    frame: drawerFrame,
+    photo: photoDock,
+    preset,
+  });
   useLayoutEffect(() => {
-    if (drawerFrame === requestedDock.current) return;
-    requestedDock.current = drawerFrame;
-    if (drawerFrame && framingTravel.current > 0)
+    const previous = requestedDock.current;
+    requestedDock.current = { frame: drawerFrame, photo: photoDock, preset };
+    if (
+      drawerFrame === previous.frame &&
+      photoDock === previous.photo &&
+      (!photoDock || preset === previous.preset)
+    )
+      return;
+    if (drawerFrame && framingTravel.current > 0) {
       dockMotion.current = {
         from: { ...dock.current },
         elapsed: 0,
       };
-  }, [drawerFrame]);
+      invalidate();
+    }
+  }, [drawerFrame, photoDock, preset, invalidate]);
   const firstTravelFrame = useRef(true);
   const drawerGoal = useRef(0);
   useLayoutEffect(() => {
@@ -580,9 +634,17 @@ export function CameraRig({
     if (resting.x !== baseX || resting.y !== baseY || resting.zoom !== fit)
       invalidate();
 
-    const dockX = 0.5 - (drawerFrame?.x ?? 0.5);
-    const dockY = 0.5 - (drawerFrame?.y ?? 0.5);
-    const dockScale = drawerFrame?.scale ?? 1;
+    const photoFit =
+      photoDock && photoWindow.current && presetBounds.current && drawerFrame
+        ? fitPhotoWindow(
+            photoWindow.current,
+            presetBounds.current,
+            drawerFrame.scale,
+          )
+        : null;
+    const dockX = 0.5 - (photoFit?.x ?? drawerFrame?.x ?? 0.5);
+    const dockY = 0.5 - (photoFit?.y ?? drawerFrame?.y ?? 0.5);
+    const dockScale = photoFit?.scale ?? drawerFrame?.scale ?? 1;
     const motion = dockMotion.current;
     if (motion && !reduced && amount > 0) {
       if (!waking) motion.elapsed += step;

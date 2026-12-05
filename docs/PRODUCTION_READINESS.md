@@ -2,6 +2,8 @@
 
 ## Current portfolio decision
 
+The [current release-polish review](RELEASE_POLISH.md) supersedes the handoff below for performance, photography and browser acceptance. The previous timings remain evidence for driver-side startup variance.
+
 Phase 8C accepts the measured Firefox startup variation and outstanding spoken VoiceOver check as documented limitations. The candidate is ready for an authorized portfolio preview. The earlier gate decisions below preserve their original test context. [Final experience audit](FINAL_AUDIT.md#verification-and-release) · [Hosted checks](DEPLOYMENT.md)
 
 ## Historical Phase 8B.1 release decision

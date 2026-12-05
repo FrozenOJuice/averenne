@@ -90,6 +90,8 @@ The [inspection review](INSPECTION_REVIEW.md) records the SR1 and carrier covera
 
 **8C.** The [portfolio media](portfolio/README.md), [case study](PORTFOLIO_CASE_STUDY.md) and [Vercel release procedure](DEPLOYMENT.md) are ready for review. Public deployment awaits authorization.
 
+**Release polish.** The candidate reduces first-load texture bytes, fits the photo presets to the crop, and refines the roadside and cabin finish. The new [portfolio collection](portfolio/README.md) is tied to the runtime source and SR1 1.6.0. See the [current acceptance and open release checks](RELEASE_POLISH.md).
+
 ## Open risks at handoff
 
 | Risk                                                                        | Evidence needed to resolve it                                                                                                      |

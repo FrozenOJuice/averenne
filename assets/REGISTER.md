@@ -48,3 +48,5 @@ The final SR1 surfacing and all nearby landscape, planting, pavilion, pool and r
 - [Pine Tree 01 sprig and alpha mask](https://polyhaven.com/a/pine_tree_01) — Rob Tuytel (photography) and Rico Cilliers (model).
 
 The SR1 1.6.0 bonnet, fenders, flanks and wheel-clearance revisions are project-authored Blender geometry. The comparison images and reflection sequence were rendered from the original and revised local assets. [Source, measurements and captures](../docs/SR1_GEOMETRY_REVIEW.md)
+
+The release-polish pavilion and Gallery use re-encoded derivatives of the same registered Alps Field and Marble 01 sources. Coastal Overlook also uses the smaller White Sandstone Blocks 02 derivative for its revised wall and coping. The roadside, retaining wall, pine variation and shader grain are project-authored. No new external sources were added. The two pavilion reflection cubes were rebaked with the same authoring pipeline. [Release provenance and portfolio manifest](../docs/portfolio/current/manifest.json)

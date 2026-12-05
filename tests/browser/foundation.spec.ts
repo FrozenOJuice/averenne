@@ -105,15 +105,17 @@ test("opens the interactive showroom only after the car and room render", async 
     .getByRole("status")
     .filter({ hasText: "Loading showroom…" });
   const location = page.getByRole("button", { name: "Location", exact: true });
+  const enabledLocation = location.and(page.locator(":enabled"));
   const skip = page.getByRole("button", { name: "Skip introduction" });
   await expect(loading).toBeVisible();
-  await expect(location).toBeDisabled();
+  // Suspense can show the outer loading shell or the mounted, inert showroom.
+  await expect(enabledLocation).toHaveCount(0);
   await expect(skip).toHaveCount(0);
   const modelResponse = page.waitForResponse("**/*.glb");
   releaseVehicle();
   expect(await (await modelResponse).finished()).toBeNull();
   await expect(loading).toBeVisible();
-  await expect(location).toBeDisabled();
+  await expect(enabledLocation).toHaveCount(0);
   releaseRoom();
   await expect(location).toBeEnabled();
   await expect(loading).toHaveCount(0);

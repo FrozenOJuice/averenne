@@ -48,7 +48,7 @@ These remain design targets. The [Phase 2 measurements](RENDERING_VALIDATION.md)
 | Frame time during 30 s scripted warmed orbit, p95                        | ≤16.7 ms at 1440 × 900  | ≤33.3 ms at 390 × 844     |
 | Initial device pixel ratio cap                                           | 1.5                     | 1                         |
 
-Measure network transfer with cold browser cache and the shipping encoding. Count visible geometry and calls from renderer statistics. Record JS, textures and render targets separately. Load exploded internals and high-resolution closeups on demand. Start with bounded pixel ratio and environment resolution. Drop shadows, post effects and mesh/texture level under sustained frame pressure. Restore detail with hysteresis. Pause rendering for hidden tabs and render static views on demand. Keep the shell informative if WebGL initialization or context restoration fails.
+Measure network transfer with cold browser cache and the shipping encoding. The [current public candidate](RELEASE_POLISH.md#performance) records separate desktop and touch-emulation results. Compact uses the lower mesh tier and allows a display ratio up to 2 in the public showroom, which is above the original constrained-device target. Count visible geometry and calls from renderer statistics. Record JS, textures and render targets separately. Load exploded internals and high-resolution closeups on demand. Start with bounded pixel ratio and environment resolution. Drop shadows, post effects and mesh/texture level under sustained frame pressure. Restore detail with hysteresis. Pause rendering for hidden tabs and render static views on demand. Keep the shell informative if WebGL initialization or context restoration fails.
 
 ## Verification
 

@@ -1,5 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { PerspectiveCamera } from "three";
+import { projectBounds } from "../../src/engine/framing";
+import sr1 from "../../public/models/sr1/1.6.0/definition.json" with {
+  type: "json",
+};
+import { parseVehicle } from "../../src/vehicles/contract";
 
 const button = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true });
@@ -224,6 +230,46 @@ test("uses the same colour editor for paint, brakes and stitching", async ({
     await button(page, "Redo").click();
     await expect.poll(() => color(slot)).toBe(hex.slice(1));
     await button(page, "Close component controls").click();
+  }
+});
+
+test("fits the full vehicle inside each exterior photo preset", async ({
+  page,
+}) => {
+  const { bounds } = parseVehicle(sr1);
+  await start(page);
+  await button(page, "Camera").click();
+  const perspective = page.getByRole("combobox", { name: "Perspective" });
+  const viewfinder = page.locator(".viewfinder");
+  const projection = new PerspectiveCamera();
+  for (const name of ["Profile", "Rear quarter", "Front quarter"]) {
+    const before = await page.evaluate(
+      () => window.vehicleReading?.().position,
+    );
+    await perspective.click();
+    await button(page, name).click();
+    await expect
+      .poll(() => page.evaluate(() => window.vehicleReading?.().position))
+      .not.toEqual(before);
+    await expect
+      .poll(async () => {
+        const view = await page.evaluate(() => window.vehicleReading?.());
+        const frame = await viewfinder.boundingBox();
+        const canvas = await page.locator("canvas").boundingBox();
+        if (!view?.cameraTarget || !frame || !canvas) return -1;
+        projection.position.fromArray(view.position);
+        projection.lookAt(...(view.cameraTarget as [number, number, number]));
+        projection.updateMatrixWorld();
+        projection.projectionMatrix.fromArray(view.projection);
+        const car = projectBounds(bounds, projection);
+        return Math.min(
+          car.min.x * canvas.width + canvas.x - frame.x,
+          car.min.y * canvas.height + canvas.y - frame.y,
+          frame.x + frame.width - canvas.x - car.max.x * canvas.width,
+          frame.y + frame.height - canvas.y - car.max.y * canvas.height,
+        );
+      })
+      .toBeGreaterThan(3);
   }
 });
 
@@ -1463,9 +1509,26 @@ test("shares the drawer slot and holds the camera framing through tool handoffs"
         if (frame.name.includes(name) && frame.progress === 1) return frame;
       }
     };
+    const settled = async (
+      record?: (frame: ReturnType<typeof sample>) => void,
+    ) => {
+      let previous = sample(),
+        steady = 0;
+      while (steady < 4) {
+        await next();
+        const frame = sample();
+        record?.(frame);
+        steady = frame.projection.every((v, i) => v === previous.projection[i])
+          ? steady + 1
+          : 0;
+        previous = frame;
+      }
+      return previous;
+    };
     const home = sample();
     navigation[2]?.click();
-    const camera = await open("camera-surface");
+    await open("camera-surface");
+    const camera = await settled();
     navigation[3]?.click();
     const handoff = [];
     let garage = sample();
@@ -1474,6 +1537,7 @@ test("shares the drawer slot and holds the camera framing through tool handoffs"
       garage = sample();
       handoff.push(garage);
     } while (!garage.name.includes("garage-surface") || garage.progress !== 1);
+    garage = await settled((frame) => handoff.push(frame));
     // From the shared slot, the camera should travel directly to Location.
     navigation[0]?.click();
     const across = [];
@@ -1497,9 +1561,9 @@ test("shares the drawer slot and holds the camera framing through tool handoffs"
       departure.push(assembly);
     } while (
       !assembly.name.includes("assemblies-surface") ||
-      assembly.progress !== 1 ||
-      assembly.projection.some((v, i) => v !== camera.projection[i])
+      assembly.progress !== 1
     );
+    assembly = await settled();
     navigation[1]?.click();
     while (sample().count) await next();
     const restored = sample();
@@ -1520,13 +1584,33 @@ test("shares the drawer slot and holds the camera framing through tool handoffs"
   for (const drawer of [trace.garage, trace.assembly]) {
     expect(drawer.dock).toEqual(trace.camera.dock);
     expect(drawer.eye).toEqual(trace.home.eye);
-    expect(drawer.projection).toEqual(trace.camera.projection);
   }
+  expect(trace.assembly.projection).toEqual(trace.garage.projection);
+  expect(trace.garage.projection).not.toEqual(trace.camera.projection);
   for (const frame of trace.handoff) {
     expect(frame.count).toBe(1);
     expect(frame.progress).toBe(1);
-    expect(frame.projection).toEqual(trace.camera.projection);
+    for (const i of [0, 5, 8, 9]) {
+      const start = trace.camera.projection[i] ?? 0;
+      const end = trace.garage.projection[i] ?? 0;
+      expect(frame.projection[i] ?? 0).toBeGreaterThanOrEqual(
+        Math.min(start, end) - 0.00001,
+      );
+      expect(frame.projection[i] ?? 0).toBeLessThanOrEqual(
+        Math.max(start, end) + 0.00001,
+      );
+    }
   }
+  expect(
+    trace.handoff.some((frame) =>
+      [0, 5, 8, 9].some((i) => {
+        const start = trace.camera.projection[i] ?? 0;
+        const end = trace.garage.projection[i] ?? 0;
+        const fraction = ((frame.projection[i] ?? 0) - start) / (end - start);
+        return fraction > 0.2 && fraction < 0.8;
+      }),
+    ),
+  ).toBe(true);
   const x = (projection: number[]) => projection[8] ?? 0;
   const startShift = x(trace.garage.projection);
   const endShift = x(trace.across.at(-1)?.projection ?? []);

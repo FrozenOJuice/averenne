@@ -3,6 +3,7 @@ import { BufferGeometry, Color, Float32BufferAttribute, Vector3 } from "three";
 
 export function pineGrove(
   positions: readonly (readonly [number, number, number, number])[],
+  coastal = false,
 ) {
   const uv: number[] = [],
     vertices: number[] = [],
@@ -48,12 +49,23 @@ export function pineGrove(
   for (const [x, y, z, h] of positions) {
     const base = new Vector3(x, y, z),
       top = base.clone().add(new Vector3(h * 0.09, h, -h * 0.04));
-    limb(base, top, h * 0.043, h * 0.008);
+    if (coastal) {
+      const shoulder = base.clone().lerp(top, 0.47);
+      shoulder.x -= h * 0.037;
+      shoulder.z += h * 0.026;
+      limb(base, shoulder, h * 0.031, h * 0.017);
+      limb(shoulder, top, h * 0.017, h * 0.003);
+    } else limb(base, top, h * 0.043, h * 0.008);
     const rotation = random() * Math.PI * 2;
-    for (let i = 0; i < 30; i++) {
-      const t = (i + 0.5) / 30,
+    const limbs = coastal && h < 2 ? 14 : 30;
+    for (let i = 0; i < limbs; i++) {
+      const t = (i + 0.5) / limbs,
         angle = i * 2.39996 + rotation + random() * 0.2;
-      const start = base.clone().lerp(top, 0.36 + t * 0.61);
+      const start = base.clone().lerp(top, (coastal ? 0.27 : 0.36) + t * 0.61);
+      if (coastal) {
+        start.x -= h * 0.037 * Math.sin(Math.PI * t);
+        start.z += h * 0.026 * Math.sin(Math.PI * t);
+      }
       const reach =
         h * (0.3 * (1 - t) ** 0.55 + 0.035) * (0.65 + random() * 0.55);
       const tip = start
@@ -61,19 +73,20 @@ export function pineGrove(
         .add(
           new Vector3(
             Math.cos(angle) * reach,
-            reach * 0.45,
+            reach * (coastal ? 0.16 + 0.5 * t : 0.45),
             Math.sin(angle) * reach,
           ),
         );
       limb(start, tip, h * (0.013 - 0.007 * t), h * 0.004);
-      for (let j = 0; j < 48; j++) {
+      const sprays = coastal ? (h < 2 ? 18 : 42) : 48;
+      for (let j = 0; j < sprays; j++) {
         const az = angle + (random() - 0.5) * 2.9,
           fraction = 0.32 + 0.68 * random();
         const p = start.clone().lerp(tip, fraction);
         const spread = (random() - 0.5) * reach * 0.78;
         p.x -= Math.sin(angle) * spread;
         p.z += Math.cos(angle) * spread;
-        const size = h * (0.073 + 0.068 * random());
+        const size = h * (0.073 + 0.068 * random()) * (coastal ? 0.78 : 1);
         const axis = new Vector3(
           Math.cos(az),
           0.26 + random() * 0.7,
@@ -87,6 +100,11 @@ export function pineGrove(
           Math.cos(az),
         ).multiplyScalar(size * 0.34);
         const tint = new Color().setScalar(0.69 + 0.28 * random());
+        if (coastal) {
+          tint.r *= 0.9 - t * 0.08;
+          tint.g *= 1.03;
+          tint.b *= 0.98 + t * 0.16;
+        }
         const a = vertex(p.clone().sub(across), tint, 0, 0.046);
         vertex(p.clone().add(across), tint, 0.89, 0.046);
         vertex(p.clone().add(axis).sub(across), tint, 0, 0.985);

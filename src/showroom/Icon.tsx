@@ -1,6 +1,7 @@
 const paths = {
   Down: "m6 9 6 6 6-6",
   Check: "m5 12 4.5 4.5L19 7",
+  Add: "M12 6v12M6 12h12",
   Play: "m8 5 11 7-11 7V5Z",
   Reverse: "m16 5-11 7 11 7V5Z",
   Pause: "M9 5v14m6-14v14",

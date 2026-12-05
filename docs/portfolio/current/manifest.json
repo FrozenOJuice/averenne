@@ -1,0 +1,38 @@
+{
+  "source": {
+    "baseCommit": "c65d9d289dc088b11c26f9e3fbbdcc3e3d71e84b",
+    "runtimeSha256": "a51ac73a80c3f693c2af5f8ed46d1de247c730114bac939ca7d5f3bf53db6816"
+  },
+  "capturedAt": "2026-12-05T19:36:58.163Z",
+  "node": "v26.13.1",
+  "browsers": {
+    "chromium": "159.0.8154.6",
+    "webkit": "27.2"
+  },
+  "vehicle": {
+    "id": "sr1",
+    "assetVersion": "1.6.0",
+    "definition": "/models/sr1/1.6.0/definition.json",
+    "resourcesSha256": "a7faaf2b1c60aa985d1a82708bc8f2f197622d8db0c147584900210a1b72564f"
+  },
+  "artifactSha256": "8c434118d6b0d8de7d877a6ef024c645562ed51a0423f6dbae011dddde8ff215",
+  "files": [
+    "advanced-material.jpg",
+    "cockpit.jpg",
+    "configuration.jpg",
+    "exploded-quarter.jpg",
+    "exploded.jpg",
+    "hero-architectural.jpg",
+    "hero-coastal.jpg",
+    "hero-gallery.jpg",
+    "mobile-configuration.jpg",
+    "mobile-inspection.jpg",
+    "mobile-showroom.jpg",
+    "photo-architectural.jpg",
+    "photo-coastal.jpg",
+    "photography.jpg",
+    "showroom-journey.mp4",
+    "x-ray.jpg"
+  ],
+  "mediaSha256": "1cad467efbbcc57fe2c18af7ce3d1a789548cf9c71743bf3eef941c912d3e2bf"
+}

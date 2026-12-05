@@ -1,11 +1,11 @@
 # Deploying Averenne to Vercel
 
-**Candidate status.** Ready for an authorized portfolio preview. The final experience audit verifies the local static candidate. Firefox cold-start variability and unverified spoken VoiceOver output are accepted portfolio limitations. Real-device and CDN behavior still need a hosted check.
+**Candidate status.** Ready for an authorized portfolio preview. The [release-polish review](RELEASE_POLISH.md) verifies the current local static candidate. Firefox cold-start variance, physical handsets, spoken screen-reader checks and hosted delivery remain open for public promotion.
 
 ## Before uploading
 
 1. Select the reviewed repository revision and install Node 26. Run `npm ci`, `npx playwright install chromium` and `npm run check`. The clean output is `dist/`. Native Blender and large-file downloads are needed for authoring only.
-2. Confirm the two HTML files, `favicon.svg`, `social-preview.jpg`, `licenses/`, fingerprinted bundles and registered models are in `dist/`. Keep portfolio videos and historical evidence in Git documentation.
+2. Confirm the two HTML files, `favicon.svg`, `social-preview.jpg`, `licenses/`, fingerprinted bundles and registered models are in `dist/`. Keep portfolio videos and historical evidence in Git documentation. Verify the artifact media with `node tools/audit/portfolio.mjs docs/portfolio/current --verify` before using the current collection.
 3. Use the repository root, the Vite preset, Node **26.x**, install command **npm ci**, build command **npm run build**, and output directory **dist**. The repo supplies these build settings through its package engine and Vercel configuration. Enable Vercel’s automatically exposed system environment variables so the build can emit an absolute Open Graph image URL. No application secrets are required. [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite) · [Supported Node versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
 
 ## Authorized preview and promotion

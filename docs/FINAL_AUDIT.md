@@ -127,5 +127,5 @@ ENGINE=chromium node tools/audit/runtime.mjs
 ENGINE=webkit MOTION=normal node tools/audit/runtime.mjs
 ENGINE=firefox node tools/audit/runtime.mjs
 node tools/audit/runtime.mjs --orbit
-node tools/audit/portfolio.mjs /tmp/averenne-media
+node tools/audit/portfolio.mjs docs/portfolio/current
 ```
