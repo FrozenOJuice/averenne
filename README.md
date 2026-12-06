@@ -1,37 +1,48 @@
 # Averenne
 
-![Racing-green SR1 in the Architectural showroom](docs/portfolio/current/hero-architectural.jpg)
+Averenne is an interactive 3D automotive configurator built around the SR1, an original supercar modeled in Blender. Customize the car, take it apart to explore its mechanical assemblies, then photograph or save the same build in your browser.
 
-An automotive design studio that runs entirely in the browser. Start with the SR1 in a stone pavilion, change its paint and fitted components, pull the car apart, then bring it back together for a photograph. The same vehicle, configuration and camera carry through the experience.
+**[Open the live showroom](https://averenne.vercel.app/)** · Public release on Vercel
 
-[Engineering case study](docs/PORTFOLIO_CASE_STUDY.md) · [Portfolio stills and films](docs/portfolio/README.md) · [Current release checks](docs/RELEASE_POLISH.md) · [Release and deployment guide](docs/DEPLOYMENT.md) · [Final audit and asset authoring](docs/FINAL_AUDIT.md)
+[![Racing-green SR1 in the Architectural showroom](docs/portfolio/current/hero-architectural.jpg)](https://averenne.vercel.app/)
 
-## Explore the exhibition
+[Engineering case study](docs/PORTFOLIO_CASE_STUDY.md) · [Portfolio stills and walkthrough](docs/portfolio/README.md) · [Mobile showroom](docs/portfolio/current/mobile-showroom.jpg)
 
-Click or tap the car to reveal the controls for that part. **Parts** opens the categorized list and optional hotspots. Use the back arrow in a part’s controls to return to the list. **Location** changes the lighting and setting. **Assemblies** separates the car and exposes its mechanical layers. **Camera** photographs the current scene, including an open door or exploded assembly. **Garage** stores and compares versions of your specification.
+## Explore the showroom
 
-Drag to orbit, right-drag to pan, and scroll or pinch to change camera distance. With the viewport focused, use the arrow keys to orbit, Shift and the arrow keys to pan, and Home to restore the opening view. **Camera → Framing → Recenter** performs the same reset. Focal length changes perspective while keeping the subject’s size at the orbit target.
+| Customize                                                                                         | Inspect                                                                                                                |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| ![Paint and finish controls beside a blue SR1](docs/portfolio/current/configuration.jpg)          | ![The SR1 separated into its mechanical assemblies](docs/portfolio/current/exploded.jpg)                               |
+| Select a part on the car or from **Parts** to change paint, wheels, brakes, trim or aero.         | Open **Assemblies** to separate the vehicle, isolate components and explore the chassis in X-ray.                      |
+| **Photograph**                                                                                    | **Save and compare**                                                                                                   |
+| ![Camera viewfinder framing the SR1 at Coastal Overlook](docs/portfolio/current/photography.jpg)  | ![Garage showing saved SR1 configurations and build actions](docs/reviews/usability/garage-library-desktop.jpg)        |
+| Frame the current build in **Camera**, adjust the lens and lighting, then crop and export a JPEG. | Save named builds in **Garage**, compare specifications and share a link that restores the build, location and camera. |
 
-[Desktop exhibition](docs/portfolio/current/hero-architectural.jpg) · [Phone layout](docs/portfolio/current/mobile-showroom.jpg) · [See it in motion](docs/portfolio/README.md) · [Current controls and screenshots](docs/DESIGN_SYSTEM.md)
+## Engineering highlights
 
-## How it works
+- **One scene and one build.** Configuration, inspection and photography share a persistent 3D canvas. Material and component choices carry across tools and locations. IndexedDB stores named builds, and share links carry a validated snapshot in the URL. [Photography and builds](docs/BUILD_REVIEW.md)
+- **Replaceable vehicles and environments.** Typed vehicle definitions bind glTF nodes to materials, part options, cameras and inspection actions. Each environment supplies its own lighting, placement, quality tiers and resource cleanup. The Rill, carrier and Cape Road fixtures exercise these contracts through `/?fixtures`. [Vehicle contract](docs/VEHICLE_CONTRACT.md) · [Environment contract](docs/ENVIRONMENT_CONTRACT.md) · [Asset replacement audit](docs/FINAL_AUDIT.md)
+- **Real-time lighting and a bounded render cost.** Physically based materials, filtered environment reflections and planar floor and water reflections give each location its own look. Demand rendering lets the idle scene stop drawing. Meshopt-compressed GLBs, compact asset variants, adaptive pixel density and Architectural’s prefiltered reflections reduce startup and rendering work. The release review measured **31% less cold transfer on desktop and 27% less in the emulated compact profile** on local uncompressed delivery. [Architecture](docs/ARCHITECTURE.md) · [Measurements and test conditions](docs/RELEASE_POLISH.md#performance)
 
-React and TypeScript own the interface and serializable build history. Three.js and React Three Fiber own lighting, GPU resources, camera motion and the scene graph. Zod validates vehicle definitions and incoming build data. IndexedDB holds the local library. Vite produces a static distribution with locally served fonts, textures and models.
-
-A vehicle definition maps logical material slots, variant sockets, cameras and inspection actions to prepared glTF nodes. An environment registration supplies placement, camera limits, lighting, quality-tier resources and disposal. The SR1 is the public car. Use `/?fixtures` for the Rill, carrier and Cape Road, or `/study/` for the neutral rendering harness. [Vehicle contract](docs/VEHICLE_CONTRACT.md) · [Environment contract](docs/ENVIRONMENT_CONTRACT.md) · [Add a vehicle](docs/FINAL_AUDIT.md#adding-a-vehicle-from-scratch) · [Add an environment](docs/FINAL_AUDIT.md#adding-an-environment-from-scratch)
-
-Demand rendering lets a stationary scene stop drawing. Meshopt-compressed assets, compact geometry, adaptive pixel density and a prefiltered reflection map balance vehicle detail with startup cost. The final audit records cold transfer, steady orbit, resource counts after room switches, and the test conditions for desktop and emulated compact profiles. [Measurements](docs/FINAL_AUDIT.md#verification-and-release)
+**Stack** · React, TypeScript, Three.js, React Three Fiber, Vite, Zod and IndexedDB. Blender and Python for asset authoring, Vitest and Playwright for testing.
 
 ## Run locally
 
-Use Node 26 (`.node-version` pins the development version) and npm. A frontend checkout can skip Git LFS downloads. Blender authoring requires the full LFS assets.
+Use Node 26. The repository pins the development version in `.node-version`. The app is static and requires no API keys, accounts or backend. The committed browser assets are sufficient for frontend development.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the address printed by Vite. To review the production build, run `npm run build` and `npm run preview`. The app needs no accounts, API keys or backend.
+Open the address printed by Vite. The showroom is at `/`, and `/study/` opens the neutral rendering study.
+
+Build and preview the static site locally.
+
+```sh
+npm run build
+npm run preview
+```
 
 ## Verify
 
@@ -40,14 +51,10 @@ npx playwright install chromium
 npm run check
 ```
 
-The gate runs formatting, lint, strict TypeScript, Vitest, a browser-test build and desktop/mobile Playwright projects. Its visual references were captured on macOS arm64. Set `TEST_PORT` if port 4173 is in use. [Architecture and test conventions](docs/ARCHITECTURE.md)
+The quality gate runs Biome formatting and lint checks, TypeScript, Vitest and the desktop and mobile Playwright projects. The visual baselines were captured on macOS arm64. Set `TEST_PORT` if port 4173 is in use.
 
-## Source assets and limitations
+## Assets and known limits
 
-The [Blender master](assets/source/sr1/1.6.0/averenne_sr1.blend) and [Python authoring tools](tools/blender/) reproduce the SR1. Run `git lfs pull` before editing native sources. The [asset pipeline](docs/ASSET_PIPELINE.md) describes preflight, export, optimization and reimport. The [asset register](assets/REGISTER.md) credits the original models, Poly Haven CC0 inputs and Instrument Serif. Distributed notices are under `/licenses/`.
+The [SR1 Blender master](assets/source/sr1/1.6.0/averenne_sr1.blend) and [Python authoring tools](tools/blender/) reproduce the vehicle. Run `git lfs pull` to fetch the native sources for authoring. The [asset pipeline](docs/ASSET_PIPELINE.md) covers export, optimization and reimport. The [asset register](assets/REGISTER.md) credits the project’s original work, Poly Haven inputs and fonts. [Distributed notices](public/licenses/)
 
-Firefox first render still varies with graphics initialization on the tested Mac. The current [release review](docs/RELEASE_POLISH.md) records the transfer, cold start and browser checks. Spoken VoiceOver output and sustained use on physical phones remain unverified. Local builds belong to their browser origin. Mechanical cutaways and airflow are illustrative. [Physical-device checklist](docs/PHYSICAL_DEVICE_CHECKLIST.md)
-
-Revision 1.6.0 rebuilds the bonnet and front arches. See the [matched exterior renders, steering sweeps and current showroom photographs](docs/SR1_GEOMETRY_REVIEW.md).
-
-See the [matched showroom and native surface comparisons](docs/SURFACE_REFINEMENT.md) for SR1 revision 1.5.0 and the three current locations.
+Garage records are stored in the current browser for the site’s origin. Mechanical cutaways and airflow are illustrative. Firefox startup can vary with graphics initialization. The release audit leaves sustained physical phone use and spoken VoiceOver verification open. [Release review](docs/RELEASE_POLISH.md) · [Physical-device checklist](docs/PHYSICAL_DEVICE_CHECKLIST.md) · [Deployment guide](docs/DEPLOYMENT.md)
